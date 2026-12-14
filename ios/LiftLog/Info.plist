@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged with the generated Info.plist (GENERATE_INFOPLIST_FILE). Values come from build settings. -->
+	<key>LiftLogAPIBaseURL</key>
+	<string>$(LIFTLOG_API_BASE_URL)</string>
+	<key>LiftLogGoogleClientID</key>
+	<string>$(LIFTLOG_GOOGLE_CLIENT_ID)</string>
+</dict>
+</plist>

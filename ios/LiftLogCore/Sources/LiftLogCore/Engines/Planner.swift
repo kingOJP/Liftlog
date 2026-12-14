@@ -19,6 +19,16 @@ public struct PlannerInput: Codable, Hashable, Sendable {
     public var sport: SportContext?
     public var previousGoal: Goal?
     public var focusExerciseIds: [String]?
+
+    public init(goal: Goal, daysPerWeek: Int, weeks: Double, includeDeload: Bool, openWithRecovery: Bool, startDate: String,
+                notes: String = "", experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
+                priorityMuscles: [MuscleGroup]? = nil, injuries: String? = nil, injuryAreas: [InjuryArea]? = nil,
+                sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil) {
+        self.goal = goal; self.daysPerWeek = daysPerWeek; self.weeks = weeks; self.includeDeload = includeDeload
+        self.openWithRecovery = openWithRecovery; self.startDate = startDate; self.notes = notes; self.experience = experience
+        self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.injuries = injuries
+        self.injuryAreas = injuryAreas; self.sport = sport; self.previousGoal = previousGoal; self.focusExerciseIds = focusExerciseIds
+    }
 }
 
 public struct PlannerConfidence: Codable, Hashable, Sendable {

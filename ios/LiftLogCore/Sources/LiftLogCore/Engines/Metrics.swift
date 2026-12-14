@@ -106,8 +106,7 @@ public enum Metrics {
         // Stable sort over first-seen order: ties keep the order TS's Map would.
         let exercises = Analytics.e1rmSeriesOrder(snap).map { id -> ExerciseSeries in
             let pts = series[id]!
-            return
-            ExerciseSeries(exerciseId: id, name: ProgramStore.getExerciseName(id),
+            return ExerciseSeries(exerciseId: id, name: ProgramStore.getExerciseName(id),
                            points: pts.map { SeriesPoint(label: ProgramMath.shortDateLabel($0.ts), value: JS.round($0.value)) },
                            volumePoints: (volumeSeries[id] ?? []).map { SeriesPoint(label: ProgramMath.shortDateLabel($0.ts), value: JS.round($0.value)) })
         }.jsSorted { a, b in

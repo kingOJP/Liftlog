@@ -110,6 +110,10 @@ public struct DraftSet: Codable, Hashable, Sendable {
     public var warmup: Bool?
     public var technique: SetTechnique?
     public var grip: Grip?
+
+    public init(weight: Double, reps: Double, warmup: Bool? = nil, technique: SetTechnique? = nil, grip: Grip? = nil) {
+        self.weight = weight; self.reps = reps; self.warmup = warmup == true ? true : nil; self.technique = technique; self.grip = grip
+    }
 }
 
 /// In-progress workout (liftlog_draft_session).
@@ -123,4 +127,13 @@ public struct DraftSession: Codable, Hashable, Sendable {
     public var origin: DraftOrigin?
     public var added: [Exercise]?
     public var note: String?
+
+    public init(dayId: Int, startedAt: Double, savedAt: Double, sets: [String: [DraftSet]], order: [String]? = nil,
+                day: WorkoutDay? = nil, origin: DraftOrigin? = nil, added: [Exercise]? = nil, note: String? = nil) {
+        self.dayId = dayId; self.startedAt = startedAt; self.savedAt = savedAt; self.sets = sets; self.order = order
+        self.day = day; self.origin = origin; self.added = added; self.note = note
+    }
+
+    /// draftSession.ts `draftSetCount`: every logged row, warm-ups included.
+    public var setCount: Int { sets.values.reduce(0) { $0 + $1.count } }
 }

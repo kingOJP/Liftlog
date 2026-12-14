@@ -87,15 +87,21 @@ public final class SyncClient: @unchecked Sendable {
     /// Call after any local write (a logged set, an edited plan, …).
     public func markLocalChange() { var s = status; s.hasUnpushed = true; status = s }
 
-    public func tombstones() -> [String] { store.getJSON([String].self, StorageKey.deletedSessions) ?? [] }
+    public func tombstones() -> [String] { SessionTombstones.all(store: store) }
 
-    public func addTombstones(_ guids: [String]) {
-        guard !guids.isEmpty else { return }
-        var list = tombstones()
-        var seen = Set(list)
-        for g in guids where seen.insert(g).inserted { list.append(g) }
-        store.setJSON(list, StorageKey.deletedSessions)
+    public func addTombstones(_ guids: [String]) { SessionTombstones.add(guids, store: store) }
+
+    /// sync.ts `markSyncFailed`: a thrown pull/push is recorded so the UI can show
+    /// it and the background tick retries, instead of looking synced.
+    public func markSyncFailed(_ error: Error) {
+        var s = status
+        s.lastError = (error as? LocalizedError)?.errorDescription ?? "\(error)"
+        s.lastErrorAt = LiftLogEnv.now()
+        status = s
     }
+
+    /// The current device-local sync status (liftlog_sync_status).
+    public var currentStatus: SyncStatus { status }
 
     /// Deletes a session locally and records its tombstone so the deletion syncs.
     public func deleteSession(_ session: Session) throws {
@@ -153,7 +159,7 @@ public final class SyncClient: @unchecked Sendable {
         if res.statusCode == 401 { markAuthExpired(); return .unauthorized }
         guard (200..<300).contains(res.statusCode) else { throw LiftLogAPIError.http(res.statusCode, String(decoding: data, as: UTF8.self)) }
         var s = status
-        s.hasUnpushed = false; s.authExpired = false; s.lastSuccessAt = LiftLogEnv.now(); s.lastError = nil
+        s.hasUnpushed = false; s.authExpired = false; s.lastSuccessAt = LiftLogEnv.now(); s.lastError = nil; s.lastErrorAt = nil
         status = s
         return .pushed
     }
@@ -209,6 +215,11 @@ public final class SyncClient: @unchecked Sendable {
         return (changed, hold)
     }
 
-    private func markPulled() { var s = status; s.lastPullAt = LiftLogEnv.now(); s.authExpired = false; status = s }
+    private func markPulled() {
+        var s = status
+        let now = LiftLogEnv.now()
+        s.lastPullAt = now; s.lastSuccessAt = now; s.authExpired = false; s.lastError = nil; s.lastErrorAt = nil
+        status = s
+    }
     private func markAuthExpired() { var s = status; s.authExpired = true; status = s }
 }

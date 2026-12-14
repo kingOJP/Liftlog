@@ -52,6 +52,7 @@ public struct SetPlan: Codable, Hashable, Sendable {
 public struct OneRepMaxInput: Codable, Hashable, Sendable {
     public var weight: Double
     public var updatedAt: Double
+    public init(weight: Double, updatedAt: Double) { self.weight = weight; self.updatedAt = updatedAt }
 }
 
 public enum SetScheme: String, Codable, Hashable, Sendable { case straight, topSet = "top-set" }

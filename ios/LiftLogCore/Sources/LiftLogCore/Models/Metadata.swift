@@ -82,6 +82,12 @@ public struct SyncStatus: Codable, Hashable, Sendable {
     public var hasUnpushed: Bool
     public var authExpired: Bool
 
+    public init(lastSuccessAt: Double? = nil, lastPullAt: Double? = nil, lastError: String? = nil, lastErrorAt: Double? = nil,
+                hasUnpushed: Bool, authExpired: Bool) {
+        self.lastSuccessAt = lastSuccessAt; self.lastPullAt = lastPullAt; self.lastError = lastError; self.lastErrorAt = lastErrorAt
+        self.hasUnpushed = hasUnpushed; self.authExpired = authExpired
+    }
+
     enum CodingKeys: String, CodingKey { case lastSuccessAt, lastPullAt, lastError, lastErrorAt, hasUnpushed, authExpired }
 
     public func encode(to encoder: Encoder) throws {

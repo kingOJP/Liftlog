@@ -20,6 +20,9 @@ public struct HeatRange: Codable, Hashable, Sendable {
     public var preset: HeatPreset
     public var customFrom: String
     public var customTo: String
+    public init(preset: HeatPreset, customFrom: String = "", customTo: String = "") {
+        self.preset = preset; self.customFrom = customFrom; self.customTo = customTo
+    }
 }
 
 public struct HeatPresetCopy: Codable, Hashable, Sendable {

@@ -225,7 +225,7 @@ Long-term milestones (roughly):
 
 ## Native iOS app + engine parity — CRITICAL
 
-The native SwiftUI iPhone app lives in `ios/` (`ios/LiftLog.xcodeproj` app target, iOS 17+;
+The native SwiftUI iPhone app lives in `ios/` (`ios/LiftLog/LiftLog.xcodeproj` app target, iOS 17+;
 `ios/LiftLogCore` Swift package with the models, SQLite store and the Swift port of the
 `src/data/` engines — no UI dependencies, so `swift test` covers it). The PWA keeps running
 unchanged; the TypeScript engines stay the reference implementation.
@@ -292,6 +292,76 @@ accepts either.
   **Sign in with Apple can't be tested end to end until a paid Apple Developer account exists**
   (the capability needs a signing team; set `APPLE_BUNDLE_ID` + `GOOGLE_IOS_CLIENT_ID` worker
   vars then). Everything else is covered by worker tests and `swift test`.
+- Google on iOS needs no SDK: `GoogleSignIn` (LiftLogCore, iOS only) runs the OAuth code flow
+  with PKCE in `ASWebAuthenticationSession` against an **iOS OAuth client** and exchanges the
+  code for the ID token itself. The client id (an **iOS** OAuth client for bundle id
+  `app.liftlog.ios`, created Dec 2026) is the `LIFTLOG_GOOGLE_CLIENT_ID` build setting, carried
+  into the bundle by `ios/LiftLog/Info.plist` (`LiftLogGoogleClientID`; the file is merged with
+  the generated plist — custom keys can't go through `INFOPLIST_KEY_`, and the file lives
+  outside the synchronized `LiftLog/` folder or it is copied twice). The same id is the worker's
+  `GOOGLE_IOS_CLIENT_ID` in `wrangler.jsonc`, next to `APPLE_BUNDLE_ID`. The worker origin is
+  `LiftLogAPIBaseURL` (`LIFTLOG_API_BASE_URL`, default `https://liftlog.thisisntowen.workers.dev`).
+  One worker serves the PWA and the iPhone app: same routes, cookie or bearer.
+
+### Native app status (Phase 3 — the app itself, December 2026)
+
+Status report, remaining gaps, Xcode testing, App Store checklist and the HealthKit design:
+`docs/ios-native-roadmap-2026-12.md`.
+
+Phases 0–2 (Devin) built the engine port, the SQLite store, the parity harness and the
+sync/auth clients; the app target was a three-tab placeholder. Phase 3 made it a real app.
+`ios/LiftLog/LiftLog/` is a file-system-synchronized group — a new `.swift` file there is in
+the target automatically. No UI dependency beyond SwiftUI + Swift Charts.
+
+- `AppModel` (`@Observable`, main actor) is the native `App.tsx`: owns `LiftLogStore` (SQLite,
+  `LiftLogEnv.store`), `KeychainTokenStore`, `AuthService`, `SyncClient`; exposes `program`,
+  `syncStatus`, `user`, `dataVersion` (bumped after every local write — screens key their
+  `.task(id:)` loads off it) and `workoutOpen`. `loadAccount(initial:)` runs the PWA's startup
+  sequence in the PWA's order: `LocalDataOwner.ensure` (account-switch wipe BEFORE any sync)
+  → `migrateExerciseIds` → `ensureSessionGuids` → `purgeEmptySessions` → pull →
+  `ensureJourneyMigrated` → `startPendingActivation` (never while a workout is open) →
+  `reconcileActiveProgram` → `ensureWeekAnchor` → push. `backgroundPull()` runs on every
+  foreground and every 60 s; `localChanged()` marks `hasUnpushed` and pushes now, and a failed
+  push is retried by the next tick (never waits for a cold start). Thrown sync errors go
+  through `SyncClient.markSyncFailed` so Today/Settings show them.
+- Screens: `SignInView` (Apple + Google, link-required prompt, explicit "I'm new"; a
+  `#if DEBUG` "Explore without an account" entry for the Simulator — nothing syncs without a
+  user), `TodayView` (week header, coach Next up card, resume-draft card, account-not-loaded
+  guard, phase-gated day cards, journey strip), `WorkoutView` + `WorkoutSession` (the frozen
+  day/program, draft written on EVERY change, draft conflict/resume, coach banner with
+  Keep / Not this block, accordion `ExerciseCardView` with the prescription prefilled, warm-up /
+  variation / drop-set rows, rest timer with haptics, mid-workout add, finish =
+  `saveWorkout` in ONE transaction then clear draft then push; edit mode =
+  `rewriteSessionSets`), `HistoryView` (edit / delete with tombstone), `ExerciseHistorySheet`,
+  `MetricsView` (Coach / Progress / PRs, Swift Charts weekly volume, heatmap as per-muscle
+  meters against the goal band), `JourneyView` (active block, pending activation start/cancel,
+  wrap-up with retrospective, level-up nudge, strength targets + `StrengthSheet` for 1RMs and
+  goals, completed blocks), `SettingsView` (account, sync now, unit, rest presets, delete
+  account with double confirmation). Quick workouts (`QuickWorkoutBuilder`, dayId −2) work
+  without a plan.
+- LiftLogCore additions this phase (unit-tested in `StoreMaintenanceTests` and
+  `PlanStoreWriteTests`, no parity fixture — they are store/lifecycle code, not engines):
+  `LiftLogStore.saveWorkout/rewriteSessionSets/ensureSessionGuids/purgeEmptySessions/
+  migrateExerciseIds/clearSessionsAndSets/loadSnapshot`, `SessionTombstones`,
+  `LocalDataOwner` (the account-switch wipe; the device must pull again before it pushes),
+  `SyncStatus.describe/accountNotLoaded/syncTrouble`, and the write side of `PlanStore`
+  (`activateProposal`, `startPendingActivation`, `cancelPendingActivation`,
+  `completeActiveBlock`, `ensureJourneyMigrated`, `reconcileActiveProgram`, `ensureWeekAnchor`,
+  coach decisions, profile, 1RMs + goals).
+- **Plan wizard** (`PlanSetupView.swift`, a full-screen cover from Today's "Design a training
+  plan" and Journey's "Design a training plan" / "Plan the next block" / "Replan"): the web
+  wizard's question flow (incl. the sport-support questions), structure review, and workout
+  review (replace via coach's picks or the full picker dosed for the goal being planned,
+  remove, reorder, add) → `PlanStore.activateProposal`. Not ported: the `PlanSeed` focus-lift
+  entry from the Strength screen, and instruction sheets in the review.
+- **Not native yet** (the app says so and points at the web app): the day
+  editor / exercise library + metadata screens, sharing by QR, the glossary and the
+  instruction sheets, block deferral (`deferActiveBlockToNextWeek`). Those are the next phase.
+- Verifying: `(cd ios/LiftLogCore && swift test)`, then
+  `xcodebuild -project ios/LiftLog/LiftLog.xcodeproj -scheme LiftLog -destination
+  'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`. For a hands-on check, build
+  for a booted Simulator with `-derivedDataPath`, `xcrun simctl install` + `launch
+  app.liftlog.ios`, and use the debug explore link.
 
 ---
 

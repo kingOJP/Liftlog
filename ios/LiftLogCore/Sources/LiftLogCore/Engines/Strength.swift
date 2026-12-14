@@ -29,6 +29,9 @@ public struct ProjectionInput: Codable, Hashable, Sendable {
     public var goal: Goal
     public var trend: StrengthTrend?
     public var now: Double?
+    public init(current: Double, target: Double, experience: ExperienceLevel, goal: Goal, trend: StrengthTrend? = nil, now: Double? = nil) {
+        self.current = current; self.target = target; self.experience = experience; self.goal = goal; self.trend = trend; self.now = now
+    }
 }
 
 public enum Strength {
