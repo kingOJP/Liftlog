@@ -48,9 +48,9 @@ it('merges fixture', () => {
       f.record(`resolve ${name} ${id}`, 'resolve', [id, map], resolveMergedId);
     }
     f.record(`flatten ${name}`, 'flatten', [map], flattenMerges);
-    f.record(`program ${name}`, 'program', [PROGRAM, map], (p, m) => mergeProgramIds(p, flattenMerges(m), getExerciseName), { storage });
-    f.record(`library ${name}`, 'library', [LIBRARY, map], (l, m) => mergeLibraryIds(l, flattenMerges(m), getExerciseName), { storage });
-    f.record(`save ${name}`, 'save', [map], m => {
+    f.record(`program ${name}`, 'program', [PROGRAM, map], (p: WorkoutDay[], m: MergeMap) => mergeProgramIds(p, flattenMerges(m), getExerciseName), { storage });
+    f.record(`library ${name}`, 'library', [LIBRARY, map], (l: LibraryExercise[], m: MergeMap) => mergeLibraryIds(l, flattenMerges(m), getExerciseName), { storage });
+    f.record(`save ${name}`, 'save', [map], (m: MergeMap) => {
       const first = saveExerciseMerges(m);
       const second = saveExerciseMerges(m);
       return { first, second, stored: getExerciseMerges() };

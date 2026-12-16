@@ -9,18 +9,20 @@ struct SetEntry: Hashable {
     var warmup = false
     var technique: SetTechnique?
     var grip: Grip?
+    /// When the set was logged (epoch ms) — stamped by `WorkoutSession.logSet`, never by the card.
+    var at: Double?
 
     var variation: SetVariation { SetVariation(technique: technique, grip: grip) }
     var isExtension: Bool { Variations.isExtension(technique) }
     /// A numbered working set — warm-ups and extension rows never count toward the plan.
     var isWorking: Bool { !warmup && !isExtension }
 
-    var draft: DraftSet { DraftSet(weight: weight, reps: reps, warmup: warmup, technique: technique, grip: grip) }
-    init(weight: Double, reps: Double, warmup: Bool = false, technique: SetTechnique? = nil, grip: Grip? = nil) {
-        self.weight = weight; self.reps = reps; self.warmup = warmup; self.technique = technique; self.grip = grip
+    var draft: DraftSet { DraftSet(weight: weight, reps: reps, warmup: warmup, technique: technique, grip: grip, at: at) }
+    init(weight: Double, reps: Double, warmup: Bool = false, technique: SetTechnique? = nil, grip: Grip? = nil, at: Double? = nil) {
+        self.weight = weight; self.reps = reps; self.warmup = warmup; self.technique = technique; self.grip = grip; self.at = at
     }
-    init(_ d: DraftSet) { self.init(weight: d.weight, reps: d.reps, warmup: d.warmup == true, technique: d.technique, grip: d.grip) }
-    init(_ s: SetLog) { self.init(weight: s.weight, reps: s.reps, warmup: s.warmup == true, technique: s.technique, grip: s.grip) }
+    init(_ d: DraftSet) { self.init(weight: d.weight, reps: d.reps, warmup: d.warmup == true, technique: d.technique, grip: d.grip, at: d.at) }
+    init(_ s: SetLog) { self.init(weight: s.weight, reps: s.reps, warmup: s.warmup == true, technique: s.technique, grip: s.grip, at: s.at) }
 }
 
 /// Per-exercise coaching context (WorkoutView.tsx `contextForExercise`).
@@ -222,8 +224,13 @@ final class WorkoutSession {
 
     func logSet(_ id: String, _ entry: SetEntry) {
         if !order.contains(id) { order.append(id) }
+        // Stamp the moment of logging (rest intervals and pacing can only be captured now).
+        // A set added while editing a past session has no known time, so it carries none.
+        var entry = entry
+        let now = LiftLogEnv.now()
+        if !isEditMode { entry.at = now }
         sets[id, default: []].append(entry)
-        lastSetAt = LiftLogEnv.now()
+        lastSetAt = now
         if !isEditMode && !entry.warmup { restRunId += 1 }
         if entry.isWorking, let plan = contexts[id]?.plan, workingCount(id) >= plan.sets.count { advance(from: id) }
         saveDraft()
@@ -242,6 +249,9 @@ final class WorkoutSession {
 
     func editSet(_ id: String, _ index: Int, _ entry: SetEntry) {
         guard var list = sets[id], list.indices.contains(index) else { return }
+        // Correcting a set's numbers doesn't change when it was done.
+        var entry = entry
+        entry.at = list[index].at
         list[index] = entry
         sets[id] = list
         lastSetAt = LiftLogEnv.now()
@@ -301,7 +311,7 @@ final class WorkoutSession {
             for (i, s) in list.enumerated() {
                 inputs.append(SetInput(exerciseId: id, setNumber: i + 1, weight: s.weight, reps: s.reps, order: orderIdx,
                                        warmup: s.warmup ? true : nil, repLow: range?.0, repHigh: range?.1,
-                                       technique: s.technique, grip: s.grip))
+                                       technique: s.technique, grip: s.grip, at: s.at))
             }
         }
         do {

@@ -147,3 +147,52 @@ final class StoreMaintenanceTests: XCTestCase {
         XCTAssertTrue(client.currentStatus.accountNotLoaded)
     }
 }
+
+/// Stage 0: when each set was logged. Additive on every layer — the SQLite column,
+/// the draft, the session document — and absent stays absent.
+final class SetTimestampTests: XCTestCase {
+    func testSetTimesSurviveSaveRewriteAndTheSessionDocument() throws {
+        let store = try LiftLogStore()
+        LiftLogEnv.store = store
+        let id = try store.saveWorkout(dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 400_000, sets: [
+            SetInput(exerciseId: "leg-press", setNumber: 1, weight: 100, reps: 8, at: 120_000),
+            SetInput(exerciseId: "leg-press", setNumber: 2, weight: 100, reps: 8, at: 300_000),
+            SetInput(exerciseId: "leg-press", setNumber: 3, weight: 100, reps: 7),
+        ])
+        XCTAssertEqual(try store.sets(forSession: id).map(\.at), [120_000, 300_000, nil])
+        let docs = SyncMerge.groupWireSessions(try store.allSessions(), try store.allSetLogs())
+        XCTAssertEqual(docs[0].sets.map(\.at), [120_000, 300_000, nil])
+        // An unstamped set encodes with no `at` key at all, so legacy documents stay byte-identical.
+        let json = String(decoding: try JSONEncoder().encode(docs[0].sets[2]), as: UTF8.self)
+        XCTAssertFalse(json.contains("\"at\""))
+        XCTAssertEqual(try JSONDecoder().decode(SetLog.self, from: Data(#"{"sessionId":1,"exerciseId":"x","setNumber":1,"weight":0,"reps":5,"at":"soon"}"#.utf8)).at, nil,
+                       "a malformed time is dropped, never fatal to the session")
+    }
+
+    func testAnExistingDatabaseGainsTheColumnWithoutLosingARow() throws {
+        let path = NSTemporaryDirectory() + "liftlog-v1-\(UUID().uuidString).sqlite"
+        defer { try? FileManager.default.removeItem(atPath: path) }
+        do {
+            // A database exactly as schema v1 created it.
+            let db = try SQLiteDatabase(path: path)
+            try db.exec("""
+            CREATE TABLE kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
+            CREATE TABLE sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, guid TEXT UNIQUE, dayId INTEGER NOT NULL, weekNumber INTEGER NOT NULL,
+              startedAt REAL NOT NULL, completedAt REAL, updatedAt REAL, note TEXT);
+            CREATE TABLE set_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, sessionId INTEGER NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+              exerciseId TEXT NOT NULL, setNumber INTEGER NOT NULL, weight REAL NOT NULL, reps REAL NOT NULL, "order" INTEGER, warmup INTEGER,
+              repLow INTEGER, repHigh INTEGER, technique TEXT, grip TEXT);
+            INSERT INTO sessions(guid, dayId, weekNumber, startedAt) VALUES('old', 1, 1, 5);
+            INSERT INTO set_logs(sessionId, exerciseId, setNumber, weight, reps, technique) VALUES(1, 'leg-press', 1, 200, 10, 'paused');
+            PRAGMA user_version = 1;
+            """)
+        }
+        for _ in 0..<2 {   // opening twice proves the migration is idempotent
+            let store = try LiftLogStore(path: path)
+            let logs = try store.allSetLogs()
+            XCTAssertEqual(logs.count, 1)
+            XCTAssertEqual(logs[0].weight, 200); XCTAssertEqual(logs[0].technique, .paused); XCTAssertNil(logs[0].at)
+            XCTAssertEqual(try store.allSessions().first?.guid, "old")
+        }
+    }
+}

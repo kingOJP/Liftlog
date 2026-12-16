@@ -17,7 +17,8 @@ public struct SessionMergePlan: Codable, Hashable, Sendable {
 
 extension SessionDocSet {
     public init(exerciseId: String, setNumber: Int, weight: Double, reps: Double, order: Int? = nil, warmup: Bool? = nil,
-                repLow: Int? = nil, repHigh: Int? = nil, technique: SetTechnique? = nil, grip: Grip? = nil) {
+                repLow: Int? = nil, repHigh: Int? = nil, technique: SetTechnique? = nil, grip: Grip? = nil, at: Double? = nil) {
+        self.at = at
         self.exerciseId = exerciseId; self.setNumber = setNumber; self.weight = weight; self.reps = reps; self.order = order
         self.warmup = warmup; self.repLow = repLow; self.repHigh = repHigh; self.technique = technique; self.grip = grip
     }
@@ -61,7 +62,7 @@ public enum SyncMerge {
                        sets: (s.id.flatMap { bySession[$0] } ?? []).map {
                            SessionDocSet(exerciseId: $0.exerciseId, setNumber: $0.setNumber, weight: $0.weight, reps: $0.reps,
                                          order: $0.order, warmup: $0.warmup, repLow: $0.repLow, repHigh: $0.repHigh,
-                                         technique: $0.technique, grip: $0.grip)
+                                         technique: $0.technique, grip: $0.grip, at: $0.at)
                        })
         }
     }
@@ -139,7 +140,7 @@ extension LiftLogStore {
     private func insertDocSets(_ doc: SessionDoc, sessionId: Int) throws {
         for s in doc.sets {
             try insertSet(SetLog(sessionId: sessionId, exerciseId: s.exerciseId, setNumber: s.setNumber, weight: s.weight, reps: s.reps,
-                                 order: s.order, warmup: s.warmup, repLow: s.repLow, repHigh: s.repHigh, technique: s.technique, grip: s.grip),
+                                 order: s.order, warmup: s.warmup, repLow: s.repLow, repHigh: s.repHigh, technique: s.technique, grip: s.grip, at: s.at),
                           sessionId: sessionId)
         }
     }

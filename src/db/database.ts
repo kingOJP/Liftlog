@@ -62,6 +62,16 @@ export interface SetLog {
    */
   technique?: SetTechnique;
   grip?: Grip;
+  /**
+   * When this set was logged (epoch ms) — Stage 0 of the adaptive-engine
+   * roadmap. Rest intervals and set pacing are known exactly, for free, at
+   * the moment of logging and cannot be reconstructed afterwards, so they are
+   * recorded now even though no engine reads them yet. Absent on rows logged
+   * before this field and on sets added while editing a past session (their
+   * time is unknown; a made-up one would be worse than none). Schemaless like
+   * `order`; `undefined` is dropped by JSON so legacy docs stay byte-identical.
+   */
+  at?: number;
 }
 
 // Difficulty ratings — feature removed, store kept for compatibility
@@ -165,6 +175,7 @@ export interface SetInput {
   repHigh?: number;
   technique?: SetTechnique;
   grip?: Grip;
+  at?: number;
 }
 
 function setLogRecord(sessionId: number, s: SetInput): SetLog {
@@ -181,6 +192,7 @@ function setLogRecord(sessionId: number, s: SetInput): SetLog {
     // sync is dropped rather than stored as a string the engines can't read.
     ...(isSetTechnique(s.technique) ? { technique: s.technique } : {}),
     ...(isGrip(s.grip) ? { grip: s.grip } : {}),
+    ...(typeof s.at === 'number' && s.at > 0 ? { at: s.at } : {}),
   } as SetLog;
 }
 
@@ -586,6 +598,7 @@ function queueSessionDoc(tx: IDBTransaction, doc: SessionDoc, localId?: number):
         order: s.order ?? undefined, warmup: s.warmup ?? undefined,
         repLow: s.repLow ?? undefined, repHigh: s.repHigh ?? undefined,
         technique: s.technique ?? undefined, grip: s.grip ?? undefined,
+        at: s.at ?? undefined,
       }));
     }
   };

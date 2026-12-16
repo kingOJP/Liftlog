@@ -184,7 +184,8 @@
       "repLow": 5,
       "repHigh": 8,
       "technique": "paused",
-      "grip": "close"
+      "grip": "close",
+      "at": 1773846300000
      },
      {
       "id": 71,
@@ -209,7 +210,8 @@
      "repLow": 5,
      "repHigh": 8,
      "technique": "paused",
-     "grip": "close"
+     "grip": "close",
+     "at": 1773846300000
     },
     {
      "id": 71,
@@ -241,7 +243,8 @@
        "reps": 8,
        "order": 0,
        "repLow": 5,
-       "repHigh": 8
+       "repHigh": 8,
+       "at": 1773846300000
       },
       {
        "exerciseId": "bench-press",
@@ -267,7 +270,8 @@
       "reps": 8,
       "order": 0,
       "repLow": 5,
-      "repHigh": 8
+      "repHigh": 8,
+      "at": 1773846300000
      },
      {
       "exerciseId": "bench-press",
@@ -292,7 +296,8 @@
       "bench-press": [
        {
         "weight": 185,
-        "reps": 8
+        "reps": 8,
+        "at": 1773846300000
        },
        {
         "weight": 185,
@@ -356,7 +361,8 @@
      "bench-press": [
       {
        "weight": 185,
-       "reps": 8
+       "reps": 8,
+       "at": 1773846300000
       },
       {
        "weight": 185,

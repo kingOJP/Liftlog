@@ -16,7 +16,7 @@ it('search fixture', () => {
   }
   const catalog = EXERCISES.map(e => ({ id: e.id, name: e.name }));
   for (const q of ['bench', 'press dumbbell', 'curl', 'plank side', 'zzz', 'kettlebell', 'leg', 'row', '']) {
-    f.record(`filter ${JSON.stringify(q)}`, 'filter', [catalog, q], (list, query) => filterExercises(list, query).map(e => e.id));
+    f.record(`filter ${JSON.stringify(q)}`, 'filter', [catalog, q], (list: Array<{ id: string; name: string }>, query: string) => filterExercises(list, query).map(e => e.id));
   }
   const picked: Exercise[] = [
     { id: 'leg-press', name: 'Leg Press', sets: 3, repLow: 8, repHigh: 12 },

@@ -60,8 +60,8 @@ it('share fixture', () => {
     const encoded = f.record(`encode ${name}`, 'encode', [day], encodeWorkoutShare) as string;
     f.record(`decode ${name}`, 'decode', [encoded], decodeWorkoutShare);
     const storage = { liftlog_exercises: library, liftlog_library_v3: '1', liftlog_deleted_exercises: ['flat-barbell-bench-press'] };
-    f.record(`resolve ${name}`, 'resolve', [encoded], e => resolveSharedExercises(decodeWorkoutShare(e)!), { storage });
-    f.record(`accept ${name}`, 'accept', [encoded, 7, name === 'plain' ? null : 'Renamed'], (e, dayId, label) => ({
+    f.record(`resolve ${name}`, 'resolve', [encoded], (e: string) => resolveSharedExercises(decodeWorkoutShare(e)!), { storage });
+    f.record(`accept ${name}`, 'accept', [encoded, 7, name === 'plain' ? null : 'Renamed'], (e: string, dayId: number, label: string | null) => ({
       day: acceptSharedWorkout(decodeWorkoutShare(e)!, dayId, label ?? undefined),
       library: getExerciseLibrary(),
       deleted: [...getDeletedExerciseIds()],
