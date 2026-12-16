@@ -233,6 +233,79 @@ extension PlanStore {
         return state.plans[planIndex]
     }
 
+    // MARK: Undoing a premature activation
+
+    /// The block the active one displaced at activation — only if that
+    /// activation is what closed it. A block the user wrapped up deliberately
+    /// is never reactivated by the undo path, and nothing is offered while
+    /// another block is already queued (the undo would silently overwrite it).
+    static func undoableActivation(_ state: PlanState) -> (plan: Int, block: Int)? {
+        if state.pendingActivation != nil { return nil }
+        guard let active = state.plans.first(where: { $0.status == .active })?.blocks.first(where: { $0.status == .active }),
+              active.openEnded != true, let replaced = active.replacedBlockId else { return nil }
+        for (pi, plan) in state.plans.enumerated() {
+            if let bi = plan.blocks.firstIndex(where: { $0.id == replaced }) {
+                let b = plan.blocks[bi]
+                return b.status == .completed && b.completedBy == .activation ? (pi, bi) : nil
+            }
+        }
+        return nil
+    }
+
+    /// True when a started block can be postponed back to the program that
+    /// preceded it — the user activated mid-week and can still finish the week
+    /// on their previous workouts.
+    public static func canDeferActiveBlock() -> Bool { undoableActivation(getPlanState()) != nil }
+
+    /// Undo a premature activation: restore the live program as it was (edits
+    /// included) and reschedule the just-activated block to next Monday as a
+    /// pending activation. The faithful inverse of `commitActivation`; nothing
+    /// is deleted. Returns false when there is nothing to restore.
+    @discardableResult
+    public static func deferActiveBlockToNextWeek(now: Double = LiftLogEnv.now()) -> Bool {
+        var state = getPlanState()
+        guard let ai = state.plans.firstIndex(where: { $0.status == .active }),
+              let abi = state.plans[ai].blocks.firstIndex(where: { $0.status == .active }),
+              state.plans[ai].blocks[abi].openEnded != true,
+              let prev = undoableActivation(state) else { return false }
+
+        var activeBlock = state.plans[ai].blocks[abi]
+        let activePlanId = state.plans[ai].id
+        let goalNotes = state.plans[ai].goalNotes
+        let prevPlanId = state.plans[prev.plan].id
+        let prevStart = state.plans[prev.plan].blocks[prev.block].startDate
+        let restoreProgram = activeBlock.replacedProgram ?? state.plans[prev.plan].blocks[prev.block].program
+
+        // Reactivate the previous block (and its plan, if a goal transition had completed
+        // it) — clearing the retrospective that activation auto-generated.
+        state.plans[prev.plan].blocks[prev.block].status = .active
+        state.plans[prev.plan].blocks[prev.block].completedAt = nil
+        state.plans[prev.plan].blocks[prev.block].completedBy = nil
+        state.plans[prev.plan].blocks[prev.block].retrospective = nil
+        state.plans[prev.plan].status = .active
+        state.plans[prev.plan].completedAt = nil
+
+        // Pull the just-activated block out of its plan; drop a now-empty plan that
+        // activation had freshly created for a goal transition.
+        state.plans[ai].blocks.remove(at: abi)
+        if activePlanId != prevPlanId, state.plans[ai].blocks.isEmpty { state.plans.remove(at: ai) }
+
+        // Queue it for next Monday instead.
+        activeBlock.status = .pending
+        activeBlock.startDate = PlanMath.nextMonday(now)
+        activeBlock.replacedBlockId = nil
+        activeBlock.replacedProgram = nil
+        state.pendingActivation = PendingActivation(goal: activeBlock.focus, goalNotes: (goalNotes?.isEmpty ?? true) ? nil : goalNotes,
+                                                    block: activeBlock, createdAt: now)
+
+        ProgramStore.saveStoredProgram(restoreProgram, now: now)
+        SettingsStore.saveProgramStart(prevStart)
+
+        state.updatedAt = now
+        savePlanState(state)
+        return true
+    }
+
     // MARK: Migration of pre-journey training
 
     /// Wrap a program + history that predate the journey in a "Foundation" plan

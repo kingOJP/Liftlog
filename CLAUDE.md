@@ -170,12 +170,29 @@ Long-term milestones (roughly):
     per-muscle meter list against the goal's band + a volume-split insight). The heat
     scale moved from teal to the reference's blue family. See the Metrics page section.
 
+28. ✅ iOS engine framework (December 2026) — closed the gaps between the web engines and
+    LiftLogCore, and laid the native-first foundations. **Sync correctness:** the Swift
+    `SyncClient` now pulls and pushes the user's exercise metadata overrides, replaces the
+    admin-curated global layer on pull, and applies admin exercise merges
+    (`ExerciseMerges`, the port of `merges.ts`) — before this a custom exercise classified
+    on the web arrived unclassified on the phone, so every muscle-based analytic disagreed
+    between devices. **Ported with parity fixtures:** exercise search + the quick-workout
+    day (`ExerciseSearch`, `QuickWorkout`), the workout-share codec (`WorkoutShare` — the
+    same bytes on both clients, so a QR made on one opens on the other), exercise
+    instructions (`Instructions` + generated `InstructionsData.swift`), and block deferral
+    (`PlanStore.deferActiveBlockToNextWeek`). **Stage 0 timestamps:** every set records when
+    it was logged (`SetLog.at`) on web, worker and iOS. **Native-first:** `RestTimer`, a
+    persisted wall-clock deadline (the form a notification or Live Activity needs).
+    LiftLogCore also builds and tests on Linux (`ios/LiftLogCore/Linux/SQLite3`), so
+    `swift test` runs in a container without a Mac.
+
 **Future milestones:**
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
   rules toward an estimator: record the prescription and per-set timestamps (Stage 0), a
   capacity filter with real uncertainty replacing the dead band / stall window / e1RM cliff
   (Stage 1), fatigue as a second state (Stage 2), a constrained controller (Stage 3). The
-  rules become the constraint set, not the competition. Both self-reported RPE and
+  rules become the constraint set, not the competition. Stage 0's *timestamp* half has
+  landed (`SetLog.at`); the prescribed target weight/reps per set has not. Both self-reported RPE and
   drop-off-inferred effort are **rejected** there, with reasons.
 - Journey v2 — deload-position editing in the wizard (`validatePhases` already
   enforces the constraints), LLM-backed proposal source (`PlanProposal` is the
@@ -249,6 +266,16 @@ npm run parity:fixtures                       # TS engines → ios/parity/fixtur
   `ios/LiftLogCore/Sources/LiftLogCore/Models/` and the `models` parity fixture.
 - CI (`ios` job in `.github/workflows/ci.yml`, macOS runner) regenerates the fixtures and
   fails on any diff, then runs `swift test` and builds the app for the Simulator.
+- **No Mac needed for LiftLogCore.** The package builds on Linux: `import SQLite3` resolves
+  to a system-library target there (`ios/LiftLogCore/Linux/SQLite3`, needs `libsqlite3-dev`),
+  and Apple-only imports (CryptoKit, AuthenticationServices) are guarded. In a container:
+  `docker run --rm -v "$PWD":/w -w /w/ios/LiftLogCore swift:6.0-jammy swift test` (after
+  installing `libsqlite3-dev` in the image). Only the SwiftUI app target needs Xcode.
+- Two generated Swift files come out of `npm run parity:fixtures` and must be committed with
+  it: `Generated/CatalogData.swift` and `Generated/InstructionsData.swift`.
+- Swift-only, no TS counterpart (so no parity fixture, unit tests instead): `RestTimer` /
+  `RestTimerStore` (the rest countdown as a persisted deadline — use it, not a ticking
+  counter, for anything that must survive suspension).
 
 ### No lost data — the top invariant (web, iPhone, every device)
 
@@ -356,7 +383,9 @@ the target automatically. No UI dependency beyond SwiftUI + Swift Charts.
   entry from the Strength screen, and instruction sheets in the review.
 - **Not native yet** (the app says so and points at the web app): the day
   editor / exercise library + metadata screens, sharing by QR, the glossary and the
-  instruction sheets, block deferral (`deferActiveBlockToNextWeek`). Those are the next phase.
+  instruction sheets, and a "finish the week on the previous workouts" button. These are
+  **UI only** now — the engine side is in LiftLogCore and tested (`Catalog.saveExerciseMeta`
+  + metadata sync, `WorkoutShare`, `Instructions`, `PlanStore.deferActiveBlockToNextWeek`).
 - Verifying: `(cd ios/LiftLogCore && swift test)`, then
   `xcodebuild -project ios/LiftLog/LiftLog.xcodeproj -scheme LiftLog -destination
   'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build`. For a hands-on check, build
@@ -794,6 +823,12 @@ src/
   `order` — schemaless, omitted when absent, on the wire and in `sets_json`; the worker
   checks shape only (optional string ≤ 24 chars), the client drops values it doesn't know.
   An extension row (`drop`/`rest-pause`/`partials`) is a continuation of the set before it.
+- `at?`: epoch ms the set was logged (Stage 0 of the adaptive-engine roadmap). Stamped by
+  WorkoutView / the Swift `WorkoutSession` when a set is logged, preserved through an edit,
+  carried in the draft, the wire and `sets_json`. Absent on older rows and on a set added
+  while editing a past session (its time is unknown; none is invented). No engine reads it
+  yet — it is recorded now because rest intervals cannot be reconstructed later. The Swift
+  store adds the column with an additive migration (schema v2, `ALTER TABLE … ADD COLUMN`).
 
 **`exerciseLogs`** — index: `sessionId` (difficulty ratings — feature removed, store kept for compatibility; no longer synced)
 - `id`, `sessionId`, `exerciseId`, `difficulty`

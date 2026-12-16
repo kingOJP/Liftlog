@@ -91,6 +91,60 @@ final class PlanStoreWriteTests: XCTestCase {
         XCTAssertEqual(SettingsStore.getProgramStartValue(), nextMonday)
     }
 
+    /// "Finish the week on the previous workouts": the undo restores the LIVE program
+    /// (a day edit made before the swap survives), re-queues the new block for next
+    /// Monday, and a later commit closes the previous block normally. Nothing is lost.
+    func testDeferRestoresThePreviousProgramAndRequeuesTheBlock() throws {
+        let start = PlanMath.toPlanDate(PlanMath.mondayOf(now))
+        XCTAssertFalse(PlanStore.canDeferActiveBlock())
+        let earlier = now - 30 * 86_400_000
+        PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: PlanMath.toPlanDate(PlanMath.mondayOf(earlier))), now: earlier)
+        XCTAssertFalse(PlanStore.canDeferActiveBlock(), "a first block replaced nothing")
+        // The user edited a day after activation: the live program is what must come back.
+        let edited = [day(1), day(2), day(9)]
+        ProgramStore.saveStoredProgram(edited, now: now - 86_400_000)
+
+        var next = proposal(goal: .strength, startDate: start)
+        next.days = [day(5)]
+        XCTAssertTrue(PlanStore.activateProposal(next, now: now).started)
+        XCTAssertEqual(ProgramStore.getStoredProgram(), [day(5)])
+        XCTAssertEqual(PlanStore.getTrainingGoal(), .strength)
+        XCTAssertTrue(PlanStore.canDeferActiveBlock())
+
+        XCTAssertTrue(PlanStore.deferActiveBlockToNextWeek(now: now + 1))
+        XCTAssertEqual(ProgramStore.getStoredProgram(), edited)
+        XCTAssertEqual(PlanStore.getTrainingGoal(), .hypertrophy)
+        var state = PlanStore.getPlanState()
+        XCTAssertEqual(state.plans.count, 1, "the plan the goal transition created is dropped once empty")
+        XCTAssertEqual(state.plans[0].status, .active)
+        XCTAssertEqual(state.plans[0].blocks[0].status, .active)
+        XCTAssertNil(state.plans[0].blocks[0].completedAt); XCTAssertNil(state.plans[0].blocks[0].retrospective)
+        XCTAssertEqual(state.pendingActivation?.block.startDate, PlanMath.nextMonday(now + 1))
+        XCTAssertEqual(state.pendingActivation?.block.program, [day(5)])
+        XCTAssertNil(state.pendingActivation?.block.replacedProgram)
+        XCTAssertEqual(state.updatedAt, now + 1, "the undo must outrank the activation on merge")
+        XCTAssertFalse(PlanStore.canDeferActiveBlock(), "never while a block is queued")
+        XCTAssertFalse(PlanStore.deferActiveBlockToNextWeek(now: now + 2))
+
+        // Next Monday the queued block starts as any pending activation does.
+        let monday = PlanMath.blockAnchor(state.pendingActivation!.block)
+        XCTAssertTrue(try PlanStore.startPendingActivation(now: monday + 1, snapshot: { try self.store.loadSnapshot() }))
+        state = PlanStore.getPlanState()
+        XCTAssertEqual(ProgramStore.getStoredProgram(), [day(5)])
+        XCTAssertEqual(PlanStore.getTrainingGoal(), .strength)
+        XCTAssertEqual(state.plans.count, 2)
+    }
+
+    func testABlockTheUserWrappedUpIsNeverReactivatedByTheUndo() {
+        let start = PlanMath.toPlanDate(PlanMath.mondayOf(now))
+        let earlier = now - 30 * 86_400_000
+        PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: PlanMath.toPlanDate(PlanMath.mondayOf(earlier))), now: earlier)
+        PlanStore.completeActiveBlock(nil, now: now - 1000)
+        PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: start), now: now)
+        XCTAssertFalse(PlanStore.canDeferActiveBlock())
+        XCTAssertFalse(PlanStore.deferActiveBlockToNextWeek(now: now + 1))
+    }
+
     func testCancelPendingBumpsTheClockSoItWinsOnMerge() {
         _ = PlanStore.activateProposal(proposal(goal: .strength, startDate: PlanMath.nextMonday(now)), now: now)
         XCTAssertTrue(PlanStore.cancelPendingActivation(now: now + 5))

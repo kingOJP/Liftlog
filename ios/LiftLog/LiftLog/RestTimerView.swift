@@ -1,21 +1,23 @@
 import SwiftUI
 import LiftLogCore
 
-/// The rest timer (RestTimer.tsx): wall-clock deadline, ±15 s, presets, a
-/// haptic when it ends. Appears when a working set is logged.
+/// The rest timer (RestTimer.tsx): ±15 s, presets, a haptic when it ends.
+/// Appears when a working set is logged. The countdown itself is LiftLogCore's
+/// `RestTimer` — a persisted wall-clock deadline — so it stays right across
+/// suspension and is what a local notification or Live Activity would read.
 struct RestTimerView: View {
     let runId: Int
     let onDismiss: () -> Void
 
-    @State private var duration = SettingsStore.getRestDuration()
-    @State private var endAt = Date()
+    @State private var timer = RestTimer.start(seconds: SettingsStore.getRestDuration(), now: Date().timeIntervalSince1970 * 1000)
     @State private var fired = false
     @State private var seenRun = 0
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 0.25)) { ctx in
-            let left = max(0, Int((endAt.timeIntervalSince(ctx.date)).rounded()))
-            let pct = duration > 0 ? min(1, max(0, Double(left) / Double(duration))) : 0
+            let now = ctx.date.timeIntervalSince1970 * 1000
+            let left = timer.remaining(now: now)
+            let pct = timer.fraction(now: now)
             let done = left == 0
             VStack(spacing: 0) {
                 GeometryReader { g in
@@ -32,12 +34,12 @@ struct RestTimerView: View {
                     Menu {
                         ForEach(SettingsStore.restPresets, id: \.self) { p in
                             Button(p < 60 ? "\(p)s" : "\(p / 60) min") {
-                                duration = p; SettingsStore.saveRestDuration(p)
-                                endAt = Date().addingTimeInterval(TimeInterval(p)); fired = false
+                                SettingsStore.saveRestDuration(p)
+                                timer.restart(seconds: p, now: nowMs); RestTimerStore.save(timer); fired = false
                             }
                         }
                     } label: { Image(systemName: "timer") }
-                    Button(action: onDismiss) { Image(systemName: "xmark") }.accessibilityLabel("Dismiss rest timer")
+                    Button { RestTimerStore.clear(); onDismiss() } label: { Image(systemName: "xmark") }.accessibilityLabel("Dismiss rest timer")
                 }
                 .font(.footnote.weight(.semibold)).foregroundStyle(Theme.text)
                 .padding(.horizontal, 14).padding(.vertical, 10)
@@ -53,13 +55,16 @@ struct RestTimerView: View {
     private func restart() {
         guard runId != seenRun else { return }
         seenRun = runId
-        duration = SettingsStore.getRestDuration()
-        endAt = Date().addingTimeInterval(TimeInterval(duration))
+        timer = .start(seconds: SettingsStore.getRestDuration(), now: nowMs)
+        RestTimerStore.save(timer)
         fired = false
     }
 
+    private var nowMs: Double { Date().timeIntervalSince1970 * 1000 }
+
     private func adjust(_ delta: Int) {
-        endAt = max(Date(), endAt.addingTimeInterval(TimeInterval(delta)))
-        if endAt > Date() { fired = false }
+        timer.adjust(by: delta, now: nowMs)
+        RestTimerStore.save(timer)
+        if !timer.isOver(now: nowMs) { fired = false }
     }
 }

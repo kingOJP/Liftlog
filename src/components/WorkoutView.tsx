@@ -54,7 +54,8 @@ interface Props {
 }
 
 /** One row of the in-progress log — what ExerciseCard emits and the draft stores. */
-export type SetEntry = { weight: number; reps: number; warmup?: boolean } & SetVariation;
+/** `at` is when the set was logged (epoch ms) — stamped by WorkoutView, never by the card. */
+export type SetEntry = { weight: number; reps: number; warmup?: boolean; at?: number } & SetVariation;
 
 /** How many NUMBERED working sets a list holds — warm-ups and extension rows (drops etc.) don't count toward the plan. */
 function numberedSets(list: SetEntry[] | undefined): number {
@@ -68,7 +69,13 @@ function compactEntry(e: SetEntry): SetEntry {
     ...(e.warmup ? { warmup: true } : {}),
     ...(e.technique ? { technique: e.technique } : {}),
     ...(e.grip ? { grip: e.grip } : {}),
+    ...(e.at ? { at: e.at } : {}),
   };
+}
+
+/** The entry as logged right now. Only ever called from the log-set event handler. */
+function stampLogged(e: SetEntry): SetEntry {
+  return { ...e, at: Date.now() };
 }
 
 // Local-time yyyy-mm-dd for an <input type="date"> value
@@ -338,7 +345,7 @@ export default function WorkoutView({
       const groupedSets: Record<string, SetEntry[]> = {};
       for (const sl of setLogs) {
         (groupedSets[sl.exerciseId] ??= []).push(compactEntry({
-          weight: sl.weight, reps: sl.reps, warmup: sl.warmup, technique: sl.technique, grip: sl.grip,
+          weight: sl.weight, reps: sl.reps, warmup: sl.warmup, technique: sl.technique, grip: sl.grip, at: sl.at,
         }));
       }
       setSets(groupedSets);
@@ -360,9 +367,13 @@ export default function WorkoutView({
     if (!exerciseOrderRef.current.includes(exerciseId)) {
       exerciseOrderRef.current = [...exerciseOrderRef.current, exerciseId];
     }
+    // Stamp the moment the set was logged (Stage 0: rest intervals and pacing
+    // can only be captured now). A set added while editing a past session has
+    // no known time, so it carries none.
+    const stamped = isEditMode ? entry : stampLogged(entry);
     setSets(prev => ({
       ...prev,
-      [exerciseId]: [...(prev[exerciseId] ?? []), compactEntry(entry)],
+      [exerciseId]: [...(prev[exerciseId] ?? []), compactEntry(stamped)],
     }));
     // Warm-up sets don't start the rest timer — you're not resting between them.
     // (A drop or rest-pause row does: it's logged once the extended set is over.)
@@ -401,7 +412,8 @@ export default function WorkoutView({
   function handleEditSet(exerciseId: string, index: number, entry: SetEntry) {
     setSets(prev => ({
       ...prev,
-      [exerciseId]: (prev[exerciseId] ?? []).map((s, i) => (i === index ? compactEntry(entry) : s)),
+      // Correcting a set's numbers doesn't change when it was done.
+      [exerciseId]: (prev[exerciseId] ?? []).map((s, i) => (i === index ? compactEntry({ ...entry, at: s.at }) : s)),
     }));
   }
 
@@ -458,6 +470,7 @@ export default function WorkoutView({
           ...(set.warmup ? { warmup: true } : {}),
           ...(set.technique ? { technique: set.technique } : {}),
           ...(set.grip ? { grip: set.grip } : {}),
+          ...(set.at ? { at: set.at } : {}),
           ...range,
         });
       });

@@ -26,7 +26,7 @@ export interface DraftSession {
   /** When the workout view was opened — preserved so duration stays correct */
   startedAt: number;
   savedAt: number;
-  sets: Record<string, Array<{ weight: number; reps: number; warmup?: boolean; technique?: SetTechnique; grip?: Grip }>>;
+  sets: Record<string, Array<{ weight: number; reps: number; warmup?: boolean; technique?: SetTechnique; grip?: Grip; at?: number }>>;
   /** exercise ids in the order they were first trained (order tracking) */
   order?: string[];
   /** the day as it was when the workout started (v2 drafts; absent on older ones) */

@@ -35,6 +35,8 @@ interface SetEntry {
   /** How the set was done — rep style / extension and grip (data/variations.ts); absent on a plain set */
   technique?: string;
   grip?: string;
+  /** When the set was logged (epoch ms); absent on sets from before the field existed */
+  at?: number;
 }
 
 interface SessionDoc {
@@ -335,7 +337,7 @@ interface PushPayload {
   // the same deterministic fallbacks the client would (legacy-<startedAt>,
   // completedAt) so identities agree across versions.
   sessions:      Array<{ id: number; guid?: string; dayId: number; weekNumber: number; startedAt: number; completedAt?: number | null; updatedAt?: number; note?: string | null }>;
-  setLogs:       Array<{ id: number; sessionId: number; exerciseId: string; setNumber: number; weight: number; reps: number; order?: number; warmup?: boolean; repLow?: number; repHigh?: number; technique?: string; grip?: string }>;
+  setLogs:       Array<{ id: number; sessionId: number; exerciseId: string; setNumber: number; weight: number; reps: number; order?: number; warmup?: boolean; repLow?: number; repHigh?: number; technique?: string; grip?: string; at?: number }>;
   /** Dead feature (difficulty ratings) — accepted for wire compatibility, ignored */
   exerciseLogs:  unknown[];
   deletedSessionGuids?: string[];
@@ -402,7 +404,7 @@ function validatePush(data: PushPayload): string | null {
         !isOptNumber(s.order) ||
         (s.warmup !== undefined && typeof s.warmup !== 'boolean') ||
         !isOptNumber(s.repLow) || !isOptNumber(s.repHigh) ||
-        !isOptTag(s.technique) || !isOptTag(s.grip)) {
+        !isOptTag(s.technique) || !isOptTag(s.grip) || !isOptNumber(s.at)) {
       return 'malformed set log';
     }
   }
@@ -554,7 +556,7 @@ async function push(request: Request, userId: string, env: Env): Promise<Respons
   for (const s of data.setLogs) {
     const arr = setsBySession.get(s.sessionId) ?? [];
     // undefined order/warmup/technique/grip are dropped by JSON.stringify, keeping legacy docs unchanged
-    arr.push({ exerciseId: s.exerciseId, setNumber: s.setNumber, weight: s.weight, reps: s.reps, order: s.order, warmup: s.warmup, repLow: s.repLow, repHigh: s.repHigh, technique: s.technique, grip: s.grip });
+    arr.push({ exerciseId: s.exerciseId, setNumber: s.setNumber, weight: s.weight, reps: s.reps, order: s.order, warmup: s.warmup, repLow: s.repLow, repHigh: s.repHigh, technique: s.technique, grip: s.grip, at: s.at });
     setsBySession.set(s.sessionId, arr);
   }
 

@@ -12,9 +12,12 @@ public struct SetInput: Hashable, Sendable {
     public var repHigh: Int?
     public var technique: SetTechnique?
     public var grip: Grip?
+    /// When the set was logged (epoch ms), if known.
+    public var at: Double?
 
     public init(exerciseId: String, setNumber: Int, weight: Double, reps: Double, order: Int? = nil, warmup: Bool? = nil,
-                repLow: Int? = nil, repHigh: Int? = nil, technique: SetTechnique? = nil, grip: Grip? = nil) {
+                repLow: Int? = nil, repHigh: Int? = nil, technique: SetTechnique? = nil, grip: Grip? = nil, at: Double? = nil) {
+        self.at = at
         self.exerciseId = exerciseId; self.setNumber = setNumber; self.weight = weight; self.reps = reps; self.order = order
         self.warmup = warmup; self.repLow = repLow; self.repHigh = repHigh; self.technique = technique; self.grip = grip
     }
@@ -24,7 +27,7 @@ public struct SetInput: Hashable, Sendable {
         SetLog(sessionId: sessionId, exerciseId: exerciseId, setNumber: setNumber, weight: weight, reps: reps, order: order,
                warmup: warmup == true ? true : nil,
                repLow: repLow != nil && repHigh != nil ? repLow : nil, repHigh: repLow != nil && repHigh != nil ? repHigh : nil,
-               technique: technique, grip: grip)
+               technique: technique, grip: grip, at: (at ?? 0) > 0 ? at : nil)
     }
 }
 
