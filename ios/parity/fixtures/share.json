@@ -1,0 +1,909 @@
+{
+ "engine": "share",
+ "cases": [
+  {
+   "name": "shared day id",
+   "fn": "sharedDayId",
+   "args": [],
+   "output": -1,
+   "now": 1773846000000
+  },
+  {
+   "name": "encode plain",
+   "fn": "encode",
+   "args": [
+    {
+     "id": 2,
+     "label": "Day 2",
+     "muscleGroups": "Back & Biceps",
+     "exercises": [
+      {
+       "id": "lat-pull-down",
+       "name": "Lat Pull Down",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "seated-cable-row",
+       "name": "Seated Cable Row",
+       "sets": 4,
+       "repLow": 6,
+       "repHigh": 10
+      },
+      {
+       "id": "plank",
+       "name": "Plank",
+       "sets": 2
+      }
+     ]
+    }
+   ],
+   "output": "eyJ2IjoxLCJsIjoiRGF5IDIiLCJnIjoiQmFjayAmIEJpY2VwcyIsIngiOltbIkxhdCBQdWxsIERvd24iLDMsOCwxMl0sWyJTZWF0ZWQgQ2FibGUgUm93Iiw0LDYsMTBdLFsiUGxhbmsiLDIsMCwwXV19",
+   "now": 1773846000000
+  },
+  {
+   "name": "decode plain",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiRGF5IDIiLCJnIjoiQmFjayAmIEJpY2VwcyIsIngiOltbIkxhdCBQdWxsIERvd24iLDMsOCwxMl0sWyJTZWF0ZWQgQ2FibGUgUm93Iiw0LDYsMTBdLFsiUGxhbmsiLDIsMCwwXV19"
+   ],
+   "output": {
+    "label": "Day 2",
+    "muscleGroups": "Back & Biceps",
+    "exercises": [
+     {
+      "name": "Lat Pull Down",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 12
+     },
+     {
+      "name": "Seated Cable Row",
+      "sets": 4,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "name": "Plank",
+      "sets": 2
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve plain",
+   "fn": "resolve",
+   "args": [
+    "eyJ2IjoxLCJsIjoiRGF5IDIiLCJnIjoiQmFjayAmIEJpY2VwcyIsIngiOltbIkxhdCBQdWxsIERvd24iLDMsOCwxMl0sWyJTZWF0ZWQgQ2FibGUgUm93Iiw0LDYsMTBdLFsiUGxhbmsiLDIsMCwwXV19"
+   ],
+   "output": [
+    {
+     "existing": true,
+     "exercise": {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 12
+     }
+    },
+    {
+     "existing": true,
+     "exercise": {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row",
+      "sets": 4,
+      "repLow": 6,
+      "repHigh": 10
+     }
+    },
+    {
+     "existing": true,
+     "exercise": {
+      "id": "plank",
+      "name": "Plank",
+      "sets": 2
+     }
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"my-special-row-1780000000000\",\"name\":\"My special row\"},{\"id\":\"flat-barbell-bench-press\",\"name\":\"Flat Barbell Bench Press\"}]",
+    "liftlog_library_v3": "1",
+    "liftlog_deleted_exercises": "[\"flat-barbell-bench-press\"]"
+   }
+  },
+  {
+   "name": "accept plain",
+   "fn": "accept",
+   "args": [
+    "eyJ2IjoxLCJsIjoiRGF5IDIiLCJnIjoiQmFjayAmIEJpY2VwcyIsIngiOltbIkxhdCBQdWxsIERvd24iLDMsOCwxMl0sWyJTZWF0ZWQgQ2FibGUgUm93Iiw0LDYsMTBdLFsiUGxhbmsiLDIsMCwwXV19",
+    7,
+    null
+   ],
+   "output": {
+    "day": {
+     "id": 7,
+     "label": "Day 2",
+     "muscleGroups": "Back & Biceps",
+     "exercises": [
+      {
+       "id": "lat-pull-down",
+       "name": "Lat Pull Down",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "seated-cable-row",
+       "name": "Seated Cable Row",
+       "sets": 4,
+       "repLow": 6,
+       "repHigh": 10
+      },
+      {
+       "id": "plank",
+       "name": "Plank",
+       "sets": 2
+      }
+     ]
+    },
+    "library": [
+     {
+      "id": "my-special-row-1780000000000",
+      "name": "My special row"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down",
+      "updatedAt": 1773846000000
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row",
+      "updatedAt": 1773846000000
+     },
+     {
+      "id": "plank",
+      "name": "Plank",
+      "updatedAt": 1773846000000
+     }
+    ],
+    "deleted": [
+     "flat-barbell-bench-press"
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"my-special-row-1780000000000\",\"name\":\"My special row\"},{\"id\":\"flat-barbell-bench-press\",\"name\":\"Flat Barbell Bench Press\"}]",
+    "liftlog_library_v3": "1",
+    "liftlog_deleted_exercises": "[\"flat-barbell-bench-press\"]"
+   }
+  },
+  {
+   "name": "encode unicode",
+   "fn": "encode",
+   "args": [
+    {
+     "id": 5,
+     "label": "Jour “A” — 💪",
+     "muscleGroups": "Pecs / épaules\\dos",
+     "exercises": [
+      {
+       "id": "x",
+       "name": "Développé couché \"lourd\"\n",
+       "sets": 5,
+       "repLow": 3,
+       "repHigh": 5
+      },
+      {
+       "id": "y",
+       "name": "Tab\there",
+       "sets": 1,
+       "repLow": 20,
+       "repHigh": 20
+      }
+     ]
+    }
+   ],
+   "output": "eyJ2IjoxLCJsIjoiSm91ciDigJxB4oCdIOKAlCDwn5KqIiwiZyI6IlBlY3MgLyDDqXBhdWxlc1xcZG9zIiwieCI6W1siRMOpdmVsb3Bww6kgY291Y2jDqSBcImxvdXJkXCJcbiIsNSwzLDVdLFsiVGFiXHRoZXJlIiwxLDIwLDIwXV19",
+   "now": 1773846000000
+  },
+  {
+   "name": "decode unicode",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiSm91ciDigJxB4oCdIOKAlCDwn5KqIiwiZyI6IlBlY3MgLyDDqXBhdWxlc1xcZG9zIiwieCI6W1siRMOpdmVsb3Bww6kgY291Y2jDqSBcImxvdXJkXCJcbiIsNSwzLDVdLFsiVGFiXHRoZXJlIiwxLDIwLDIwXV19"
+   ],
+   "output": {
+    "label": "Jour “A” — 💪",
+    "muscleGroups": "Pecs / épaules\\dos",
+    "exercises": [
+     {
+      "name": "Développé couché \"lourd\"",
+      "sets": 5,
+      "repLow": 3,
+      "repHigh": 5
+     },
+     {
+      "name": "Tab\there",
+      "sets": 1,
+      "repLow": 20,
+      "repHigh": 20
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve unicode",
+   "fn": "resolve",
+   "args": [
+    "eyJ2IjoxLCJsIjoiSm91ciDigJxB4oCdIOKAlCDwn5KqIiwiZyI6IlBlY3MgLyDDqXBhdWxlc1xcZG9zIiwieCI6W1siRMOpdmVsb3Bww6kgY291Y2jDqSBcImxvdXJkXCJcbiIsNSwzLDVdLFsiVGFiXHRoZXJlIiwxLDIwLDIwXV19"
+   ],
+   "output": [
+    {
+     "existing": false,
+     "exercise": {
+      "id": "d-velopp-couch-lourd-1773846000000",
+      "name": "Développé couché \"lourd\"",
+      "sets": 5,
+      "repLow": 3,
+      "repHigh": 5
+     }
+    },
+    {
+     "existing": false,
+     "exercise": {
+      "id": "tab-here-1773846000000",
+      "name": "Tab\there",
+      "sets": 1,
+      "repLow": 20,
+      "repHigh": 20
+     }
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"my-special-row-1780000000000\",\"name\":\"My special row\"},{\"id\":\"flat-barbell-bench-press\",\"name\":\"Flat Barbell Bench Press\"}]",
+    "liftlog_library_v3": "1",
+    "liftlog_deleted_exercises": "[\"flat-barbell-bench-press\"]"
+   }
+  },
+  {
+   "name": "accept unicode",
+   "fn": "accept",
+   "args": [
+    "eyJ2IjoxLCJsIjoiSm91ciDigJxB4oCdIOKAlCDwn5KqIiwiZyI6IlBlY3MgLyDDqXBhdWxlc1xcZG9zIiwieCI6W1siRMOpdmVsb3Bww6kgY291Y2jDqSBcImxvdXJkXCJcbiIsNSwzLDVdLFsiVGFiXHRoZXJlIiwxLDIwLDIwXV19",
+    7,
+    "Renamed"
+   ],
+   "output": {
+    "day": {
+     "id": 7,
+     "label": "Renamed",
+     "muscleGroups": "Pecs / épaules\\dos",
+     "exercises": [
+      {
+       "id": "d-velopp-couch-lourd-1773846000000",
+       "name": "Développé couché \"lourd\"",
+       "sets": 5,
+       "repLow": 3,
+       "repHigh": 5
+      },
+      {
+       "id": "tab-here-1773846000000",
+       "name": "Tab\there",
+       "sets": 1,
+       "repLow": 20,
+       "repHigh": 20
+      }
+     ]
+    },
+    "library": [
+     {
+      "id": "my-special-row-1780000000000",
+      "name": "My special row"
+     },
+     {
+      "id": "d-velopp-couch-lourd-1773846000000",
+      "name": "Développé couché \"lourd\"",
+      "updatedAt": 1773846000000
+     },
+     {
+      "id": "tab-here-1773846000000",
+      "name": "Tab\there",
+      "updatedAt": 1773846000000
+     }
+    ],
+    "deleted": [
+     "flat-barbell-bench-press"
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"my-special-row-1780000000000\",\"name\":\"My special row\"},{\"id\":\"flat-barbell-bench-press\",\"name\":\"Flat Barbell Bench Press\"}]",
+    "liftlog_library_v3": "1",
+    "liftlog_deleted_exercises": "[\"flat-barbell-bench-press\"]"
+   }
+  },
+  {
+   "name": "encode custom",
+   "fn": "encode",
+   "args": [
+    {
+     "id": 1,
+     "label": "Mixed",
+     "muscleGroups": "Everything",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "flat barbell bench press",
+       "sets": 3,
+       "repLow": 5,
+       "repHigh": 8
+      },
+      {
+       "id": "sled-1",
+       "name": "Sled Push",
+       "sets": 4
+      },
+      {
+       "id": "dup",
+       "name": "Flat Barbell Bench Press",
+       "sets": 2,
+       "repLow": 10,
+       "repHigh": 12
+      },
+      {
+       "id": "mine",
+       "name": "My Special Row",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 10
+      }
+     ]
+    }
+   ],
+   "output": "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ",
+   "now": 1773846000000
+  },
+  {
+   "name": "decode custom",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ"
+   ],
+   "output": {
+    "label": "Mixed",
+    "muscleGroups": "Everything",
+    "exercises": [
+     {
+      "name": "flat barbell bench press",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Sled Push",
+      "sets": 4
+     },
+     {
+      "name": "Flat Barbell Bench Press",
+      "sets": 2,
+      "repLow": 10,
+      "repHigh": 12
+     },
+     {
+      "name": "My Special Row",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 10
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom",
+   "fn": "resolve",
+   "args": [
+    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ"
+   ],
+   "output": [
+    {
+     "existing": true,
+     "exercise": {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     }
+    },
+    {
+     "existing": false,
+     "exercise": {
+      "id": "sled-push-1773846000000",
+      "name": "Sled Push",
+      "sets": 4
+     }
+    },
+    {
+     "existing": true,
+     "exercise": {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press",
+      "sets": 2,
+      "repLow": 10,
+      "repHigh": 12
+     }
+    },
+    {
+     "existing": true,
+     "exercise": {
+      "id": "my-special-row-1780000000000",
+      "name": "My special row",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 10
+     }
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"my-special-row-1780000000000\",\"name\":\"My special row\"},{\"id\":\"flat-barbell-bench-press\",\"name\":\"Flat Barbell Bench Press\"}]",
+    "liftlog_library_v3": "1",
+    "liftlog_deleted_exercises": "[\"flat-barbell-bench-press\"]"
+   }
+  },
+  {
+   "name": "accept custom",
+   "fn": "accept",
+   "args": [
+    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ",
+    7,
+    "Renamed"
+   ],
+   "output": {
+    "day": {
+     "id": 7,
+     "label": "Renamed",
+     "muscleGroups": "Everything",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 5,
+       "repHigh": 8
+      },
+      {
+       "id": "sled-push-1773846000000",
+       "name": "Sled Push",
+       "sets": 4
+      },
+      {
+       "id": "my-special-row-1780000000000",
+       "name": "My special row",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 10
+      }
+     ]
+    },
+    "library": [
+     {
+      "id": "my-special-row-1780000000000",
+      "name": "My special row"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "sled-push-1773846000000",
+      "name": "Sled Push",
+      "updatedAt": 1773846000000
+     }
+    ],
+    "deleted": []
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"my-special-row-1780000000000\",\"name\":\"My special row\"},{\"id\":\"flat-barbell-bench-press\",\"name\":\"Flat Barbell Bench Press\"}]",
+    "liftlog_library_v3": "1",
+    "liftlog_deleted_exercises": "[\"flat-barbell-bench-press\"]"
+   }
+  },
+  {
+   "name": "decode raw not base64",
+   "fn": "decode",
+   "args": [
+    "!!!"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw not json",
+   "fn": "decode",
+   "args": [
+    "e25vcGU"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw wrong version",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoyLCJsIjoiYSIsImciOiJiIiwieCI6W1siU3F1YXQiLDMsNSw4XV19"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw string version",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoiMSIsImwiOiJhIiwiZyI6ImIiLCJ4IjpbWyJTcXVhdCIsMyw1LDhdXX0"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw no exercises",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W119"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw too many",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W1siU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XSxbIlNxdWF0IiwzLDUsOF0sWyJTcXVhdCIsMyw1LDhdLFsiU3F1YXQiLDMsNSw4XV19"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw thirty",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W1siTGlmdCAwIiwzLDUsOF0sWyJMaWZ0IDEiLDMsNSw4XSxbIkxpZnQgMiIsMyw1LDhdLFsiTGlmdCAzIiwzLDUsOF0sWyJMaWZ0IDQiLDMsNSw4XSxbIkxpZnQgNSIsMyw1LDhdLFsiTGlmdCA2IiwzLDUsOF0sWyJMaWZ0IDciLDMsNSw4XSxbIkxpZnQgOCIsMyw1LDhdLFsiTGlmdCA5IiwzLDUsOF0sWyJMaWZ0IDEwIiwzLDUsOF0sWyJMaWZ0IDExIiwzLDUsOF0sWyJMaWZ0IDEyIiwzLDUsOF0sWyJMaWZ0IDEzIiwzLDUsOF0sWyJMaWZ0IDE0IiwzLDUsOF0sWyJMaWZ0IDE1IiwzLDUsOF0sWyJMaWZ0IDE2IiwzLDUsOF0sWyJMaWZ0IDE3IiwzLDUsOF0sWyJMaWZ0IDE4IiwzLDUsOF0sWyJMaWZ0IDE5IiwzLDUsOF0sWyJMaWZ0IDIwIiwzLDUsOF0sWyJMaWZ0IDIxIiwzLDUsOF0sWyJMaWZ0IDIyIiwzLDUsOF0sWyJMaWZ0IDIzIiwzLDUsOF0sWyJMaWZ0IDI0IiwzLDUsOF0sWyJMaWZ0IDI1IiwzLDUsOF0sWyJMaWZ0IDI2IiwzLDUsOF0sWyJMaWZ0IDI3IiwzLDUsOF0sWyJMaWZ0IDI4IiwzLDUsOF0sWyJMaWZ0IDI5IiwzLDUsOF1dfQ"
+   ],
+   "output": {
+    "label": "a",
+    "muscleGroups": "b",
+    "exercises": [
+     {
+      "name": "Lift 0",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 1",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 2",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 3",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 4",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 5",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 6",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 7",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 8",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 9",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 10",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 11",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 12",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 13",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 14",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 15",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 16",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 17",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 18",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 19",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 20",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 21",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 22",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 23",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 24",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 25",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 26",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 27",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 28",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     },
+     {
+      "name": "Lift 29",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw blank name",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W1siICAgIiwzLDUsOF1dfQ"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw bool sets",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W1siU3F1YXQiLHRydWUsNSw4XV19"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw short row",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W1siU3F1YXQiLDMsNV1dfQ"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw row not array",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieCI6W3sibmFtZSI6IlNxdWF0In1dfQ"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw clamped",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTCIsImciOiJHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHR0dHIiwieCI6W1siICBOTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OICAiLDk5LC00LDEwMDAwMDAwMDBdLFsiSGFsZiIsMi41LDcuNSwwXSxbIk5lZyIsLTMsMCwxMl0sWyJGcmVlIiwwLDAsMF1dfQ"
+   ],
+   "output": {
+    "label": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "muscleGroups": "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "exercises": [
+     {
+      "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "sets": 10,
+      "repLow": 1,
+      "repHigh": 100
+     },
+     {
+      "name": "Half",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 1
+     },
+     {
+      "name": "Neg",
+      "sets": 1,
+      "repLow": 1,
+      "repHigh": 12
+     },
+     {
+      "name": "Free",
+      "sets": 1
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw extra fields",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYSIsImciOiJiIiwieiI6OSwieCI6W1siU3F1YXQiLDMsNSw4LCJleHRyYSJdXX0"
+   ],
+   "output": {
+    "label": "a",
+    "muscleGroups": "b",
+    "exercises": [
+     {
+      "name": "Squat",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw label not string",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjo1LCJnIjoiYiIsIngiOltbIlNxdWF0IiwzLDUsOF1dfQ"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw array root",
+   "fn": "decode",
+   "args": [
+    "WzEsMl0"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw null root",
+   "fn": "decode",
+   "args": [
+    "bnVsbA"
+   ],
+   "output": null,
+   "now": 1773846000000
+  },
+  {
+   "name": "decode raw padded",
+   "fn": "decode",
+   "args": [
+    "eyJ2IjoxLCJsIjoiYWIiLCJnIjoiYiIsIngiOltbIlNxdWF0IiwzLDUsOF1dfQ="
+   ],
+   "output": {
+    "label": "ab",
+    "muscleGroups": "b",
+    "exercises": [
+     {
+      "name": "Squat",
+      "sets": 3,
+      "repLow": 5,
+      "repHigh": 8
+     }
+    ]
+   },
+   "now": 1773846000000
+  }
+ ]
+}

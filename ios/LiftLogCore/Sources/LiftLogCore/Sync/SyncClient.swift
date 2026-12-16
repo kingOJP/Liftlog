@@ -3,6 +3,24 @@ import Foundation
 import FoundationNetworking
 #endif
 
+/// One metadata row on the wire. The server stores an override as two rows
+/// (muscles + details) and serves the global layer as one combined row; all
+/// three decode through `ExerciseMetaOverride` so legacy taxonomy names map
+/// the same way a stored override's do.
+struct MetaWireRow: Decodable {
+    var exerciseId: String
+    var meta: ExerciseMetaOverride
+
+    enum CodingKeys: String, CodingKey { case exerciseId }
+
+    init(from decoder: Decoder) throws {
+        exerciseId = try decoder.container(keyedBy: CodingKeys.self).decode(String.self, forKey: .exerciseId)
+        meta = try ExerciseMetaOverride(from: decoder)
+    }
+}
+
+struct MergeWireRow: Decodable { var fromId: String?; var toId: String? }
+
 /// What the worker's GET /api/sync returns (sync.ts `pullSyncUnlocked`).
 struct PullBody: Decodable {
     var sessions: [Session]
@@ -14,9 +32,14 @@ struct PullBody: Decodable {
     var deletedExerciseIds: [String]?
     var plan: PlanState?
     var role: String?
+    var exerciseMuscles: [MetaWireRow]?
+    var exerciseDetails: [MetaWireRow]?
+    var globalExerciseMetadata: [MetaWireRow]?
+    var exerciseMerges: [MergeWireRow]?
 
     enum CodingKeys: String, CodingKey {
         case sessions, setLogs, deletedSessionGuids, program, programUpdatedAt, exercises, deletedExerciseIds, plan, role
+        case exerciseMuscles, exerciseDetails, globalExerciseMetadata, exerciseMerges
     }
 
     init(from decoder: Decoder) throws {
@@ -31,6 +54,30 @@ struct PullBody: Decodable {
         // A plan document this build can't read is left alone (planMerge `isPlanDoc`), never half-applied.
         plan = try? c.decodeIfPresent(PlanState.self, forKey: .plan)
         role = try? c.decodeIfPresent(String.self, forKey: .role)
+        // Application-owned layers and metadata: a malformed block is skipped, never fatal to the pull.
+        exerciseMuscles = try? c.decodeIfPresent([MetaWireRow].self, forKey: .exerciseMuscles)
+        exerciseDetails = try? c.decodeIfPresent([MetaWireRow].self, forKey: .exerciseDetails)
+        globalExerciseMetadata = try? c.decodeIfPresent([MetaWireRow].self, forKey: .globalExerciseMetadata)
+        exerciseMerges = try? c.decodeIfPresent([MergeWireRow].self, forKey: .exerciseMerges)
+    }
+
+    /// sync.ts `recombineMeta`: the two server rows back into one override per exercise.
+    func recombinedMeta() -> [String: ExerciseMetaOverride] {
+        var map: [String: ExerciseMetaOverride] = [:]
+        for m in exerciseMuscles ?? [] {
+            var o = map[m.exerciseId] ?? ExerciseMetaOverride()
+            o.primaryMuscle = m.meta.primaryMuscle; o.secondaryMuscle1 = m.meta.secondaryMuscle1
+            o.secondaryMuscle2 = m.meta.secondaryMuscle2; o.secondaryMuscle3 = m.meta.secondaryMuscle3
+            map[m.exerciseId] = o
+        }
+        for d in exerciseDetails ?? [] {
+            var o = map[d.exerciseId] ?? ExerciseMetaOverride()
+            o.workoutType = d.meta.workoutType; o.legacyPress = d.meta.legacyPress
+            o.equipment = d.meta.equipment; o.weightType = d.meta.weightType
+            if let t = d.meta.updatedAt, t > 0 { o.updatedAt = t }
+            map[d.exerciseId] = o
+        }
+        return map
     }
 }
 
@@ -39,6 +86,15 @@ struct PushBody: Encodable {
     struct WireSession: Encodable {
         var id: Int, guid: String, dayId: Int, weekNumber: Int, startedAt: Double
         var completedAt: Double?, updatedAt: Double, note: String?
+    }
+    struct MusclesRow: Encodable {
+        var exerciseId: String
+        var primaryMuscle: MuscleGroup?, secondaryMuscle1: MuscleGroup?, secondaryMuscle2: MuscleGroup?, secondaryMuscle3: MuscleGroup?
+    }
+    struct DetailsRow: Encodable {
+        var exerciseId: String
+        var workoutType: String?, equipment: Equipment?, weightType: WeightType?
+        var updatedAt: Double?
     }
     var sessions: [WireSession]
     var setLogs: [SetLog]
@@ -50,6 +106,22 @@ struct PushBody: Encodable {
     var deletedExerciseIds: [String]
     var restoredExerciseIds: [String]
     var plan: PlanState?
+    /// The user's metadata overrides, split into the server's two rows (sync.ts `splitMeta`).
+    var exerciseMuscles: [MusclesRow] = []
+    var exerciseDetails: [DetailsRow] = []
+
+    static func splitMeta(_ meta: [String: ExerciseMetaOverride]) -> (muscles: [MusclesRow], details: [DetailsRow]) {
+        var muscles: [MusclesRow] = [], details: [DetailsRow] = []
+        for id in meta.keys.sorted() {
+            let m = meta[id]!
+            muscles.append(.init(exerciseId: id, primaryMuscle: m.primaryMuscle, secondaryMuscle1: m.secondaryMuscle1,
+                                 secondaryMuscle2: m.secondaryMuscle2, secondaryMuscle3: m.secondaryMuscle3))
+            details.append(.init(exerciseId: id, workoutType: m.workoutType?.rawValue ?? (m.legacyPress ? "Press" : nil),
+                                 equipment: m.equipment, weightType: m.weightType,
+                                 updatedAt: (m.updatedAt ?? 0) > 0 ? m.updatedAt : nil))
+        }
+        return (muscles, details)
+    }
 }
 
 /// Sync v2 for the native app. Merge rules are the PWA's, byte for byte:
@@ -144,6 +216,7 @@ public final class SyncClient: @unchecked Sendable {
         let sessions = try store.allSessions()
         let plan = PlanStore.getPlanState()
         let deleted = ProgramStore.getDeletedExerciseIds()
+        let meta = PushBody.splitMeta(Catalog.getAllExerciseMeta().filter { !deleted.contains($0.key) })
         let body = PushBody(
             sessions: sessions.map {
                 .init(id: $0.id ?? 0, guid: SyncMerge.sessionGuid($0), dayId: $0.dayId, weekNumber: $0.weekNumber, startedAt: $0.startedAt,
@@ -156,7 +229,8 @@ public final class SyncClient: @unchecked Sendable {
             exercises: ProgramStore.getExerciseLibrary(),
             deletedExerciseIds: deleted.sorted(),
             restoredExerciseIds: ProgramStore.getRestoredExerciseIds().sorted(),
-            plan: PlanStore.planStateHasContent(plan) ? plan : nil)
+            plan: PlanStore.planStateHasContent(plan) ? plan : nil,
+            exerciseMuscles: meta.muscles, exerciseDetails: meta.details)
         let r = try jsonRequest(baseURL.appendingPathComponent("/api/sync"), method: "POST", token: tokens.token(), body: body)
         let (data, res) = try await transport.send(r)
         if res.statusCode == 401 { markAuthExpired(); return .unauthorized }
@@ -171,6 +245,12 @@ public final class SyncClient: @unchecked Sendable {
     func apply(_ data: PullBody) throws -> (Bool, Bool) {
         if let role = data.role { store.setItem(StorageKey.role, role) }
 
+        // Layer 1 global metadata: server-authoritative, replaced wholesale. Sits below the
+        // user's own overrides in Catalog.getExerciseMeta precedence.
+        if let global = data.globalExerciseMetadata {
+            Catalog.saveGlobalExerciseMeta(Dictionary(global.map { ($0.exerciseId, $0.meta) }, uniquingKeysWith: { _, b in b }))
+        }
+
         // Exercise tombstones are permanent — except one this device knowingly lifted and hasn't pushed yet.
         let serverDeleted = Set(data.deletedExerciseIds ?? [])
         let restored = ProgramStore.getRestoredExerciseIds()
@@ -183,6 +263,8 @@ public final class SyncClient: @unchecked Sendable {
             store.setJSON(meta, StorageKey.exerciseMeta)
             ProgramStore.saveExerciseLibrary(ProgramStore.getExerciseLibrary())
         }
+        // The user's metadata overrides: merged per exercise by clock, never replaced.
+        Catalog.mergeExerciseMeta(data.recombinedMeta().filter { !deleted.contains($0.key) })
         if let exercises = data.exercises { _ = ProgramStore.mergeExerciseLibrary(exercises) }
 
         // Sessions: merged per document, applied atomically.
@@ -214,6 +296,22 @@ public final class SyncClient: @unchecked Sendable {
             let scrubbed = current.map { d -> WorkoutDay in var d = d; d.exercises = d.exercises.filter { !deleted.contains($0.id) }; return d }
             if scrubbed != current { ProgramStore.saveStoredProgram(scrubbed); changed = true }
         }
+
+        // Admin exercise merges: the map is replaced wholesale, then applied to everything
+        // local. After the session merge, so server documents still carrying a merged-away
+        // id are remapped too; only when the map changed or this pull brought something new.
+        var mapChanged = false
+        if let rows = data.exerciseMerges {
+            var map: ExerciseMerges.MergeMap = [:]
+            for m in rows { if let f = m.fromId, let t = m.toId, !f.isEmpty, !t.isEmpty, f != t { map[f] = t } }
+            mapChanged = ExerciseMerges.saveExerciseMerges(map, store: store)
+        }
+        if mapChanged || changed, try ExerciseMerges.applyExerciseMerges(store: store) {
+            changed = true
+            // The remap bumped session clocks: this device owes the server those documents.
+            markLocalChange()
+        }
+
         ProgramStore.ensureProgramExercisesInLibrary(ProgramStore.getStoredProgram())
         return (changed, hold)
     }
