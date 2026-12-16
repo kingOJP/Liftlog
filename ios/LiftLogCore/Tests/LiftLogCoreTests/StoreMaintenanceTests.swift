@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 @testable import LiftLogCore
 
 /// The PWA's database.ts write paths and startup maintenance, on SQLite.

@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 @testable import LiftLogCore
 
 /// An in-memory worker: the same per-document rules worker/sync.ts applies
@@ -275,8 +278,10 @@ final class AuthServiceTests: XCTestCase {
         XCTAssertEqual(t.seen.last!.value(forHTTPHeaderField: "Authorization"), "Bearer sess")
     }
 
+    #if canImport(CryptoKit)
     func testNonceIsSha256OfRaw() {
         let n = AuthService.makeNonce()
         XCTAssertEqual(n.raw.count, 64); XCTAssertEqual(n.sha256.count, 64); XCTAssertNotEqual(n.raw, n.sha256)
     }
+    #endif
 }

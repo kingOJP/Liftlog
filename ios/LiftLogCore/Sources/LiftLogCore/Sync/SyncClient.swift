@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// What the worker's GET /api/sync returns (sync.ts `pullSyncUnlocked`).
 struct PullBody: Decodable {
