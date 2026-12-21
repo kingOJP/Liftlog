@@ -3,7 +3,7 @@ import { buildSnapshot, volumeTargetFor } from './analytics';
 import type { TrainingSnapshot } from './analytics';
 import type { Session, SetLog } from '../db/database';
 import type { WorkoutDay } from './program';
-import { EXERCISE_MAP } from './exercises';
+import { EXERCISE_MAP, selectionTier } from './exercises';
 import type { BlockRetrospective } from './plan';
 import { validatePhases } from './plan';
 import { buildPlanProposal, buildPhases, parseGuidance, stimulusChange } from './planner';
@@ -569,5 +569,41 @@ describe('a block designed around a goal lift', () => {
     const a = buildPlanProposal(input({ daysPerWeek: 4 }), [], null);
     const b = buildPlanProposal(input({ daysPerWeek: 4, focusExerciseIds: [] }), [], null);
     expect(b.days).toEqual(a.days);
+  });
+});
+
+// ── Library expansion ─────────────────────────────────────────────────────────
+// The December 2026 expansion (docs/exercise-library-audit-2026-12.md) widens
+// what a lifter can swap to, not what the planner hands out: the planner's
+// scoring was tuned on the established catalog, and it breaks ties by name, so
+// a newcomer would otherwise win slots on its first letter ("Archer Push Ups"
+// over "Dumbbell Bench Press").
+describe('library expansion and the planner', () => {
+  const expansionIds = (p: ReturnType<typeof buildPlanProposal>) =>
+    p.days.flatMap(d => d.exercises).map(e => e.id).filter(id => selectionTier(id) === 1);
+
+  it('never plans an expansion exercise where the established catalog has an answer', () => {
+    for (const experience of ['beginner', 'intermediate', 'advanced'] as const) {
+      for (const goal of ['hypertrophy', 'strength', 'fat-loss', 'general'] as const) {
+        for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+          const p = buildPlanProposal(input({ experience, goal, daysPerWeek }), [], null);
+          expect(expansionIds(p), `${experience} ${goal} ${daysPerWeek}d`).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it('fills a gap with one when nothing established fits the equipment', () => {
+    const p = buildPlanProposal(input({ equipmentAccess: 'dumbbells-only', daysPerWeek: 3 }), [], null);
+    expect(expansionIds(p).length).toBeGreaterThan(0);
+  });
+
+  it('keeps one the athlete already trains', () => {
+    const current: WorkoutDay[] = [{
+      id: 1, label: 'Day 1', muscleGroups: 'Push',
+      exercises: [{ id: 'arnold-press', name: 'Arnold Press', sets: 3, repLow: 8, repHigh: 12 }],
+    }];
+    const p = buildPlanProposal(input({ daysPerWeek: 4 }), current, null);
+    expect(p.days.flatMap(d => d.exercises).map(e => e.id)).toContain('arnold-press');
   });
 });

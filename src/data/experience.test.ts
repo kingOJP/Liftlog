@@ -43,7 +43,7 @@ describe('difficulty catalog', () => {
     expect(difficultyFor('conventional-deadlift')).toBe('advanced');
     expect(difficultyFor('barbell-back-squat')).toBe('advanced');
     // unlisted compound defaults to intermediate
-    expect(difficultyFor('dumbbell-bench-press')).toBe('intermediate');
+    expect(difficultyFor('incline-dumbbell-press')).toBe('intermediate');
   });
 
   it('exposes prerequisites for advanced lifts and resolves timestamped ids', () => {

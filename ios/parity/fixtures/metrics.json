@@ -1216,7 +1216,6 @@
     ],
     "unclassifiedExercises": [
      "Barbell Bench Press",
-     "Barbell Curl",
      "Barbell Squat",
      "My Custom Thing 1",
      "Pull Ups"
@@ -2439,7 +2438,6 @@
     ],
     "unclassifiedExercises": [
      "Barbell Bench Press",
-     "Barbell Curl",
      "Barbell Squat",
      "My Custom Thing 1",
      "Pull Ups"
@@ -3662,7 +3660,6 @@
     ],
     "unclassifiedExercises": [
      "Barbell Bench Press",
-     "Barbell Curl",
      "Barbell Squat",
      "My Custom Thing 1",
      "Pull Ups"
@@ -11441,9 +11438,17 @@
       "sets": 1,
       "weeklyRate": 1
      },
+     "Biceps": {
+      "sets": 2,
+      "weeklyRate": 2
+     },
      "Delts": {
       "sets": 2,
       "weeklyRate": 2
+     },
+     "Forearms": {
+      "sets": 1,
+      "weeklyRate": 1
      },
      "Glutes": {
       "sets": 1,
@@ -12316,21 +12321,21 @@
    ],
    "output": {
     "insight": {
-     "half": "lower",
-     "pct": 43,
-     "deltaPts": -7,
+     "half": "upper",
+     "pct": 60,
+     "deltaPts": 10,
      "untrained": []
     },
     "alone": {
-     "half": "lower",
-     "pct": 43,
+     "half": "upper",
+     "pct": 60,
      "deltaPts": null,
      "untrained": []
     },
     "split": {
-     "lower": 0.42857142857142855,
-     "upper": 0.42857142857142855,
-     "core": 0.14285714285714285
+     "lower": 0.3,
+     "upper": 0.6,
+     "core": 0.1
     }
    },
    "now": 1773846000000
@@ -13195,9 +13200,17 @@
       "sets": 2,
       "weeklyRate": 0.4666666666666667
      },
+     "Biceps": {
+      "sets": 4,
+      "weeklyRate": 0.9333333333333333
+     },
      "Delts": {
       "sets": 6,
       "weeklyRate": 1.4000000000000001
+     },
+     "Forearms": {
+      "sets": 2,
+      "weeklyRate": 0.4666666666666667
      },
      "Glutes": {
       "sets": 3,
@@ -14070,23 +14083,23 @@
    ],
    "output": {
     "insight": {
-     "half": "lower",
-     "pct": 45,
-     "deltaPts": -34,
+     "half": "upper",
+     "pct": 58,
+     "deltaPts": 31,
      "untrained": [
       "Quads"
      ]
     },
     "alone": {
-     "half": "lower",
-     "pct": 45,
+     "half": "upper",
+     "pct": 58,
      "deltaPts": null,
      "untrained": []
     },
     "split": {
-     "lower": 0.45,
-     "upper": 0.45,
-     "core": 0.1
+     "lower": 0.34615384615384615,
+     "upper": 0.5769230769230769,
+     "core": 0.07692307692307693
     }
    },
    "now": 1773846000000
@@ -14951,9 +14964,17 @@
       "sets": 4,
       "weeklyRate": 0.3111111111111111
      },
+     "Biceps": {
+      "sets": 8,
+      "weeklyRate": 0.6222222222222222
+     },
      "Delts": {
       "sets": 10,
       "weeklyRate": 0.7777777777777778
+     },
+     "Forearms": {
+      "sets": 4,
+      "weeklyRate": 0.3111111111111111
      },
      "Glutes": {
       "sets": 10,
@@ -15831,20 +15852,20 @@
    "output": {
     "insight": {
      "half": "lower",
-     "pct": 67,
+     "pct": 55,
      "deltaPts": null,
      "untrained": []
     },
     "alone": {
      "half": "lower",
-     "pct": 67,
+     "pct": 55,
      "deltaPts": null,
      "untrained": []
     },
     "split": {
-     "lower": 0.6666666666666666,
-     "upper": 0.25925925925925924,
-     "core": 0.07407407407407407
+     "lower": 0.5454545454545454,
+     "upper": 0.3939393939393939,
+     "core": 0.06060606060606061
     }
    },
    "now": 1773846000000
@@ -18428,9 +18449,17 @@
       "sets": 1,
       "weeklyRate": 0.23333333333333334
      },
+     "Biceps": {
+      "sets": 2,
+      "weeklyRate": 0.4666666666666667
+     },
      "Delts": {
       "sets": 2,
       "weeklyRate": 0.4666666666666667
+     },
+     "Forearms": {
+      "sets": 1,
+      "weeklyRate": 0.23333333333333334
      },
      "Glutes": {
       "sets": 4,
@@ -19308,20 +19337,20 @@
    "output": {
     "insight": {
      "half": "lower",
-     "pct": 79,
-     "deltaPts": -1,
+     "pct": 68,
+     "deltaPts": 1,
      "untrained": []
     },
     "alone": {
      "half": "lower",
-     "pct": 79,
+     "pct": 68,
      "deltaPts": null,
      "untrained": []
     },
     "split": {
-     "lower": 0.7894736842105263,
-     "upper": 0.15789473684210525,
-     "core": 0.05263157894736842
+     "lower": 0.6818181818181818,
+     "upper": 0.2727272727272727,
+     "core": 0.045454545454545456
     }
    },
    "now": 1773846000000

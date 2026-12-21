@@ -68,7 +68,7 @@ public enum Dosage {
         return RepPrescription(sets: min(maxSets, s), repLow: lo, repHigh: hi)
     }
 
-    static let highRepPatterns: Set<MovementPattern> = [.lateralRaise, .calfRaise, .facePull, .reverseFly, .crunch, .abduction, .antiRotation, .rotation]
+    static let highRepPatterns: Set<MovementPattern> = [.lateralRaise, .calfRaise, .facePull, .reverseFly, .crunch, .abduction, .adduction, .antiRotation, .rotation]
     static let heavyAxialPatterns: Set<MovementPattern> = [.hipHinge, .squat]
 
     public static func isHeavyAxial(_ p: ExerciseProfile) -> Bool {

@@ -199,9 +199,162 @@ export const EXERCISES: ExerciseDef[] = [
   // press and dead bug, so it's classified there rather than by any one
   // transitional position (the overhead lockout, the lunge, the bridge).
   { id: 'kettlebell-turkish-get-up',         name: 'Kettlebell Turkish Get-Up',            primaryMuscle: 'Obliques', secondaryMuscles: ['Delts', 'Glutes', null],    workoutType: 'Anti-Rotation',  equipment: 'None', weightType: 'Kettlebell' },
+
+  // ── Library expansion (December 2026 audit) ─────────────────────────────────
+  // Taken from an external exercise catalogue (ACE / JEFIT / ExerciseLibrary
+  // cross-checks), deduped against everything above and mapped onto this
+  // app's closed vocabularies. Three rules decided what counted as new:
+  //   • a different implement or body position that changes the loading is a
+  //     new exercise (floor press vs bench press, standing vs seated press);
+  //   • a different GRIP is not — it is a set variation (variations.ts), so
+  //     wide/close/neutral pull-downs, underhand rows, reverse-grip pushdowns
+  //     and diamond push-ups are logged as Lat Pull Down / Barbell Rows /
+  //     Cable Pushdown / Push Ups with a grip;
+  //   • a one-limb version of the same machine movement is not either
+  //     (single-arm pushdown, single-leg leg press).
+  // Assisted machines, cardio, mobility drills, Olympic lifts, throws and
+  // conditioning drills were left out: see docs/exercise-library-audit-2026-12.md.
+
+  // Chest
+  { id: 'decline-barbell-bench-press', name: 'Decline Barbell Bench Press',  primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Horizontal Press', equipment: 'Bench',             weightType: 'Barbell'    },
+  { id: 'decline-dumbbell-press',   name: 'Decline Dumbbell Press',           primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Horizontal Press', equipment: 'Bench',             weightType: 'Dumbbell'   },
+  { id: 'dumbbell-floor-press',     name: 'Dumbbell Floor Press',             primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Horizontal Press', equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'smith-machine-bench-press', name: 'Smith Machine Bench Press',       primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', 'Triceps', null],       workoutType: 'Horizontal Press', equipment: 'Smith Machine',     weightType: 'Machine'    },
+  { id: 'incline-machine-chest-press', name: 'Incline Machine Chest Press',   primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', 'Triceps', null],       workoutType: 'Horizontal Press', equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'standing-cable-chest-press', name: 'Standing Cable Chest Press',     primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', 'Triceps', null],       workoutType: 'Horizontal Press', equipment: 'Cable Machine',     weightType: 'Machine'    },
+  // Hands raised on a bench — the push-up's regression, and the easier lift
+  // the regression flow (needsRegression) can offer after repeated misses.
+  { id: 'incline-push-ups',         name: 'Incline Push Ups',                 primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', 'Triceps', null],       workoutType: 'Horizontal Press', equipment: 'Bench',             weightType: 'Bodyweight' },
+  { id: 'decline-push-ups',         name: 'Decline Push Ups',                 primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', 'Triceps', null],       workoutType: 'Horizontal Press', equipment: 'Bench',             weightType: 'Bodyweight' },
+  { id: 'archer-push-ups',          name: 'Archer Push Ups',                  primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Horizontal Press', equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'incline-dumbbell-fly',     name: 'Incline Dumbbell Fly',             primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', null, null],            workoutType: 'Fly',              equipment: 'Bench',             weightType: 'Dumbbell'   },
+  { id: 'low-to-high-cable-fly',    name: 'Low-to-High Cable Fly',            primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', null, null],            workoutType: 'Fly',              equipment: 'Cable Machine',     weightType: 'Machine'    },
+  { id: 'high-to-low-cable-fly',    name: 'High-to-Low Cable Fly',            primaryMuscle: 'Chest',       secondaryMuscles: ['Delts', null, null],            workoutType: 'Fly',              equipment: 'Cable Machine',     weightType: 'Machine'    },
+
+  // Back
+  { id: 'pendlay-row',              name: 'Pendlay Row',                      primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', 'Lower Back'], workoutType: 'Row',              equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'chest-supported-db-row',   name: 'Chest Supported Dumbbell Row',     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', 'Delts'],      workoutType: 'Row',              equipment: 'Bench',             weightType: 'Dumbbell'   },
+  // A bar set in a rack (or a Smith machine) — and a pull-up's regression.
+  { id: 'inverted-row',             name: 'Inverted Row',                     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', null],         workoutType: 'Row',              equipment: 'Squat Rack',        weightType: 'Bodyweight' },
+  // Bird dog resists rotation from all fours — classified alongside dead bug,
+  // but the spinal extensors hold the position, so it files under Lower Back.
+  { id: 'bird-dog',                 name: 'Bird Dog',                         primaryMuscle: 'Lower Back',  secondaryMuscles: ['Glutes', 'Obliques', null],     workoutType: 'Anti-Rotation',    equipment: 'None',              weightType: 'Bodyweight' },
+
+  // Shoulders
+  { id: 'standing-db-shoulder-press', name: 'Standing Dumbbell Shoulder Press', primaryMuscle: 'Delts',     secondaryMuscles: ['Triceps', 'Traps', null],       workoutType: 'Vertical Press',   equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'arnold-press',             name: 'Arnold Press',                     primaryMuscle: 'Delts',       secondaryMuscles: ['Triceps', null, null],          workoutType: 'Vertical Press',   equipment: 'Bench',             weightType: 'Dumbbell'   },
+  // A landmine is a barbell anchored at one end; the vocabulary has no
+  // landmine equipment, and nothing beyond the bar is needed.
+  { id: 'landmine-press',           name: 'Half-Kneeling Landmine Press',     primaryMuscle: 'Delts',       secondaryMuscles: ['Triceps', 'Chest', 'Obliques'], workoutType: 'Vertical Press',   equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'push-press',               name: 'Push Press',                       primaryMuscle: 'Delts',       secondaryMuscles: ['Triceps', 'Quads', 'Glutes'],   workoutType: 'Vertical Press',   equipment: 'Squat Rack',        weightType: 'Barbell'    },
+  { id: 'cable-rear-delt-fly',      name: 'Cable Rear Delt Fly',              primaryMuscle: 'Delts',       secondaryMuscles: ['Upper Back', 'Traps', null],    workoutType: 'Reverse Fly',      equipment: 'Cable Machine',     weightType: 'Machine'    },
+  { id: 'band-pull-apart',          name: 'Band Pull Apart',                  primaryMuscle: 'Delts',       secondaryMuscles: ['Upper Back', 'Traps', null],    workoutType: 'Reverse Fly',      equipment: 'None',              weightType: 'Resistance Band' },
+
+  // Biceps / forearms
+  { id: 'barbell-curl',             name: 'Barbell Curl',                     primaryMuscle: 'Biceps',      secondaryMuscles: ['Forearms', null, null],         workoutType: 'Curl',             equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'dumbbell-curl',            name: 'Dumbbell Curl',                    primaryMuscle: 'Biceps',      secondaryMuscles: ['Forearms', null, null],         workoutType: 'Curl',             equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'machine-preacher-curl',    name: 'Machine Preacher Curl',            primaryMuscle: 'Biceps',      secondaryMuscles: [null, null, null],               workoutType: 'Curl',             equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'concentration-curl',       name: 'Concentration Curl',               primaryMuscle: 'Biceps',      secondaryMuscles: [null, null, null],               workoutType: 'Curl',             equipment: 'Bench',             weightType: 'Dumbbell'   },
+  { id: 'bayesian-cable-curl',      name: 'Bayesian Cable Curl',              primaryMuscle: 'Biceps',      secondaryMuscles: [null, null, null],               workoutType: 'Curl',             equipment: 'Cable Machine',     weightType: 'Machine'    },
+  // Wrist extension, the counterpart to Wrist Curls. 'Curl' is the closest
+  // pattern the vocabulary has for a wrist movement (Wrist Curls use it too).
+  { id: 'reverse-wrist-curls',      name: 'Reverse Wrist Curls',              primaryMuscle: 'Forearms',    secondaryMuscles: [null, null, null],               workoutType: 'Curl',             equipment: 'Bench',             weightType: 'Dumbbell'   },
+
+  // Triceps
+  { id: 'overhead-db-tricep-ext',   name: 'Overhead Dumbbell Tricep Extension', primaryMuscle: 'Triceps',   secondaryMuscles: [null, null, null],               workoutType: 'Tricep Extension', equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'seated-ez-bar-overhead-ext', name: 'Seated EZ Bar Overhead Extension', primaryMuscle: 'Triceps',   secondaryMuscles: [null, null, null],               workoutType: 'Tricep Extension', equipment: 'Bench',             weightType: 'EZ Bar'     },
+  { id: 'dumbbell-skull-crushers',  name: 'Dumbbell Skull Crushers',          primaryMuscle: 'Triceps',     secondaryMuscles: [null, null, null],               workoutType: 'Tricep Extension', equipment: 'Bench',             weightType: 'Dumbbell'   },
+  { id: 'dumbbell-kickbacks',       name: 'Dumbbell Tricep Kickbacks',        primaryMuscle: 'Triceps',     secondaryMuscles: [null, null, null],               workoutType: 'Tricep Extension', equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'machine-tricep-extension', name: 'Machine Tricep Extension',         primaryMuscle: 'Triceps',     secondaryMuscles: [null, null, null],               workoutType: 'Tricep Extension', equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'bench-dips',               name: 'Bench Dips',                       primaryMuscle: 'Triceps',     secondaryMuscles: ['Chest', 'Delts', null],         workoutType: 'Dip',              equipment: 'Bench',             weightType: 'Bodyweight' },
+
+  // Quads
+  { id: 'front-squat',              name: 'Front Squat',                      primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Upper Back', null],   workoutType: 'Squat',            equipment: 'Squat Rack',        weightType: 'Barbell'    },
+  { id: 'zercher-squat',            name: 'Zercher Squat',                    primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Upper Back', 'Lower Back'], workoutType: 'Squat',      equipment: 'Squat Rack',        weightType: 'Barbell'    },
+  // The specialty bar's cambered handles put the bar on the back without the
+  // shoulder rotation a straight bar demands; still a barbell on a rack.
+  { id: 'safety-bar-squat',         name: 'Safety Bar Squat',                 primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', 'Lower Back'], workoutType: 'Squat',      equipment: 'Squat Rack',        weightType: 'Barbell'    },
+  { id: 'dumbbell-squat',           name: 'Dumbbell Squat',                   primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', null, null],           workoutType: 'Squat',            equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'belt-squat',               name: 'Belt Squat',                       primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Adductors', null],    workoutType: 'Squat',            equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'sissy-squat',              name: 'Sissy Squat',                      primaryMuscle: 'Quads',       secondaryMuscles: [null, null, null],               workoutType: 'Squat',            equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'pistol-squat',             name: 'Pistol Squat',                     primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', null],   workoutType: 'Squat',            equipment: 'None',              weightType: 'Bodyweight' },
+  // Knee extension under the lifter's own weight with the hip extended — the
+  // bodyweight answer to the leg extension, and a quad-tendon staple.
+  { id: 'reverse-nordic-curl',      name: 'Reverse Nordic Curl',              primaryMuscle: 'Quads',       secondaryMuscles: [null, null, null],               workoutType: 'Leg Extension',    equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'forward-lunges',           name: 'Forward Lunges',                   primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', null],   workoutType: 'Lunge',            equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'reverse-lunges',           name: 'Reverse Lunges',                   primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', null],   workoutType: 'Lunge',            equipment: 'None',              weightType: 'Dumbbell'   },
+  // Adductors take the stretch and the push back to centre on the working leg.
+  { id: 'lateral-lunges',           name: 'Lateral Lunges',                   primaryMuscle: 'Adductors',   secondaryMuscles: ['Quads', 'Glutes', null],        workoutType: 'Lunge',            equipment: 'None',              weightType: 'Dumbbell'   },
+
+  // Posterior chain
+  { id: 'sumo-deadlift',            name: 'Sumo Deadlift',                    primaryMuscle: 'Glutes',      secondaryMuscles: ['Adductors', 'Quads', 'Hamstrings'], workoutType: 'Hip Hinge',  equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'stiff-leg-deadlift',       name: 'Stiff-Leg Deadlift',               primaryMuscle: 'Hamstrings',  secondaryMuscles: ['Glutes', 'Lower Back', null],   workoutType: 'Hip Hinge',        equipment: 'None',              weightType: 'Barbell'    },
+  // A hex bar loads like a barbell (and earns the heavy-axial tier) but sits
+  // the load at the hips' sides, so the quads share far more of the work.
+  { id: 'trap-bar-deadlift',        name: 'Trap Bar Deadlift',                primaryMuscle: 'Glutes',      secondaryMuscles: ['Quads', 'Hamstrings', 'Lower Back'], workoutType: 'Hip Hinge', equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'kettlebell-deadlift',      name: 'Kettlebell Deadlift',              primaryMuscle: 'Glutes',      secondaryMuscles: ['Hamstrings', 'Quads', null],    workoutType: 'Hip Hinge',        equipment: 'None',              weightType: 'Kettlebell' },
+  { id: 'standing-leg-curl',        name: 'Standing Leg Curl',                primaryMuscle: 'Hamstrings',  secondaryMuscles: [null, null, null],               workoutType: 'Leg Curl',         equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'nordic-hamstring-curl',    name: 'Nordic Hamstring Curl',            primaryMuscle: 'Hamstrings',  secondaryMuscles: ['Calves', null, null],           workoutType: 'Leg Curl',         equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'glute-ham-raise',          name: 'Glute Ham Raise',                  primaryMuscle: 'Hamstrings',  secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Leg Curl',         equipment: 'Machine',           weightType: 'Bodyweight' },
+  { id: 'sliding-leg-curl',         name: 'Sliding Leg Curl',                 primaryMuscle: 'Hamstrings',  secondaryMuscles: ['Glutes', null, null],           workoutType: 'Leg Curl',         equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'dumbbell-hip-thrust',      name: 'Dumbbell Hip Thrust',              primaryMuscle: 'Glutes',      secondaryMuscles: ['Hamstrings', null, null],       workoutType: 'Hip Thrust',       equipment: 'Bench',             weightType: 'Dumbbell'   },
+  { id: 'hip-thrust-machine',       name: 'Hip Thrust Machine',               primaryMuscle: 'Glutes',      secondaryMuscles: ['Hamstrings', null, null],       workoutType: 'Hip Thrust',       equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'glute-bridge',             name: 'Glute Bridge',                     primaryMuscle: 'Glutes',      secondaryMuscles: ['Hamstrings', null, null],       workoutType: 'Hip Thrust',       equipment: 'None',              weightType: 'Bodyweight' },
+
+  // Hip abductors / adductors
+  { id: 'cable-hip-abduction',      name: 'Cable Hip Abduction',              primaryMuscle: 'Abductors',   secondaryMuscles: ['Glutes', null, null],           workoutType: 'Abduction',        equipment: 'Cable Machine',     weightType: 'Machine'    },
+  { id: 'lateral-band-walk',        name: 'Lateral Band Walk',                primaryMuscle: 'Abductors',   secondaryMuscles: ['Glutes', null, null],           workoutType: 'Abduction',        equipment: 'None',              weightType: 'Resistance Band' },
+  { id: 'clamshell',                name: 'Clamshell',                        primaryMuscle: 'Abductors',   secondaryMuscles: ['Glutes', null, null],           workoutType: 'Abduction',        equipment: 'None',              weightType: 'Resistance Band' },
+  // Before these, Adductors had one prime-mover exercise (Copenhagen plank, an
+  // advanced hold) and no movement pattern of their own.
+  { id: 'hip-adduction',            name: 'Hip Adduction',                    primaryMuscle: 'Adductors',   secondaryMuscles: [null, null, null],               workoutType: 'Adduction',        equipment: 'Machine',           weightType: 'Machine'    },
+  { id: 'cable-hip-adduction',      name: 'Cable Hip Adduction',              primaryMuscle: 'Adductors',   secondaryMuscles: [null, null, null],               workoutType: 'Adduction',        equipment: 'Cable Machine',     weightType: 'Machine'    },
+
+  // Calves
+  { id: 'donkey-calf-raise',        name: 'Donkey Calf Raise',                primaryMuscle: 'Calves',      secondaryMuscles: [null, null, null],               workoutType: 'Calf Raise',       equipment: 'Machine',           weightType: 'Machine'    },
+
+  // Abs / obliques
+  { id: 'crunches',                 name: 'Crunches',                         primaryMuscle: 'Abs',         secondaryMuscles: ['Obliques', null, null],         workoutType: 'Crunch',           equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'reverse-crunches',         name: 'Reverse Crunches',                 primaryMuscle: 'Abs',         secondaryMuscles: [null, null, null],               workoutType: 'Crunch',           equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'decline-sit-ups',          name: 'Decline Sit Ups',                  primaryMuscle: 'Abs',         secondaryMuscles: ['Obliques', null, null],         workoutType: 'Crunch',           equipment: 'Bench',             weightType: 'Bodyweight' },
+  // The knee-raise station's frame is the dip station's; the back pad is the
+  // only difference, and the vocabulary doesn't split them.
+  { id: 'captains-chair-knee-raise', name: "Captain's Chair Knee Raise", primaryMuscle: 'Abs',         secondaryMuscles: [null, null, null],               workoutType: 'Crunch',           equipment: 'Dip Station',       weightType: 'Bodyweight' },
+  { id: 'hanging-knee-raise',       name: 'Hanging Knee Raise',               primaryMuscle: 'Abs',         secondaryMuscles: ['Forearms', null, null],         workoutType: 'Crunch',           equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
+  // Anti-extension — the Plank pattern's job, done dynamically.
+  { id: 'ab-wheel-rollout',         name: 'Ab Wheel Rollout',                 primaryMuscle: 'Abs',         secondaryMuscles: ['Lats', null, null],             workoutType: 'Plank',            equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'hollow-body-hold',         name: 'Hollow Body Hold',                 primaryMuscle: 'Abs',         secondaryMuscles: [null, null, null],               workoutType: 'Plank',            equipment: 'None',              weightType: 'Bodyweight', unit: 'seconds' },
+  { id: 'cable-wood-chop',          name: 'Cable Wood Chop',                  primaryMuscle: 'Obliques',    secondaryMuscles: ['Abs', null, null],              workoutType: 'Rotation',         equipment: 'Cable Machine',     weightType: 'Machine'    },
+  { id: 'russian-twist',            name: 'Russian Twist',                    primaryMuscle: 'Obliques',    secondaryMuscles: ['Abs', null, null],              workoutType: 'Rotation',         equipment: 'None',              weightType: 'Bodyweight' },
+  // Lateral flexion; 'Crunch' is the vocabulary's trunk-flexion pattern.
+  { id: 'dumbbell-side-bend',       name: 'Dumbbell Side Bend',               primaryMuscle: 'Obliques',    secondaryMuscles: ['Lower Back', null, null],       workoutType: 'Crunch',           equipment: 'None',              weightType: 'Dumbbell'   },
+
+  // Carries
+  { id: 'kettlebell-front-rack-carry', name: 'Kettlebell Front-Rack Carry',   primaryMuscle: 'Abs',         secondaryMuscles: ['Upper Back', 'Quads', null],    workoutType: 'Carry',            equipment: 'None',              weightType: 'Kettlebell', unit: 'seconds' },
+  { id: 'overhead-carry',           name: 'Overhead Carry',                   primaryMuscle: 'Delts',       secondaryMuscles: ['Traps', 'Triceps', 'Obliques'], workoutType: 'Carry',            equipment: 'None',              weightType: 'Dumbbell',   unit: 'seconds' },
+
+  // Jumps
+  { id: 'broad-jump',               name: 'Broad Jump',                       primaryMuscle: 'Glutes',      secondaryMuscles: ['Quads', 'Hamstrings', 'Calves'], workoutType: 'Jump',            equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'jump-squat',               name: 'Jump Squat',                       primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Jump',             equipment: 'None',              weightType: 'Bodyweight' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
+
+// The first entry of the December 2026 library expansion. Everything from it
+// on is in the catalog for the substitution engine, the pickers and anyone who
+// asks for it by name — but it must not quietly displace an exercise the
+// planner already picked. The planner breaks score ties alphabetically, so
+// without this "Archer Push Ups" outranked "Dumbbell Bench Press" for every
+// intermediate chest slot purely by its first letter. selectionTier() lets
+// the planner prefer the established entry on a tie; a newcomer still wins
+// whenever it scores higher on the planner's own criteria.
+const LIBRARY_EXPANSION_START = EXERCISES.findIndex(e => e.id === 'decline-barbell-bench-press');
+
+/** 0 for the established catalog and for custom exercises, 1 for the library expansion. */
+export function selectionTier(id: string): number {
+  const def = catalogDefFor(id);
+  return def != null && EXERCISES.indexOf(def) >= LIBRARY_EXPANSION_START ? 1 : 0;
+}
 
 // `generateExerciseId(name)` stamps a custom ID as `${slug}-${Date.now()}`.
 // When that slug is itself a catalog exercise (e.g. "Back Extensions" →
@@ -237,7 +390,7 @@ export const DIFFICULTY_RANK: Record<ExerciseDifficulty, number> = {
 // free-weight lifts that reward a technique base and punish a missing one.
 export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   // Beginner — machines, cables, supported & low-skill free weights
-  'cable-fly': 'beginner', 'machine-chest-press': 'beginner', 'pec-deck-fly': 'beginner',
+  'cable-fly': 'beginner', 'machine-chest-press': 'beginner', 'dumbbell-bench-press': 'beginner', 'pec-deck-fly': 'beginner',
   'dumbbell-fly': 'beginner', 'push-ups': 'beginner',
   'seated-db-overhead-press': 'beginner', 'machine-shoulder-press': 'beginner',
   'cable-lateral-raises': 'beginner', 'dumbbell-lateral-raises': 'beginner',
@@ -260,11 +413,31 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   // Sport-support layer — stability, cuff and abduction work is deliberately
   // low-skill: it has to be safe to prescribe on day one to anyone.
   'hip-abduction': 'beginner', 'banded-hip-abduction': 'beginner',
-  'dead-bug': 'beginner', 'plank': 'beginner', 'side-plank': 'beginner',
+  'dead-bug': 'beginner', 'pallof-press': 'beginner', 'farmer-carry': 'beginner', 'plank': 'beginner', 'side-plank': 'beginner',
   'db-external-rotation': 'beginner', 'db-y-raise': 'beginner',
   'single-leg-calf-raise': 'beginner', 'dumbbell-step-up': 'beginner',
   // A goblet grip is exactly as forgiving with a kettlebell as a dumbbell.
   'kettlebell-goblet-squat': 'beginner',
+  // Library expansion (December 2026) — machines, cables, bands, supported
+  // free weights and the bodyweight regressions.
+  'dumbbell-floor-press': 'beginner', 'smith-machine-bench-press': 'beginner',
+  'incline-machine-chest-press': 'beginner', 'standing-cable-chest-press': 'beginner',
+  'incline-push-ups': 'beginner', 'incline-dumbbell-fly': 'beginner',
+  'low-to-high-cable-fly': 'beginner', 'high-to-low-cable-fly': 'beginner',
+  'chest-supported-db-row': 'beginner', 'inverted-row': 'beginner', 'bird-dog': 'beginner',
+  'cable-rear-delt-fly': 'beginner', 'band-pull-apart': 'beginner',
+  'barbell-curl': 'beginner', 'dumbbell-curl': 'beginner', 'machine-preacher-curl': 'beginner',
+  'concentration-curl': 'beginner', 'reverse-wrist-curls': 'beginner',
+  'overhead-db-tricep-ext': 'beginner', 'dumbbell-kickbacks': 'beginner',
+  'machine-tricep-extension': 'beginner',
+  'dumbbell-squat': 'beginner', 'belt-squat': 'beginner',
+  'forward-lunges': 'beginner', 'reverse-lunges': 'beginner',
+  'kettlebell-deadlift': 'beginner', 'standing-leg-curl': 'beginner',
+  'dumbbell-hip-thrust': 'beginner', 'hip-thrust-machine': 'beginner', 'glute-bridge': 'beginner',
+  'cable-hip-abduction': 'beginner', 'lateral-band-walk': 'beginner', 'clamshell': 'beginner',
+  'hip-adduction': 'beginner', 'cable-hip-adduction': 'beginner',
+  'crunches': 'beginner', 'reverse-crunches': 'beginner', 'captains-chair-knee-raise': 'beginner',
+  'dumbbell-side-bend': 'beginner',
 
   // Advanced — high skill / high axial load / gated behind prerequisites
   'conventional-deadlift': 'advanced', 'barbell-back-squat': 'advanced',
@@ -280,6 +453,14 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   // A whole-body, multi-position sequence with no room to muscle through a
   // missed step — the highest skill floor in the catalog.
   'kettlebell-turkish-get-up': 'advanced',
+  // Library expansion: the high-skill, high-axial-load and high-strength-floor
+  // additions, each gated behind an easier lift below.
+  'archer-push-ups': 'advanced', 'pendlay-row': 'advanced', 'push-press': 'advanced',
+  'front-squat': 'advanced', 'zercher-squat': 'advanced', 'sissy-squat': 'advanced',
+  'pistol-squat': 'advanced', 'reverse-nordic-curl': 'advanced',
+  'sumo-deadlift': 'advanced', 'stiff-leg-deadlift': 'advanced',
+  'nordic-hamstring-curl': 'advanced', 'glute-ham-raise': 'advanced',
+  'ab-wheel-rollout': 'advanced', 'overhead-carry': 'advanced',
   // A chin-up is intermediate skill but a hard STRENGTH floor: a beginner who
   // can manage five is told to build to eight forever (audit F11). Listing it
   // here with a prerequisite is what lets the planner hold it back until the
@@ -293,14 +474,28 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
 // an intermediate+ profile) before the planner will program them.
 export const PREREQUISITES: Record<string, string[]> = {
   'chin-ups':              ['lat-pull-down', 'straight-arm-pulldowns'],
-  'conventional-deadlift': ['romanian-deadlifts', 'dumbbell-rdl'],
+  'conventional-deadlift': ['romanian-deadlifts', 'dumbbell-rdl', 'kettlebell-deadlift', 'trap-bar-deadlift'],
   'barbell-back-squat':    ['goblet-squat', 'leg-press', 'hack-squat'],
   'weighted-pull-ups':     ['chin-ups', 'lat-pull-down'],
-  'kettlebell-swing':      ['romanian-deadlifts', 'dumbbell-rdl'],
+  'kettlebell-swing':      ['romanian-deadlifts', 'dumbbell-rdl', 'kettlebell-deadlift'],
   'kettlebell-turkish-get-up': ['side-plank', 'pallof-press'],
   'good-mornings':         ['romanian-deadlifts', 'dumbbell-rdl'],
-  'hanging-leg-raise':     ['machine-crunch', 'cable-crunch'],
+  'hanging-leg-raise':     ['machine-crunch', 'cable-crunch', 'hanging-knee-raise', 'captains-chair-knee-raise'],
   'copenhagen-plank':      ['side-plank', 'plank'],
+  'archer-push-ups':       ['push-ups', 'incline-push-ups'],
+  'pendlay-row':           ['barbell-rows', 'chest-supported-row'],
+  'push-press':            ['barbell-overhead-press', 'seated-db-overhead-press'],
+  'front-squat':           ['goblet-squat', 'kettlebell-goblet-squat'],
+  'zercher-squat':         ['goblet-squat', 'safety-bar-squat'],
+  'sissy-squat':           ['leg-extension', 'goblet-squat'],
+  'pistol-squat':          ['bulgarian-split-squat', 'dumbbell-step-up'],
+  'reverse-nordic-curl':   ['leg-extension'],
+  'sumo-deadlift':         ['romanian-deadlifts', 'kettlebell-deadlift'],
+  'stiff-leg-deadlift':    ['romanian-deadlifts', 'dumbbell-rdl'],
+  'nordic-hamstring-curl': ['lying-leg-curl', 'seated-leg-curl', 'sliding-leg-curl'],
+  'glute-ham-raise':       ['lying-leg-curl', 'seated-leg-curl', 'sliding-leg-curl'],
+  'ab-wheel-rollout':      ['plank', 'dead-bug'],
+  'overhead-carry':        ['farmer-carry', 'barbell-overhead-press'],
 };
 
 export function difficultyFor(id: string): ExerciseDifficulty {
@@ -374,6 +569,11 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'incline-barbell-press': ['Upper Chest'], 'incline-dumbbell-press': ['Upper Chest'],
   'dumbbell-bench-press': ['Lower Chest'], 'flat-barbell-bench-press': ['Lower Chest'],
   'dumbbell-fly': ['Lower Chest'], 'weighted-dips': ['Lower Chest'], 'push-ups': ['Lower Chest'],
+  'incline-machine-chest-press': ['Upper Chest'], 'incline-dumbbell-fly': ['Upper Chest'],
+  'low-to-high-cable-fly': ['Upper Chest'], 'decline-push-ups': ['Upper Chest'],
+  'decline-barbell-bench-press': ['Lower Chest'], 'decline-dumbbell-press': ['Lower Chest'],
+  'dumbbell-floor-press': ['Lower Chest'], 'high-to-low-cable-fly': ['Lower Chest'],
+  'incline-push-ups': ['Lower Chest'],
 
   // Delts — presses bias the anterior (front) head, raises isolate the
   // lateral (side) head, pulls/reverse-flys bias the posterior (rear) head.
@@ -384,6 +584,9 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'face-pulls': ['Rear Delt'], 'reverse-pec-deck': ['Rear Delt'],
   'dumbbell-rear-delt-fly': ['Rear Delt'], 'db-y-raise': ['Rear Delt'],
   'db-external-rotation': ['Rear Delt'],
+  'standing-db-shoulder-press': ['Front Delt'], 'arnold-press': ['Front Delt'],
+  'landmine-press': ['Front Delt'], 'push-press': ['Front Delt'],
+  'cable-rear-delt-fly': ['Rear Delt'], 'band-pull-apart': ['Rear Delt'],
 
   // Traps — shrugs are pure elevation (upper traps); carries hold that same
   // elevated, packed position isometrically.
@@ -397,6 +600,7 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'incline-db-curls': ['Long Head'], 'cable-curls': ['Long Head'],
   'preacher-curls': ['Short Head'], 'ez-bar-curls': ['Short Head'],
   'hammer-curls': ['Brachialis'],
+  'bayesian-cable-curl': ['Long Head'], 'machine-preacher-curl': ['Short Head'],
 
   // Triceps — an overhead arm position stretches the long head across the
   // shoulder; an arm pinned at the side (pushdowns) removes the long head's
@@ -405,11 +609,16 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'cable-kick-backs': ['Long Head'],
   'tricep-cable-pushdown': ['Lateral Head'], 'cable-pushdown': ['Lateral Head'],
   'close-grip-bench-press': ['Lateral Head', 'Medial Head'],
+  'overhead-db-tricep-ext': ['Long Head'], 'seated-ez-bar-overhead-ext': ['Long Head'],
+  'dumbbell-skull-crushers': ['Long Head'], 'dumbbell-kickbacks': ['Long Head'],
 
   // Quads — leg extension keeps the hip flexed, which slackens rectus
   // femoris (a hip flexor as well as knee extensor) and shifts the work onto
   // the vastus group.
   'leg-extension': ['Vastus Lateralis', 'Vastus Medialis'],
+  // ...and the reverse: knee extension with the hip held EXTENDED stretches
+  // rectus femoris across both joints.
+  'sissy-squat': ['Rectus Femoris'], 'reverse-nordic-curl': ['Rectus Femoris'],
 
   // Hamstrings — leg curls isolate knee flexion (biceps femoris' own job,
   // with less contribution from the hip-extensor medial hamstrings); hip
@@ -417,12 +626,19 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'seated-leg-curl': ['Biceps Femoris'], 'lying-leg-curl': ['Biceps Femoris'],
   'romanian-deadlifts': ['Medial Hamstrings'], 'dumbbell-rdl': ['Medial Hamstrings'],
   'single-leg-rdl': ['Medial Hamstrings'], 'good-mornings': ['Medial Hamstrings'],
+  'stiff-leg-deadlift': ['Medial Hamstrings'],
+  'standing-leg-curl': ['Biceps Femoris'], 'nordic-hamstring-curl': ['Biceps Femoris'],
+  'glute-ham-raise': ['Biceps Femoris'], 'sliding-leg-curl': ['Biceps Femoris'],
 
   // Glutes — every listed exercise is a hip-extension-dominant compound, the
   // gluteus maximus' role (medius/minimus have no dedicated Glutes-primary
   // movement in this catalog; hip abduction trains them under 'Abductors').
   'hip-thrusts': ['Gluteus Maximus'], 'conventional-deadlift': ['Gluteus Maximus'],
   'cable-pull-through': ['Gluteus Maximus'], 'kettlebell-swing': ['Gluteus Maximus'],
+  'sumo-deadlift': ['Gluteus Maximus'], 'trap-bar-deadlift': ['Gluteus Maximus'],
+  'kettlebell-deadlift': ['Gluteus Maximus'], 'dumbbell-hip-thrust': ['Gluteus Maximus'],
+  'hip-thrust-machine': ['Gluteus Maximus'], 'glute-bridge': ['Gluteus Maximus'],
+  'broad-jump': ['Gluteus Maximus'],
 
   // Calves — a bent knee (seated) removes gastrocnemius' mechanical
   // advantage and isolates soleus; a straight knee (standing) trains both,
@@ -430,6 +646,7 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'seated-calf-raises': ['Soleus'],
   'standing-calf-raises': ['Gastrocnemius'], 'leg-press-calf-raise': ['Gastrocnemius'],
   'single-leg-calf-raise': ['Gastrocnemius'], 'pogo-hops': ['Gastrocnemius'],
+  'donkey-calf-raise': ['Gastrocnemius'],
 };
 
 /**

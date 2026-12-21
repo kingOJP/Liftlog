@@ -26,7 +26,7 @@ import { volumeTargetFor } from './analytics';
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
 import { candidateProfiles, profileFor } from './substitution';
-import { DIFFICULTY_RANK } from './exercises';
+import { DIFFICULTY_RANK, selectionTier } from './exercises';
 import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
@@ -753,6 +753,20 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
     if (p && eligible(p) && !pool.includes(p)) pool.push(p);
   }
   if (pool.length === 0) return null;
+
+  // The established catalog answers first (selectionTier). The planner's
+  // scoring and the block simulations were tuned on it; the December 2026
+  // library expansion widens what a lifter can swap to or add, but it is not
+  // allowed to change a generated plan where the established catalog already
+  // has an answer. A newcomer is planned only when nothing established fits
+  // the muscle (a restricted equipment list), or when it is already the
+  // athlete's — in the current program, in the log, named by the slot, or
+  // their goal lift.
+  const familiar = (p: ExerciseProfile) =>
+    selectionTier(p.id) === 0 || ctx.focus.has(p.id) || ctx.currentIds.has(p.id) ||
+    ctx.loggedIds.has(p.id) || (slot.preferIds?.includes(p.id) ?? false);
+  const established = pool.filter(familiar);
+  if (established.length > 0) pool = established;
 
   // One heavy axial lift per session. A back squat and a conventional deadlift
   // at 4×3–5 in the same workout is two spinal-loading maxes back to back —

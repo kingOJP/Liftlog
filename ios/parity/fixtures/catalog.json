@@ -94,7 +94,83 @@
     "kettlebell-single-arm-row",
     "kettlebell-suitcase-carry",
     "kettlebell-front-rack-lunge",
-    "kettlebell-turkish-get-up"
+    "kettlebell-turkish-get-up",
+    "decline-barbell-bench-press",
+    "decline-dumbbell-press",
+    "dumbbell-floor-press",
+    "smith-machine-bench-press",
+    "incline-machine-chest-press",
+    "standing-cable-chest-press",
+    "incline-push-ups",
+    "decline-push-ups",
+    "archer-push-ups",
+    "incline-dumbbell-fly",
+    "low-to-high-cable-fly",
+    "high-to-low-cable-fly",
+    "pendlay-row",
+    "chest-supported-db-row",
+    "inverted-row",
+    "bird-dog",
+    "standing-db-shoulder-press",
+    "arnold-press",
+    "landmine-press",
+    "push-press",
+    "cable-rear-delt-fly",
+    "band-pull-apart",
+    "barbell-curl",
+    "dumbbell-curl",
+    "machine-preacher-curl",
+    "concentration-curl",
+    "bayesian-cable-curl",
+    "reverse-wrist-curls",
+    "overhead-db-tricep-ext",
+    "seated-ez-bar-overhead-ext",
+    "dumbbell-skull-crushers",
+    "dumbbell-kickbacks",
+    "machine-tricep-extension",
+    "bench-dips",
+    "front-squat",
+    "zercher-squat",
+    "safety-bar-squat",
+    "dumbbell-squat",
+    "belt-squat",
+    "sissy-squat",
+    "pistol-squat",
+    "reverse-nordic-curl",
+    "forward-lunges",
+    "reverse-lunges",
+    "lateral-lunges",
+    "sumo-deadlift",
+    "stiff-leg-deadlift",
+    "trap-bar-deadlift",
+    "kettlebell-deadlift",
+    "standing-leg-curl",
+    "nordic-hamstring-curl",
+    "glute-ham-raise",
+    "sliding-leg-curl",
+    "dumbbell-hip-thrust",
+    "hip-thrust-machine",
+    "glute-bridge",
+    "cable-hip-abduction",
+    "lateral-band-walk",
+    "clamshell",
+    "hip-adduction",
+    "cable-hip-adduction",
+    "donkey-calf-raise",
+    "crunches",
+    "reverse-crunches",
+    "decline-sit-ups",
+    "captains-chair-knee-raise",
+    "hanging-knee-raise",
+    "ab-wheel-rollout",
+    "hollow-body-hold",
+    "cable-wood-chop",
+    "russian-twist",
+    "dumbbell-side-bend",
+    "kettlebell-front-rack-carry",
+    "overhead-carry",
+    "broad-jump",
+    "jump-squat"
    ],
    "now": 1773846000000
   },
@@ -320,7 +396,9 @@
     "timed": false,
     "prereqs": [
      "romanian-deadlifts",
-     "dumbbell-rdl"
+     "dumbbell-rdl",
+     "kettlebell-deadlift",
+     "trap-bar-deadlift"
     ],
     "heads": [
      "Gluteus Maximus"
@@ -513,8 +591,8 @@
      "equipment": "Bench",
      "weightType": "Dumbbell"
     },
-    "difficulty": "intermediate",
-    "hasDifficulty": false,
+    "difficulty": "beginner",
+    "hasDifficulty": true,
     "unit": "reps",
     "timed": false,
     "prereqs": [],
@@ -2928,7 +3006,9 @@
     "timed": false,
     "prereqs": [
      "machine-crunch",
-     "cable-crunch"
+     "cable-crunch",
+     "hanging-knee-raise",
+     "captains-chair-knee-raise"
     ],
     "heads": [],
     "meta": {
@@ -3311,8 +3391,8 @@
      "equipment": "Cable Machine",
      "weightType": "Machine"
     },
-    "difficulty": "intermediate",
-    "hasDifficulty": false,
+    "difficulty": "beginner",
+    "hasDifficulty": true,
     "unit": "reps",
     "timed": false,
     "prereqs": [],
@@ -3430,8 +3510,8 @@
      "weightType": "Dumbbell",
      "unit": "seconds"
     },
-    "difficulty": "intermediate",
-    "hasDifficulty": false,
+    "difficulty": "beginner",
+    "hasDifficulty": true,
     "unit": "seconds",
     "timed": true,
     "prereqs": [],
@@ -3556,7 +3636,8 @@
     "timed": false,
     "prereqs": [
      "romanian-deadlifts",
-     "dumbbell-rdl"
+     "dumbbell-rdl",
+     "kettlebell-deadlift"
     ],
     "heads": [
      "Gluteus Maximus"
@@ -3808,6 +3889,3012 @@
    "now": 1773846000000
   },
   {
+   "name": "lookup decline-barbell-bench-press",
+   "fn": "lookup",
+   "args": [
+    "decline-barbell-bench-press"
+   ],
+   "output": {
+    "def": {
+     "id": "decline-barbell-bench-press",
+     "name": "Decline Barbell Bench Press",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Lower Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup decline-dumbbell-press",
+   "fn": "lookup",
+   "args": [
+    "decline-dumbbell-press"
+   ],
+   "output": {
+    "def": {
+     "id": "decline-dumbbell-press",
+     "name": "Decline Dumbbell Press",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Lower Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-floor-press",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-floor-press"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-floor-press",
+     "name": "Dumbbell Floor Press",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Lower Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup smith-machine-bench-press",
+   "fn": "lookup",
+   "args": [
+    "smith-machine-bench-press"
+   ],
+   "output": {
+    "def": {
+     "id": "smith-machine-bench-press",
+     "name": "Smith Machine Bench Press",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      "Triceps",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Smith Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Smith Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup incline-machine-chest-press",
+   "fn": "lookup",
+   "args": [
+    "incline-machine-chest-press"
+   ],
+   "output": {
+    "def": {
+     "id": "incline-machine-chest-press",
+     "name": "Incline Machine Chest Press",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      "Triceps",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Upper Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup standing-cable-chest-press",
+   "fn": "lookup",
+   "args": [
+    "standing-cable-chest-press"
+   ],
+   "output": {
+    "def": {
+     "id": "standing-cable-chest-press",
+     "name": "Standing Cable Chest Press",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      "Triceps",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup incline-push-ups",
+   "fn": "lookup",
+   "args": [
+    "incline-push-ups"
+   ],
+   "output": {
+    "def": {
+     "id": "incline-push-ups",
+     "name": "Incline Push Ups",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      "Triceps",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Lower Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup decline-push-ups",
+   "fn": "lookup",
+   "args": [
+    "decline-push-ups"
+   ],
+   "output": {
+    "def": {
+     "id": "decline-push-ups",
+     "name": "Decline Push Ups",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      "Triceps",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Upper Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup archer-push-ups",
+   "fn": "lookup",
+   "args": [
+    "archer-push-ups"
+   ],
+   "output": {
+    "def": {
+     "id": "archer-push-ups",
+     "name": "Archer Push Ups",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts",
+      null
+     ],
+     "workoutType": "Horizontal Press",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "push-ups",
+     "incline-push-ups"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Horizontal Press",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup incline-dumbbell-fly",
+   "fn": "lookup",
+   "args": [
+    "incline-dumbbell-fly"
+   ],
+   "output": {
+    "def": {
+     "id": "incline-dumbbell-fly",
+     "name": "Incline Dumbbell Fly",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      null,
+      null
+     ],
+     "workoutType": "Fly",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Upper Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Fly",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup low-to-high-cable-fly",
+   "fn": "lookup",
+   "args": [
+    "low-to-high-cable-fly"
+   ],
+   "output": {
+    "def": {
+     "id": "low-to-high-cable-fly",
+     "name": "Low-to-High Cable Fly",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      null,
+      null
+     ],
+     "workoutType": "Fly",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Upper Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Fly",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup high-to-low-cable-fly",
+   "fn": "lookup",
+   "args": [
+    "high-to-low-cable-fly"
+   ],
+   "output": {
+    "def": {
+     "id": "high-to-low-cable-fly",
+     "name": "High-to-Low Cable Fly",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Delts",
+      null,
+      null
+     ],
+     "workoutType": "Fly",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Lower Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Fly",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup pendlay-row",
+   "fn": "lookup",
+   "args": [
+    "pendlay-row"
+   ],
+   "output": {
+    "def": {
+     "id": "pendlay-row",
+     "name": "Pendlay Row",
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      "Lower Back"
+     ],
+     "workoutType": "Row",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "barbell-rows",
+     "chest-supported-row"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": "Lower Back",
+     "workoutType": "Row",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup chest-supported-db-row",
+   "fn": "lookup",
+   "args": [
+    "chest-supported-db-row"
+   ],
+   "output": {
+    "def": {
+     "id": "chest-supported-db-row",
+     "name": "Chest Supported Dumbbell Row",
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      "Delts"
+     ],
+     "workoutType": "Row",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": "Delts",
+     "workoutType": "Row",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup inverted-row",
+   "fn": "lookup",
+   "args": [
+    "inverted-row"
+   ],
+   "output": {
+    "def": {
+     "id": "inverted-row",
+     "name": "Inverted Row",
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      null
+     ],
+     "workoutType": "Row",
+     "equipment": "Squat Rack",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Row",
+     "equipment": "Squat Rack",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup bird-dog",
+   "fn": "lookup",
+   "args": [
+    "bird-dog"
+   ],
+   "output": {
+    "def": {
+     "id": "bird-dog",
+     "name": "Bird Dog",
+     "primaryMuscle": "Lower Back",
+     "secondaryMuscles": [
+      "Glutes",
+      "Obliques",
+      null
+     ],
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Lower Back",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Obliques",
+     "secondaryMuscle3": null,
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup standing-db-shoulder-press",
+   "fn": "lookup",
+   "args": [
+    "standing-db-shoulder-press"
+   ],
+   "output": {
+    "def": {
+     "id": "standing-db-shoulder-press",
+     "name": "Standing Dumbbell Shoulder Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Triceps",
+      "Traps",
+      null
+     ],
+     "workoutType": "Vertical Press",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Front Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Traps",
+     "secondaryMuscle3": null,
+     "workoutType": "Vertical Press",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup arnold-press",
+   "fn": "lookup",
+   "args": [
+    "arnold-press"
+   ],
+   "output": {
+    "def": {
+     "id": "arnold-press",
+     "name": "Arnold Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Triceps",
+      null,
+      null
+     ],
+     "workoutType": "Vertical Press",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Front Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Vertical Press",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-press",
+   "fn": "lookup",
+   "args": [
+    "landmine-press"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-press",
+     "name": "Half-Kneeling Landmine Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Triceps",
+      "Chest",
+      "Obliques"
+     ],
+     "workoutType": "Vertical Press",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Front Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Chest",
+     "secondaryMuscle3": "Obliques",
+     "workoutType": "Vertical Press",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup push-press",
+   "fn": "lookup",
+   "args": [
+    "push-press"
+   ],
+   "output": {
+    "def": {
+     "id": "push-press",
+     "name": "Push Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Triceps",
+      "Quads",
+      "Glutes"
+     ],
+     "workoutType": "Vertical Press",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "barbell-overhead-press",
+     "seated-db-overhead-press"
+    ],
+    "heads": [
+     "Front Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Glutes",
+     "workoutType": "Vertical Press",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup cable-rear-delt-fly",
+   "fn": "lookup",
+   "args": [
+    "cable-rear-delt-fly"
+   ],
+   "output": {
+    "def": {
+     "id": "cable-rear-delt-fly",
+     "name": "Cable Rear Delt Fly",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Traps",
+      null
+     ],
+     "workoutType": "Reverse Fly",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Rear Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Upper Back",
+     "secondaryMuscle2": "Traps",
+     "secondaryMuscle3": null,
+     "workoutType": "Reverse Fly",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup band-pull-apart",
+   "fn": "lookup",
+   "args": [
+    "band-pull-apart"
+   ],
+   "output": {
+    "def": {
+     "id": "band-pull-apart",
+     "name": "Band Pull Apart",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Traps",
+      null
+     ],
+     "workoutType": "Reverse Fly",
+     "equipment": "None",
+     "weightType": "Resistance Band"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Rear Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Upper Back",
+     "secondaryMuscle2": "Traps",
+     "secondaryMuscle3": null,
+     "workoutType": "Reverse Fly",
+     "equipment": "None",
+     "weightType": "Resistance Band"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup barbell-curl",
+   "fn": "lookup",
+   "args": [
+    "barbell-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "barbell-curl",
+     "name": "Barbell Curl",
+     "primaryMuscle": "Biceps",
+     "secondaryMuscles": [
+      "Forearms",
+      null,
+      null
+     ],
+     "workoutType": "Curl",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Biceps",
+     "secondaryMuscle1": "Forearms",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Curl",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-curl",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-curl",
+     "name": "Dumbbell Curl",
+     "primaryMuscle": "Biceps",
+     "secondaryMuscles": [
+      "Forearms",
+      null,
+      null
+     ],
+     "workoutType": "Curl",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Biceps",
+     "secondaryMuscle1": "Forearms",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Curl",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup machine-preacher-curl",
+   "fn": "lookup",
+   "args": [
+    "machine-preacher-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "machine-preacher-curl",
+     "name": "Machine Preacher Curl",
+     "primaryMuscle": "Biceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Curl",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Short Head"
+    ],
+    "meta": {
+     "primaryMuscle": "Biceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Curl",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup concentration-curl",
+   "fn": "lookup",
+   "args": [
+    "concentration-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "concentration-curl",
+     "name": "Concentration Curl",
+     "primaryMuscle": "Biceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Curl",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Biceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Curl",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup bayesian-cable-curl",
+   "fn": "lookup",
+   "args": [
+    "bayesian-cable-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "bayesian-cable-curl",
+     "name": "Bayesian Cable Curl",
+     "primaryMuscle": "Biceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Curl",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Long Head"
+    ],
+    "meta": {
+     "primaryMuscle": "Biceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Curl",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup reverse-wrist-curls",
+   "fn": "lookup",
+   "args": [
+    "reverse-wrist-curls"
+   ],
+   "output": {
+    "def": {
+     "id": "reverse-wrist-curls",
+     "name": "Reverse Wrist Curls",
+     "primaryMuscle": "Forearms",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Curl",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Forearms",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Curl",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup overhead-db-tricep-ext",
+   "fn": "lookup",
+   "args": [
+    "overhead-db-tricep-ext"
+   ],
+   "output": {
+    "def": {
+     "id": "overhead-db-tricep-ext",
+     "name": "Overhead Dumbbell Tricep Extension",
+     "primaryMuscle": "Triceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Tricep Extension",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Long Head"
+    ],
+    "meta": {
+     "primaryMuscle": "Triceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Tricep Extension",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup seated-ez-bar-overhead-ext",
+   "fn": "lookup",
+   "args": [
+    "seated-ez-bar-overhead-ext"
+   ],
+   "output": {
+    "def": {
+     "id": "seated-ez-bar-overhead-ext",
+     "name": "Seated EZ Bar Overhead Extension",
+     "primaryMuscle": "Triceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Tricep Extension",
+     "equipment": "Bench",
+     "weightType": "EZ Bar"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Long Head"
+    ],
+    "meta": {
+     "primaryMuscle": "Triceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Tricep Extension",
+     "equipment": "Bench",
+     "weightType": "EZ Bar"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-skull-crushers",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-skull-crushers"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-skull-crushers",
+     "name": "Dumbbell Skull Crushers",
+     "primaryMuscle": "Triceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Tricep Extension",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Long Head"
+    ],
+    "meta": {
+     "primaryMuscle": "Triceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Tricep Extension",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-kickbacks",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-kickbacks"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-kickbacks",
+     "name": "Dumbbell Tricep Kickbacks",
+     "primaryMuscle": "Triceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Tricep Extension",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Long Head"
+    ],
+    "meta": {
+     "primaryMuscle": "Triceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Tricep Extension",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup machine-tricep-extension",
+   "fn": "lookup",
+   "args": [
+    "machine-tricep-extension"
+   ],
+   "output": {
+    "def": {
+     "id": "machine-tricep-extension",
+     "name": "Machine Tricep Extension",
+     "primaryMuscle": "Triceps",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Tricep Extension",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Triceps",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Tricep Extension",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup bench-dips",
+   "fn": "lookup",
+   "args": [
+    "bench-dips"
+   ],
+   "output": {
+    "def": {
+     "id": "bench-dips",
+     "name": "Bench Dips",
+     "primaryMuscle": "Triceps",
+     "secondaryMuscles": [
+      "Chest",
+      "Delts",
+      null
+     ],
+     "workoutType": "Dip",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Triceps",
+     "secondaryMuscle1": "Chest",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Dip",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup front-squat",
+   "fn": "lookup",
+   "args": [
+    "front-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "front-squat",
+     "name": "Front Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Upper Back",
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "goblet-squat",
+     "kettlebell-goblet-squat"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Upper Back",
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup zercher-squat",
+   "fn": "lookup",
+   "args": [
+    "zercher-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "zercher-squat",
+     "name": "Zercher Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Upper Back",
+      "Lower Back"
+     ],
+     "workoutType": "Squat",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "goblet-squat",
+     "safety-bar-squat"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Upper Back",
+     "secondaryMuscle3": "Lower Back",
+     "workoutType": "Squat",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup safety-bar-squat",
+   "fn": "lookup",
+   "args": [
+    "safety-bar-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "safety-bar-squat",
+     "name": "Safety Bar Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Lower Back"
+     ],
+     "workoutType": "Squat",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Lower Back",
+     "workoutType": "Squat",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-squat",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-squat",
+     "name": "Dumbbell Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      null,
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup belt-squat",
+   "fn": "lookup",
+   "args": [
+    "belt-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "belt-squat",
+     "name": "Belt Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Adductors",
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Adductors",
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup sissy-squat",
+   "fn": "lookup",
+   "args": [
+    "sissy-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "sissy-squat",
+     "name": "Sissy Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "leg-extension",
+     "goblet-squat"
+    ],
+    "heads": [
+     "Rectus Femoris"
+    ],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup pistol-squat",
+   "fn": "lookup",
+   "args": [
+    "pistol-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "pistol-squat",
+     "name": "Pistol Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "bulgarian-split-squat",
+     "dumbbell-step-up"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup reverse-nordic-curl",
+   "fn": "lookup",
+   "args": [
+    "reverse-nordic-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "reverse-nordic-curl",
+     "name": "Reverse Nordic Curl",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Leg Extension",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "leg-extension"
+    ],
+    "heads": [
+     "Rectus Femoris"
+    ],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Leg Extension",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup forward-lunges",
+   "fn": "lookup",
+   "args": [
+    "forward-lunges"
+   ],
+   "output": {
+    "def": {
+     "id": "forward-lunges",
+     "name": "Forward Lunges",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup reverse-lunges",
+   "fn": "lookup",
+   "args": [
+    "reverse-lunges"
+   ],
+   "output": {
+    "def": {
+     "id": "reverse-lunges",
+     "name": "Reverse Lunges",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup lateral-lunges",
+   "fn": "lookup",
+   "args": [
+    "lateral-lunges"
+   ],
+   "output": {
+    "def": {
+     "id": "lateral-lunges",
+     "name": "Lateral Lunges",
+     "primaryMuscle": "Adductors",
+     "secondaryMuscles": [
+      "Quads",
+      "Glutes",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Adductors",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup sumo-deadlift",
+   "fn": "lookup",
+   "args": [
+    "sumo-deadlift"
+   ],
+   "output": {
+    "def": {
+     "id": "sumo-deadlift",
+     "name": "Sumo Deadlift",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Adductors",
+      "Quads",
+      "Hamstrings"
+     ],
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "romanian-deadlifts",
+     "kettlebell-deadlift"
+    ],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Adductors",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Hamstrings",
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup stiff-leg-deadlift",
+   "fn": "lookup",
+   "args": [
+    "stiff-leg-deadlift"
+   ],
+   "output": {
+    "def": {
+     "id": "stiff-leg-deadlift",
+     "name": "Stiff-Leg Deadlift",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      "Glutes",
+      "Lower Back",
+      null
+     ],
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "romanian-deadlifts",
+     "dumbbell-rdl"
+    ],
+    "heads": [
+     "Medial Hamstrings"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Lower Back",
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup trap-bar-deadlift",
+   "fn": "lookup",
+   "args": [
+    "trap-bar-deadlift"
+   ],
+   "output": {
+    "def": {
+     "id": "trap-bar-deadlift",
+     "name": "Trap Bar Deadlift",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Hamstrings",
+      "Lower Back"
+     ],
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Lower Back",
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-deadlift",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-deadlift"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-deadlift",
+     "name": "Kettlebell Deadlift",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      null
+     ],
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup standing-leg-curl",
+   "fn": "lookup",
+   "args": [
+    "standing-leg-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "standing-leg-curl",
+     "name": "Standing Leg Curl",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Leg Curl",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Biceps Femoris"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Leg Curl",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup nordic-hamstring-curl",
+   "fn": "lookup",
+   "args": [
+    "nordic-hamstring-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "nordic-hamstring-curl",
+     "name": "Nordic Hamstring Curl",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      "Calves",
+      null,
+      null
+     ],
+     "workoutType": "Leg Curl",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "lying-leg-curl",
+     "seated-leg-curl",
+     "sliding-leg-curl"
+    ],
+    "heads": [
+     "Biceps Femoris"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": "Calves",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Leg Curl",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup glute-ham-raise",
+   "fn": "lookup",
+   "args": [
+    "glute-ham-raise"
+   ],
+   "output": {
+    "def": {
+     "id": "glute-ham-raise",
+     "name": "Glute Ham Raise",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves",
+      null
+     ],
+     "workoutType": "Leg Curl",
+     "equipment": "Machine",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "lying-leg-curl",
+     "seated-leg-curl",
+     "sliding-leg-curl"
+    ],
+    "heads": [
+     "Biceps Femoris"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Calves",
+     "secondaryMuscle3": null,
+     "workoutType": "Leg Curl",
+     "equipment": "Machine",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup sliding-leg-curl",
+   "fn": "lookup",
+   "args": [
+    "sliding-leg-curl"
+   ],
+   "output": {
+    "def": {
+     "id": "sliding-leg-curl",
+     "name": "Sliding Leg Curl",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      "Glutes",
+      null,
+      null
+     ],
+     "workoutType": "Leg Curl",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Biceps Femoris"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Leg Curl",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-hip-thrust",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-hip-thrust"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-hip-thrust",
+     "name": "Dumbbell Hip Thrust",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      null,
+      null
+     ],
+     "workoutType": "Hip Thrust",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Thrust",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup hip-thrust-machine",
+   "fn": "lookup",
+   "args": [
+    "hip-thrust-machine"
+   ],
+   "output": {
+    "def": {
+     "id": "hip-thrust-machine",
+     "name": "Hip Thrust Machine",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      null,
+      null
+     ],
+     "workoutType": "Hip Thrust",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Thrust",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup glute-bridge",
+   "fn": "lookup",
+   "args": [
+    "glute-bridge"
+   ],
+   "output": {
+    "def": {
+     "id": "glute-bridge",
+     "name": "Glute Bridge",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      null,
+      null
+     ],
+     "workoutType": "Hip Thrust",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Thrust",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup cable-hip-abduction",
+   "fn": "lookup",
+   "args": [
+    "cable-hip-abduction"
+   ],
+   "output": {
+    "def": {
+     "id": "cable-hip-abduction",
+     "name": "Cable Hip Abduction",
+     "primaryMuscle": "Abductors",
+     "secondaryMuscles": [
+      "Glutes",
+      null,
+      null
+     ],
+     "workoutType": "Abduction",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abductors",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Abduction",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup lateral-band-walk",
+   "fn": "lookup",
+   "args": [
+    "lateral-band-walk"
+   ],
+   "output": {
+    "def": {
+     "id": "lateral-band-walk",
+     "name": "Lateral Band Walk",
+     "primaryMuscle": "Abductors",
+     "secondaryMuscles": [
+      "Glutes",
+      null,
+      null
+     ],
+     "workoutType": "Abduction",
+     "equipment": "None",
+     "weightType": "Resistance Band"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abductors",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Abduction",
+     "equipment": "None",
+     "weightType": "Resistance Band"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup clamshell",
+   "fn": "lookup",
+   "args": [
+    "clamshell"
+   ],
+   "output": {
+    "def": {
+     "id": "clamshell",
+     "name": "Clamshell",
+     "primaryMuscle": "Abductors",
+     "secondaryMuscles": [
+      "Glutes",
+      null,
+      null
+     ],
+     "workoutType": "Abduction",
+     "equipment": "None",
+     "weightType": "Resistance Band"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abductors",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Abduction",
+     "equipment": "None",
+     "weightType": "Resistance Band"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup hip-adduction",
+   "fn": "lookup",
+   "args": [
+    "hip-adduction"
+   ],
+   "output": {
+    "def": {
+     "id": "hip-adduction",
+     "name": "Hip Adduction",
+     "primaryMuscle": "Adductors",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Adduction",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Adductors",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Adduction",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup cable-hip-adduction",
+   "fn": "lookup",
+   "args": [
+    "cable-hip-adduction"
+   ],
+   "output": {
+    "def": {
+     "id": "cable-hip-adduction",
+     "name": "Cable Hip Adduction",
+     "primaryMuscle": "Adductors",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Adduction",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Adductors",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Adduction",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup donkey-calf-raise",
+   "fn": "lookup",
+   "args": [
+    "donkey-calf-raise"
+   ],
+   "output": {
+    "def": {
+     "id": "donkey-calf-raise",
+     "name": "Donkey Calf Raise",
+     "primaryMuscle": "Calves",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Calf Raise",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gastrocnemius"
+    ],
+    "meta": {
+     "primaryMuscle": "Calves",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Calf Raise",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup crunches",
+   "fn": "lookup",
+   "args": [
+    "crunches"
+   ],
+   "output": {
+    "def": {
+     "id": "crunches",
+     "name": "Crunches",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      "Obliques",
+      null,
+      null
+     ],
+     "workoutType": "Crunch",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": "Obliques",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Crunch",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup reverse-crunches",
+   "fn": "lookup",
+   "args": [
+    "reverse-crunches"
+   ],
+   "output": {
+    "def": {
+     "id": "reverse-crunches",
+     "name": "Reverse Crunches",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Crunch",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Crunch",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup decline-sit-ups",
+   "fn": "lookup",
+   "args": [
+    "decline-sit-ups"
+   ],
+   "output": {
+    "def": {
+     "id": "decline-sit-ups",
+     "name": "Decline Sit Ups",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      "Obliques",
+      null,
+      null
+     ],
+     "workoutType": "Crunch",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": "Obliques",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Crunch",
+     "equipment": "Bench",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup captains-chair-knee-raise",
+   "fn": "lookup",
+   "args": [
+    "captains-chair-knee-raise"
+   ],
+   "output": {
+    "def": {
+     "id": "captains-chair-knee-raise",
+     "name": "Captain's Chair Knee Raise",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Crunch",
+     "equipment": "Dip Station",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Crunch",
+     "equipment": "Dip Station",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup hanging-knee-raise",
+   "fn": "lookup",
+   "args": [
+    "hanging-knee-raise"
+   ],
+   "output": {
+    "def": {
+     "id": "hanging-knee-raise",
+     "name": "Hanging Knee Raise",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      "Forearms",
+      null,
+      null
+     ],
+     "workoutType": "Crunch",
+     "equipment": "Pull Up Bar",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": "Forearms",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Crunch",
+     "equipment": "Pull Up Bar",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup ab-wheel-rollout",
+   "fn": "lookup",
+   "args": [
+    "ab-wheel-rollout"
+   ],
+   "output": {
+    "def": {
+     "id": "ab-wheel-rollout",
+     "name": "Ab Wheel Rollout",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      "Lats",
+      null,
+      null
+     ],
+     "workoutType": "Plank",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "plank",
+     "dead-bug"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Plank",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup hollow-body-hold",
+   "fn": "lookup",
+   "args": [
+    "hollow-body-hold"
+   ],
+   "output": {
+    "def": {
+     "id": "hollow-body-hold",
+     "name": "Hollow Body Hold",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Plank",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "unit": "seconds"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "seconds",
+    "timed": true,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": null,
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Plank",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup cable-wood-chop",
+   "fn": "lookup",
+   "args": [
+    "cable-wood-chop"
+   ],
+   "output": {
+    "def": {
+     "id": "cable-wood-chop",
+     "name": "Cable Wood Chop",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      null,
+      null
+     ],
+     "workoutType": "Rotation",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Rotation",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup russian-twist",
+   "fn": "lookup",
+   "args": [
+    "russian-twist"
+   ],
+   "output": {
+    "def": {
+     "id": "russian-twist",
+     "name": "Russian Twist",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      null,
+      null
+     ],
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-side-bend",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-side-bend"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-side-bend",
+     "name": "Dumbbell Side Bend",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Lower Back",
+      null,
+      null
+     ],
+     "workoutType": "Crunch",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Lower Back",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Crunch",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-front-rack-carry",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-front-rack-carry"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-front-rack-carry",
+     "name": "Kettlebell Front-Rack Carry",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Quads",
+      null
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "unit": "seconds"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "seconds",
+    "timed": true,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": "Upper Back",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": null,
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup overhead-carry",
+   "fn": "lookup",
+   "args": [
+    "overhead-carry"
+   ],
+   "output": {
+    "def": {
+     "id": "overhead-carry",
+     "name": "Overhead Carry",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Traps",
+      "Triceps",
+      "Obliques"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "unit": "seconds"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "seconds",
+    "timed": true,
+    "prereqs": [
+     "farmer-carry",
+     "barbell-overhead-press"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Traps",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": "Obliques",
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup broad-jump",
+   "fn": "lookup",
+   "args": [
+    "broad-jump"
+   ],
+   "output": {
+    "def": {
+     "id": "broad-jump",
+     "name": "Broad Jump",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Hamstrings",
+      "Calves"
+     ],
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Gluteus Maximus"
+    ],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Calves",
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup jump-squat",
+   "fn": "lookup",
+   "args": [
+    "jump-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "jump-squat",
+     "name": "Jump Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves",
+      null
+     ],
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Calves",
+     "secondaryMuscle3": null,
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "region Abductors",
    "fn": "regionFor",
    "args": [
@@ -3965,6 +7052,15 @@
    "fn": "patternCategoryFor",
    "args": [
     "Abduction"
+   ],
+   "output": "Isolation",
+   "now": 1773846000000
+  },
+  {
+   "name": "category Adduction",
+   "fn": "patternCategoryFor",
+   "args": [
+    "Adduction"
    ],
    "output": "Isolation",
    "now": 1773846000000

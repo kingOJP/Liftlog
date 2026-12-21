@@ -520,6 +520,14 @@ public enum Planner {
         }
         if pool.isEmpty { return nil }
 
+        // The established catalog answers first (Catalog.selectionTier) — see
+        // pickForSlot in planner.ts for why.
+        let established = pool.filter { p in
+            Catalog.selectionTier(p.id) == 0 || ctx.focus.contains(p.id) || ctx.currentIds.contains(p.id)
+                || ctx.loggedIds.contains(p.id) || (slot.preferIds?.contains(p.id) ?? false)
+        }
+        if !established.isEmpty { pool = established }
+
         if slot.heavy != true && ctx.dayUsed.contains(where: { Dosage.isHeavyAxial(Substitution.profileFor($0)) }) {
             let unloaded = pool.filter { !Dosage.isHeavyAxial($0) }
             if !unloaded.isEmpty { pool = unloaded }

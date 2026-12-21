@@ -74,7 +74,7 @@ export type MuscleHead = string;
 // pressing — the one real inconsistency in an otherwise-consistent list (Row,
 // Pull Down and Pull Up were already kept distinct by plane). Split here.
 export type MovementPattern =
-  | 'Abduction' | 'Anti-Rotation' | 'Calf Raise' | 'Carry' | 'Crunch' | 'Curl' | 'Dip'
+  | 'Abduction' | 'Adduction' | 'Anti-Rotation' | 'Calf Raise' | 'Carry' | 'Crunch' | 'Curl' | 'Dip'
   | 'Face Pull' | 'Fly' | 'Hip Hinge' | 'Hip Thrust' | 'Horizontal Press' | 'Jump'
   | 'Lateral Raise' | 'Leg Curl' | 'Leg Extension' | 'Leg Press' | 'Lunge' | 'Plank'
   | 'Pull Down' | 'Pull Over' | 'Pull Up' | 'Reverse Fly' | 'Rotation' | 'Row'
@@ -112,7 +112,7 @@ const CATEGORY_OF: Record<MovementPattern, MovementCategory> = {
   Jump: 'Power',
   Curl: 'Isolation', 'Tricep Extension': 'Isolation', Fly: 'Isolation',
   'Reverse Fly': 'Isolation', 'Lateral Raise': 'Isolation', 'Leg Extension': 'Isolation',
-  'Leg Curl': 'Isolation', 'Calf Raise': 'Isolation', Abduction: 'Isolation',
+  'Leg Curl': 'Isolation', 'Calf Raise': 'Isolation', Abduction: 'Isolation', Adduction: 'Isolation',
   Shrug: 'Isolation', Rotation: 'Isolation',
 };
 
@@ -151,7 +151,7 @@ export const MUSCLE_GROUPS: MuscleGroup[] = [
 ];
 
 export const MOVEMENT_PATTERNS: MovementPattern[] = [
-  'Abduction', 'Anti-Rotation', 'Calf Raise', 'Carry', 'Crunch', 'Curl', 'Dip',
+  'Abduction', 'Adduction', 'Anti-Rotation', 'Calf Raise', 'Carry', 'Crunch', 'Curl', 'Dip',
   'Face Pull', 'Fly', 'Hip Hinge', 'Hip Thrust', 'Horizontal Press', 'Jump',
   'Lateral Raise', 'Leg Curl', 'Leg Extension', 'Leg Press', 'Lunge', 'Plank',
   'Pull Down', 'Pull Over', 'Pull Up', 'Reverse Fly', 'Rotation', 'Row',

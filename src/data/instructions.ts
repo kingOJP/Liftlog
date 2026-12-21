@@ -900,6 +900,763 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     ],
     faults: ['Landing in a deep squat (box too high)', 'Jumping down off the box'],
   },
+
+  // ── Library expansion (December 2026) ────────────────────────────────────
+  // Chest
+  'decline-barbell-bench-press': {
+    setup: 'Hook your legs under the pads of a decline bench, eyes under the bar, shoulder blades pulled back. Grip a little wider than shoulder width — use a spotter to unrack.',
+    cues: [
+      'Take the bar out over your shoulders with straight arms.',
+      'Lower it to your lower chest, elbows about 45° from your sides.',
+      'Press back up over your shoulders, keeping the shoulder blades pinned.',
+      'Rack it before you sit up — never sit up with the bar in your hands.',
+    ],
+    faults: ['Bar landing on the belly or neck', 'Bouncing off the chest', 'Unracking alone without a spotter'],
+  },
+  'decline-dumbbell-press': {
+    setup: 'Lock your legs under the decline pads with a dumbbell on each thigh, then lie back and bring them to your chest.',
+    cues: [
+      'Press up over your lower chest until your arms are straight.',
+      'Lower slowly until your elbows are just below the bench.',
+      'Keep your wrists stacked over your elbows the whole way.',
+      'At the end, bring the dumbbells to your chest before you sit up.',
+    ],
+    faults: ['Dropping the dumbbells to the floor from a decline', 'Flaring the elbows straight out'],
+  },
+  'dumbbell-floor-press': {
+    setup: 'Lie on the floor with knees bent and feet flat, a dumbbell in each hand at your chest, palms facing your feet or each other.',
+    cues: [
+      'Press straight up until your arms are locked over your shoulders.',
+      'Lower until your upper arms rest on the floor — pause, don’t bounce.',
+      'Keep your elbows about 45° from your sides.',
+      'Press again from the dead stop.',
+    ],
+    faults: ['Slamming the elbows into the floor', 'Elbows flared straight out'],
+  },
+  'smith-machine-bench-press': {
+    setup: 'Set a flat bench so the bar comes down over your lower chest. Shoulder blades back, feet planted, grip just wider than your shoulders.',
+    cues: [
+      'Twist the bar off the hooks and hold it over your chest.',
+      'Lower under control to your lower chest.',
+      'Press straight up — the rails guide the bar, you set the speed.',
+      'Twist the hooks back on at the top before letting go.',
+    ],
+    faults: ['Bench placed so the bar lands on the neck or belly', 'Letting go before the bar is hooked'],
+  },
+  'incline-machine-chest-press': {
+    setup: 'Adjust the seat so the handles line up with your upper chest. Sit back with shoulder blades pulled together.',
+    cues: [
+      'Press the handles up and forward until your arms are straight.',
+      'Return slowly until you feel a stretch across the chest.',
+      'Keep your back and head against the pad.',
+    ],
+    faults: ['Seat too low (handles at the shoulders)', 'Shoulders rolling forward at the top'],
+  },
+  'standing-cable-chest-press': {
+    setup: 'Set both pulleys at chest height. Take a handle in each hand and step forward into a split stance, handles at your chest.',
+    cues: [
+      'Brace your stomach and press both handles straight forward.',
+      'Bring them together in front of your chest, arms straight but not locked.',
+      'Let them back slowly until your hands are beside your chest.',
+      'Keep your torso still — the cables shouldn’t pull you backwards.',
+    ],
+    faults: ['Leaning forward to move the weight', 'Feet together, so the stance wobbles'],
+  },
+  'incline-push-ups': {
+    setup: 'Put your hands on a bench or box, a little wider than your shoulders, and walk your feet back until your body is one straight line.',
+    cues: [
+      'Lower your chest to the edge, elbows about 45° from your sides.',
+      'Push away until your arms are straight.',
+      'Keep your hips in line with your shoulders and heels.',
+      'The higher the surface, the easier it is — lower it as you get stronger.',
+    ],
+    faults: ['Hips sagging', 'Only moving the head, not the chest'],
+  },
+  'decline-push-ups': {
+    setup: 'Feet up on a bench or box behind you, hands on the floor a little wider than your shoulders, body in one straight line.',
+    cues: [
+      'Lower your chest toward the floor, elbows about 45° from your sides.',
+      'Push back up until your arms are straight.',
+      'Squeeze your glutes so your hips don’t pike or sag.',
+    ],
+    faults: ['Hips piking up', 'Head dropping toward the floor first'],
+  },
+  'archer-push-ups': {
+    setup: 'Get into a push-up with your hands about twice shoulder width, fingers turned slightly out.',
+    cues: [
+      'Lower toward one hand, bending that elbow while the other arm straightens out to the side.',
+      'Push back up through the bent arm to the middle.',
+      'Alternate sides, or do all reps on one side then switch.',
+      'Keep your body in one straight line, as in a normal push-up.',
+    ],
+    faults: ['Bending both arms equally (it becomes a wide push-up)', 'Hips twisting toward the working side'],
+  },
+  'incline-dumbbell-fly': {
+    setup: 'Bench at 30°. Lie back with the dumbbells pressed over your chest, palms facing each other, elbows slightly bent.',
+    cues: [
+      'Open your arms wide in an arc until you feel a stretch in the upper chest.',
+      'Keep the same small elbow bend throughout.',
+      'Bring the dumbbells back up in the same arc, as if hugging a barrel.',
+    ],
+    faults: ['Bending the elbows into a press', 'Lowering far past a comfortable stretch'],
+  },
+  'low-to-high-cable-fly': {
+    setup: 'Set both pulleys at the bottom. Take a handle in each hand and step forward, arms down by your sides with a slight elbow bend.',
+    cues: [
+      'Sweep the handles up and together until they meet at chin height.',
+      'Keep the same slight bend in your elbows.',
+      'Lower them back slowly to your sides.',
+    ],
+    faults: ['Turning it into a front raise with straight arms', 'Leaning back to lift the weight'],
+  },
+  'high-to-low-cable-fly': {
+    setup: 'Set both pulleys above head height. Take a handle in each hand and step forward into a split stance, arms out wide.',
+    cues: [
+      'Bring the handles down and together in front of your hips.',
+      'Keep a slight elbow bend and your chest up.',
+      'Let them back up slowly until you feel a stretch across the chest.',
+    ],
+    faults: ['Bending forward at the waist', 'Pressing the handles down instead of sweeping them'],
+  },
+
+  // Back
+  'pendlay-row': {
+    setup: 'Barbell on the floor over your mid-foot. Hinge until your back is nearly parallel to the floor, knees slightly bent, overhand grip just outside your legs.',
+    cues: [
+      'Brace hard, then pull the bar fast to your lower chest.',
+      'Lower it all the way back to the floor and let it settle.',
+      'Reset your back position before every rep.',
+      'Your torso stays still — only the arms and shoulder blades move.',
+    ],
+    faults: ['Standing up as you pull', 'Rounding the lower back', 'Not returning the bar to the floor'],
+  },
+  'chest-supported-db-row': {
+    setup: 'Set a bench to about 30° and lie face down on it, chest on the pad, a dumbbell hanging in each hand.',
+    cues: [
+      'Pull the dumbbells up toward your hips, elbows close to your sides.',
+      'Squeeze your shoulder blades together at the top.',
+      'Lower slowly until your arms are straight.',
+      'Keep your chest on the pad the whole time.',
+    ],
+    faults: ['Lifting the chest off the pad to heave the weight', 'Shrugging the shoulders up'],
+  },
+  'inverted-row': {
+    setup: 'Set a bar in a rack (or a Smith machine) at about waist height. Lie under it, grip just wider than your shoulders, heels on the floor and body straight.',
+    cues: [
+      'Pull your chest up to the bar, leading with the chest.',
+      'Squeeze your shoulder blades together at the top.',
+      'Lower until your arms are straight.',
+      'Bend your knees to make it easier; raise your feet to make it harder.',
+    ],
+    faults: ['Hips sagging toward the floor', 'Pulling the chin, not the chest, to the bar'],
+  },
+  'bird-dog': {
+    setup: 'Kneel on all fours, hands under your shoulders and knees under your hips, back flat.',
+    cues: [
+      'Brace as if about to be poked in the stomach.',
+      'Reach one arm forward and the opposite leg back until both are level with your body.',
+      'Hold for a breath without letting your hips tip.',
+      'Bring them back in slowly and switch sides.',
+    ],
+    faults: ['Arching the lower back to lift the leg higher', 'Hips rotating toward the lifted leg'],
+  },
+
+  // Shoulders
+  'standing-db-shoulder-press': {
+    setup: 'Stand with feet hip width, dumbbells at shoulder height, palms facing forward. Squeeze your glutes and brace.',
+    cues: [
+      'Press the dumbbells straight up until your arms are locked out.',
+      'Finish with your biceps beside your ears.',
+      'Lower under control to your shoulders.',
+      'Keep your ribs down — don’t lean back to finish the rep.',
+    ],
+    faults: ['Leaning back into a standing incline press', 'Bending the knees to drive the weight up'],
+  },
+  'arnold-press': {
+    setup: 'Sit on an upright bench holding dumbbells in front of your shoulders, palms facing you.',
+    cues: [
+      'Press up while turning your palms to face forward.',
+      'Finish with arms straight overhead, palms forward.',
+      'Reverse the turn as you lower back to the start.',
+      'Keep your back against the pad.',
+    ],
+    faults: ['Rushing the rotation', 'Arching away from the backrest'],
+  },
+  'landmine-press': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Kneel on the same-side knee as the pressing hand, holding the bar’s end at your shoulder.',
+    cues: [
+      'Squeeze the glute of the down knee and brace.',
+      'Press the bar up and forward until your arm is straight.',
+      'Let your shoulder blade move forward at the top.',
+      'Lower slowly back to your shoulder.',
+    ],
+    faults: ['Leaning back away from the bar', 'Twisting the torso to press'],
+  },
+  'push-press': {
+    setup: 'Bar on the front of your shoulders in a rack position, grip just outside your shoulders, feet hip width.',
+    cues: [
+      'Dip a few inches by bending the knees, torso straight up and down.',
+      'Drive up hard through the legs and press the bar straight overhead.',
+      'Finish with arms locked and the bar over your mid-foot.',
+      'Lower the bar to your shoulders, absorbing it with a slight knee bend.',
+    ],
+    faults: ['Dipping too deep (becomes a squat)', 'Knees drifting forward so the bar goes forward', 'Pressing before the legs finish'],
+  },
+  'cable-rear-delt-fly': {
+    setup: 'Set two pulleys at shoulder height. Cross your arms and take the left cable in your right hand and the right cable in your left.',
+    cues: [
+      'Pull your arms out and back in a wide arc, elbows slightly bent.',
+      'Stop when your hands are in line with your shoulders.',
+      'Return slowly until your arms cross again.',
+    ],
+    faults: ['Rowing with bent elbows', 'Shrugging the shoulders'],
+  },
+  'band-pull-apart': {
+    setup: 'Hold a light band in front of you at shoulder height with straight arms, hands about shoulder width apart.',
+    cues: [
+      'Pull the band apart by moving your hands out to the sides.',
+      'Squeeze your shoulder blades together as the band reaches your chest.',
+      'Return slowly to the start.',
+    ],
+    faults: ['Bending the elbows', 'Arching the back to finish'],
+  },
+
+  // Arms
+  'barbell-curl': {
+    setup: 'Stand tall holding a barbell with an underhand grip at shoulder width, arms straight, elbows by your sides.',
+    cues: [
+      'Curl the bar up toward your shoulders without moving your elbows forward.',
+      'Squeeze at the top.',
+      'Lower slowly until your arms are straight again.',
+    ],
+    faults: ['Swinging the hips to start the rep', 'Elbows drifting forward', 'Cutting the bottom of the range short'],
+  },
+  'dumbbell-curl': {
+    setup: 'Stand with a dumbbell in each hand, arms hanging straight, palms facing forward.',
+    cues: [
+      'Curl both dumbbells up, keeping your elbows by your sides.',
+      'Squeeze at the top without letting the elbows lift.',
+      'Lower slowly to straight arms.',
+      'Alternating arms is the same exercise — log it here.',
+    ],
+    faults: ['Swinging the body', 'Elbows coming forward at the top'],
+  },
+  'machine-preacher-curl': {
+    setup: 'Adjust the seat so your armpits sit snug over the top of the pad and the backs of your arms lie flat on it.',
+    cues: [
+      'Curl the handles up toward your shoulders.',
+      'Lower slowly until your arms are nearly straight.',
+      'Keep your upper arms on the pad the whole time.',
+    ],
+    faults: ['Seat too high so the shoulders roll forward', 'Dropping into the bottom fast'],
+  },
+  'concentration-curl': {
+    setup: 'Sit on the end of a bench, feet wide. Hold a dumbbell and rest the back of that upper arm against your inner thigh.',
+    cues: [
+      'Curl the dumbbell up toward your shoulder.',
+      'Squeeze at the top for a second.',
+      'Lower slowly until your arm is straight.',
+      'Only the forearm moves — the upper arm stays on the thigh.',
+    ],
+    faults: ['Using the shoulder to lift', 'Swinging the torso back'],
+  },
+  'bayesian-cable-curl': {
+    setup: 'Set a pulley low. Face away from it with the handle in one hand, and step forward until your arm is pulled slightly behind your body.',
+    cues: [
+      'Curl the handle forward and up, keeping your elbow back.',
+      'Squeeze at the top.',
+      'Lower slowly until your arm is straight and slightly behind you again.',
+    ],
+    faults: ['Letting the elbow swing forward', 'Standing too close so there is no stretch'],
+  },
+  'reverse-wrist-curls': {
+    setup: 'Sit on a bench with your forearms on your thighs, palms facing DOWN, wrists just past your knees, a light dumbbell in each hand.',
+    cues: [
+      'Let your knuckles drop toward the floor.',
+      'Lift the back of your hands up as far as they go.',
+      'Lower slowly.',
+      'Go light — the muscles on the back of the forearm are small.',
+    ],
+    faults: ['Lifting the forearms off the thighs', 'Using a weight you can only bounce'],
+  },
+  'overhead-db-tricep-ext': {
+    setup: 'Sit or stand holding one dumbbell overhead with both hands under the top plate, arms straight.',
+    cues: [
+      'Lower the dumbbell behind your head by bending only your elbows.',
+      'Keep your elbows pointing forward, close to your head.',
+      'Straighten your arms back to the top.',
+      'Keep your ribs down; don’t arch to get it up.',
+    ],
+    faults: ['Elbows flaring wide', 'Arching the lower back'],
+  },
+  'seated-ez-bar-overhead-ext': {
+    setup: 'Sit on an upright bench holding an EZ bar overhead with a narrow grip, arms straight.',
+    cues: [
+      'Lower the bar behind your head by bending the elbows.',
+      'Keep your upper arms still and close to your head.',
+      'Straighten your arms to bring the bar back up.',
+    ],
+    faults: ['Elbows drifting out', 'Moving the shoulders instead of the elbows'],
+  },
+  'dumbbell-skull-crushers': {
+    setup: 'Lie on a flat bench with a dumbbell in each hand, arms straight over your shoulders, palms facing each other.',
+    cues: [
+      'Bend your elbows to lower the dumbbells beside your head.',
+      'Keep your upper arms pointing at the ceiling.',
+      'Straighten your arms back up.',
+    ],
+    faults: ['Upper arms swinging back and forth', 'Lowering too fast near the face'],
+  },
+  'dumbbell-kickbacks': {
+    setup: 'Hinge forward with a flat back, one hand on a bench or your knee. Hold a dumbbell with your upper arm tight to your side, parallel to the floor.',
+    cues: [
+      'Straighten your elbow to push the dumbbell back.',
+      'Squeeze at the top with the arm straight.',
+      'Bend back slowly to 90°.',
+      'Only the forearm moves.',
+    ],
+    faults: ['Upper arm dropping', 'Swinging the weight'],
+  },
+  'machine-tricep-extension': {
+    setup: 'Adjust the seat so your elbows line up with the machine’s pivot and your upper arms rest on the pad.',
+    cues: [
+      'Push the handles down until your arms are straight.',
+      'Squeeze at the bottom.',
+      'Let them back up slowly until your elbows are bent about 90°.',
+    ],
+    faults: ['Seat height that puts the elbows off the pivot', 'Lifting the elbows off the pad'],
+  },
+  'bench-dips': {
+    setup: 'Sit on the edge of a bench, hands beside your hips gripping the edge. Slide your hips off with your feet out in front.',
+    cues: [
+      'Lower your body by bending your elbows straight back.',
+      'Stop when your upper arms are about parallel to the floor.',
+      'Push back up until your arms are straight.',
+      'Bend your knees to make it easier.',
+    ],
+    faults: ['Dropping too deep and straining the front of the shoulder', 'Elbows flaring out to the sides'],
+  },
+
+  // Legs
+  'front-squat': {
+    setup: 'Bar resting on the front of your shoulders against your throat, fingertips under it and elbows pointing forward and up. Feet shoulder width.',
+    cues: [
+      'Keep your elbows high and chest tall.',
+      'Sit straight down between your heels, knees forward over your toes.',
+      'Go as deep as you can with the elbows still up.',
+      'Stand up driving the elbows up first.',
+    ],
+    faults: ['Elbows dropping so the bar rolls forward', 'Gripping the bar tightly with the whole hand', 'Rounding the upper back'],
+  },
+  'zercher-squat': {
+    setup: 'Set the bar in a rack at about belly height. Hook it in the crooks of your elbows, hands together, and step back with feet shoulder width.',
+    cues: [
+      'Brace and keep your chest up.',
+      'Squat down between your knees, elbows staying inside them.',
+      'Stand up by driving through your whole foot.',
+      'A pad or towel on the bar makes the elbows comfortable.',
+    ],
+    faults: ['Rounding the upper back forward', 'Letting the bar slide down the forearms'],
+  },
+  'safety-bar-squat': {
+    setup: 'Set the safety bar across your upper back with the handles in front of you. Hold the handles, step back, feet shoulder width.',
+    cues: [
+      'Brace and keep your chest up — the bar wants to tip you forward.',
+      'Sit down between your heels, knees over your toes.',
+      'Push the bar up into the handles as you stand.',
+    ],
+    faults: ['Folding forward at the bottom', 'Letting the handles push your hands down'],
+  },
+  'dumbbell-squat': {
+    setup: 'Stand with feet shoulder width, a dumbbell in each hand hanging at your sides.',
+    cues: [
+      'Sit down and back, keeping your chest up.',
+      'Let the dumbbells travel straight down beside your legs.',
+      'Go as deep as is comfortable with your heels down.',
+      'Stand up by pushing through your whole foot.',
+    ],
+    faults: ['Heels lifting', 'Knees caving in'],
+  },
+  'belt-squat': {
+    setup: 'Clip the belt around your hips and stand on the platform, feet shoulder width, holding the handles for balance.',
+    cues: [
+      'Squat down with your torso upright.',
+      'Knees track over your toes.',
+      'Stand up by pushing the platform away.',
+      'The load is on your hips, so your back stays free.',
+    ],
+    faults: ['Leaning on the handles to lift', 'Half reps'],
+  },
+  'sissy-squat': {
+    setup: 'Stand with feet hip width, holding a rack upright or bench for balance, up on the balls of your feet.',
+    cues: [
+      'Bend your knees forward while leaning your body back in one straight line from knees to shoulders.',
+      'Lower until your knees are well past your toes.',
+      'Straighten your knees to come back up.',
+      'Start with a small range and build it slowly — it is hard on the knees.',
+    ],
+    faults: ['Bending at the hips (becomes a regular squat)', 'Going too deep too soon'],
+  },
+  'pistol-squat': {
+    setup: 'Stand on one leg with the other leg held straight out in front of you, arms reaching forward for balance.',
+    cues: [
+      'Sit down slowly on the standing leg, keeping the heel down.',
+      'Keep the free leg off the floor in front of you.',
+      'Go as deep as you can control, then stand back up.',
+      'Hold a doorframe or sit to a box until you can do it freely.',
+    ],
+    faults: ['Heel lifting', 'Collapsing into the bottom', 'Knee caving in'],
+  },
+  'reverse-nordic-curl': {
+    setup: 'Kneel on a pad with your knees hip width, shins on the floor, body upright from knees to head.',
+    cues: [
+      'Lean your whole body back slowly in one straight line.',
+      'Go only as far as you can control.',
+      'Squeeze your thighs to bring yourself back upright.',
+      'Keep your hips straight — don’t bend at the waist.',
+    ],
+    faults: ['Bending at the hips', 'Dropping back further than you can return from'],
+  },
+  'forward-lunges': {
+    setup: 'Stand tall with a dumbbell in each hand at your sides, feet hip width.',
+    cues: [
+      'Take a long step forward and lower your back knee toward the floor.',
+      'Keep your front shin fairly upright and your torso tall.',
+      'Push off the front foot to step back to standing.',
+      'Alternate legs, or do all reps on one side.',
+    ],
+    faults: ['Step too short so the front knee shoots forward', 'Front knee caving in'],
+  },
+  'reverse-lunges': {
+    setup: 'Stand tall with a dumbbell in each hand at your sides, feet hip width.',
+    cues: [
+      'Step one foot back and lower that knee toward the floor.',
+      'Keep most of your weight on the front foot.',
+      'Drive through the front heel to stand back up.',
+    ],
+    faults: ['Stepping straight back on a tightrope (lose balance)', 'Leaning forward over the front knee'],
+  },
+  'lateral-lunges': {
+    setup: 'Stand with feet together holding a dumbbell at your chest.',
+    cues: [
+      'Take a wide step to the side.',
+      'Sit back into that hip, keeping the other leg straight.',
+      'Keep both feet flat and pointing forward.',
+      'Push off the bent leg to return to the middle.',
+    ],
+    faults: ['Bending both knees', 'Heel of the stepping foot lifting'],
+  },
+
+  // Posterior chain
+  'sumo-deadlift': {
+    setup: 'Take a wide stance with toes turned out and shins close to the bar. Reach straight down between your knees for a shoulder-width grip.',
+    cues: [
+      'Push your knees out over your toes and lift your chest.',
+      'Take the slack out of the bar, then brace.',
+      'Push the floor apart with your feet and stand up.',
+      'Keep the bar against your legs the whole way.',
+    ],
+    faults: ['Hips shooting up first', 'Knees caving in', 'Stance wider than your hips can open'],
+  },
+  'stiff-leg-deadlift': {
+    setup: 'Stand with the bar on the floor over your mid-foot, feet hip width. Hinge down and grip it just outside your legs with only a soft knee bend.',
+    cues: [
+      'Brace and keep your back flat.',
+      'Stand up by driving your hips forward — the knees barely bend.',
+      'Lower by pushing the hips back, bar close to your legs, back to the floor.',
+      'Only go as low as you can keep a flat back.',
+    ],
+    faults: ['Rounding the lower back to reach the floor', 'Bending the knees (becomes a regular deadlift)'],
+  },
+  'trap-bar-deadlift': {
+    setup: 'Step inside the hex bar with feet hip width, handles in line with the middle of your feet.',
+    cues: [
+      'Sit down to grab the handles with a flat back and chest up.',
+      'Brace hard, then push the floor away.',
+      'Stand all the way up with your hips under you.',
+      'Lower by sitting back down the same way.',
+    ],
+    faults: ['Rounding the back at the bottom', 'Bouncing the plates off the floor'],
+  },
+  'kettlebell-deadlift': {
+    setup: 'Stand with feet hip width and the kettlebell on the floor between your feet, in line with your ankles.',
+    cues: [
+      'Push your hips back and bend your knees to reach the handle with a flat back.',
+      'Grip it with both hands and brace.',
+      'Stand up by driving your hips forward.',
+      'Lower the same way, hips back first.',
+    ],
+    faults: ['Bell too far in front of the feet', 'Rounding the back to reach it', 'Squatting it with no hip hinge'],
+  },
+  'standing-leg-curl': {
+    setup: 'Stand facing the machine with the pad on the back of one ankle and your thigh against the front pad.',
+    cues: [
+      'Curl your heel toward your glutes.',
+      'Squeeze at the top.',
+      'Lower slowly until the leg is straight.',
+    ],
+    faults: ['Lifting the hip to cheat the weight up', 'Dropping fast'],
+  },
+  'nordic-hamstring-curl': {
+    setup: 'Kneel on a pad with your heels anchored under a bench, pad or partner, body upright from knees to head.',
+    cues: [
+      'Lower your body forward as slowly as you can, staying straight at the hips.',
+      'Catch yourself with your hands when you can’t hold it any longer.',
+      'Push off the floor lightly and pull yourself back up.',
+      'The slow way down is the whole exercise.',
+    ],
+    faults: ['Bending at the hips', 'Dropping fast through the bottom half'],
+  },
+  'glute-ham-raise': {
+    setup: 'Set the glute-ham machine so your knees sit just behind the pad and your feet are locked against the plate.',
+    cues: [
+      'Start with your body upright from knees to head.',
+      'Lower forward slowly until your body is level with the floor.',
+      'Pull yourself back up by digging your toes into the plate.',
+      'Keep your hips straight the whole time.',
+    ],
+    faults: ['Bending at the hips to come up', 'Pad set so the knees are on it'],
+  },
+  'sliding-leg-curl': {
+    setup: 'Lie on your back with heels on sliders or towels on a smooth floor, knees bent, and lift your hips into a bridge.',
+    cues: [
+      'Slide your heels away until your legs are nearly straight, hips still up.',
+      'Pull your heels back toward your glutes.',
+      'Keep your hips high throughout.',
+      'Lower the hips and do only the slide-out to make it easier.',
+    ],
+    faults: ['Hips dropping to the floor', 'Pushing with the arms'],
+  },
+  'dumbbell-hip-thrust': {
+    setup: 'Sit with your upper back against a bench and a dumbbell across your hips, knees bent and feet flat.',
+    cues: [
+      'Drive through your heels to lift your hips until your body is flat from knees to shoulders.',
+      'Squeeze your glutes hard at the top.',
+      'Tuck your chin and keep your ribs down.',
+      'Lower slowly.',
+    ],
+    faults: ['Arching the lower back at the top', 'Feet too far out (hamstrings take over)'],
+  },
+  'hip-thrust-machine': {
+    setup: 'Sit in the machine with your upper back on the pad and the belt or pad across your hips, feet flat.',
+    cues: [
+      'Drive your hips up until your body is flat from knees to shoulders.',
+      'Squeeze your glutes at the top.',
+      'Lower slowly without resting at the bottom.',
+    ],
+    faults: ['Arching the back instead of extending the hips', 'Feet placed too close'],
+  },
+  'glute-bridge': {
+    setup: 'Lie on your back with knees bent, feet flat on the floor about hip width, arms at your sides.',
+    cues: [
+      'Press through your heels to lift your hips.',
+      'Stop when your body is straight from knees to shoulders.',
+      'Squeeze your glutes at the top for a second.',
+      'Lower slowly.',
+    ],
+    faults: ['Arching the lower back', 'Pushing through the toes'],
+  },
+
+  // Hips
+  'cable-hip-abduction': {
+    setup: 'Strap a cuff around the outside ankle on a low pulley. Stand side-on, holding the machine for balance.',
+    cues: [
+      'Lift the strapped leg out to the side, away from the machine.',
+      'Keep your toes pointing forward and your body upright.',
+      'Return slowly.',
+    ],
+    faults: ['Leaning the torso the other way', 'Turning the toes up to the ceiling'],
+  },
+  'lateral-band-walk': {
+    setup: 'Put a loop band around your legs just above the knees or ankles. Stand with feet hip width in a quarter squat.',
+    cues: [
+      'Step sideways with one foot, keeping the band tight.',
+      'Bring the other foot in, but never let your feet touch.',
+      'Stay low and keep your toes pointing forward.',
+      'Walk the same number of steps each way.',
+    ],
+    faults: ['Standing up tall', 'Letting the knees collapse inward'],
+  },
+  'clamshell': {
+    setup: 'Lie on your side with hips and knees bent, feet together, and a loop band just above the knees.',
+    cues: [
+      'Keep your feet together and lift your top knee.',
+      'Open only as far as you can without rolling your hips back.',
+      'Lower slowly.',
+    ],
+    faults: ['Rolling the top hip backwards', 'Rushing the reps'],
+  },
+  'hip-adduction': {
+    setup: 'Sit in the adduction machine with the pads on the insides of your knees, opened to a comfortable stretch.',
+    cues: [
+      'Squeeze your legs together until the pads meet.',
+      'Pause for a moment.',
+      'Open back out slowly to the start.',
+    ],
+    faults: ['Starting wider than a comfortable stretch', 'Letting the weight slam back open'],
+  },
+  'cable-hip-adduction': {
+    setup: 'Strap a cuff around the inside ankle on a low pulley. Stand side-on with that leg out toward the machine, holding the frame.',
+    cues: [
+      'Pull the strapped leg across and in front of your standing leg.',
+      'Keep your body upright and toes forward.',
+      'Return slowly.',
+    ],
+    faults: ['Leaning the torso', 'Swinging the leg through'],
+  },
+
+  // Calves
+  'donkey-calf-raise': {
+    setup: 'Stand on the machine’s step with the balls of your feet on the edge, hips bent forward and the pad on your lower back or hips.',
+    cues: [
+      'Lower your heels as far as they go.',
+      'Pause in the stretch.',
+      'Rise up onto your toes as high as you can.',
+      'Keep your knees straight.',
+    ],
+    faults: ['Bouncing out of the bottom', 'Bending the knees to push'],
+  },
+
+  // Core
+  'crunches': {
+    setup: 'Lie on your back with knees bent, feet flat, hands lightly behind your head or crossed on your chest.',
+    cues: [
+      'Curl your shoulders off the floor by bringing your ribs toward your hips.',
+      'Exhale as you come up.',
+      'Lower slowly.',
+      'Hold a plate on your chest to add load.',
+    ],
+    faults: ['Pulling the head with the hands', 'Sitting all the way up with the hip flexors'],
+  },
+  'reverse-crunches': {
+    setup: 'Lie on your back, hands at your sides, hips and knees bent at 90°, feet off the floor.',
+    cues: [
+      'Curl your hips up off the floor, bringing your knees toward your chest.',
+      'Lower slowly until your hips touch the floor.',
+      'Don’t swing your legs to get momentum.',
+    ],
+    faults: ['Rocking the legs', 'Pushing with the arms'],
+  },
+  'decline-sit-ups': {
+    setup: 'Lock your feet under the pads of a decline bench and lie back, arms crossed on your chest.',
+    cues: [
+      'Curl up, bringing your chest toward your thighs.',
+      'Lower slowly until your lower back touches the bench.',
+      'Hold a plate at your chest to add load.',
+    ],
+    faults: ['Throwing the arms forward', 'Dropping back fast'],
+  },
+  'captains-chair-knee-raise': {
+    setup: 'Stand in the knee-raise station with your back on the pad and your forearms on the arm rests, legs hanging.',
+    cues: [
+      'Lift your knees up toward your chest.',
+      'Curl your hips up slightly at the top.',
+      'Lower slowly without swinging.',
+    ],
+    faults: ['Swinging the legs', 'Arching away from the back pad'],
+  },
+  'hanging-knee-raise': {
+    setup: 'Hang from a pull-up bar with an overhand grip, arms straight and legs together.',
+    cues: [
+      'Lift your knees up toward your chest.',
+      'Curl your hips forward at the top.',
+      'Lower slowly and stop the swing before the next rep.',
+    ],
+    faults: ['Swinging the body', 'Only lifting the legs to hip height'],
+  },
+  'ab-wheel-rollout': {
+    setup: 'Kneel on a pad holding the ab wheel on the floor under your shoulders.',
+    cues: [
+      'Brace and squeeze your glutes.',
+      'Roll forward slowly, keeping your back flat.',
+      'Go only as far as you can without your lower back sagging.',
+      'Pull the wheel back under you using your stomach.',
+    ],
+    faults: ['Lower back sagging', 'Hips sticking up on the way back'],
+  },
+  'hollow-body-hold': {
+    setup: 'Lie on your back with arms overhead and legs straight.',
+    cues: [
+      'Press your lower back flat into the floor.',
+      'Lift your shoulders and legs a few inches off the floor.',
+      'Hold that shape and keep breathing.',
+      'Bend your knees or bring your arms down to make it easier.',
+    ],
+    faults: ['Lower back lifting off the floor', 'Holding the breath'],
+  },
+  'cable-wood-chop': {
+    setup: 'Set a pulley high. Stand side-on, feet wide, holding the handle with both hands above the near shoulder.',
+    cues: [
+      'Pull the handle down and across your body to the outside of the far knee.',
+      'Turn through your trunk and hips, arms nearly straight.',
+      'Return slowly to the start.',
+    ],
+    faults: ['Pulling with the arms only', 'Twisting from the lower back with the hips locked'],
+  },
+  'russian-twist': {
+    setup: 'Sit on the floor with knees bent and heels down, lean back slightly, hands together in front of your chest.',
+    cues: [
+      'Turn your shoulders to one side.',
+      'Turn back through the middle to the other side.',
+      'Keep your chest up and back straight.',
+      'Hold a plate or ball to add load; lift your feet to make it harder.',
+    ],
+    faults: ['Moving only the arms', 'Rounding the back'],
+  },
+  'dumbbell-side-bend': {
+    setup: 'Stand tall with a dumbbell in one hand at your side, feet hip width.',
+    cues: [
+      'Bend sideways toward the dumbbell, sliding it down your leg.',
+      'Come back up past upright, squeezing the opposite side.',
+      'Bend straight to the side — not forward or back.',
+      'Do all reps on one side, then switch.',
+    ],
+    faults: ['Leaning forward', 'Holding a dumbbell in each hand (they cancel out)'],
+  },
+
+  // Carries
+  'kettlebell-front-rack-carry': {
+    setup: 'Clean two kettlebells to the front-rack position: bells resting on the outside of your forearms, hands at your chest.',
+    cues: [
+      'Stand tall and brace.',
+      'Walk with short, controlled steps.',
+      'Keep your ribs down — don’t lean back under the bells.',
+      'Set them down with control before your grip or posture fades.',
+    ],
+    faults: ['Leaning back', 'Elbows flaring out'],
+  },
+  'overhead-carry': {
+    setup: 'Press a dumbbell (or one in each hand) overhead and lock your arm straight, biceps beside your ear.',
+    cues: [
+      'Brace your stomach and keep your ribs down.',
+      'Walk with short, steady steps.',
+      'Keep the arm locked and the weight over your shoulder.',
+      'Lower it under control when the arm starts to bend.',
+    ],
+    faults: ['Arching the lower back', 'Letting the weight drift forward'],
+  },
+
+  // Jumps
+  'broad-jump': {
+    setup: 'Stand with feet hip width, arms at your sides, on open ground.',
+    cues: [
+      'Swing your arms back as you dip your hips.',
+      'Swing them forward and jump out as far as you can.',
+      'Land softly on both feet in a half squat, knees over toes.',
+      'Stand up and reset before the next jump.',
+    ],
+    faults: ['Landing stiff-legged', 'Knees caving in on the landing'],
+  },
+  'jump-squat': {
+    setup: 'Stand with feet shoulder width, hands at your chest or hips.',
+    cues: [
+      'Dip into a quarter squat.',
+      'Jump straight up as high as you can.',
+      'Land softly through the balls of your feet, then sink into the next dip.',
+      'Hold light dumbbells to add load once landings are quiet.',
+    ],
+    faults: ['Landing loudly with straight legs', 'Knees caving in'],
+  },
 };
 
 /**
