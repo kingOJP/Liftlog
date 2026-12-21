@@ -190,7 +190,7 @@ Long-term milestones (roughly):
     external 227-entry catalogue audited against the catalog: 76 exercises added (165 total; 174 with the 9 added after review),
     each with instructions, difficulty and prerequisites; a new `Adduction` movement pattern.
     A grip or one-limb version of an existing movement is a set variation, not a new exercise.
-    Assisted machines (inverted load), cardio, mobility, Olympic lifts, conditioning drills and
+    Assisted machines (inverted load), cardio, mobility, most conditioning drills and
     muscles with no `MuscleGroup` (tibialis, rotator cuff) were rejected — reasons in the doc.
     **The planner does not plan the expansion by default:** `selectionTier()` (exercises.ts,
     `Catalog.selectionTier` in Swift) marks every entry from `decline-barbell-bench-press` on,
