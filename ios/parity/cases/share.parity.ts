@@ -19,7 +19,7 @@ const DAYS: Record<string, WorkoutDay> = {
   ] },
   custom: { id: 1, label: 'Mixed', muscleGroups: 'Everything', exercises: [
     { id: 'flat-barbell-bench-press', name: 'flat barbell bench press', sets: 3, repLow: 5, repHigh: 8 },
-    { id: 'sled-1', name: 'Sled Push', sets: 4 },
+    { id: 'tire-1', name: 'Tire Flip', sets: 4 },
     { id: 'dup', name: 'Flat Barbell Bench Press', sets: 2, repLow: 10, repHigh: 12 },
     { id: 'mine', name: 'My Special Row', sets: 3, repLow: 8, repHigh: 10 },
   ] },

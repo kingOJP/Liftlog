@@ -346,8 +346,8 @@
        "repHigh": 8
       },
       {
-       "id": "sled-1",
-       "name": "Sled Push",
+       "id": "tire-1",
+       "name": "Tire Flip",
        "sets": 4
       },
       {
@@ -367,14 +367,14 @@
      ]
     }
    ],
-   "output": "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ",
+   "output": "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiVGlyZSBGbGlwIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ",
    "now": 1773846000000
   },
   {
    "name": "decode custom",
    "fn": "decode",
    "args": [
-    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ"
+    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiVGlyZSBGbGlwIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ"
    ],
    "output": {
     "label": "Mixed",
@@ -387,7 +387,7 @@
       "repHigh": 8
      },
      {
-      "name": "Sled Push",
+      "name": "Tire Flip",
       "sets": 4
      },
      {
@@ -410,7 +410,7 @@
    "name": "resolve custom",
    "fn": "resolve",
    "args": [
-    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ"
+    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiVGlyZSBGbGlwIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ"
    ],
    "output": [
     {
@@ -426,8 +426,8 @@
     {
      "existing": false,
      "exercise": {
-      "id": "sled-push-1773846000000",
-      "name": "Sled Push",
+      "id": "tire-flip-1773846000000",
+      "name": "Tire Flip",
       "sets": 4
      }
     },
@@ -463,7 +463,7 @@
    "name": "accept custom",
    "fn": "accept",
    "args": [
-    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiU2xlZCBQdXNoIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ",
+    "eyJ2IjoxLCJsIjoiTWl4ZWQiLCJnIjoiRXZlcnl0aGluZyIsIngiOltbImZsYXQgYmFyYmVsbCBiZW5jaCBwcmVzcyIsMyw1LDhdLFsiVGlyZSBGbGlwIiw0LDAsMF0sWyJGbGF0IEJhcmJlbGwgQmVuY2ggUHJlc3MiLDIsMTAsMTJdLFsiTXkgU3BlY2lhbCBSb3ciLDMsOCwxMF1dfQ",
     7,
     "Renamed"
    ],
@@ -481,8 +481,8 @@
        "repHigh": 8
       },
       {
-       "id": "sled-push-1773846000000",
-       "name": "Sled Push",
+       "id": "tire-flip-1773846000000",
+       "name": "Tire Flip",
        "sets": 4
       },
       {
@@ -504,8 +504,8 @@
       "name": "Flat Barbell Bench Press"
      },
      {
-      "id": "sled-push-1773846000000",
-      "name": "Sled Push",
+      "id": "tire-flip-1773846000000",
+      "name": "Tire Flip",
       "updatedAt": 1773846000000
      }
     ],

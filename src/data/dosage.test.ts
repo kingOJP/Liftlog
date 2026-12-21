@@ -76,6 +76,23 @@ describe('dosage', () => {
   });
 });
 
+describe('dosage — Olympic lifts', () => {
+  const clean = profileFor('power-clean');
+  const thruster = profileFor('dumbbell-thruster');
+
+  it('keeps Olympic lifts and complexes at 3–5 reps whatever the goal', () => {
+    for (const goal of ['hypertrophy', 'strength', 'fat-loss', 'general', 'sport-support'] as const) {
+      for (const p of [clean, thruster]) {
+        expect(dosage(goal, { main: true }, p, 'intermediate')).toEqual({ sets: 4, repLow: 3, repHigh: 5 });
+      }
+    }
+  });
+
+  it('does not apply the beginner 8-rep floor: fatigue is what breaks the technique', () => {
+    expect(dosage('hypertrophy', { main: true }, clean, 'beginner')).toEqual({ sets: 3, repLow: 3, repHigh: 5 });
+  });
+});
+
 describe('rangeFromHistory', () => {
   const sess = (...reps: number[]) => ({ sets: reps.map(r => ({ reps: r })) });
 

@@ -1245,6 +1245,22 @@
    "now": 1773846000000
   },
   {
+   "name": "options Adduction",
+   "fn": "options",
+   "args": [
+    "Adduction"
+   ],
+   "output": {
+    "grips": [],
+    "techniques": [
+     "paused",
+     "tempo"
+    ],
+    "timedTechniques": []
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "options Anti-Rotation",
    "fn": "options",
    "args": [
@@ -1526,6 +1542,22 @@
      "paused",
      "tempo",
      "deficit"
+    ],
+    "timedTechniques": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "options Olympic Lift",
+   "fn": "options",
+   "args": [
+    "Olympic Lift"
+   ],
+   "output": {
+    "grips": [],
+    "techniques": [
+     "paused",
+     "tempo"
     ],
     "timedTechniques": []
    },

@@ -55,9 +55,9 @@ public enum Taxonomy {
         case .row, .pullDown, .pullUp, .pullOver, .facePull: .pull
         case .crunch, .antiRotation, .plank: .core
         case .carry: .carry
-        case .jump: .power
+        case .jump, .olympicLift: .power
         case .curl, .tricepExtension, .fly, .reverseFly, .lateralRaise, .legExtension, .legCurl, .calfRaise,
-             .abduction, .shrug, .rotation: .isolation
+             .abduction, .adduction, .shrug, .rotation: .isolation
         }
     }
 
@@ -83,6 +83,25 @@ public enum Catalog {
         let range = NSRange(id.startIndex..., in: id)
         let base = timestampSuffix.stringByReplacingMatches(in: id, range: range, withTemplate: "")
         return base != id ? exerciseMap[base] : nil
+    }
+
+    /// Mirrors `selectionTier` in exercises.ts: 0 for the established catalog
+    /// and custom exercises, 1 for the December 2026 library expansion (from
+    /// `decline-barbell-bench-press` on). The planner prefers tier 0 on a tie.
+    private static let libraryExpansionStart: Int =
+        CatalogData.exercises.firstIndex { $0.id == "decline-barbell-bench-press" } ?? CatalogData.exercises.count
+
+    public static func selectionTier(_ id: String) -> Int {
+        guard let def = catalogDefFor(id),
+              let idx = CatalogData.exercises.firstIndex(where: { $0.id == def.id }) else { return 0 }
+        return idx >= libraryExpansionStart ? 1 : 0
+    }
+
+    /// Mirrors `onlyPlannedOnRequest` in exercises.ts: Olympic lifts and the
+    /// sleds, which the planner uses only once they are the athlete's own.
+    public static func onlyPlannedOnRequest(_ id: String) -> Bool {
+        guard let def = catalogDefFor(id) else { return false }
+        return def.workoutType == .olympicLift || def.id == "sled-push" || def.id == "sled-pull"
     }
 
     public static func difficultyFor(_ id: String) -> ExerciseDifficulty {

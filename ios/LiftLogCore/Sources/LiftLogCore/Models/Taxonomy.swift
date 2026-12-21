@@ -14,10 +14,10 @@ public enum MuscleRegion: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 public enum MovementPattern: String, Codable, CaseIterable, Hashable, Sendable {
-    case abduction = "Abduction", antiRotation = "Anti-Rotation", calfRaise = "Calf Raise", carry = "Carry"
+    case abduction = "Abduction", adduction = "Adduction", antiRotation = "Anti-Rotation", calfRaise = "Calf Raise", carry = "Carry"
     case crunch = "Crunch", curl = "Curl", dip = "Dip", facePull = "Face Pull", fly = "Fly", hipHinge = "Hip Hinge"
     case hipThrust = "Hip Thrust", horizontalPress = "Horizontal Press", jump = "Jump", lateralRaise = "Lateral Raise"
-    case legCurl = "Leg Curl", legExtension = "Leg Extension", legPress = "Leg Press", lunge = "Lunge", plank = "Plank"
+    case legCurl = "Leg Curl", legExtension = "Leg Extension", legPress = "Leg Press", lunge = "Lunge", olympicLift = "Olympic Lift", plank = "Plank"
     case pullDown = "Pull Down", pullOver = "Pull Over", pullUp = "Pull Up", reverseFly = "Reverse Fly"
     case rotation = "Rotation", row = "Row", shrug = "Shrug", squat = "Squat", tricepExtension = "Tricep Extension"
     case verticalPress = "Vertical Press"

@@ -21,7 +21,7 @@ public struct ExerciseProfile: Codable, Hashable, Sendable {
 
 public enum Substitution {
     static let compoundPatterns: Set<MovementPattern> = [
-        .carry, .dip, .hipHinge, .hipThrust, .horizontalPress, .jump, .legPress, .lunge, .pullDown, .pullUp, .row, .squat, .verticalPress,
+        .carry, .dip, .hipHinge, .hipThrust, .horizontalPress, .jump, .legPress, .lunge, .olympicLift, .pullDown, .pullUp, .row, .squat, .verticalPress,
     ]
 
     public static func profileFor(_ id: String, _ fallbackName: String? = nil) -> ExerciseProfile {
