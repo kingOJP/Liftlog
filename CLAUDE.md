@@ -187,7 +187,7 @@ Long-term milestones (roughly):
     `swift test` runs in a container without a Mac.
 
 29. ✅ Exercise library audit (December 2026, `docs/exercise-library-audit-2026-12.md`) — an
-    external 227-entry catalogue audited against the catalog: 76 exercises added (165 total),
+    external 227-entry catalogue audited against the catalog: 76 exercises added (165 total; 174 with the 9 added after review),
     each with instructions, difficulty and prerequisites; a new `Adduction` movement pattern.
     A grip or one-limb version of an existing movement is a set variation, not a new exercise.
     Assisted machines (inverted load), cardio, mobility, Olympic lifts, conditioning drills and
@@ -198,6 +198,10 @@ Long-term milestones (roughly):
     muscle, unless the newcomer is already the athlete's (program, log, `preferIds`, goal
     lift). New exercises reach users through substitution, the pickers and hand-built days.
     Append future catalog additions after the expansion so they inherit the same rule.
+    Added after review: the Olympic lifts and complexes (a new `Olympic Lift` pattern, always
+    dosed 3–5 reps, the one exception to the beginner 8-rep floor) and Sled Push / Sled Pull
+    (timed). `onlyPlannedOnRequest()` keeps the planner from choosing any of them unless they
+    are already the athlete's.
 
 **Future milestones:**
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
@@ -529,7 +533,7 @@ src/
     settings.ts                — device-local settings (localStorage): the week-numbering
                                   anchor (managed automatically — first-use stamp, then the
                                   journey via planStore.ensureWeekAnchor) + rest-timer default
-    exercises.ts               — Single source of truth for the ~165 built-in exercises
+    exercises.ts               — Single source of truth for the ~174 built-in exercises
                                   (ExerciseDef), EXERCISES array, EXERCISE_MAP, getExerciseMeta(),
                                   saveExerciseMeta() — metadata overrides in localStorage.
                                   Includes the curated catalog expansion that feeds the
@@ -1698,7 +1702,7 @@ serves first-run onboarding and every replan; it saves the profile on activate.
 
 ## Exercise data architecture
 
-`src/data/exercises.ts` is the single source of truth for the ~165 built-in exercises
+`src/data/exercises.ts` is the single source of truth for the ~174 built-in exercises
 (the original 28 plus a curated catalog expansion that feeds the substitution engine's
 candidate pool — catalog-only exercises join the user's library when swapped into the
 program, not before):

@@ -1548,6 +1548,22 @@
    "now": 1773846000000
   },
   {
+   "name": "options Olympic Lift",
+   "fn": "options",
+   "args": [
+    "Olympic Lift"
+   ],
+   "output": {
+    "grips": [],
+    "techniques": [
+     "paused",
+     "tempo"
+    ],
+    "timedTechniques": []
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "options Plank",
    "fn": "options",
    "args": [

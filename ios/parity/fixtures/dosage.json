@@ -4537,6 +4537,284 @@
    }
   },
   {
+   "name": "profile hang-power-clean",
+   "fn": "profileFor",
+   "args": [
+    "hang-power-clean"
+   ],
+   "output": {
+    "id": "hang-power-clean",
+    "name": "Hang Power Clean",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": [
+     "Hamstrings",
+     "Quads",
+     "Traps"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "None",
+    "weightType": "Barbell",
+    "mechanics": "compound",
+    "difficulty": "advanced",
+    "prerequisites": [
+     "romanian-deadlifts",
+     "box-jump"
+    ],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile power-clean",
+   "fn": "profileFor",
+   "args": [
+    "power-clean"
+   ],
+   "output": {
+    "id": "power-clean",
+    "name": "Power Clean",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": [
+     "Hamstrings",
+     "Quads",
+     "Traps"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "None",
+    "weightType": "Barbell",
+    "mechanics": "compound",
+    "difficulty": "advanced",
+    "prerequisites": [
+     "romanian-deadlifts",
+     "box-jump"
+    ],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile clean-and-jerk",
+   "fn": "profileFor",
+   "args": [
+    "clean-and-jerk"
+   ],
+   "output": {
+    "id": "clean-and-jerk",
+    "name": "Clean and Jerk",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": [
+     "Quads",
+     "Delts",
+     "Traps"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "None",
+    "weightType": "Barbell",
+    "mechanics": "compound",
+    "difficulty": "advanced",
+    "prerequisites": [
+     "romanian-deadlifts",
+     "barbell-overhead-press"
+    ],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile barbell-snatch",
+   "fn": "profileFor",
+   "args": [
+    "barbell-snatch"
+   ],
+   "output": {
+    "id": "barbell-snatch",
+    "name": "Barbell Snatch",
+    "primaryMuscle": "Glutes",
+    "secondaryMuscles": [
+     "Quads",
+     "Traps",
+     "Delts"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "None",
+    "weightType": "Barbell",
+    "mechanics": "compound",
+    "difficulty": "advanced",
+    "prerequisites": [
+     "romanian-deadlifts",
+     "barbell-overhead-press"
+    ],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile kettlebell-clean-and-press",
+   "fn": "profileFor",
+   "args": [
+    "kettlebell-clean-and-press"
+   ],
+   "output": {
+    "id": "kettlebell-clean-and-press",
+    "name": "Kettlebell Clean and Press",
+    "primaryMuscle": "Delts",
+    "secondaryMuscles": [
+     "Glutes",
+     "Hamstrings",
+     "Triceps"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "None",
+    "weightType": "Kettlebell",
+    "mechanics": "compound",
+    "difficulty": "advanced",
+    "prerequisites": [
+     "kettlebell-deadlift",
+     "kettlebell-single-arm-press"
+    ],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile dumbbell-thruster",
+   "fn": "profileFor",
+   "args": [
+    "dumbbell-thruster"
+   ],
+   "output": {
+    "id": "dumbbell-thruster",
+    "name": "Dumbbell Thruster",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [
+     "Delts",
+     "Glutes",
+     "Triceps"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "None",
+    "weightType": "Dumbbell",
+    "mechanics": "compound",
+    "difficulty": "intermediate",
+    "prerequisites": [],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile barbell-thruster",
+   "fn": "profileFor",
+   "args": [
+    "barbell-thruster"
+   ],
+   "output": {
+    "id": "barbell-thruster",
+    "name": "Barbell Thruster",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [
+     "Delts",
+     "Glutes",
+     "Triceps"
+    ],
+    "workoutType": "Olympic Lift",
+    "equipment": "Squat Rack",
+    "weightType": "Barbell",
+    "mechanics": "compound",
+    "difficulty": "advanced",
+    "prerequisites": [
+     "goblet-squat",
+     "barbell-overhead-press",
+     "dumbbell-thruster"
+    ],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile sled-push",
+   "fn": "profileFor",
+   "args": [
+    "sled-push"
+   ],
+   "output": {
+    "id": "sled-push",
+    "name": "Sled Push",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [
+     "Glutes",
+     "Calves"
+    ],
+    "workoutType": "Carry",
+    "equipment": "None",
+    "weightType": "Machine",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "seconds"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile sled-pull",
+   "fn": "profileFor",
+   "args": [
+    "sled-pull"
+   ],
+   "output": {
+    "id": "sled-pull",
+    "name": "Sled Pull (Backward)",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [
+     "Glutes",
+     "Calves"
+    ],
+    "workoutType": "Carry",
+    "equipment": "None",
+    "weightType": "Machine",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "seconds"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
    "name": "profile my-rdl-1782325116469",
    "fn": "profileFor",
    "args": [
@@ -94726,6 +95004,5187 @@
     "sets": 3,
     "repLow": 12,
     "repHigh": 20
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial hang-power-clean",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose hang-power-clean sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial kettlebell-clean-and-press",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose kettlebell-clean-and-press sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial dumbbell-thruster",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose dumbbell-thruster sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 3,
+    "repHigh": 5
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial sled-push",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 20,
+    "repHigh": 30
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 30,
+    "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose sled-push sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 30,
+    "repHigh": 45
    },
    "now": 1773846000000
   },

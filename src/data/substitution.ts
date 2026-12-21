@@ -68,7 +68,7 @@ export interface ExerciseProfile {
 // work fall through to isolation.
 const COMPOUND_PATTERNS = new Set<MovementPattern>([
   'Carry', 'Dip', 'Hip Hinge', 'Hip Thrust', 'Horizontal Press', 'Jump',
-  'Leg Press', 'Lunge', 'Pull Down', 'Pull Up', 'Row', 'Squat', 'Vertical Press',
+  'Leg Press', 'Lunge', 'Olympic Lift', 'Pull Down', 'Pull Up', 'Row', 'Squat', 'Vertical Press',
 ]);
 
 

@@ -335,7 +335,17 @@ export const EXERCISES: ExerciseDef[] = [
 
   // Jumps
   { id: 'broad-jump',               name: 'Broad Jump',                       primaryMuscle: 'Glutes',      secondaryMuscles: ['Quads', 'Hamstrings', 'Calves'], workoutType: 'Jump',            equipment: 'None',              weightType: 'Bodyweight' },
-  { id: 'jump-squat',               name: 'Jump Squat',                       primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Jump',             equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'jump-squat',               name: 'Jump Squat',                       primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Jump',             equipment: 'None',              weightType: 'Bodyweight' },  // Olympic lifts and complexes (added on request after the audit; see the audit doc)
+  { id: 'hang-power-clean',         name: 'Hang Power Clean',                 primaryMuscle: 'Glutes',      secondaryMuscles: ['Hamstrings', 'Quads', 'Traps'], workoutType: 'Olympic Lift',     equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'power-clean',              name: 'Power Clean',                      primaryMuscle: 'Glutes',      secondaryMuscles: ['Hamstrings', 'Quads', 'Traps'], workoutType: 'Olympic Lift',     equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'clean-and-jerk',           name: 'Clean and Jerk',                   primaryMuscle: 'Glutes',      secondaryMuscles: ['Quads', 'Delts', 'Traps'],      workoutType: 'Olympic Lift',     equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'barbell-snatch',           name: 'Barbell Snatch',                   primaryMuscle: 'Glutes',      secondaryMuscles: ['Quads', 'Traps', 'Delts'],      workoutType: 'Olympic Lift',     equipment: 'None',              weightType: 'Barbell'    },
+  { id: 'kettlebell-clean-and-press', name: 'Kettlebell Clean and Press',     primaryMuscle: 'Delts',       secondaryMuscles: ['Glutes', 'Hamstrings', 'Triceps'], workoutType: 'Olympic Lift',  equipment: 'None',              weightType: 'Kettlebell' },
+  { id: 'dumbbell-thruster',        name: 'Dumbbell Thruster',                primaryMuscle: 'Quads',       secondaryMuscles: ['Delts', 'Glutes', 'Triceps'],   workoutType: 'Olympic Lift',     equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'barbell-thruster',         name: 'Barbell Thruster',                 primaryMuscle: 'Quads',       secondaryMuscles: ['Delts', 'Glutes', 'Triceps'],   workoutType: 'Olympic Lift',     equipment: 'Squat Rack',        weightType: 'Barbell'    },
+  // Sleds — timed like the carries (the sled's load is not logged)
+  { id: 'sled-push',                name: 'Sled Push',                        primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Carry',            equipment: 'None',              weightType: 'Machine',    unit: 'seconds' },
+  { id: 'sled-pull',                name: 'Sled Pull (Backward)',             primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Carry',            equipment: 'None',              weightType: 'Machine',    unit: 'seconds' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
@@ -349,6 +359,18 @@ export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.i
 // the planner prefer the established entry on a tie; a newcomer still wins
 // whenever it scores higher on the planner's own criteria.
 const LIBRARY_EXPANSION_START = EXERCISES.findIndex(e => e.id === 'decline-barbell-bench-press');
+
+/**
+ * Exercises the planner never chooses on its own: the Olympic lifts and
+ * complexes (their skill floor is the athlete's call, and a thruster is not
+ * "quad work" for someone whose knee rules out squats) and the sleds (few gyms
+ * have one, and the planner cannot know). They are planned only once they are
+ * already the athlete's — in the program, the log, or their goal lift.
+ */
+export function onlyPlannedOnRequest(id: string): boolean {
+  const def = catalogDefFor(id);
+  return def != null && (def.workoutType === 'Olympic Lift' || def.id === 'sled-push' || def.id === 'sled-pull');
+}
 
 /** 0 for the established catalog and for custom exercises, 1 for the library expansion. */
 export function selectionTier(id: string): number {
@@ -461,6 +483,11 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   'sumo-deadlift': 'advanced', 'stiff-leg-deadlift': 'advanced',
   'nordic-hamstring-curl': 'advanced', 'glute-ham-raise': 'advanced',
   'ab-wheel-rollout': 'advanced', 'overhead-carry': 'advanced',
+  // Olympic lifts: the highest technique floor in the catalog after the get-up.
+  'hang-power-clean': 'advanced', 'power-clean': 'advanced', 'clean-and-jerk': 'advanced',
+  'barbell-snatch': 'advanced', 'kettlebell-clean-and-press': 'advanced',
+  'barbell-thruster': 'advanced',
+  'sled-push': 'beginner', 'sled-pull': 'beginner',
   // A chin-up is intermediate skill but a hard STRENGTH floor: a beginner who
   // can manage five is told to build to eight forever (audit F11). Listing it
   // here with a prerequisite is what lets the planner hold it back until the
@@ -496,6 +523,12 @@ export const PREREQUISITES: Record<string, string[]> = {
   'glute-ham-raise':       ['lying-leg-curl', 'seated-leg-curl', 'sliding-leg-curl'],
   'ab-wheel-rollout':      ['plank', 'dead-bug'],
   'overhead-carry':        ['farmer-carry', 'barbell-overhead-press'],
+  'hang-power-clean':      ['romanian-deadlifts', 'box-jump'],
+  'power-clean':           ['romanian-deadlifts', 'box-jump'],
+  'clean-and-jerk':        ['romanian-deadlifts', 'barbell-overhead-press'],
+  'barbell-snatch':        ['romanian-deadlifts', 'barbell-overhead-press'],
+  'kettlebell-clean-and-press': ['kettlebell-deadlift', 'kettlebell-single-arm-press'],
+  'barbell-thruster':      ['goblet-squat', 'barbell-overhead-press', 'dumbbell-thruster'],
 };
 
 export function difficultyFor(id: string): ExerciseDifficulty {

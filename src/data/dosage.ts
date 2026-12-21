@@ -113,6 +113,15 @@ export function dosage(
       ? { sets: 2, repLow: 30, repHigh: 45 }
       : { sets: 3, repLow: 30, repHigh: 45 };
   }
+  // Olympic lifts and complexes are technique-limited: speed and bar path
+  // break down long before the muscles are tired, so they are always done in
+  // low-rep sets. This is the one place a beginner gets fewer than 8 reps —
+  // for these lifts, more reps is the riskier prescription, not the safer one.
+  if (profile.workoutType === 'Olympic Lift') {
+    return experience === 'beginner'
+      ? { sets: 3, repLow: 3, repHigh: 5 }
+      : { sets: 4, repLow: 3, repHigh: 5 };
+  }
   if (profile.workoutType && HIGH_REP_PATTERNS.has(profile.workoutType)) {
     return experience === 'beginner'
       ? { sets: 2, repLow: 12, repHigh: 20 }

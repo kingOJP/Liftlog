@@ -802,6 +802,42 @@
      {
       "id": "jump-squat",
       "name": "Jump Squat"
+     },
+     {
+      "id": "hang-power-clean",
+      "name": "Hang Power Clean"
+     },
+     {
+      "id": "power-clean",
+      "name": "Power Clean"
+     },
+     {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk"
+     },
+     {
+      "id": "barbell-snatch",
+      "name": "Barbell Snatch"
+     },
+     {
+      "id": "kettlebell-clean-and-press",
+      "name": "Kettlebell Clean and Press"
+     },
+     {
+      "id": "dumbbell-thruster",
+      "name": "Dumbbell Thruster"
+     },
+     {
+      "id": "barbell-thruster",
+      "name": "Barbell Thruster"
+     },
+     {
+      "id": "sled-push",
+      "name": "Sled Push"
+     },
+     {
+      "id": "sled-pull",
+      "name": "Sled Pull (Backward)"
      }
     ],
     "deleted": [],
@@ -1468,6 +1504,42 @@
       {
        "id": "jump-squat",
        "name": "Jump Squat"
+      },
+      {
+       "id": "hang-power-clean",
+       "name": "Hang Power Clean"
+      },
+      {
+       "id": "power-clean",
+       "name": "Power Clean"
+      },
+      {
+       "id": "clean-and-jerk",
+       "name": "Clean and Jerk"
+      },
+      {
+       "id": "barbell-snatch",
+       "name": "Barbell Snatch"
+      },
+      {
+       "id": "kettlebell-clean-and-press",
+       "name": "Kettlebell Clean and Press"
+      },
+      {
+       "id": "dumbbell-thruster",
+       "name": "Dumbbell Thruster"
+      },
+      {
+       "id": "barbell-thruster",
+       "name": "Barbell Thruster"
+      },
+      {
+       "id": "sled-push",
+       "name": "Sled Push"
+      },
+      {
+       "id": "sled-pull",
+       "name": "Sled Pull (Backward)"
       }
      ],
      "liftlog_deleted_exercises": null,
@@ -2142,6 +2214,42 @@
      {
       "id": "jump-squat",
       "name": "Jump Squat"
+     },
+     {
+      "id": "hang-power-clean",
+      "name": "Hang Power Clean"
+     },
+     {
+      "id": "power-clean",
+      "name": "Power Clean"
+     },
+     {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk"
+     },
+     {
+      "id": "barbell-snatch",
+      "name": "Barbell Snatch"
+     },
+     {
+      "id": "kettlebell-clean-and-press",
+      "name": "Kettlebell Clean and Press"
+     },
+     {
+      "id": "dumbbell-thruster",
+      "name": "Dumbbell Thruster"
+     },
+     {
+      "id": "barbell-thruster",
+      "name": "Barbell Thruster"
+     },
+     {
+      "id": "sled-push",
+      "name": "Sled Push"
+     },
+     {
+      "id": "sled-pull",
+      "name": "Sled Pull (Backward)"
      },
      {
       "id": "my-thing-1782325116469",
@@ -2823,6 +2931,42 @@
        "name": "Jump Squat"
       },
       {
+       "id": "hang-power-clean",
+       "name": "Hang Power Clean"
+      },
+      {
+       "id": "power-clean",
+       "name": "Power Clean"
+      },
+      {
+       "id": "clean-and-jerk",
+       "name": "Clean and Jerk"
+      },
+      {
+       "id": "barbell-snatch",
+       "name": "Barbell Snatch"
+      },
+      {
+       "id": "kettlebell-clean-and-press",
+       "name": "Kettlebell Clean and Press"
+      },
+      {
+       "id": "dumbbell-thruster",
+       "name": "Dumbbell Thruster"
+      },
+      {
+       "id": "barbell-thruster",
+       "name": "Barbell Thruster"
+      },
+      {
+       "id": "sled-push",
+       "name": "Sled Push"
+      },
+      {
+       "id": "sled-pull",
+       "name": "Sled Pull (Backward)"
+      },
+      {
        "id": "bench-press",
        "name": "Bench Press",
        "updatedAt": 10
@@ -3073,6 +3217,14 @@
      "name": "Barbell Shrugs"
     },
     {
+     "id": "barbell-snatch",
+     "name": "Barbell Snatch"
+    },
+    {
+     "id": "barbell-thruster",
+     "name": "Barbell Thruster"
+    },
+    {
      "id": "bayesian-cable-curl",
      "name": "Bayesian Cable Curl"
     },
@@ -3171,6 +3323,10 @@
     {
      "id": "clamshell",
      "name": "Clamshell"
+    },
+    {
+     "id": "clean-and-jerk",
+     "name": "Clean and Jerk"
     },
     {
      "id": "close-grip-bench-press",
@@ -3277,6 +3433,10 @@
      "name": "Dumbbell Step Up"
     },
     {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster"
+    },
+    {
      "id": "dumbbell-kickbacks",
      "name": "Dumbbell Tricep Kickbacks"
     },
@@ -3335,6 +3495,10 @@
     {
      "id": "hammer-curls",
      "name": "Hammer Curls"
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean"
     },
     {
      "id": "hanging-knee-raise",
@@ -3399,6 +3563,10 @@
     {
      "id": "jump-squat",
      "name": "Jump Squat"
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press"
     },
     {
      "id": "kettlebell-deadlift",
@@ -3537,6 +3705,10 @@
      "name": "Pogo Hops"
     },
     {
+     "id": "power-clean",
+     "name": "Power Clean"
+    },
+    {
      "id": "preacher-curls",
      "name": "Preacher Curls"
     },
@@ -3627,6 +3799,14 @@
     {
      "id": "skull-crushers",
      "name": "Skull Crushers"
+    },
+    {
+     "id": "sled-pull",
+     "name": "Sled Pull (Backward)"
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push"
     },
     {
      "id": "sliding-leg-curl",

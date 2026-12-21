@@ -170,7 +170,16 @@
     "kettlebell-front-rack-carry",
     "overhead-carry",
     "broad-jump",
-    "jump-squat"
+    "jump-squat",
+    "hang-power-clean",
+    "power-clean",
+    "clean-and-jerk",
+    "barbell-snatch",
+    "kettlebell-clean-and-press",
+    "dumbbell-thruster",
+    "barbell-thruster",
+    "sled-push",
+    "sled-pull"
    ],
    "now": 1773846000000
   },
@@ -6895,6 +6904,369 @@
    "now": 1773846000000
   },
   {
+   "name": "lookup hang-power-clean",
+   "fn": "lookup",
+   "args": [
+    "hang-power-clean"
+   ],
+   "output": {
+    "def": {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "romanian-deadlifts",
+     "box-jump"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup power-clean",
+   "fn": "lookup",
+   "args": [
+    "power-clean"
+   ],
+   "output": {
+    "def": {
+     "id": "power-clean",
+     "name": "Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "romanian-deadlifts",
+     "box-jump"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup clean-and-jerk",
+   "fn": "lookup",
+   "args": [
+    "clean-and-jerk"
+   ],
+   "output": {
+    "def": {
+     "id": "clean-and-jerk",
+     "name": "Clean and Jerk",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Delts",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "romanian-deadlifts",
+     "barbell-overhead-press"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup barbell-snatch",
+   "fn": "lookup",
+   "args": [
+    "barbell-snatch"
+   ],
+   "output": {
+    "def": {
+     "id": "barbell-snatch",
+     "name": "Barbell Snatch",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Traps",
+      "Delts"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "romanian-deadlifts",
+     "barbell-overhead-press"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Traps",
+     "secondaryMuscle3": "Delts",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-clean-and-press",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-clean-and-press"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-deadlift",
+     "kettlebell-single-arm-press"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Triceps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-thruster",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-thruster"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": "Triceps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup barbell-thruster",
+   "fn": "lookup",
+   "args": [
+    "barbell-thruster"
+   ],
+   "output": {
+    "def": {
+     "id": "barbell-thruster",
+     "name": "Barbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "goblet-squat",
+     "barbell-overhead-press",
+     "dumbbell-thruster"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": "Triceps",
+     "workoutType": "Olympic Lift",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup sled-push",
+   "fn": "lookup",
+   "args": [
+    "sled-push"
+   ],
+   "output": {
+    "def": {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves",
+      null
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "unit": "seconds"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "seconds",
+    "timed": true,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Calves",
+     "secondaryMuscle3": null,
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup sled-pull",
+   "fn": "lookup",
+   "args": [
+    "sled-pull"
+   ],
+   "output": {
+    "def": {
+     "id": "sled-pull",
+     "name": "Sled Pull (Backward)",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves",
+      null
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "unit": "seconds"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "seconds",
+    "timed": true,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Calves",
+     "secondaryMuscle3": null,
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "region Abductors",
    "fn": "regionFor",
    "args": [
@@ -7216,6 +7588,15 @@
     "Lunge"
    ],
    "output": "Squat",
+   "now": 1773846000000
+  },
+  {
+   "name": "category Olympic Lift",
+   "fn": "patternCategoryFor",
+   "args": [
+    "Olympic Lift"
+   ],
+   "output": "Power",
    "now": 1773846000000
   },
   {

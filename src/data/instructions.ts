@@ -1657,6 +1657,94 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     ],
     faults: ['Landing loudly with straight legs', 'Knees caving in'],
   },
+  'hang-power-clean': {
+    setup: 'Stand tall holding the bar at your thighs, hands just outside your legs, arms long.',
+    cues: [
+      'Push the hips back and slide the bar down to just above the knees, shoulders over the bar.',
+      'Jump: drive through the whole foot and extend the hips hard, keeping the bar close.',
+      'Shrug and pull yourself under, whipping the elbows fast around the bar.',
+      'Catch the bar on your shoulders in a quarter squat, elbows high, then stand up.',
+    ],
+    faults: ['Pulling with the arms before the hips finish', 'Bar swinging away from the body', 'Catching with low elbows (the bar lands on the wrists)'],
+  },
+  'power-clean': {
+    setup: 'Bar over mid-foot, shins close, hands just outside the legs, chest up and back flat.',
+    cues: [
+      'Push the floor away to lift the bar to the knees, keeping your back angle the same.',
+      'Once the bar passes the knees, drive the hips through and jump.',
+      'Shrug and pull yourself under, elbows whipping around fast.',
+      'Catch the bar on your shoulders in a quarter squat, elbows high, then stand up.',
+    ],
+    faults: ['Hips shooting up first off the floor', 'Bending the arms early', 'Jumping forward instead of up'],
+  },
+  'clean-and-jerk': {
+    setup: 'Set up for a clean: bar over mid-foot, hands just outside the legs, back flat.',
+    cues: [
+      'Clean the bar to your shoulders and stand up fully. Reset your breath.',
+      'Dip a few inches with the torso upright, then drive hard through the legs.',
+      'Punch under the bar, splitting the feet (front foot forward, back foot back) or landing with knees bent.',
+      'Lock the arms with the bar over the back of your head, then bring the feet together.',
+    ],
+    faults: ['Dipping forward onto the toes', 'Pressing the bar out instead of dropping under it', 'A soft, bent-arm lockout'],
+  },
+  'barbell-snatch': {
+    setup: 'Wide grip (bar sits in the hip crease when standing), bar over mid-foot, back flat, chest up.',
+    cues: [
+      'Lift the bar off the floor with the legs, keeping your back angle the same.',
+      'As the bar reaches the hips, extend hard and jump, keeping the bar close.',
+      'Pull yourself under and punch the bar overhead, catching it with locked arms in a squat.',
+      'Stabilize in the bottom, then stand up with the bar over your mid-foot.',
+    ],
+    faults: ['Bar looping away from the body', 'Catching on soft, bent arms', 'Bar drifting in front of the feet in the catch'],
+  },
+  'kettlebell-clean-and-press': {
+    setup: 'Kettlebell between your feet, hinge down and grip the handle with one hand.',
+    cues: [
+      'Hike the bell back, then drive the hips through.',
+      'Keep the elbow close and let the bell roll around the wrist into the rack at your chest.',
+      'Brace, squeeze the glutes and press the bell overhead until the arm is locked.',
+      'Lower it to the rack, then let it drop back between your legs for the next rep.',
+    ],
+    faults: ['The bell flipping over and banging the forearm', 'Leaning back to press', 'Squatting the clean instead of hinging'],
+  },
+  'dumbbell-thruster': {
+    setup: 'Stand with feet shoulder width, a dumbbell at each shoulder, elbows slightly forward.',
+    cues: [
+      'Squat down with your chest up until your thighs are about parallel.',
+      'Drive up hard and use that drive to press the dumbbells overhead in one movement.',
+      'Lock the arms at the top, biceps by your ears.',
+      'Lower the dumbbells to your shoulders as you sink into the next squat.',
+    ],
+    faults: ['Pausing between the squat and the press', 'Elbows dropping so the chest folds forward', 'Arching the lower back at lockout'],
+  },
+  'barbell-thruster': {
+    setup: 'Bar in the front rack position on your shoulders, elbows high, feet shoulder width.',
+    cues: [
+      'Front squat down with the elbows up and the torso tall.',
+      'Drive out of the bottom and let that momentum send the bar overhead.',
+      'Move your head back so the bar can travel straight up, and lock the arms over your mid-foot.',
+      'Lower the bar to the rack position as you sink into the next squat.',
+    ],
+    faults: ['Elbows dropping in the bottom', 'Pressing with the arms instead of driving with the legs', 'The bar finishing in front of your head'],
+  },
+  'sled-push': {
+    setup: 'Hands on the sled\'s high or low handles, arms straight, body leaning forward at about 45°.',
+    cues: [
+      'Drive one knee forward and push the ground back with short, powerful steps.',
+      'Keep your hips low and your back flat. The lean comes from the ankles.',
+      'Stay on the balls of your feet and keep a steady rhythm.',
+    ],
+    faults: ['Standing too upright', 'Long, slow strides', 'Bending the arms so they absorb the push'],
+  },
+  'sled-pull': {
+    setup: 'Hold the straps or handles at arm\'s length, facing the sled, sitting back into a half squat.',
+    cues: [
+      'Walk backwards with small steps, pushing through the front of your feet.',
+      'Keep the knees bent and your chest up the whole way.',
+      'Keep the arms long and the straps tight. The legs do the work.',
+    ],
+    faults: ['Standing up straight so the knees stop working', 'Pulling with the arms', 'Long, stumbling steps'],
+  },
 };
 
 /**

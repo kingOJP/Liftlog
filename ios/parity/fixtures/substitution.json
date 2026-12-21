@@ -2560,6 +2560,176 @@
      "difficulty": "intermediate",
      "prerequisites": [],
      "unit": "reps"
+    },
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    {
+     "id": "power-clean",
+     "name": "Power Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "box-jump"
+     ],
+     "unit": "reps"
+    },
+    {
+     "id": "clean-and-jerk",
+     "name": "Clean and Jerk",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Delts",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "barbell-overhead-press"
+     ],
+     "unit": "reps"
+    },
+    {
+     "id": "barbell-snatch",
+     "name": "Barbell Snatch",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Traps",
+      "Delts"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "romanian-deadlifts",
+      "barbell-overhead-press"
+     ],
+     "unit": "reps"
+    },
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "kettlebell-deadlift",
+      "kettlebell-single-arm-press"
+     ],
+     "unit": "reps"
+    },
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell",
+     "mechanics": "compound",
+     "difficulty": "intermediate",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    {
+     "id": "barbell-thruster",
+     "name": "Barbell Thruster",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell",
+     "mechanics": "compound",
+     "difficulty": "advanced",
+     "prerequisites": [
+      "goblet-squat",
+      "barbell-overhead-press",
+      "dumbbell-thruster"
+     ],
+     "unit": "reps"
+    },
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
+    },
+    {
+     "id": "sled-pull",
+     "name": "Sled Pull (Backward)",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Calves"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "seconds"
     }
    ],
    "now": 1773846000000
@@ -195028,25 +195198,22 @@
     },
     {
      "exercise": {
-      "id": "pistol-squat",
-      "name": "Pistol Squat",
+      "id": "sled-pull",
+      "name": "Sled Pull (Backward)",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes",
-       "Hamstrings"
+       "Calves"
       ],
-      "workoutType": "Squat",
+      "workoutType": "Carry",
       "equipment": "None",
-      "weightType": "Bodyweight",
+      "weightType": "Machine",
       "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "bulgarian-split-squat",
-       "dumbbell-step-up"
-      ],
-      "unit": "reps"
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "seconds"
      },
-     "score": 51,
+     "score": 54,
      "reasons": [
       "Trains Quads directly, like Box Jump",
       "Covers nearly the same muscles",
@@ -195058,21 +195225,22 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "sled-push",
+      "name": "Sled Push",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
-       "Glutes"
+       "Glutes",
+       "Calves"
       ],
-      "workoutType": "Squat",
+      "workoutType": "Carry",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Machine",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
-      "unit": "reps"
+      "unit": "seconds"
      },
-     "score": 50,
+     "score": 54,
      "reasons": [
       "Trains Quads directly, like Box Jump",
       "Covers nearly the same muscles",
@@ -211466,25 +211634,22 @@
     },
     {
      "exercise": {
-      "id": "pistol-squat",
-      "name": "Pistol Squat",
+      "id": "sled-pull",
+      "name": "Sled Pull (Backward)",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes",
-       "Hamstrings"
+       "Calves"
       ],
-      "workoutType": "Squat",
+      "workoutType": "Carry",
       "equipment": "None",
-      "weightType": "Bodyweight",
+      "weightType": "Machine",
       "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "bulgarian-split-squat",
-       "dumbbell-step-up"
-      ],
-      "unit": "reps"
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "seconds"
      },
-     "score": 51,
+     "score": 54,
      "reasons": [
       "Trains Quads directly, like Jump Squat",
       "Covers nearly the same muscles",
@@ -211492,6 +211657,1111 @@
      ],
      "cautions": [
       "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "sled-push",
+      "name": "Sled Push",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Carry",
+      "equipment": "None",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "seconds"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Quads directly, like Jump Squat",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any hang-power-clean",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "hang-power-clean",
+     "name": "Hang Power Clean",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Glutes directly, like Hang Power Clean",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-hip-thrust",
+      "name": "Dumbbell Hip Thrust",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Glutes directly, like Hang Power Clean",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Glutes directly, like Hang Power Clean",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "barbell-snatch",
+      "name": "Barbell Snatch",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Quads",
+       "Traps",
+       "Delts"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "barbell-overhead-press"
+      ],
+      "unit": "reps"
+     },
+     "score": 60,
+     "reasons": [
+      "Trains Glutes directly, like Hang Power Clean",
+      "Same movement pattern (Olympic Lift)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Quads",
+       "Delts",
+       "Traps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "barbell-overhead-press"
+      ],
+      "unit": "reps"
+     },
+     "score": 60,
+     "reasons": [
+      "Trains Glutes directly, like Hang Power Clean",
+      "Same movement pattern (Olympic Lift)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any power-clean",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "power-clean",
+     "name": "Power Clean",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Glutes directly, like Power Clean",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-hip-thrust",
+      "name": "Dumbbell Hip Thrust",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Glutes directly, like Power Clean",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Glutes directly, like Power Clean",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "barbell-snatch",
+      "name": "Barbell Snatch",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Quads",
+       "Traps",
+       "Delts"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "barbell-overhead-press"
+      ],
+      "unit": "reps"
+     },
+     "score": 60,
+     "reasons": [
+      "Trains Glutes directly, like Power Clean",
+      "Same movement pattern (Olympic Lift)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Quads",
+       "Delts",
+       "Traps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "barbell-overhead-press"
+      ],
+      "unit": "reps"
+     },
+     "score": 60,
+     "reasons": [
+      "Trains Glutes directly, like Power Clean",
+      "Same movement pattern (Olympic Lift)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any clean-and-jerk",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "clean-and-jerk",
+     "name": "Clean and Jerk",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "barbell-snatch",
+      "name": "Barbell Snatch",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Quads",
+       "Traps",
+       "Delts"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "barbell-overhead-press"
+      ],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Glutes directly, like Clean and Jerk",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Olympic Lift)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Glutes directly, like Clean and Jerk",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "hang-power-clean",
+      "name": "Hang Power Clean",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings",
+       "Quads",
+       "Traps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "box-jump"
+      ],
+      "unit": "reps"
+     },
+     "score": 60,
+     "reasons": [
+      "Trains Glutes directly, like Clean and Jerk",
+      "Same movement pattern (Olympic Lift)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Glutes directly, like Clean and Jerk",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-hip-thrust",
+      "name": "Dumbbell Hip Thrust",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Glutes directly, like Clean and Jerk",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any barbell-snatch",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "barbell-snatch",
+     "name": "Barbell Snatch",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Quads",
+       "Delts",
+       "Traps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "barbell-overhead-press"
+      ],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Glutes directly, like Barbell Snatch",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Olympic Lift)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Glutes directly, like Barbell Snatch",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "hang-power-clean",
+      "name": "Hang Power Clean",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings",
+       "Quads",
+       "Traps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "box-jump"
+      ],
+      "unit": "reps"
+     },
+     "score": 60,
+     "reasons": [
+      "Trains Glutes directly, like Barbell Snatch",
+      "Same movement pattern (Olympic Lift)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Glutes directly, like Barbell Snatch",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-hip-thrust",
+      "name": "Dumbbell Hip Thrust",
+      "primaryMuscle": "Glutes",
+      "secondaryMuscles": [
+       "Hamstrings"
+      ],
+      "workoutType": "Hip Thrust",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Glutes directly, like Barbell Snatch",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any kettlebell-clean-and-press",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "kettlebell-clean-and-press",
+     "name": "Kettlebell Clean and Press",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "arnold-press",
+      "name": "Arnold Press",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Triceps"
+      ],
+      "workoutType": "Vertical Press",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Delts directly, like Kettlebell Clean and Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Triceps"
+      ],
+      "workoutType": "Vertical Press",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Delts directly, like Kettlebell Clean and Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "cable-rear-delt-fly",
+      "name": "Cable Rear Delt Fly",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Traps"
+      ],
+      "workoutType": "Reverse Fly",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 52,
+     "reasons": [
+      "Trains Delts directly, like Kettlebell Clean and Press",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Traps"
+      ],
+      "workoutType": "Reverse Fly",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 52,
+     "reasons": [
+      "Trains Delts directly, like Kettlebell Clean and Press",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "face-pulls",
+      "name": "Face Pulls",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Traps"
+      ],
+      "workoutType": "Face Pull",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 52,
+     "reasons": [
+      "Trains Delts directly, like Kettlebell Clean and Press",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any dumbbell-thruster",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "dumbbell-thruster",
+     "name": "Dumbbell Thruster",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 64,
+     "reasons": [
+      "Trains Quads directly, like Dumbbell Thruster",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 64,
+     "reasons": [
+      "Trains Quads directly, like Dumbbell Thruster",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "barbell-thruster",
+      "name": "Barbell Thruster",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Delts",
+       "Glutes",
+       "Triceps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "goblet-squat",
+       "barbell-overhead-press",
+       "dumbbell-thruster"
+      ],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Dumbbell Thruster",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Olympic Lift)"
+     ],
+     "cautions": [
+      "Needs a squat rack — not seen in your training yet"
      ]
     },
     {
@@ -211510,9 +212780,605 @@
       "prerequisites": [],
       "unit": "reps"
      },
+     "score": 51,
+     "reasons": [
+      "Trains Quads directly, like Dumbbell Thruster",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 51,
+     "reasons": [
+      "Trains Quads directly, like Dumbbell Thruster",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any barbell-thruster",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "barbell-thruster",
+     "name": "Barbell Thruster",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "dumbbell-thruster",
+      "name": "Dumbbell Thruster",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Delts",
+       "Glutes",
+       "Triceps"
+      ],
+      "workoutType": "Olympic Lift",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Barbell Thruster",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Olympic Lift)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Quads directly, like Barbell Thruster",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Quads directly, like Barbell Thruster",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "front-squat",
+      "name": "Front Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Upper Back"
+      ],
+      "workoutType": "Squat",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "goblet-squat",
+       "kettlebell-goblet-squat"
+      ],
+      "unit": "reps"
+     },
      "score": 50,
      "reasons": [
-      "Trains Quads directly, like Jump Squat",
+      "Trains Quads directly, like Barbell Thruster",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a squat rack — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings",
+       "Lower Back"
+      ],
+      "workoutType": "Squat",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "goblet-squat",
+       "leg-press",
+       "hack-squat"
+      ],
+      "unit": "reps"
+     },
+     "score": 49,
+     "reasons": [
+      "Trains Quads directly, like Barbell Thruster",
+      "Compound movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a squat rack — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any sled-push",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "sled-push",
+     "name": "Sled Push",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "sled-pull",
+      "name": "Sled Pull (Backward)",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Carry",
+      "equipment": "None",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "seconds"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Quads directly, like Sled Push",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Carry)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Sled Push",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Sled Push",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "box-jump",
+      "name": "Box Jump",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Jump",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Quads directly, like Sled Push",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "jump-squat",
+      "name": "Jump Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Jump",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Quads directly, like Sled Push",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any sled-pull",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "sled-pull",
+     "name": "Sled Pull (Backward)",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "sled-push",
+      "name": "Sled Push",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Carry",
+      "equipment": "None",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "seconds"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Quads directly, like Sled Pull (Backward)",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Carry)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Sled Pull (Backward)",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Sled Pull (Backward)",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "box-jump",
+      "name": "Box Jump",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Jump",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Quads directly, like Sled Pull (Backward)",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "jump-squat",
+      "name": "Jump Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Calves"
+      ],
+      "workoutType": "Jump",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Quads directly, like Sled Pull (Backward)",
       "Covers nearly the same muscles",
       "Compound movement, matching the slot it replaces"
      ],

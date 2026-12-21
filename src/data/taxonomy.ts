@@ -76,7 +76,7 @@ export type MuscleHead = string;
 export type MovementPattern =
   | 'Abduction' | 'Adduction' | 'Anti-Rotation' | 'Calf Raise' | 'Carry' | 'Crunch' | 'Curl' | 'Dip'
   | 'Face Pull' | 'Fly' | 'Hip Hinge' | 'Hip Thrust' | 'Horizontal Press' | 'Jump'
-  | 'Lateral Raise' | 'Leg Curl' | 'Leg Extension' | 'Leg Press' | 'Lunge' | 'Plank'
+  | 'Lateral Raise' | 'Leg Curl' | 'Leg Extension' | 'Leg Press' | 'Lunge' | 'Olympic Lift' | 'Plank'
   | 'Pull Down' | 'Pull Over' | 'Pull Up' | 'Reverse Fly' | 'Rotation' | 'Row'
   | 'Shrug' | 'Squat' | 'Tricep Extension' | 'Vertical Press';
 
@@ -109,7 +109,7 @@ const CATEGORY_OF: Record<MovementPattern, MovementCategory> = {
   Row: 'Pull', 'Pull Down': 'Pull', 'Pull Up': 'Pull', 'Pull Over': 'Pull', 'Face Pull': 'Pull',
   Crunch: 'Core', 'Anti-Rotation': 'Core', Plank: 'Core',
   Carry: 'Carry',
-  Jump: 'Power',
+  Jump: 'Power', 'Olympic Lift': 'Power',
   Curl: 'Isolation', 'Tricep Extension': 'Isolation', Fly: 'Isolation',
   'Reverse Fly': 'Isolation', 'Lateral Raise': 'Isolation', 'Leg Extension': 'Isolation',
   'Leg Curl': 'Isolation', 'Calf Raise': 'Isolation', Abduction: 'Isolation', Adduction: 'Isolation',
@@ -153,7 +153,7 @@ export const MUSCLE_GROUPS: MuscleGroup[] = [
 export const MOVEMENT_PATTERNS: MovementPattern[] = [
   'Abduction', 'Adduction', 'Anti-Rotation', 'Calf Raise', 'Carry', 'Crunch', 'Curl', 'Dip',
   'Face Pull', 'Fly', 'Hip Hinge', 'Hip Thrust', 'Horizontal Press', 'Jump',
-  'Lateral Raise', 'Leg Curl', 'Leg Extension', 'Leg Press', 'Lunge', 'Plank',
+  'Lateral Raise', 'Leg Curl', 'Leg Extension', 'Leg Press', 'Lunge', 'Olympic Lift', 'Plank',
   'Pull Down', 'Pull Over', 'Pull Up', 'Reverse Fly', 'Rotation', 'Row',
   'Shrug', 'Squat', 'Tricep Extension', 'Vertical Press',
 ];

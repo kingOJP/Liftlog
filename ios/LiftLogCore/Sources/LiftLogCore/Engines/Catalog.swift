@@ -55,7 +55,7 @@ public enum Taxonomy {
         case .row, .pullDown, .pullUp, .pullOver, .facePull: .pull
         case .crunch, .antiRotation, .plank: .core
         case .carry: .carry
-        case .jump: .power
+        case .jump, .olympicLift: .power
         case .curl, .tricepExtension, .fly, .reverseFly, .lateralRaise, .legExtension, .legCurl, .calfRaise,
              .abduction, .adduction, .shrug, .rotation: .isolation
         }
@@ -95,6 +95,13 @@ public enum Catalog {
         guard let def = catalogDefFor(id),
               let idx = CatalogData.exercises.firstIndex(where: { $0.id == def.id }) else { return 0 }
         return idx >= libraryExpansionStart ? 1 : 0
+    }
+
+    /// Mirrors `onlyPlannedOnRequest` in exercises.ts: Olympic lifts and the
+    /// sleds, which the planner uses only once they are the athlete's own.
+    public static func onlyPlannedOnRequest(_ id: String) -> Bool {
+        guard let def = catalogDefFor(id) else { return false }
+        return def.workoutType == .olympicLift || def.id == "sled-push" || def.id == "sled-pull"
     }
 
     public static func difficultyFor(_ id: String) -> ExerciseDifficulty {

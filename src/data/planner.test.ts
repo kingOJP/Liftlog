@@ -3,7 +3,7 @@ import { buildSnapshot, volumeTargetFor } from './analytics';
 import type { TrainingSnapshot } from './analytics';
 import type { Session, SetLog } from '../db/database';
 import type { WorkoutDay } from './program';
-import { EXERCISE_MAP, selectionTier } from './exercises';
+import { EXERCISE_MAP, onlyPlannedOnRequest, selectionTier } from './exercises';
 import type { BlockRetrospective } from './plan';
 import { validatePhases } from './plan';
 import { buildPlanProposal, buildPhases, parseGuidance, stimulusChange } from './planner';
@@ -605,5 +605,24 @@ describe('library expansion and the planner', () => {
     }];
     const p = buildPlanProposal(input({ daysPerWeek: 4 }), current, null);
     expect(p.days.flatMap(d => d.exercises).map(e => e.id)).toContain('arnold-press');
+  });
+  it('never reaches for an Olympic lift or a sled to fill a gap, even for a bad knee', () => {
+    // Knee bans rule out the squats, so the quad slot has no established
+    // answer. A thruster is a squat, and the planner cannot know there is a
+    // sled: the slot stays empty rather than take either.
+    for (const experience of ['beginner', 'intermediate', 'advanced'] as const) {
+      for (const equipmentAccess of ['full-gym', 'home-rack', 'dumbbells-only'] as const) {
+        const p = buildPlanProposal(
+          input({ experience, equipmentAccess, injuryAreas: ['knee'], daysPerWeek: 4 }), [], null);
+        const ids = p.days.flatMap(d => d.exercises).map(e => e.id);
+        expect(ids.filter(onlyPlannedOnRequest), `${experience} ${equipmentAccess}`).toEqual([]);
+      }
+    }
+  });
+
+  it('plans an Olympic lift the athlete asked for', () => {
+    const p = buildPlanProposal(
+      input({ experience: 'advanced', goal: 'strength', daysPerWeek: 4, focusExerciseIds: ['power-clean'] }), [], null);
+    expect(p.days.flatMap(d => d.exercises).map(e => e.id)).toContain('power-clean');
   });
 });

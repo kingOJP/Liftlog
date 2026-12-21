@@ -26,7 +26,7 @@ import { volumeTargetFor } from './analytics';
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
 import { candidateProfiles, profileFor } from './substitution';
-import { DIFFICULTY_RANK, selectionTier } from './exercises';
+import { DIFFICULTY_RANK, onlyPlannedOnRequest, selectionTier } from './exercises';
 import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
@@ -765,6 +765,10 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   const familiar = (p: ExerciseProfile) =>
     selectionTier(p.id) === 0 || ctx.focus.has(p.id) || ctx.currentIds.has(p.id) ||
     ctx.loggedIds.has(p.id) || (slot.preferIds?.includes(p.id) ?? false);
+  // Olympic lifts and sleds are never the planner's own idea
+  // (onlyPlannedOnRequest in exercises.ts says why).
+  pool = pool.filter(p => !onlyPlannedOnRequest(p.id) || familiar(p));
+  if (pool.length === 0) return null;
   const established = pool.filter(familiar);
   if (established.length > 0) pool = established;
 

@@ -4,8 +4,8 @@ Source: an external exercise catalogue spreadsheet (227 entries) compiled from A
 JEFIT, WorkoutX, ExerciseHow2, ExerciseLibrary.com and the NSCA movement-pattern guide. It
 was audited against the 89-exercise built-in catalog (`src/data/exercises.ts`).
 
-Result: **76 exercises added** (catalog now 165), three existing difficulty tags changed,
-four prerequisite lists extended, one movement pattern added (`Adduction`). Everything
+Result: **85 exercises added** (76 in the audit, 9 after review; catalog now 174), three existing difficulty tags changed,
+four prerequisite lists extended, two movement patterns added (`Adduction`, and `Olympic Lift` after review). Everything
 else in the spreadsheet was already in the app or doesn't fit its model (both listed below).
 
 ## How "new" was decided
@@ -107,10 +107,7 @@ Declined:
   replacement.
 - **Wrist Roller, Ring Push-Up, Stability Ball Rollout.** No weight type / equipment option.
 - **Prone Superman, Wall Slide, Wall Angel.** Activation drills with no load or progression path.
-- **Olympic lifts and complexes** (Hang Power Clean, Power Clean, Clean and Jerk, Snatch,
-  Kettlebell Clean and Press, Dumbbell/Barbell Thruster). Coaching is text-only by decision
-  (D3), which is not enough to teach a snatch. e1RM is meaningless on ballistic lifts.
-- **Conditioning drills** (Burpee, Battle Rope Waves, Sled Push, Sled Drag, Bear Crawl,
+- **Conditioning drills** (Burpee, Battle Rope Waves, Bear Crawl,
   Medicine Ball Slam, Wall Ball, Rotational Medicine Ball Throw). Dosed by distance or time
   rather than sets × reps × load. Counted as hard sets per muscle, they'd distort the volume
   analytics.
@@ -119,6 +116,34 @@ Declined:
   **cardio** (Treadmill Run, Outdoor Run, Stationary Bike, Rowing/Ski Ergometer, Elliptical,
   Stair Climber, Jump Rope). Outside a strength logger's model. Cardio belongs to the
   "Cardio awareness v2" milestone (external activity sources).
+
+## Added after review: Olympic lifts and sleds (9)
+
+The first pass declined these. The owner reversed it for these nine: the app is not public,
+so the safety case for leaving them out is weaker. The other declines stand.
+
+- **Olympic lifts and complexes (7):** Hang Power Clean, Power Clean, Clean and Jerk, Barbell
+  Snatch, Kettlebell Clean and Press, Dumbbell Thruster, Barbell Thruster. They use a new
+  **Olympic Lift** movement pattern (category Power, compound). Filed under Hip Hinge or Squat,
+  a clean would count as a heavy axial lift and be offered as a deadlift replacement, and a
+  thruster as a back-squat replacement. The thrusters are complexes, not Olympic lifts, but
+  they sit in this pattern for the same reason. All are advanced except the dumbbell thruster
+  (intermediate), and each is gated behind an easier lift (RDL, box jump, overhead press,
+  goblet squat, kettlebell deadlift / press).
+  - **Dose:** 3–5 reps (4 sets, 3 for a beginner) whatever the goal. This is the one exception
+    to the beginner 8-rep floor. On these lifts speed and bar path break down before the
+    muscles tire, so more reps is the riskier prescription, not the safer one.
+  - **e1RM:** still computed. At 3–5 reps the formula is inside its valid range. It measures
+    the lift, not a squat or deadlift max.
+- **Sled Push, Sled Pull (Backward) (2):** Quads-primary, Carry pattern, timed in seconds like
+  the carries. As with the carries, the sled's load is not logged. "Sled pull" is the
+  spreadsheet's backward drag, the knee-friendly quad version, not a hand-over-hand rope pull.
+- **The planner never picks these on its own** (`onlyPlannedOnRequest` in exercises.ts /
+  `Catalog.onlyPlannedOnRequest`). Without this rule, the knee-injury profiles, whose quad
+  slot has no established answer, were given thrusters. A home-gym profile was given a sled
+  it almost certainly doesn't own. They are planned only once they are the athlete's: in the
+  program, in the log, or chosen as the goal lift. Substitution offers them only as
+  alternatives to each other and to the jumps, never for an existing squat, hinge or press.
 
 ## The planner doesn't plan the new exercises by default
 

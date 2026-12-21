@@ -522,10 +522,15 @@ public enum Planner {
 
         // The established catalog answers first (Catalog.selectionTier) — see
         // pickForSlot in planner.ts for why.
-        let established = pool.filter { p in
+        let familiar = { (p: ExerciseProfile) -> Bool in
             Catalog.selectionTier(p.id) == 0 || ctx.focus.contains(p.id) || ctx.currentIds.contains(p.id)
                 || ctx.loggedIds.contains(p.id) || (slot.preferIds?.contains(p.id) ?? false)
         }
+        // Olympic lifts and sleds are never the planner's own idea — see
+        // onlyPlannedOnRequest in exercises.ts.
+        pool = pool.filter { !Catalog.onlyPlannedOnRequest($0.id) || familiar($0) }
+        if pool.isEmpty { return nil }
+        let established = pool.filter(familiar)
         if !established.isEmpty { pool = established }
 
         if slot.heavy != true && ctx.dayUsed.contains(where: { Dosage.isHeavyAxial(Substitution.profileFor($0)) }) {

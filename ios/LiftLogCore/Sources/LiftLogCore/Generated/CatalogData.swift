@@ -169,6 +169,15 @@ enum CatalogData {
         ExerciseDef(id: "overhead-carry", name: "Overhead Carry", primaryMuscle: .init(rawValue: "Delts")!, secondaryMuscles: [.init(rawValue: "Traps")!, .init(rawValue: "Triceps")!, .init(rawValue: "Obliques")!], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Dumbbell")!, unit: .init(rawValue: "seconds")!),
         ExerciseDef(id: "broad-jump", name: "Broad Jump", primaryMuscle: .init(rawValue: "Glutes")!, secondaryMuscles: [.init(rawValue: "Quads")!, .init(rawValue: "Hamstrings")!, .init(rawValue: "Calves")!], workoutType: .init(rawValue: "Jump")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
         ExerciseDef(id: "jump-squat", name: "Jump Squat", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Jump")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
+        ExerciseDef(id: "hang-power-clean", name: "Hang Power Clean", primaryMuscle: .init(rawValue: "Glutes")!, secondaryMuscles: [.init(rawValue: "Hamstrings")!, .init(rawValue: "Quads")!, .init(rawValue: "Traps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
+        ExerciseDef(id: "power-clean", name: "Power Clean", primaryMuscle: .init(rawValue: "Glutes")!, secondaryMuscles: [.init(rawValue: "Hamstrings")!, .init(rawValue: "Quads")!, .init(rawValue: "Traps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
+        ExerciseDef(id: "clean-and-jerk", name: "Clean and Jerk", primaryMuscle: .init(rawValue: "Glutes")!, secondaryMuscles: [.init(rawValue: "Quads")!, .init(rawValue: "Delts")!, .init(rawValue: "Traps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
+        ExerciseDef(id: "barbell-snatch", name: "Barbell Snatch", primaryMuscle: .init(rawValue: "Glutes")!, secondaryMuscles: [.init(rawValue: "Quads")!, .init(rawValue: "Traps")!, .init(rawValue: "Delts")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
+        ExerciseDef(id: "kettlebell-clean-and-press", name: "Kettlebell Clean and Press", primaryMuscle: .init(rawValue: "Delts")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Hamstrings")!, .init(rawValue: "Triceps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Kettlebell")!, unit: nil),
+        ExerciseDef(id: "dumbbell-thruster", name: "Dumbbell Thruster", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Delts")!, .init(rawValue: "Glutes")!, .init(rawValue: "Triceps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Dumbbell")!, unit: nil),
+        ExerciseDef(id: "barbell-thruster", name: "Barbell Thruster", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Delts")!, .init(rawValue: "Glutes")!, .init(rawValue: "Triceps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "Squat Rack")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
+        ExerciseDef(id: "sled-push", name: "Sled Push", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Machine")!, unit: .init(rawValue: "seconds")!),
+        ExerciseDef(id: "sled-pull", name: "Sled Pull (Backward)", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Machine")!, unit: .init(rawValue: "seconds")!),
     ]
 
     static let difficulty: [String: ExerciseDifficulty] = [
@@ -289,6 +298,14 @@ enum CatalogData {
         "glute-ham-raise": .advanced,
         "ab-wheel-rollout": .advanced,
         "overhead-carry": .advanced,
+        "hang-power-clean": .advanced,
+        "power-clean": .advanced,
+        "clean-and-jerk": .advanced,
+        "barbell-snatch": .advanced,
+        "kettlebell-clean-and-press": .advanced,
+        "barbell-thruster": .advanced,
+        "sled-push": .beginner,
+        "sled-pull": .beginner,
         "chin-ups": .intermediate,
     ]
 
@@ -316,6 +333,12 @@ enum CatalogData {
         "glute-ham-raise": ["lying-leg-curl", "seated-leg-curl", "sliding-leg-curl"],
         "ab-wheel-rollout": ["plank", "dead-bug"],
         "overhead-carry": ["farmer-carry", "barbell-overhead-press"],
+        "hang-power-clean": ["romanian-deadlifts", "box-jump"],
+        "power-clean": ["romanian-deadlifts", "box-jump"],
+        "clean-and-jerk": ["romanian-deadlifts", "barbell-overhead-press"],
+        "barbell-snatch": ["romanian-deadlifts", "barbell-overhead-press"],
+        "kettlebell-clean-and-press": ["kettlebell-deadlift", "kettlebell-single-arm-press"],
+        "barbell-thruster": ["goblet-squat", "barbell-overhead-press", "dumbbell-thruster"],
     ]
 
     static let muscleHeads: [MuscleGroup: [String]] = [
