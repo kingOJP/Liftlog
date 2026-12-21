@@ -162,6 +162,25 @@ describe('the payload contract between this client and this worker', () => {
     expect('grip' in sets[2]).toBe(false);
   });
 
+  it('carries each set\'s logged-at time through the server, and leaves unstamped sets unstamped', async () => {
+    await saveWorkout({
+      dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 400_000,
+      sets: [
+        { exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 5, at: 120_000 },
+        { exerciseId: 'bench-press', setNumber: 2, weight: 185, reps: 5, at: 300_000 },
+        { exerciseId: 'bench-press', setNumber: 3, weight: 185, reps: 4 },
+      ],
+    });
+    await pushSync();
+
+    await clearIDB();
+    await pullSync();
+    const sets = (await dumpIDB()).setLogs.sort((a, b) => a.setNumber - b.setNumber);
+    expect(sets.map(s => s.at)).toEqual([120_000, 300_000, undefined]);
+    // Absent, not null/0: a legacy document must stay byte-identical.
+    expect('at' in sets[2]).toBe(false);
+  });
+
   it('carries a session note across devices and clears it when edited away', async () => {
     const id = await saveWorkout({
       dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 61_000,

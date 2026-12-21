@@ -29,20 +29,20 @@ const library: LibraryExercise[] = [
 ];
 
 const session: Session = { id: 7, guid: 'g-7', dayId: 1, weekNumber: 3, startedAt: 1773846000000, completedAt: 1773849600000, updatedAt: 1773849600000, note: 'felt strong' };
-const setLog: SetLog = { id: 70, sessionId: 7, exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 8, order: 0, repLow: 5, repHigh: 8, technique: 'paused', grip: 'close' };
+const setLog: SetLog = { id: 70, sessionId: 7, exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 8, order: 0, repLow: 5, repHigh: 8, technique: 'paused', grip: 'close', at: 1773846300000 };
 const warmup: SetLog = { id: 71, sessionId: 7, exerciseId: 'bench-press', setNumber: 0, weight: 95, reps: 10, warmup: true };
 
 const sessionDoc: SessionDoc = {
   guid: 'g-7', dayId: 1, weekNumber: 3, startedAt: 1773846000000, updatedAt: 1773849600000,
   sets: [
-    { exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 8, order: 0, repLow: 5, repHigh: 8 },
+    { exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 8, order: 0, repLow: 5, repHigh: 8, at: 1773846300000 },
     { exerciseId: 'bench-press', setNumber: 2, weight: 165, reps: 6.5, technique: 'drop' },
   ],
 };
 
 const draft: DraftSession = {
   dayId: 1, startedAt: 1773846000000, savedAt: 1773846600000,
-  sets: { 'bench-press': [{ weight: 185, reps: 8 }, { weight: 185, reps: 7, technique: 'rest-pause', grip: 'wide' }] },
+  sets: { 'bench-press': [{ weight: 185, reps: 8, at: 1773846300000 }, { weight: 185, reps: 7, technique: 'rest-pause', grip: 'wide' }] },
   order: ['bench-press'], origin: 'quick', note: 'n',
   day: program[0],
   added: [{ id: 'dips', name: 'Dips', sets: 2 }],

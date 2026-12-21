@@ -1,0 +1,1880 @@
+{
+ "engine": "merges",
+ "cases": [
+  {
+   "name": "resolve empty a",
+   "fn": "resolve",
+   "args": [
+    "a",
+    {}
+   ],
+   "output": "a",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty b",
+   "fn": "resolve",
+   "args": [
+    "b",
+    {}
+   ],
+   "output": "b",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty c",
+   "fn": "resolve",
+   "args": [
+    "c",
+    {}
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty p",
+   "fn": "resolve",
+   "args": [
+    "p",
+    {}
+   ],
+   "output": "p",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty x",
+   "fn": "resolve",
+   "args": [
+    "x",
+    {}
+   ],
+   "output": "x",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty nope",
+   "fn": "resolve",
+   "args": [
+    "nope",
+    {}
+   ],
+   "output": "nope",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty leg-press-1790000000000",
+   "fn": "resolve",
+   "args": [
+    "leg-press-1790000000000",
+    {}
+   ],
+   "output": "leg-press-1790000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve empty incline-db-press-1782000000000",
+   "fn": "resolve",
+   "args": [
+    "incline-db-press-1782000000000",
+    {}
+   ],
+   "output": "incline-db-press-1782000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "flatten empty",
+   "fn": "flatten",
+   "args": [
+    {}
+   ],
+   "output": {},
+   "now": 1773846000000
+  },
+  {
+   "name": "program empty",
+   "fn": "program",
+   "args": [
+    [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    {}
+   ],
+   "output": {
+    "program": [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "library empty",
+   "fn": "library",
+   "args": [
+    [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    {}
+   ],
+   "output": {
+    "library": [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    "changed": false
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "save empty",
+   "fn": "save",
+   "args": [
+    {}
+   ],
+   "output": {
+    "first": true,
+    "second": false,
+    "stored": {}
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct a",
+   "fn": "resolve",
+   "args": [
+    "a",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "a",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct b",
+   "fn": "resolve",
+   "args": [
+    "b",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "b",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct c",
+   "fn": "resolve",
+   "args": [
+    "c",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct p",
+   "fn": "resolve",
+   "args": [
+    "p",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "p",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct x",
+   "fn": "resolve",
+   "args": [
+    "x",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "x",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct nope",
+   "fn": "resolve",
+   "args": [
+    "nope",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "nope",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct leg-press-1790000000000",
+   "fn": "resolve",
+   "args": [
+    "leg-press-1790000000000",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "leg-press-1790000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve direct incline-db-press-1782000000000",
+   "fn": "resolve",
+   "args": [
+    "incline-db-press-1782000000000",
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": "incline-dumbbell-press",
+   "now": 1773846000000
+  },
+  {
+   "name": "flatten direct",
+   "fn": "flatten",
+   "args": [
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": {
+    "incline-db-press-1782000000000": "incline-dumbbell-press"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "program direct",
+   "fn": "program",
+   "args": [
+    [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": {
+    "program": [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "library direct",
+   "fn": "library",
+   "args": [
+    [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": {
+    "library": [
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "save direct",
+   "fn": "save",
+   "args": [
+    {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   ],
+   "output": {
+    "first": true,
+    "second": false,
+    "stored": {
+     "incline-db-press-1782000000000": "incline-dumbbell-press"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain a",
+   "fn": "resolve",
+   "args": [
+    "a",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain b",
+   "fn": "resolve",
+   "args": [
+    "b",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain c",
+   "fn": "resolve",
+   "args": [
+    "c",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain p",
+   "fn": "resolve",
+   "args": [
+    "p",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "p",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain x",
+   "fn": "resolve",
+   "args": [
+    "x",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "x",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain nope",
+   "fn": "resolve",
+   "args": [
+    "nope",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "nope",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain leg-press-1790000000000",
+   "fn": "resolve",
+   "args": [
+    "leg-press-1790000000000",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "leg-press",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve chain incline-db-press-1782000000000",
+   "fn": "resolve",
+   "args": [
+    "incline-db-press-1782000000000",
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": "incline-db-press-1782000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "flatten chain",
+   "fn": "flatten",
+   "args": [
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": {
+    "a": "c",
+    "b": "c",
+    "leg-press-1790000000000": "leg-press"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "program chain",
+   "fn": "program",
+   "args": [
+    [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": {
+    "program": [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press",
+        "name": "Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "c",
+        "name": "C",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "library chain",
+   "fn": "library",
+   "args": [
+    [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": {
+    "library": [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "c",
+      "name": "C"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "save chain",
+   "fn": "save",
+   "args": [
+    {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   ],
+   "output": {
+    "first": true,
+    "second": false,
+    "stored": {
+     "a": "b",
+     "b": "c",
+     "leg-press-1790000000000": "leg-press"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle a",
+   "fn": "resolve",
+   "args": [
+    "a",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "a",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle b",
+   "fn": "resolve",
+   "args": [
+    "b",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "b",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle c",
+   "fn": "resolve",
+   "args": [
+    "c",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle p",
+   "fn": "resolve",
+   "args": [
+    "p",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "p",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle x",
+   "fn": "resolve",
+   "args": [
+    "x",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "x",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle nope",
+   "fn": "resolve",
+   "args": [
+    "nope",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "nope",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle leg-press-1790000000000",
+   "fn": "resolve",
+   "args": [
+    "leg-press-1790000000000",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "leg-press-1790000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve cycle incline-db-press-1782000000000",
+   "fn": "resolve",
+   "args": [
+    "incline-db-press-1782000000000",
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": "incline-db-press-1782000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "flatten cycle",
+   "fn": "flatten",
+   "args": [
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": {
+    "my-row-1790000000001": "seated-cable-row"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "program cycle",
+   "fn": "program",
+   "args": [
+    [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": {
+    "program": [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "library cycle",
+   "fn": "library",
+   "args": [
+    [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": {
+    "library": [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "save cycle",
+   "fn": "save",
+   "args": [
+    {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   ],
+   "output": {
+    "first": true,
+    "second": false,
+    "stored": {
+     "p": "q",
+     "q": "p",
+     "x": "x",
+     "my-row-1790000000001": "seated-cable-row"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom a",
+   "fn": "resolve",
+   "args": [
+    "a",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "a",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom b",
+   "fn": "resolve",
+   "args": [
+    "b",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "b",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom c",
+   "fn": "resolve",
+   "args": [
+    "c",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "c",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom p",
+   "fn": "resolve",
+   "args": [
+    "p",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "p",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom x",
+   "fn": "resolve",
+   "args": [
+    "x",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "x",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom nope",
+   "fn": "resolve",
+   "args": [
+    "nope",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "nope",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom leg-press-1790000000000",
+   "fn": "resolve",
+   "args": [
+    "leg-press-1790000000000",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "leg-press-1790000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "resolve custom incline-db-press-1782000000000",
+   "fn": "resolve",
+   "args": [
+    "incline-db-press-1782000000000",
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": "incline-db-press-1782000000000",
+   "now": 1773846000000
+  },
+  {
+   "name": "flatten custom",
+   "fn": "flatten",
+   "args": [
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": {
+    "sled-1790000000002": "prowler-1790000000003"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "program custom",
+   "fn": "program",
+   "args": [
+    [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "sled-1790000000002",
+        "name": "Sled",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": {
+    "program": [
+     {
+      "id": 1,
+      "label": "Push",
+      "muscleGroups": "Chest",
+      "exercises": [
+       {
+        "id": "incline-db-press-1782000000000",
+        "name": "Incline DB Press",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12,
+        "main": true
+       },
+       {
+        "id": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "sets": 4,
+        "repLow": 6,
+        "repHigh": 10
+       },
+       {
+        "id": "cable-fly",
+        "name": "Cable Fly",
+        "sets": 3
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "label": "Legs",
+      "muscleGroups": "Legs",
+      "phases": [
+       "accumulation"
+      ],
+      "exercises": [
+       {
+        "id": "leg-press-1790000000000",
+        "name": "My Leg Press",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "rangeSource": "user",
+        "grip": "wide"
+       },
+       {
+        "id": "a",
+        "name": "A",
+        "sets": 2
+       },
+       {
+        "id": "prowler-1790000000003",
+        "name": "Prowler",
+        "sets": 2
+       }
+      ]
+     },
+     {
+      "id": 3,
+      "label": "Empty",
+      "muscleGroups": "",
+      "exercises": []
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "library custom",
+   "fn": "library",
+   "args": [
+    [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "sled-1790000000002",
+      "name": "Sled",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": {
+    "library": [
+     {
+      "id": "incline-db-press-1782000000000",
+      "name": "Incline DB Press",
+      "updatedAt": 5
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "archived": true
+     },
+     {
+      "id": "leg-press-1790000000000",
+      "name": "My Leg Press"
+     },
+     {
+      "id": "a",
+      "name": "A"
+     },
+     {
+      "id": "b",
+      "name": "B"
+     },
+     {
+      "id": "prowler-1790000000003",
+      "name": "Prowler",
+      "updatedAt": 9
+     },
+     {
+      "id": "my-row-1790000000001",
+      "name": "My Row"
+     }
+    ],
+    "changed": true
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782000000000\",\"name\":\"Incline DB Press\",\"updatedAt\":5},{\"id\":\"cable-fly\",\"name\":\"Cable Fly\"},{\"id\":\"incline-dumbbell-press\",\"name\":\"Incline Dumbbell Press\",\"archived\":true},{\"id\":\"leg-press-1790000000000\",\"name\":\"My Leg Press\"},{\"id\":\"a\",\"name\":\"A\"},{\"id\":\"b\",\"name\":\"B\"},{\"id\":\"sled-1790000000002\",\"name\":\"Sled\",\"updatedAt\":9},{\"id\":\"my-row-1790000000001\",\"name\":\"My Row\"}]",
+    "liftlog_library_v3": "1"
+   }
+  },
+  {
+   "name": "save custom",
+   "fn": "save",
+   "args": [
+    {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   ],
+   "output": {
+    "first": true,
+    "second": false,
+    "stored": {
+     "sled-1790000000002": "prowler-1790000000003"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "stored corrupt",
+   "fn": "stored",
+   "args": [],
+   "output": {},
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_exercise_merges": "{not json"
+   }
+  },
+  {
+   "name": "stored none",
+   "fn": "stored",
+   "args": [],
+   "output": {},
+   "now": 1773846000000
+  }
+ ]
+}

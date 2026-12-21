@@ -184,7 +184,8 @@ export function acceptSharedWorkout(shared: SharedWorkout, dayId: number, label?
   for (const r of resolved) {
     if (seen.has(r.exercise.id)) continue; // two shared names resolving to one exercise
     seen.add(r.exercise.id);
-    addToExerciseLibrary(r.exercise);
+    // Identity only: the library never carries a prescription (the slot does).
+    addToExerciseLibrary({ id: r.exercise.id, name: r.exercise.name });
     exercises.push(r.exercise);
   }
   return {

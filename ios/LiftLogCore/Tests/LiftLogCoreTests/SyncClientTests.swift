@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 @testable import LiftLogCore
 
 /// An in-memory worker: the same per-document rules worker/sync.ts applies
@@ -14,6 +17,9 @@ final class FakeServer: HTTPTransport, @unchecked Sendable {
     var version = 1
     var log: [(method: String, ifNoneMatch: String?)] = []
     var token = "tok"
+    /// Extra top-level pull fields (metadata rows, the global layer, admin merges).
+    var extraPull: [String: Any] = [:]
+    var lastPush: [String: Any] = [:]
 
     struct Push: Decodable {
         var sessions: [Session]
@@ -54,9 +60,11 @@ final class FakeServer: HTTPTransport, @unchecked Sendable {
                                        "programUpdatedAt": programUpdatedAt]
             if let program { body["program"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(program)) }
             if let plan { body["plan"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(plan)) }
+            for (k, v) in extraPull { body[k] = v }
             return respond(200, try JSONSerialization.data(withJSONObject: body), ["ETag": etag])
         }
         let push = try JSONDecoder().decode(Push.self, from: request.httpBody!)
+        lastPush = (try JSONSerialization.jsonObject(with: request.httpBody!) as? [String: Any]) ?? [:]
         for d in SyncMerge.groupWireSessions(push.sessions, push.setLogs) where !tombstones.contains(d.guid) {
             if let cur = sessions[d.guid], cur.updatedAt >= d.updatedAt { continue }
             sessions[d.guid] = d
@@ -194,6 +202,76 @@ final class SyncClientTests: XCTestCase {
         } }
     }
 
+    /// A custom exercise classified on the web must arrive classified on the phone —
+    /// otherwise every analytic that reads muscles sees it as "Other" — and an
+    /// override edited on the phone must upload in the server's two-row shape.
+    func testMetadataOverridesAndGlobalLayerSync() async throws {
+        let server = seededServer()
+        server.extraPull = [
+            "exerciseMuscles": [["exerciseId": "sled-push-1790000000000", "primaryMuscle": "Quads", "secondaryMuscle1": "Glutes",
+                                 "secondaryMuscle2": NSNull(), "secondaryMuscle3": NSNull()]],
+            "exerciseDetails": [["exerciseId": "sled-push-1790000000000", "workoutType": "Carry", "equipment": "None",
+                                 "weightType": "Machine", "updatedAt": 900]],
+            "globalExerciseMetadata": [["exerciseId": "tyre-flip-1790000000001", "primaryMuscle": "Glutes", "secondaryMuscle1": NSNull(),
+                                        "secondaryMuscle2": NSNull(), "secondaryMuscle3": NSNull(), "workoutType": "Hip Hinge",
+                                        "equipment": "None", "weightType": "Bodyweight"]],
+        ]
+        let phone = try Device(server)
+        _ = try await phone.pull()
+        phone.act {
+            let m = Catalog.getExerciseMeta("sled-push-1790000000000")
+            XCTAssertEqual(m.primaryMuscle, .quads); XCTAssertEqual(m.secondaryMuscle1, .glutes)
+            XCTAssertEqual(m.workoutType, .carry); XCTAssertEqual(m.updatedAt, 900)
+            XCTAssertEqual(Catalog.getExerciseMeta("tyre-flip-1790000000001").primaryMuscle, .glutes)
+            // A newer local edit must survive the next pull and go up on the push.
+            Catalog.saveExerciseMeta("sled-push-1790000000000", ExerciseMetaOverride(primaryMuscle: .glutes, workoutType: .carry), now: 2_000)
+        }
+        server.version += 1
+        _ = try await phone.sync()
+        phone.act { XCTAssertEqual(Catalog.getExerciseMeta("sled-push-1790000000000").primaryMuscle, .glutes) }
+        let muscles = try XCTUnwrap(server.lastPush["exerciseMuscles"] as? [[String: Any]])
+        let details = try XCTUnwrap(server.lastPush["exerciseDetails"] as? [[String: Any]])
+        XCTAssertEqual(muscles.first?["exerciseId"] as? String, "sled-push-1790000000000")
+        XCTAssertEqual(muscles.first?["primaryMuscle"] as? String, "Glutes")
+        XCTAssertEqual(details.first?["updatedAt"] as? Double, 2_000)
+        // The global layer is application-owned: never uploaded as a user override.
+        XCTAssertEqual(muscles.count, 1)
+    }
+
+    /// An admin merge moves this device's history, program slot and library entry onto
+    /// the surviving id, and the touched sessions upload so the server converges. No set is lost.
+    func testAdminMergeRemapsHistoryProgramAndLibrary() async throws {
+        let server = seededServer()
+        let dup = "leg-press-1790000000000"
+        server.sessions["web-dup"] = SessionDoc(guid: "web-dup", dayId: 1, weekNumber: 1, startedAt: T + 9 * 86_400_000,
+                                                completedAt: T + 9 * 86_400_000 + 1, updatedAt: 10,
+                                                sets: (0..<2).map { SessionDocSet(exerciseId: dup, setNumber: $0 + 1, weight: 90, reps: 10) })
+        server.program = [WorkoutDay(id: 1, label: "Legs", muscleGroups: "Legs", exercises: [
+            Exercise(id: "leg-press", name: "Leg Press", sets: 3), Exercise(id: dup, name: "Leg Press", sets: 4),
+            Exercise(id: "leg-curl", name: "Leg Curl", sets: 3)])]
+        server.extraPull = ["exerciseMerges": [["fromId": dup, "toId": "leg-press"]]]
+        let phone = try Device(server)
+        _ = try await phone.sync()
+
+        let logs = try phone.store.allSetLogs()
+        XCTAssertEqual(logs.count, 17)
+        XCTAssertFalse(logs.contains { $0.exerciseId == dup })
+        phone.act {
+            XCTAssertEqual(ProgramStore.getStoredProgram()[0].exercises.map(\.id), ["leg-press", "leg-curl"])
+            XCTAssertFalse(ProgramStore.getExerciseLibrary().contains { $0.id == dup })
+        }
+        // The remapped document went back up (its clock was bumped), so other devices converge.
+        XCTAssertEqual(server.sessions["web-dup"]?.sets.map(\.exerciseId), ["leg-press", "leg-press"])
+        XCTAssertEqual(server.sessions["web-dup"]?.sets.count, 2)
+    }
+
+    func testMergeMapHelpers() {
+        let map = ["a": "b", "b": "c", "x": "x", "p": "q", "q": "p"]
+        XCTAssertEqual(ExerciseMerges.resolveMergedId("a", map), "c")
+        let flat = ExerciseMerges.flattenMerges(map)
+        XCTAssertEqual(flat["a"], "c"); XCTAssertEqual(flat["b"], "c"); XCTAssertNil(flat["x"])
+    }
+
     func testConditionalPullAndExpiredAuth() async throws {
         let server = seededServer()
         let phone = try Device(server)
@@ -275,8 +353,10 @@ final class AuthServiceTests: XCTestCase {
         XCTAssertEqual(t.seen.last!.value(forHTTPHeaderField: "Authorization"), "Bearer sess")
     }
 
+    #if canImport(CryptoKit)
     func testNonceIsSha256OfRaw() {
         let n = AuthService.makeNonce()
         XCTAssertEqual(n.raw.count, 64); XCTAssertEqual(n.sha256.count, 64); XCTAssertNotEqual(n.raw, n.sha256)
     }
+    #endif
 }

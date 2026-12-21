@@ -36,6 +36,23 @@ engines are ported. It is UI.
 | Sharing by QR | `ShareWorkoutModal.tsx`, `SharedWorkoutView.tsx`, `share.ts` | 140 + data | Generate + scan. Scanning needs the camera permission string. |
 | Block deferral | `planStore.deferActiveBlockToNextWeek` | small | "Finish the week on the previous workouts". Not ported to Swift. |
 
+### Update — engine framework pass (later in December)
+
+The table above listed the remaining gaps as "UI only". An audit of every `src/data/` export
+against LiftLogCore found that was not quite true, and this pass fixed it:
+
+- **Sync was incomplete.** The Swift client ignored the user's exercise metadata overrides,
+  the global metadata layer and admin merges. Now pulled, merged by clock, pushed, and applied.
+- **Now in LiftLogCore with parity fixtures:** search, quick-workout day, the share codec,
+  instructions (generated from `instructions.ts`), block deferral.
+- **Per-set timestamps** (item 2 of section 5) are recorded on web, worker and iOS.
+- **`RestTimer`** is the deadline model item 1 of section 5 needs; `RestTimerView` uses it and
+  persists it. Scheduling the notification / Live Activity from `endsAt` is the remaining work.
+- **`swift test` runs on Linux**, so engine work no longer needs a Mac (the app target does).
+
+Still open from this document: the native screens for the day editor, exercise library,
+sharing, glossary/instructions and deferral; HealthKit (4.1–4.3); the release checklist.
+
 ### Known small defects (from the Simulator run)
 
 - "1 workouts in the last 7 days" — shared TS + Swift copy bug in `insights`; fix both and regenerate fixtures (needs a machine with Node; this Mac has no `npm`).

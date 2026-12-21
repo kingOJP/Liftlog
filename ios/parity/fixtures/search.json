@@ -1,0 +1,4261 @@
+{
+ "engine": "search",
+ "cases": [
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    ""
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"   \"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "   "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"press\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "press"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"PRESS\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "PRESS"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"dumbbell inc\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "dumbbell inc"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"row cable\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "row cable"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"cable  row \"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "cable  row "
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"bench x\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "bench x"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"chin-\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "chin-"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"übung\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "übung"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"élan ÜB\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "élan ÜB"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Incline Dumbbell Press\" \"\\tpress\\n\"",
+   "fn": "matches",
+   "args": [
+    "Incline Dumbbell Press",
+    "\tpress\n"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    ""
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"   \"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "   "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"press\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "press"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"PRESS\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "PRESS"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"dumbbell inc\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "dumbbell inc"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"row cable\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "row cable"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"cable  row \"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "cable  row "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"bench x\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "bench x"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"chin-\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "chin-"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"übung\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "übung"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"élan ÜB\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "élan ÜB"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Seated Cable Row\" \"\\tpress\\n\"",
+   "fn": "matches",
+   "args": [
+    "Seated Cable Row",
+    "\tpress\n"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    ""
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"   \"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "   "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"press\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "press"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"PRESS\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "PRESS"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"dumbbell inc\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "dumbbell inc"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"row cable\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "row cable"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"cable  row \"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "cable  row "
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"bench x\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "bench x"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"chin-\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "chin-"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"übung\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "übung"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"élan ÜB\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "élan ÜB"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Flat Barbell Bench Press\" \"\\tpress\\n\"",
+   "fn": "matches",
+   "args": [
+    "Flat Barbell Bench Press",
+    "\tpress\n"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    ""
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"   \"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "   "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"press\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "press"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"PRESS\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "PRESS"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"dumbbell inc\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "dumbbell inc"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"row cable\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "row cable"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"cable  row \"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "cable  row "
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"bench x\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "bench x"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"chin-\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "chin-"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"übung\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "übung"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"élan ÜB\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "élan ÜB"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Chin-Ups\" \"\\tpress\\n\"",
+   "fn": "matches",
+   "args": [
+    "Chin-Ups",
+    "\tpress\n"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    ""
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"   \"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "   "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"press\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "press"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"PRESS\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "PRESS"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"dumbbell inc\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "dumbbell inc"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"row cable\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "row cable"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"cable  row \"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "cable  row "
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"bench x\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "bench x"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"chin-\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "chin-"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"übung\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "übung"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"élan ÜB\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "élan ÜB"
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"Übung Élan\" \"\\tpress\\n\"",
+   "fn": "matches",
+   "args": [
+    "Übung Élan",
+    "\tpress\n"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"\"",
+   "fn": "matches",
+   "args": [
+    "",
+    ""
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"   \"",
+   "fn": "matches",
+   "args": [
+    "",
+    "   "
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"press\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "press"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"PRESS\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "PRESS"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"dumbbell inc\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "dumbbell inc"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"row cable\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "row cable"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"cable  row \"",
+   "fn": "matches",
+   "args": [
+    "",
+    "cable  row "
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"bench x\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "bench x"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"chin-\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "chin-"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"übung\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "übung"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"élan ÜB\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "élan ÜB"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "matches \"\" \"\\tpress\\n\"",
+   "fn": "matches",
+   "args": [
+    "",
+    "\tpress\n"
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"bench\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "bench"
+   ],
+   "output": [
+    "dumbbell-bench-press",
+    "flat-barbell-bench-press",
+    "close-grip-bench-press"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"press dumbbell\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "press dumbbell"
+   ],
+   "output": [
+    "dumbbell-bench-press",
+    "seated-db-overhead-press",
+    "incline-dumbbell-press"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"curl\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "curl"
+   ],
+   "output": [
+    "incline-db-curls",
+    "hammer-curls",
+    "reverse-curls",
+    "seated-leg-curl",
+    "lying-leg-curl",
+    "ez-bar-curls",
+    "preacher-curls",
+    "cable-curls",
+    "wrist-curls"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"plank side\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "plank side"
+   ],
+   "output": [
+    "side-plank"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"zzz\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "zzz"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"kettlebell\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "kettlebell"
+   ],
+   "output": [
+    "kettlebell-swing",
+    "kettlebell-goblet-squat",
+    "kettlebell-single-arm-press",
+    "kettlebell-single-arm-row",
+    "kettlebell-suitcase-carry",
+    "kettlebell-front-rack-lunge",
+    "kettlebell-turkish-get-up"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"leg\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "leg"
+   ],
+   "output": [
+    "leg-press",
+    "leg-extension",
+    "seated-leg-curl",
+    "lying-leg-curl",
+    "leg-press-calf-raise",
+    "hanging-leg-raise",
+    "single-leg-rdl",
+    "single-leg-calf-raise"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"row\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    "row"
+   ],
+   "output": [
+    "bent-over-db-row",
+    "barbell-rows",
+    "seated-cable-row",
+    "chest-supported-row",
+    "t-bar-row",
+    "kettlebell-single-arm-row"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "filter \"\"",
+   "fn": "filter",
+   "args": [
+    [
+     {
+      "id": "incline-barbell-press",
+      "name": "Incline Barbell Press"
+     },
+     {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press"
+     },
+     {
+      "id": "cable-fly",
+      "name": "Cable Fly"
+     },
+     {
+      "id": "seated-db-overhead-press",
+      "name": "Seated Dumbbell Overhead Press"
+     },
+     {
+      "id": "barbell-overhead-press",
+      "name": "Barbell Overhead Press"
+     },
+     {
+      "id": "cable-lateral-raises",
+      "name": "Cable Lateral Raises"
+     },
+     {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises"
+     },
+     {
+      "id": "face-pulls",
+      "name": "Face Pulls"
+     },
+     {
+      "id": "bent-over-db-row",
+      "name": "Bent Over One Arm Dumbbell Row"
+     },
+     {
+      "id": "barbell-rows",
+      "name": "Barbell Rows"
+     },
+     {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down"
+     },
+     {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs"
+     },
+     {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups"
+     },
+     {
+      "id": "back-extensions",
+      "name": "Back Extensions"
+     },
+     {
+      "id": "overhead-tricep-ext",
+      "name": "Overhead Tricep Extension"
+     },
+     {
+      "id": "tricep-cable-pushdown",
+      "name": "Tricep Cable Pushdown"
+     },
+     {
+      "id": "cable-pushdown",
+      "name": "Cable Pushdown"
+     },
+     {
+      "id": "cable-kick-backs",
+      "name": "Cable Kick Backs"
+     },
+     {
+      "id": "incline-db-curls",
+      "name": "Incline Dumbbell Curls"
+     },
+     {
+      "id": "hammer-curls",
+      "name": "Hammer Curls"
+     },
+     {
+      "id": "reverse-curls",
+      "name": "Reverse Curls"
+     },
+     {
+      "id": "leg-press",
+      "name": "Leg Press"
+     },
+     {
+      "id": "leg-extension",
+      "name": "Leg Extension"
+     },
+     {
+      "id": "romanian-deadlifts",
+      "name": "Romanian Deadlifts"
+     },
+     {
+      "id": "hip-thrusts",
+      "name": "Hip Thrusts"
+     },
+     {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises"
+     },
+     {
+      "id": "standing-calf-raises",
+      "name": "Standing Calf Raises"
+     },
+     {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press"
+     },
+     {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press"
+     },
+     {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press"
+     },
+     {
+      "id": "pec-deck-fly",
+      "name": "Pec Deck Fly"
+     },
+     {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly"
+     },
+     {
+      "id": "weighted-dips",
+      "name": "Weighted Dips"
+     },
+     {
+      "id": "push-ups",
+      "name": "Push Ups"
+     },
+     {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press"
+     },
+     {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise"
+     },
+     {
+      "id": "reverse-pec-deck",
+      "name": "Reverse Pec Deck"
+     },
+     {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly"
+     },
+     {
+      "id": "barbell-shrugs",
+      "name": "Barbell Shrugs"
+     },
+     {
+      "id": "dumbbell-shrugs",
+      "name": "Dumbbell Shrugs"
+     },
+     {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row"
+     },
+     {
+      "id": "chest-supported-row",
+      "name": "Chest Supported Row"
+     },
+     {
+      "id": "t-bar-row",
+      "name": "T-Bar Row"
+     },
+     {
+      "id": "chin-ups",
+      "name": "Chin Ups"
+     },
+     {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover"
+     },
+     {
+      "id": "conventional-deadlift",
+      "name": "Conventional Deadlift"
+     },
+     {
+      "id": "good-mornings",
+      "name": "Good Mornings"
+     },
+     {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift"
+     },
+     {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl"
+     },
+     {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl"
+     },
+     {
+      "id": "cable-pull-through",
+      "name": "Cable Pull Through"
+     },
+     {
+      "id": "barbell-back-squat",
+      "name": "Barbell Back Squat"
+     },
+     {
+      "id": "hack-squat",
+      "name": "Hack Squat"
+     },
+     {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat"
+     },
+     {
+      "id": "goblet-squat",
+      "name": "Goblet Squat"
+     },
+     {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat"
+     },
+     {
+      "id": "walking-lunges",
+      "name": "Walking Lunges"
+     },
+     {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise"
+     },
+     {
+      "id": "ez-bar-curls",
+      "name": "EZ Bar Curls"
+     },
+     {
+      "id": "preacher-curls",
+      "name": "Preacher Curls"
+     },
+     {
+      "id": "cable-curls",
+      "name": "Cable Curls"
+     },
+     {
+      "id": "skull-crushers",
+      "name": "Skull Crushers"
+     },
+     {
+      "id": "close-grip-bench-press",
+      "name": "Close Grip Bench Press"
+     },
+     {
+      "id": "cable-crunch",
+      "name": "Cable Crunch"
+     },
+     {
+      "id": "hanging-leg-raise",
+      "name": "Hanging Leg Raise"
+     },
+     {
+      "id": "machine-crunch",
+      "name": "Machine Crunch"
+     },
+     {
+      "id": "wrist-curls",
+      "name": "Wrist Curls"
+     },
+     {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up"
+     },
+     {
+      "id": "single-leg-rdl",
+      "name": "Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "hip-abduction",
+      "name": "Hip Abduction"
+     },
+     {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction"
+     },
+     {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise"
+     },
+     {
+      "id": "pogo-hops",
+      "name": "Pogo Hops"
+     },
+     {
+      "id": "box-jump",
+      "name": "Box Jump"
+     },
+     {
+      "id": "pallof-press",
+      "name": "Pallof Press"
+     },
+     {
+      "id": "dead-bug",
+      "name": "Dead Bug"
+     },
+     {
+      "id": "plank",
+      "name": "Plank"
+     },
+     {
+      "id": "side-plank",
+      "name": "Side Plank"
+     },
+     {
+      "id": "copenhagen-plank",
+      "name": "Copenhagen Plank"
+     },
+     {
+      "id": "farmer-carry",
+      "name": "Farmer Carry"
+     },
+     {
+      "id": "db-external-rotation",
+      "name": "Dumbbell External Rotation"
+     },
+     {
+      "id": "db-y-raise",
+      "name": "Prone Dumbbell Y Raise"
+     },
+     {
+      "id": "kettlebell-swing",
+      "name": "Kettlebell Swing"
+     },
+     {
+      "id": "kettlebell-goblet-squat",
+      "name": "Kettlebell Goblet Squat"
+     },
+     {
+      "id": "kettlebell-single-arm-press",
+      "name": "Kettlebell Single-Arm Overhead Press"
+     },
+     {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Single-Arm Row"
+     },
+     {
+      "id": "kettlebell-suitcase-carry",
+      "name": "Kettlebell Suitcase Carry"
+     },
+     {
+      "id": "kettlebell-front-rack-lunge",
+      "name": "Kettlebell Front-Rack Reverse Lunge"
+     },
+     {
+      "id": "kettlebell-turkish-get-up",
+      "name": "Kettlebell Turkish Get-Up"
+     }
+    ],
+    ""
+   ],
+   "output": [
+    "incline-barbell-press",
+    "dumbbell-bench-press",
+    "cable-fly",
+    "seated-db-overhead-press",
+    "barbell-overhead-press",
+    "cable-lateral-raises",
+    "dumbbell-lateral-raises",
+    "face-pulls",
+    "bent-over-db-row",
+    "barbell-rows",
+    "lat-pull-down",
+    "straight-arm-pulldowns",
+    "weighted-pull-ups",
+    "back-extensions",
+    "overhead-tricep-ext",
+    "tricep-cable-pushdown",
+    "cable-pushdown",
+    "cable-kick-backs",
+    "incline-db-curls",
+    "hammer-curls",
+    "reverse-curls",
+    "leg-press",
+    "leg-extension",
+    "romanian-deadlifts",
+    "hip-thrusts",
+    "seated-calf-raises",
+    "standing-calf-raises",
+    "flat-barbell-bench-press",
+    "incline-dumbbell-press",
+    "machine-chest-press",
+    "pec-deck-fly",
+    "dumbbell-fly",
+    "weighted-dips",
+    "push-ups",
+    "machine-shoulder-press",
+    "machine-lateral-raise",
+    "reverse-pec-deck",
+    "dumbbell-rear-delt-fly",
+    "barbell-shrugs",
+    "dumbbell-shrugs",
+    "seated-cable-row",
+    "chest-supported-row",
+    "t-bar-row",
+    "chin-ups",
+    "dumbbell-pullover",
+    "conventional-deadlift",
+    "good-mornings",
+    "dumbbell-rdl",
+    "seated-leg-curl",
+    "lying-leg-curl",
+    "cable-pull-through",
+    "barbell-back-squat",
+    "hack-squat",
+    "smith-machine-squat",
+    "goblet-squat",
+    "bulgarian-split-squat",
+    "walking-lunges",
+    "leg-press-calf-raise",
+    "ez-bar-curls",
+    "preacher-curls",
+    "cable-curls",
+    "skull-crushers",
+    "close-grip-bench-press",
+    "cable-crunch",
+    "hanging-leg-raise",
+    "machine-crunch",
+    "wrist-curls",
+    "dumbbell-step-up",
+    "single-leg-rdl",
+    "hip-abduction",
+    "banded-hip-abduction",
+    "single-leg-calf-raise",
+    "pogo-hops",
+    "box-jump",
+    "pallof-press",
+    "dead-bug",
+    "plank",
+    "side-plank",
+    "copenhagen-plank",
+    "farmer-carry",
+    "db-external-rotation",
+    "db-y-raise",
+    "kettlebell-swing",
+    "kettlebell-goblet-squat",
+    "kettlebell-single-arm-press",
+    "kettlebell-single-arm-row",
+    "kettlebell-suitcase-carry",
+    "kettlebell-front-rack-lunge",
+    "kettlebell-turkish-get-up"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "quick day",
+   "fn": "quickDay",
+   "args": [
+    [
+     {
+      "id": "leg-press",
+      "name": "Leg Press",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 12
+     },
+     {
+      "id": "plank",
+      "name": "Plank",
+      "sets": 2
+     }
+    ]
+   ],
+   "output": {
+    "id": -2,
+    "label": "Quick Workout",
+    "muscleGroups": "One-off session",
+    "exercises": [
+     {
+      "id": "leg-press",
+      "name": "Leg Press",
+      "sets": 3,
+      "repLow": 8,
+      "repHigh": 12
+     },
+     {
+      "id": "plank",
+      "name": "Plank",
+      "sets": 2
+     }
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "quick day empty",
+   "fn": "quickDay",
+   "args": [
+    []
+   ],
+   "output": {
+    "id": -2,
+    "label": "Quick Workout",
+    "muscleGroups": "One-off session",
+    "exercises": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "isQuick -2",
+   "fn": "isQuick",
+   "args": [
+    -2
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "isQuick -1",
+   "fn": "isQuick",
+   "args": [
+    -1
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "isQuick 0",
+   "fn": "isQuick",
+   "args": [
+    0
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "isQuick 1",
+   "fn": "isQuick",
+   "args": [
+    1
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "isQuick 2",
+   "fn": "isQuick",
+   "args": [
+    2
+   ],
+   "output": false,
+   "now": 1773846000000
+  }
+ ]
+}

@@ -104,7 +104,7 @@ private enum Rx {
     }
     // UTF-16 offsets, like JS: a match may start inside a Swift Character ("\r\n" is one grapheme).
     static func replace(_ r: NSRegularExpression, _ s: String, _ f: (String) -> String) -> String {
-        let ns = s as NSString, out = NSMutableString(string: ns)
+        let ns = s as NSString, out = NSMutableString(string: s)
         for m in r.matches(in: s, range: NSRange(location: 0, length: ns.length)).reversed() {
             out.replaceCharacters(in: m.range, with: f(ns.substring(with: m.range)))
         }

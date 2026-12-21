@@ -1,0 +1,7 @@
+// Linux only (see Package.swift): Apple SDKs ship a `SQLite3` module, Linux
+// needs one declared over the system library (apt: libsqlite3-dev).
+module SQLite3 [system] {
+    header "shim.h"
+    link "sqlite3"
+    export *
+}

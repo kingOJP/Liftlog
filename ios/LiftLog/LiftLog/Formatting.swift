@@ -68,20 +68,10 @@ enum Fmt {
     }
 }
 
-/// quickWorkout.ts: one-off sessions log under a reserved negative day id.
-enum QuickWorkout {
-    static let dayId = -2
-    static func day(_ exercises: [Exercise]) -> WorkoutDay {
-        WorkoutDay(id: dayId, label: "Quick Workout", muscleGroups: "One-off session", exercises: exercises)
-    }
-}
+// `QuickWorkout` (quickWorkout.ts) and the exercise search (search.ts) live in
+// LiftLogCore, where the parity fixtures hold them to the web app's behaviour.
 
 /// search.ts: every typed word must appear in the name, any order.
 enum Search {
-    static func matches(_ name: String, _ query: String) -> Bool {
-        let words = query.lowercased().split(whereSeparator: { $0.isWhitespace })
-        if words.isEmpty { return true }
-        let hay = name.lowercased()
-        return words.allSatisfy { hay.contains($0) }
-    }
+    static func matches(_ name: String, _ query: String) -> Bool { ExerciseSearch.matches(name, query) }
 }

@@ -1,5 +1,10 @@
 import Foundation
+#if canImport(CryptoKit)
 import CryptoKit
+#endif
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 public struct AuthUser: Codable, Hashable, Sendable {
     public var id: String
@@ -62,12 +67,14 @@ public final class AuthService: @unchecked Sendable {
 
     public var isSignedIn: Bool { tokens.token() != nil }
 
+    #if canImport(CryptoKit)
     /// A fresh nonce: send `sha256` to Apple, `raw` to the worker.
     public static func makeNonce() -> (raw: String, sha256: String) {
         let raw = (0..<32).map { _ in String(format: "%02x", UInt8.random(in: 0...255)) }.joined()
         let digest = SHA256.hash(data: Data(raw.utf8)).map { String(format: "%02x", $0) }.joined()
         return (raw, digest)
     }
+    #endif
 
     public func signInWithApple(identityToken: String, rawNonce: String?, name: String? = nil) async throws -> AuthOutcome {
         var body = ["identityToken": identityToken]
