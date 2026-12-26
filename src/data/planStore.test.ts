@@ -151,6 +151,17 @@ describe('activateProposal (scheduled — future start while a block runs)', () 
     expect(getProgramStartValue()).toBe('2026-06-29');
   });
 
+  it('starts a block today when asked early, so it is not left waiting for its own date', async () => {
+    activateProposal(makeProposal(), null, JUN1);
+    const midBlock = new Date('2026-06-10T12:00:00').getTime();
+    activateProposal(makeProposal({ startDate: '2026-06-29' }), null, midBlock);
+
+    expect(await startPendingActivation(midBlock, { force: true, loadSnapshot: emptySnapshot })).toBe(true);
+    expect(getActiveBlockInfo()!.block.startDate).toBe('2026-06-10');
+    expect(getProgramStartValue()).toBe('2026-06-10');
+    expect(getActivePhase(midBlock)).toBe('accumulation');
+  });
+
   it('cancels an un-started pending block, leaving the running block and its program untouched', () => {
     activateProposal(makeProposal(), null, JUN1);
     const running = getActiveBlockInfo()!.block;

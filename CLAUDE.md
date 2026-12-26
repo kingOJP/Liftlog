@@ -393,7 +393,7 @@ the target automatically. No UI dependency beyond SwiftUI + Swift Charts.
   `completeActiveBlock`, `ensureJourneyMigrated`, `reconcileActiveProgram`, `ensureWeekAnchor`,
   coach decisions, profile, 1RMs + goals).
 - **Plan wizard** (`PlanSetupView.swift`, a full-screen cover from Today's "Design a training
-  plan" and Journey's "Design a training plan" / "Plan the next block" / "Replan"): the web
+  plan" and Journey's "Design a training plan" / "Plan the next block" / "Replace this block"): the web
   wizard's question flow (incl. the sport-support questions), structure review, and workout
   review (replace via coach's picks or the full picker dosed for the goal being planned,
   remove, reorder, add) → `PlanStore.activateProposal`. Not ported: the `PlanSeed` focus-lift
@@ -1580,6 +1580,14 @@ The planning layer above individual workouts. Two domain levels, deliberately no
   block — nothing to restore, since nothing was installed — and bumps the document clock so
   the cancellation syncs). If nothing is running (or the start is today/past), activation commits
   immediately as before. Dashboard/JourneyView surface the pending block.
+- **Planning ahead never touches the running block.** The wizard's default start is
+  `nextBlockStart(running)` (plan.ts / `PlanMath`): the Monday after the running block ends, or
+  next Monday when nothing has to finish first. Journey offers "Plan the next block" (that
+  default) and "Replace this block" (`replaceCurrent`: next Monday); the date step warns with
+  `weeksCutShort()` when a start would end the running block early. `opensWithRecovery()` reads
+  the chosen start date, so a block planned ahead gets the same opener as one planned after the
+  wrap-up. Starting a queued block early (`force`) re-dates it to today, or it would run with no
+  current phase until its original date.
 - **Undoing a premature activation.** `deferActiveBlockToNextWeek()` is the inverse of
   `commitActivation`: it reactivates the block the active one replaced (restoring its program
   as the live program and clearing the auto-generated retrospective) and reschedules the

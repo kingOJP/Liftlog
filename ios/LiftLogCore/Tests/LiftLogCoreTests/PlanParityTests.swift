@@ -33,6 +33,18 @@ final class PlanParityTests: XCTestCase {
                 return obj(["week": PlanMath.blockWeekIndex(b, ts), "ended": PlanMath.blockEnded(b, ts),
                             "phase": PlanMath.blockPhaseAt(b, ts).json, "current": PlanMath.currentPhase(b, ts).json])
             },
+            "following": { c in
+                let b: TrainingBlock = try c.arg(0); let ts: Double = try c.arg(1)
+                let after = PlanMath.nextBlockStart(b, ts), soonest = PlanMath.nextMonday(ts)
+                return obj([
+                    "start": after, "none": PlanMath.nextBlockStart(nil, ts),
+                    "cut": [PlanMath.weeksCutShort(b, after, ts), PlanMath.weeksCutShort(b, soonest, ts)],
+                    "recovery": [
+                        PlanMath.opensWithRecovery(b, nil, ts, after, ts), PlanMath.opensWithRecovery(b, nil, ts, soonest, ts),
+                        PlanMath.opensWithRecovery(nil, b, ts, soonest, ts), PlanMath.opensWithRecovery(nil, b, nil, soonest, ts),
+                    ],
+                ])
+            },
             "phaseResolverFor": { c in
                 let r = PlanMath.phaseResolverFor(try c.arg(0)); let ts: [Double] = try c.arg(1)
                 return ts.map { r($0) }

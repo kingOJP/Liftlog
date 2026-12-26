@@ -15,7 +15,10 @@ struct JourneyView: View {
     @State private var confirmStartNow = false
     @State private var confirmCancel = false
     @State private var strengthSheet = false
-    @State private var planning = false
+    @State private var planning: PlanningMode?
+
+    /// Plan ahead (the running block finishes first) or replace the running block.
+    private enum PlanningMode: Identifiable { case next, replace; var id: Self { self } }
 
     var body: some View {
         NavigationStack {
@@ -27,7 +30,7 @@ struct JourneyView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             Eyebrow("Block review")
                             RetroView(retro: r)
-                            Button("Plan the next block") { planning = true }.buttonStyle(PrimaryButtonStyle())
+                            Button("Plan the next block") { planning = .next }.buttonStyle(PrimaryButtonStyle())
                         }
                         .card(highlighted: true)
                     }
@@ -41,7 +44,7 @@ struct JourneyView: View {
                                  : "Your last block is wrapped up. Everything it taught the coach feeds the next one.")
                                 .font(.footnote).foregroundStyle(Theme.muted)
                             if state.pendingActivation == nil {
-                                Button(state.plans.isEmpty ? "Design a training plan" : "Plan the next block") { planning = true }
+                                Button(state.plans.isEmpty ? "Design a training plan" : "Plan the next block") { planning = .next }
                                     .buttonStyle(PrimaryButtonStyle())
                             }
                         }
@@ -56,7 +59,7 @@ struct JourneyView: View {
             .navigationTitle("Journey")
             .task(id: model.dataVersion) { state = PlanStore.getPlanState() }
             .sheet(isPresented: $strengthSheet) { StrengthSheet() }
-            .fullScreenCover(isPresented: $planning, onDismiss: { justWrapped = nil }) { PlanSetupView() }
+            .fullScreenCover(item: $planning, onDismiss: { justWrapped = nil }) { mode in PlanSetupView(replaceCurrent: mode == .replace) }
             .confirmationDialog("End this block early?", isPresented: $confirmWrap, titleVisibility: .visible) {
                 Button("End block and review") { wrapUp() }
             } message: { Text("The coach reviews it and the next block starts from what it learned.") }
@@ -124,7 +127,7 @@ struct JourneyView: View {
             if block.openEnded == true {
                 Text("Open-ended training — week \(week). Plan your first structured block to get phased progression, scheduled deloads and end-of-block reviews.")
                     .font(.footnote).foregroundStyle(Theme.muted)
-                Button("Design a training plan") { planning = true }.buttonStyle(PrimaryButtonStyle())
+                Button("Design a training plan") { planning = .next }.buttonStyle(PrimaryButtonStyle())
             } else {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
@@ -151,8 +154,14 @@ struct JourneyView: View {
             if ended {
                 Button("Block complete — review it") { wrapUp() }.buttonStyle(PrimaryButtonStyle())
             } else if block.openEnded != true {
+                Button(state.pendingActivation == nil ? "Plan the next block" : "Plan a different next block") { planning = .next }
+                    .buttonStyle(PrimaryButtonStyle())
+                if state.pendingActivation == nil {
+                    Text("Starts \(Fmt.planDate(PlanMath.nextBlockStart(block), year: true)), once this block is done. Your current workouts don't change until then.")
+                        .font(.caption).foregroundStyle(Theme.faint)
+                }
                 HStack {
-                    Button("Replan") { planning = true }.buttonStyle(SecondaryButtonStyle())
+                    Button("Replace this block") { planning = .replace }.buttonStyle(SecondaryButtonStyle(tone: Theme.muted))
                     Button("End early & review") { confirmWrap = true }.buttonStyle(SecondaryButtonStyle(tone: Theme.muted))
                 }
             }

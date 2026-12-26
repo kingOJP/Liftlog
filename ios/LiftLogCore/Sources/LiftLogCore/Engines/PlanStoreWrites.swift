@@ -170,7 +170,7 @@ extension PlanStore {
     public static func startPendingActivation(now: Double = LiftLogEnv.now(), force: Bool = false,
                                               snapshot: () throws -> TrainingSnapshot) rethrows -> Bool {
         var state = getPlanState()
-        guard let pending = state.pendingActivation else { return false }
+        guard var pending = state.pendingActivation else { return false }
         if !force && PlanMath.blockAnchor(pending.block) > now { return false }
 
         var outgoing: BlockRetrospective?
@@ -178,6 +178,9 @@ extension PlanStore {
             let snap = try snapshot()
             if !snap.sessions.isEmpty { outgoing = Retrospective.computeBlockRetrospective(running, snap, now: now) }
         }
+        // Started ahead of its date: the block begins today, or it would run
+        // with no current phase until that date came round.
+        if PlanMath.blockAnchor(pending.block) > now { pending.block.startDate = PlanMath.toPlanDate(now) }
         state.pendingActivation = nil
         _ = commitActivation(&state, pending, outgoing, now)
         return true
