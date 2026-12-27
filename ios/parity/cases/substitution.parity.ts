@@ -34,5 +34,9 @@ it('substitution fixture', () => {
         suggestReplacements(tt, dd, s && l ? buildSnapshot(s, l) : null, lim, DEFAULT_NOW, g, { regression: r }));
   for (const id of EXERCISES.map(e => e.id)) f.record(`any ${id}`, 'suggestReplacements', [ex(id), DAYS[0], null, null, null, false, 5],
     (tt: Exercise, dd: WorkoutDay, _s: null, _l: null, _g: null, _r: boolean, lim: number) => suggestReplacements(tt, dd, null, lim, DEFAULT_NOW, null));
+  for (const level of ['beginner', 'intermediate', 'advanced'] as const) for (const hist of [false, true]) for (const [d, t] of targets)
+    f.record(`level ${level} ${t.id} ${hist}`, 'suggestForLevel', [t, d, hist ? sessions : null, hist ? logs : null, level],
+      (tt: Exercise, dd: WorkoutDay, s: Session[] | null, l: SetLog[] | null, x: 'beginner' | 'intermediate' | 'advanced') =>
+        suggestReplacements(tt, dd, s && l ? buildSnapshot(s, l) : null, 5, DEFAULT_NOW, null, { experience: x }));
   f.write();
 });

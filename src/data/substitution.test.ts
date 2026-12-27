@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { buildSnapshot } from './analytics';
 import { suggestReplacements, candidateProfiles, profileFor } from './substitution';
+import { withinLevel } from './exercises';
 import type { WorkoutDay } from './program';
 import type { Session, SetLog } from '../db/database';
 
@@ -228,5 +229,17 @@ describe('regression mode (audit F11)', () => {
   it('never regresses onto a harder lift', () => {
     const all = suggestReplacements(pullDay.exercises[0], pullDay, null, 5, NOW, null, { regression: true });
     expect(all.map(s => s.exercise.id)).not.toContain('weighted-pull-ups');
+  });
+});
+
+describe('level gate on suggestions', () => {
+  const day: WorkoutDay = { id: 1, label: 'Day 1', muscleGroups: 'Legs', exercises: [{ id: 'leg-press', name: 'Leg Press', sets: 3, repLow: 8, repHigh: 12 }] };
+  const suggest = (experience: 'beginner' | 'advanced') =>
+    suggestReplacements(day.exercises[0], day, null, 20, Date.now(), null, { experience }).map(s => s.exercise.id);
+
+  it('hides lifts above the athlete, and shows them once the athlete is there', () => {
+    expect(suggest('beginner').filter(id => !withinLevel(id, 'beginner'))).toEqual([]);
+    expect(suggest('beginner').length).toBeGreaterThan(2);
+    expect(suggest('advanced')).toContain('barbell-back-squat');
   });
 });

@@ -410,8 +410,8 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
     const ex = day?.exercises.find(e => e.id === swapTarget.exerciseId);
     if (!day || !ex) return [];
     const allIds = new Set(days.flatMap(d => d.exercises.map(e => e.id)));
-    return suggestReplacements(ex, day, snapshot, 5, now, goal).filter(s => !allIds.has(s.exercise.id)).slice(0, 3);
-  }, [swapTarget, days, snapshot, now, goal]);
+    return suggestReplacements(ex, day, snapshot, 5, now, goal, { experience }).filter(s => !allIds.has(s.exercise.id)).slice(0, 3);
+  }, [swapTarget, days, snapshot, now, goal, experience]);
 
   function togglePriority(muscles: MuscleGroup[]) {
     setPriorityMuscles(prev => {

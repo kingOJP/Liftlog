@@ -3,8 +3,11 @@ import {
   MUSCLE_GROUPS, MOVEMENT_PATTERNS, EQUIPMENT_OPTIONS, WEIGHT_TYPES,
   type MuscleGroup, type MovementPattern, type Equipment, type WeightType,
 } from '../data/taxonomy';
-import { getExerciseMeta, saveExerciseMeta } from '../data/exercises';
-import { archiveExercise, deleteExerciseFromLibrary, getExerciseLibrary } from '../data/programStore';
+import {
+  LEVEL_LABEL, catalogDefFor, difficultyFor, getExerciseMeta, prerequisitesFor, saveExerciseMeta,
+  type ExerciseDifficulty,
+} from '../data/exercises';
+import { archiveExercise, deleteExerciseFromLibrary, getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { hasSetLogsForExercise, deleteSetLogsByExerciseId } from '../db/database';
 import { getUserRole } from '../data/sync';
 import { getExerciseMerges, saveExerciseMerges, applyExerciseMerges } from '../data/merges';
@@ -21,6 +24,14 @@ interface Props {
   onSaved?: () => void;
   onDeleted?: () => void;
 }
+
+// The level is the app's own rating, not an editable field: it decides which
+// exercises get suggested to whom.
+const LEVEL_NOTE: Record<ExerciseDifficulty, string> = {
+  beginner: 'Suggested at every level.',
+  intermediate: 'Suggested once you’re past beginner.',
+  advanced: 'Suggested to advanced lifters.',
+};
 
 type Modal = 'confirm-delete' | 'confirm-history' | 'confirm-merge';
 
@@ -39,6 +50,9 @@ export default function ExerciseMetaView({ exerciseId, exerciseName, onBack, onS
   const [modal, setModal] = useState<Modal | null>(null);
   const [working, setWorking] = useState(false);
   const info = useInstructionSheet();
+  const hasCatalogEntry = catalogDefFor(exerciseId) != null;
+  const level = difficultyFor(exerciseId);
+  const prerequisites = prerequisitesFor(exerciseId);
   const hasInstructions = instructionsFor(exerciseId) != null;
   const [showHistory, setShowHistory] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -168,6 +182,20 @@ export default function ExerciseMetaView({ exerciseId, exerciseName, onBack, onS
           </span>
           <span className="meta-howto-chevron">›</span>
         </button>
+
+        {hasCatalogEntry && (
+          <section className="meta-section">
+            <span className="meta-label">Level</span>
+            <div className="meta-level">
+              <span className={`meta-level-badge meta-level-badge--${level}`}>{LEVEL_LABEL[level]}</span>
+              <span className="meta-level-note">
+                {prerequisites.length > 0
+                  ? `Easier to learn after ${prerequisites.map(getExerciseName).join(' or ')}.`
+                  : LEVEL_NOTE[level]}
+              </span>
+            </div>
+          </section>
+        )}
 
         <section className="meta-section">
           <label className="meta-label" htmlFor="meta-pattern">Movement Pattern</label>

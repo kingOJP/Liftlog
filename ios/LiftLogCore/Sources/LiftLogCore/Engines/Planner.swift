@@ -429,11 +429,30 @@ public enum Planner {
         init(goal: Goal, experience: ExperienceLevel) { self.goal = goal; self.experience = experience }
     }
 
-    static func meetsSkillGate(_ p: ExerciseProfile, _ ctx: SelectCtx) -> Bool {
-        if ctx.experience != .beginner { return true }
-        if ctx.focus.contains(p.id) { return true }
-        if p.prerequisites.isEmpty { return true }
-        return ctx.loggedIds.contains(p.id) || p.prerequisites.contains { ctx.loggedIds.contains($0) }
+    static func meetsSkillGate(_ p: ExerciseProfile, _ slot: Slot, _ ctx: SelectCtx) -> Bool {
+        if ctx.focus.contains(p.id) || ctx.loggedIds.contains(p.id) || ctx.currentIds.contains(p.id) { return true }
+        if Catalog.withinLevel(p.id, ctx.experience) { return true }
+        let earned = p.prerequisites.contains { ctx.loggedIds.contains($0) }
+        if ctx.experience == .beginner { return p.weightType != .barbell && earned }
+        return (slot.preferIds?.contains(p.id) ?? false) || earned
+    }
+
+    /// Where a new lifter starts — see BEGINNER_STARTERS in planner.ts.
+    static let beginnerStarters: [(muscle: MuscleGroup, patterns: [MovementPattern], ids: [String])] = [
+        (.chest, [.horizontalPress], ["machine-chest-press", "dumbbell-bench-press", "incline-machine-chest-press"]),
+        (.quads, [.squat, .legPress], ["leg-press", "goblet-squat"]),
+        (.hamstrings, [.hipHinge, .legCurl], ["seated-leg-curl", "dumbbell-rdl"]),
+        (.glutes, [.hipThrust], ["hip-thrust-machine", "dumbbell-hip-thrust"]),
+        (.delts, [.verticalPress], ["machine-shoulder-press", "seated-db-overhead-press"]),
+        (.upperBack, [.row], ["seated-cable-row", "chest-supported-row"]),
+        (.lats, [.pullDown], ["lat-pull-down"]),
+    ]
+
+    static func startersFor(_ slot: Slot, _ ctx: SelectCtx) -> [String] {
+        guard ctx.experience == .beginner else { return [] }
+        return beginnerStarters.first { s in
+            s.muscle == slot.muscle && s.patterns.contains { slot.has($0) }
+        }?.ids ?? []
     }
 
     static let strengthAnchors: [(muscle: MuscleGroup, pattern: MovementPattern, preferIds: [String])] = [
@@ -481,9 +500,11 @@ public enum Planner {
         if let e = p.equipment, !ctx.observedEquipment.isEmpty { score += ctx.observedEquipment.contains(e) ? 4 : -5 }
         let rank = p.difficulty.rank
         if ctx.experience == .beginner {
-            if rank == ExerciseDifficulty.beginner.rank { score += 14 } else if rank == ExerciseDifficulty.advanced.rank { score -= 16 }
-        } else if ctx.experience == .advanced {
-            if rank >= ExerciseDifficulty.intermediate.rank { score += 4 }
+            if rank == ExerciseDifficulty.beginner.rank { score += 14 } else if rank == ExerciseDifficulty.advanced.rank && !ctx.focus.contains(p.id) { score -= 16 }
+        } else if slot.preferIds == nil, slot.patterns == nil || (p.workoutType != nil && slot.patterns!.first == p.workoutType) {
+            let machineCounts = ctx.goal != .strength && ctx.goal != .athletic
+            if rank >= ExerciseDifficulty.intermediate.rank
+                || (machineCounts && p.weightType == .machine && p.mechanics == .compound) { score += 4 }
         }
         return score
     }
@@ -520,10 +541,16 @@ public enum Planner {
         }
         if pool.isEmpty { return nil }
 
+        let gated = pool.filter { meetsSkillGate($0, slot, ctx) }
+        let nearMiss = pool.filter { $0.difficulty != .advanced && $0.prerequisites.isEmpty
+            && !(ctx.experience == .beginner && $0.weightType == .barbell) }
+        if !gated.isEmpty { pool = gated } else if !nearMiss.isEmpty { pool = nearMiss }
+
         // The established catalog answers first (Catalog.selectionTier) — see
         // pickForSlot in planner.ts for why.
+        let starters = startersFor(slot, ctx)
         let familiar = { (p: ExerciseProfile) -> Bool in
-            Catalog.selectionTier(p.id) == 0 || ctx.focus.contains(p.id) || ctx.currentIds.contains(p.id)
+            Catalog.selectionTier(p.id) == 0 || starters.contains(p.id) || ctx.focus.contains(p.id) || ctx.currentIds.contains(p.id)
                 || ctx.loggedIds.contains(p.id) || (slot.preferIds?.contains(p.id) ?? false)
         }
         // Olympic lifts and sleds are never the planner's own idea — see
@@ -537,13 +564,16 @@ public enum Planner {
             let unloaded = pool.filter { !Dosage.isHeavyAxial($0) }
             if !unloaded.isEmpty { pool = unloaded }
         }
-        let gated = pool.filter { meetsSkillGate($0, ctx) }
-        if !gated.isEmpty { pool = gated }
-
         let patternPool = slot.patterns.map { pats in pool.filter { $0.workoutType != nil && pats.contains($0.workoutType!) } } ?? pool
         let candidates = patternPool.isEmpty ? pool : patternPool
         var scores: [String: Int] = [:]
-        for c in candidates { scores[c.id] = scoreCandidate(c, slot, ctx) }
+        // Starters lead, unless the program already trains this slot with
+        // something that isn't stalling: consistency beats a fresh start.
+        let settled = candidates.contains { ctx.currentIds.contains($0.id) && !ctx.review.contains($0.id) }
+        for c in candidates {
+            let i = settled ? nil : starters.firstIndex(of: c.id)
+            scores[c.id] = scoreCandidate(c, slot, ctx) + (i.map { 16 - $0 * 4 } ?? 0)
+        }
         let sorted = candidates.jsSorted { a, b in
             let d = Double(scores[b.id]! - scores[a.id]!)
             return d != 0 ? d : JS.localeCompare(a.name, b.name)

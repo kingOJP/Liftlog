@@ -202,6 +202,7 @@ enum CatalogData {
         "lat-pull-down": .beginner,
         "straight-arm-pulldowns": .beginner,
         "back-extensions": .beginner,
+        "dumbbell-rdl": .beginner,
         "overhead-tricep-ext": .beginner,
         "tricep-cable-pushdown": .beginner,
         "cable-pushdown": .beginner,

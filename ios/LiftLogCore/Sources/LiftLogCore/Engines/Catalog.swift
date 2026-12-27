@@ -114,6 +114,24 @@ public enum Catalog {
         return CatalogData.difficulty[def.id] != nil
     }
 
+    /// The level as the UI names it; nil for a custom exercise, which has no rating.
+    public static func levelLabel(_ id: String) -> String? {
+        catalogDefFor(id) == nil ? nil : difficultyFor(id).rawValue.capitalized
+    }
+
+    /// THE level gate — see `withinLevel` in exercises.ts. Beginners get
+    /// beginner-rated exercises and no barbells; custom exercises always pass.
+    public static func withinLevel(_ id: String, _ experience: ExperienceLevel) -> Bool {
+        guard let def = catalogDefFor(id) else { return true }
+        if experience == .beginner && def.weightType == .barbell { return false }
+        let rank = difficultyFor(id).rank
+        switch experience {
+        case .beginner: return rank <= ExerciseDifficulty.beginner.rank
+        case .intermediate: return rank <= ExerciseDifficulty.intermediate.rank
+        case .advanced: return true
+        }
+    }
+
     public static func unitFor(_ id: String) -> MeasureUnit { catalogDefFor(id)?.unit ?? .reps }
     public static func isTimedExercise(_ id: String) -> Bool { unitFor(id) == .seconds }
 

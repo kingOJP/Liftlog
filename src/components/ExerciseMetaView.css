@@ -69,6 +69,32 @@
   letter-spacing: 0.8px;
 }
 
+.meta-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-level-badge {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--purple-bright);
+  background: var(--purple-tint);
+}
+
+.meta-level-badge--beginner {
+  color: var(--green-bright);
+}
+
+.meta-level-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
 .meta-select {
   background: var(--bg-card);
   border: 1px solid var(--border);

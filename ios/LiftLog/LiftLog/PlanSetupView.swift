@@ -568,7 +568,7 @@ struct PlanSetupView: View {
         let ex = day?.exercises.first { $0.id == ref.exerciseId }
         let allIds = Set(days.flatMap { $0.exercises.map(\.id) })
         let suggestions: [ReplacementSuggestion] = (day != nil && ex != nil)
-            ? Array(Substitution.suggestReplacements(ex!, day!, snapshot, limit: 5, goal: goal).filter { !allIds.contains($0.exercise.id) }.prefix(3))
+            ? Array(Substitution.suggestReplacements(ex!, day!, snapshot, limit: 5, goal: goal, experience: experience).filter { !allIds.contains($0.exercise.id) }.prefix(3))
             : []
         return NavigationStack {
             List {

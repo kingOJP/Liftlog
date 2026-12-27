@@ -1700,11 +1700,24 @@ level):
   yields a 4-day layout + a warning that recovery, not gym time, is the early limiter.
 - **Selection** — every catalog exercise has an intrinsic `difficulty` tier + `prerequisites`
   (`exercises.ts`, `difficultyFor()`/`prerequisitesFor()`, surfaced on `ExerciseProfile`).
-  Beginners are scored toward beginner-tagged movements; **advanced lifts are skill-gated** —
-  hidden unless the athlete has logged the lift itself or a prerequisite (train the RDL
-  before the pull deadlift). Advanced profiles get a nudge toward the barbell compounds.
+  **The level is a gate** (`withinLevel(id, experience)` in `exercises.ts`, `Catalog.withinLevel`
+  in Swift — shared by the planner, the coach's gap suggestions and "Find replacement"):
+  beginners get beginner-rated exercises **and no barbells**, intermediates nothing rated
+  advanced, advanced everything. Exceptions are the athlete's own doing — a goal lift, one
+  already in the program or log, a trained prerequisite (never a barbell for a beginner) — plus
+  a strength block's anchors for an intermediate. The gate runs *before* the
+  established-catalog rule. It limits what the app suggests, never what the pickers allow.
+  The level shows on the exercise screen (read-only: it is app-owned, not metadata) and on
+  every picker row.
+- **Beginners start on machines and dumbbells** (`BEGINNER_STARTERS`, by owner decision): each
+  main slot leads with a machine, dumbbells next, and stands aside when the program already
+  trains the slot. The research supports it — machines and free weights build similar muscle
+  (Haugen 2023) and strength is specific to the mode trained — but does **not** support the
+  idea that machines are for experienced lifters, so nothing in the app says that. Past
+  beginner, loadable compound machines score level with free weights unless the goal is strength.
 - **Priority muscles** get +1 set each (same guardrails as the retro under-muscle bump).
-- **A strength block anchors on the barbell lifts** (audit F9, `anchorStrengthMains`): the
+- **A strength block anchors on the barbell lifts** (audit F9, `anchorStrengthMains`; not for a
+  beginner, whose gate removes them unless already trained): the
   main chest / squat / hinge slots carry `preferIds` (bench, back squat, conventional
   deadlift → RDL), the vertical-press slot becomes a `main` preferring the barbell overhead
   press, a slot's preferred lifts join its candidate pool even when filed under a

@@ -15,6 +15,10 @@ final class CatalogParityTests: XCTestCase {
                     "heads": Catalog.headsFor(id), "meta": Catalog.getExerciseMeta(id),
                 ])
             },
+            "withinLevel": { c in
+                let level: ExperienceLevel = try c.arg(0)
+                return (Catalog.exercises.map(\.id) + ["my-own-lift"]).filter { Catalog.withinLevel($0, level) }
+            },
             "regionFor": { c in Taxonomy.regionFor(try c.arg(0)).rawValue },
             "patternCategoryFor": { c in Taxonomy.patternCategoryFor(try c.arg(0)).rawValue },
             "unitLabels": { _ in [Taxonomy.unitLabel(.reps), Taxonomy.unitLabel(.reps, plural: false),

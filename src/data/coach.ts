@@ -29,7 +29,7 @@ import {
   sessionTimestamp,
   volumeTargetFor,
 } from './analytics';
-import { EXERCISES, difficultyFor } from './exercises';
+import { EXERCISES, withinLevel } from './exercises';
 import { isRetiredExercise } from './legacyIds';
 import { assessSnapshot, progressDirections } from './progress';
 
@@ -264,12 +264,11 @@ export function computeProgramPlan(
       // exercise instead of silently ignoring it (or nagging the user).
       if (band.low - rate >= SUGGEST_GAP) {
         const inProgram = new Set(program.flatMap(d => d.exercises.map(e => e.id)));
-        // Same skill gate as the planner: a beginner is never pointed at an
-        // advanced lift (the gap suggestion once offered a hanging leg raise
-        // to a newcomer), and a beginner-tagged option wins when there is one.
-        const pool = EXERCISES.filter(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
-          && (experience !== 'beginner' || difficultyFor(e.id) !== 'advanced'));
-        const pick = (experience === 'beginner' ? pool.find(e => difficultyFor(e.id) === 'beginner') : undefined) ?? pool[0];
+        // Same level gate as the planner: nobody is pointed at a lift above
+        // their level (the gap suggestion once offered a hanging leg raise to
+        // a newcomer). A muscle with nothing at their level gets no suggestion.
+        const pick = EXERCISES.find(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
+          && (experience == null || withinLevel(e.id, experience)));
         if (pick) {
           const shortestDay = [...program].sort(
             (a, b) => a.exercises.reduce((s, e) => s + e.sets, 0) - b.exercises.reduce((s, e) => s + e.sets, 0),

@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fixture } from '../harness';
 import {
-  EXERCISES, DIFFICULTY, PREREQUISITES, MUSCLE_HEADS, PRIMARY_HEADS, catalogDefFor, difficultyFor,
+  EXERCISES, DIFFICULTY, PREREQUISITES, MUSCLE_HEADS, PRIMARY_HEADS, catalogDefFor, difficultyFor, withinLevel,
   hasCatalogDifficulty, unitFor, isTimedExercise, prerequisitesFor, headsFor, getExerciseMeta,
   saveExerciseMeta, deleteExerciseMeta, getAllExerciseMeta, mergeExerciseMeta,
 } from '../../../src/data/exercises';
@@ -83,6 +83,10 @@ it('catalog fixture', () => {
       def: catalogDefFor(x), difficulty: difficultyFor(x), hasDifficulty: hasCatalogDifficulty(x), unit: unitFor(x),
       timed: isTimedExercise(x), prereqs: prerequisitesFor(x), heads: headsFor(x), meta: getExerciseMeta(x),
     }));
+  }
+  for (const x of ['beginner', 'intermediate', 'advanced'] as const) {
+    f.record(`within level ${x}`, 'withinLevel', [x], (level: typeof x) =>
+      [...EXERCISES.map(e => e.id), 'my-own-lift'].filter(id => withinLevel(id, level)));
   }
   for (const m of MUSCLE_GROUPS) f.record(`region ${m}`, 'regionFor', [m], regionFor);
   for (const p of MOVEMENT_PATTERNS) f.record(`category ${p}`, 'patternCategoryFor', [p], patternCategoryFor);

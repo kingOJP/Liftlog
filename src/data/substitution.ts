@@ -32,10 +32,10 @@ import {
   volumeTargetFor,
   resolveExerciseIdentity,
 } from './analytics';
-import type { Goal } from './plan';
+import type { ExperienceLevel, Goal } from './plan';
 import { assessSnapshot, progressDirections } from './progress';
 import { isRetiredExercise } from './legacyIds';
-import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, unitFor } from './exercises';
+import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, unitFor, withinLevel } from './exercises';
 import type { ExerciseDifficulty } from './exercises';
 import { getExerciseLibrary, getDeletedExerciseIds } from './programStore';
 
@@ -170,6 +170,12 @@ export interface SuggestOptions {
    * bodyweight; a chin-up cannot).
    */
   regression?: boolean;
+  /**
+   * The athlete's level: suggestions above it are left out unless they have
+   * already trained the lift or one of its prerequisites. Absent = no gate.
+   * "Search all exercises" is always there for anything this hides.
+   */
+  experience?: ExperienceLevel;
 }
 
 export function suggestReplacements(
@@ -196,6 +202,8 @@ export function suggestReplacements(
     const candMuscles = [cand.primaryMuscle!, ...cand.secondaryMuscles];
     if (!candMuscles.includes(targetProfile.primaryMuscle)) continue;
     if (opts.regression && DIFFICULTY_RANK[cand.difficulty] > DIFFICULTY_RANK[targetProfile.difficulty]) continue;
+    if (opts.experience && !withinLevel(cand.id, opts.experience)
+      && ![cand.id, ...cand.prerequisites].some(id => ctx.loggedIds.has(id))) continue;
 
     const factors = scoreCandidate(cand, ctx);
     if (opts.regression) {

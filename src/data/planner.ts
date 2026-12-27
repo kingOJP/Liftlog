@@ -26,7 +26,7 @@ import { volumeTargetFor } from './analytics';
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
 import { candidateProfiles, profileFor } from './substitution';
-import { DIFFICULTY_RANK, onlyPlannedOnRequest, selectionTier } from './exercises';
+import { DIFFICULTY_RANK, onlyPlannedOnRequest, selectionTier, withinLevel } from './exercises';
 import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
@@ -627,18 +627,44 @@ interface SelectCtx {
   focus: Set<string>;
 }
 
-// Can this athlete be programmed this exercise right now? Advanced-tagged lifts
-// are gated for beginners behind their prerequisites: a novice shouldn't be
-// handed a conventional deadlift before they've trained a hinge. Intermediate+
-// lifters clear the gate outright — and so does a lift the athlete asked for.
-function meetsSkillGate(p: ExerciseProfile, ctx: SelectCtx): boolean {
-  if (ctx.experience !== 'beginner') return true;
-  if (ctx.focus.has(p.id)) return true;
-  // Any lift that names prerequisites is gated for a beginner — the advanced
-  // ones, and the few intermediate ones with a hard strength floor (chin-ups):
-  // allowed once they've trained the lift itself or at least one prerequisite.
-  if (p.prerequisites.length === 0) return true;
-  return ctx.loggedIds.has(p.id) || p.prerequisites.some(id => ctx.loggedIds.has(id));
+// Can this athlete be programmed this exercise right now? The exercise's level
+// decides (withinLevel), with the exceptions that are the athlete's own doing:
+// a goal lift, one they already train, or — barbells aside — one whose
+// prerequisite they have trained. A barbell never arrives on a beginner's plan
+// uninvited; levelling up or logging it is the invitation.
+function meetsSkillGate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): boolean {
+  if (ctx.focus.has(p.id) || ctx.loggedIds.has(p.id) || ctx.currentIds.has(p.id)) return true;
+  // Chin-ups are rated intermediate, but any lift with prerequisites is still
+  // earned by a beginner; none of them is rated beginner, so the level covers it.
+  if (withinLevel(p.id, ctx.experience)) return true;
+  if (ctx.experience === 'beginner') {
+    return p.weightType !== 'Barbell' && p.prerequisites.some(id => ctx.loggedIds.has(id));
+  }
+  // An intermediate gets an advanced lift when the block is built on it (a
+  // strength block's squat and deadlift) or a prerequisite is in the log.
+  return (slot.preferIds?.includes(p.id) ?? false) || p.prerequisites.some(id => ctx.loggedIds.has(id));
+}
+
+// ── Beginner starters ─────────────────────────────────────────────────────────
+// Where a new lifter starts: the machine first, the dumbbell version next.
+// Machines and free weights build similar muscle (Haugen et al. 2023), so the
+// choice is about what a newcomer will walk up to and use with confidence.
+// A preference, not a filter: equipment and injuries fall through to the next
+// entry, and it stands aside when the program already trains the slot.
+const BEGINNER_STARTERS: Array<{ muscle: MuscleGroup; patterns: MovementPattern[]; ids: string[] }> = [
+  { muscle: 'Chest',      patterns: ['Horizontal Press'],       ids: ['machine-chest-press', 'dumbbell-bench-press', 'incline-machine-chest-press'] },
+  { muscle: 'Quads',      patterns: ['Squat', 'Leg Press'],     ids: ['leg-press', 'goblet-squat'] },
+  { muscle: 'Hamstrings', patterns: ['Hip Hinge', 'Leg Curl'],  ids: ['seated-leg-curl', 'dumbbell-rdl'] },
+  { muscle: 'Glutes',     patterns: ['Hip Thrust'],             ids: ['hip-thrust-machine', 'dumbbell-hip-thrust'] },
+  { muscle: 'Delts',      patterns: ['Vertical Press'],         ids: ['machine-shoulder-press', 'seated-db-overhead-press'] },
+  { muscle: 'Upper Back', patterns: ['Row'],                    ids: ['seated-cable-row', 'chest-supported-row'] },
+  { muscle: 'Lats',       patterns: ['Pull Down'],              ids: ['lat-pull-down'] },
+];
+
+function startersFor(slot: Slot, ctx: SelectCtx): string[] {
+  if (ctx.experience !== 'beginner') return [];
+  return BEGINNER_STARTERS.find(s =>
+    s.muscle === slot.muscle && s.patterns.some(p => slot.patterns?.includes(p)))?.ids ?? [];
 }
 
 // ── Strength anchoring (audit F9) ─────────────────────────────────────────────
@@ -704,14 +730,21 @@ function scoreCandidate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): number 
   }
 
   // Difficulty fit. Beginners are steered hard toward low-skill movements they
-  // can load safely on day one; advanced lifters get a nudge toward the
-  // free-weight compounds that reward their base. Intermediate is neutral.
+  // can load safely on day one. Everyone else gets a nudge past the starter
+  // lifts (a goblet squat runs out of dumbbell long before the legs are
+  // trained). Loadable compound machines earn the same nudge, because for
+  // muscle they do the same job — except where free-weight strength is the goal.
+  // It only separates versions of the movement the slot asks for first; it
+  // never turns a leg-extension slot into a lunge, or overrides a template's
+  // own order of preference.
   const rank = DIFFICULTY_RANK[p.difficulty];
   if (ctx.experience === 'beginner') {
     if (rank === DIFFICULTY_RANK.beginner) score += 14;
-    else if (rank === DIFFICULTY_RANK.advanced) score -= 16;
-  } else if (ctx.experience === 'advanced') {
-    if (rank >= DIFFICULTY_RANK.intermediate) score += 4;
+    else if (rank === DIFFICULTY_RANK.advanced && !ctx.focus.has(p.id)) score -= 16;
+  } else if (!slot.preferIds && (!slot.patterns || slot.patterns[0] === p.workoutType)) {
+    const machineCounts = ctx.goal !== 'strength' && ctx.goal !== 'athletic';
+    if (rank >= DIFFICULTY_RANK.intermediate
+      || (machineCounts && p.weightType === 'Machine' && p.mechanics === 'compound')) score += 4;
   }
   return score;
 }
@@ -754,6 +787,19 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   }
   if (pool.length === 0) return null;
 
+  // Level gate: only what suits this athlete's experience — unless nothing
+  // else is left for the muscle, when a scored penalty still applies. It runs
+  // before the established-catalog rule so a beginner gets a newer machine
+  // over an established lift that is above their level.
+  // One softer step in between: above the level, but not a barbell for a
+  // beginner nor a lift whose prerequisites are untrained (a dumbbell pullover
+  // before a chin-up when there is no pull-down machine).
+  const gated = pool.filter(p => meetsSkillGate(p, slot, ctx));
+  const nearMiss = pool.filter(p => p.difficulty !== 'advanced' && p.prerequisites.length === 0
+    && !(ctx.experience === 'beginner' && p.weightType === 'Barbell'));
+  if (gated.length > 0) pool = gated;
+  else if (nearMiss.length > 0) pool = nearMiss;
+
   // The established catalog answers first (selectionTier). The planner's
   // scoring and the block simulations were tuned on it; the December 2026
   // library expansion widens what a lifter can swap to or add, but it is not
@@ -762,8 +808,9 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   // the muscle (a restricted equipment list), or when it is already the
   // athlete's — in the current program, in the log, named by the slot, or
   // their goal lift.
+  const starters = startersFor(slot, ctx);
   const familiar = (p: ExerciseProfile) =>
-    selectionTier(p.id) === 0 || ctx.focus.has(p.id) || ctx.currentIds.has(p.id) ||
+    selectionTier(p.id) === 0 || starters.includes(p.id) || ctx.focus.has(p.id) || ctx.currentIds.has(p.id) ||
     ctx.loggedIds.has(p.id) || (slot.preferIds?.includes(p.id) ?? false);
   // Olympic lifts and sleds are never the planner's own idea
   // (onlyPlannedOnRequest in exercises.ts says why).
@@ -785,11 +832,6 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
     if (unloaded.length > 0) pool = unloaded;
   }
 
-  // Skill gate: hide advanced lifts a beginner hasn't earned — unless nothing
-  // else is left for the muscle, in which case a scored penalty still applies.
-  const gated = pool.filter(p => meetsSkillGate(p, ctx));
-  if (gated.length > 0) pool = gated;
-
   // Prefer candidates matching the slot's movement patterns; fall back to any
   // exercise for the muscle when constraints (equipment, injuries) empty that set.
   const patternPool = slot.patterns
@@ -797,9 +839,14 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
     : pool;
   const candidates = patternPool.length > 0 ? patternPool : pool;
 
-  candidates.sort((a, b) =>
-    scoreCandidate(b, slot, ctx) - scoreCandidate(a, slot, ctx) || a.name.localeCompare(b.name),
-  );
+  // Starters lead, unless the program already trains this slot with something
+  // that isn't stalling: consistency beats a fresh start.
+  const settled = candidates.some(p => ctx.currentIds.has(p.id) && !ctx.review.has(p.id));
+  const score = (p: ExerciseProfile) => {
+    const i = settled ? -1 : starters.indexOf(p.id);
+    return scoreCandidate(p, slot, ctx) + (i >= 0 ? 16 - i * 4 : 0);
+  };
+  candidates.sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
   const best = candidates[0];
   return { profile: best, reason: reasonFor(best, slot, ctx) };
 }

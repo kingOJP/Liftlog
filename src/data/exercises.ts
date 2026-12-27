@@ -422,6 +422,8 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   'seated-cable-row': 'beginner', 'chest-supported-row': 'beginner',
   'lat-pull-down': 'beginner', 'straight-arm-pulldowns': 'beginner',
   'back-extensions': 'beginner',
+  // The hinge a new lifter can learn on: light, and nothing on the back.
+  'dumbbell-rdl': 'beginner',
   'overhead-tricep-ext': 'beginner', 'tricep-cable-pushdown': 'beginner',
   'cable-pushdown': 'beginner', 'cable-kick-backs': 'beginner',
   'incline-db-curls': 'beginner', 'hammer-curls': 'beginner', 'reverse-curls': 'beginner',
@@ -561,6 +563,36 @@ export function unitFor(id: string): MeasureUnit {
 /** True when the exercise is held for time rather than repeated. */
 export function isTimedExercise(id: string): boolean {
   return unitFor(id) === 'seconds';
+}
+
+export const LEVEL_LABEL: Record<ExerciseDifficulty, string> = {
+  beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced',
+};
+
+/** The level as the UI names it; null for a custom exercise, which has no rating. */
+export function levelLabelFor(id: string): string | null {
+  return catalogDefFor(id) ? LEVEL_LABEL[difficultyFor(id)] : null;
+}
+
+/**
+ * Is this exercise at or below the athlete's level? THE level gate, shared by
+ * the planner, the coach's gap suggestions and the substitution engine.
+ *
+ *   beginner      beginner-rated exercises, and no barbells: a new lifter starts
+ *                 on machines and dumbbells
+ *   intermediate  everything not rated advanced
+ *   advanced      everything
+ *
+ * Custom exercises always pass — the athlete made them. Callers add their own
+ * exceptions (already trained, a prerequisite trained, a goal lift), and the
+ * manual pickers never apply this: it limits what the app suggests, not what
+ * somebody may choose.
+ */
+export function withinLevel(id: string, experience: 'beginner' | 'intermediate' | 'advanced'): boolean {
+  const def = catalogDefFor(id);
+  if (!def) return true;
+  if (experience === 'beginner' && def.weightType === 'Barbell') return false;
+  return DIFFICULTY_RANK[difficultyFor(id)] <= DIFFICULTY_RANK[experience];
 }
 
 export function prerequisitesFor(id: string): string[] {

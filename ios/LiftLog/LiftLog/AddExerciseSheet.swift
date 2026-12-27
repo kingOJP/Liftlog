@@ -39,7 +39,8 @@ struct AddExerciseSheet: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(r.ex.name).foregroundStyle(Theme.text)
-                                    if let p = r.primary { Text(p.rawValue).font(.caption).foregroundStyle(Theme.muted) }
+                                    let detail = [r.primary?.rawValue, Catalog.levelLabel(r.ex.id)].compactMap { $0 }.joined(separator: " · ")
+                                    if !detail.isEmpty { Text(detail).font(.caption).foregroundStyle(Theme.muted) }
                                 }
                                 Spacer()
                                 Image(systemName: "plus").foregroundStyle(Theme.faint)
