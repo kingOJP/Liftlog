@@ -7,7 +7,7 @@ import type { MuscleGroup } from '../data/taxonomy';
 import {
   GOALS, PHASE_INFO, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS,
   ENDURANCE_LOADS, DISCIPLINES, RACE_PROXIMITY, defaultSportContext,
-  nextMonday, parsePlanDate, experienceLabel, INJURY_AREAS, blockEnded,
+  nextMonday, nextBlockStart, weeksCutShort, opensWithRecovery, blockAnchor, parsePlanDate, experienceLabel, INJURY_AREAS,
 } from '../data/plan';
 import type {
   Goal, ExperienceLevel, EquipmentAccess, TrainingProfile,
@@ -18,7 +18,7 @@ import { buildPlanProposal, defaultBlockWeeks } from '../data/planner';
 import type { PlannerInput, PlanProposal, ExerciseDecision } from '../data/planner';
 import {
   activateProposal, getActiveBlockInfo, getLatestRetrospective,
-  getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal,
+  getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
 } from '../data/planStore';
 import { effectiveExperience, inferExperience } from '../data/experience';
 import { unitFor } from '../data/exercises';
@@ -45,6 +45,8 @@ export interface PlanSeed {
 interface Props {
   program: WorkoutDay[];
   seed?: PlanSeed;
+  /** the athlete asked to replace the running block, so start next Monday rather than after it ends */
+  replaceCurrent?: boolean;
   onBack: () => void;
   onActivated: () => void;
 }
@@ -118,7 +120,7 @@ const PRIORITY_OPTIONS: { label: string; muscles: MuscleGroup[] }[] = [
   { label: 'Core', muscles: ['Abs', 'Obliques'] },
 ];
 
-export default function PlanSetupView({ program, seed, onBack, onActivated }: Props) {
+export default function PlanSetupView({ program, seed, replaceCurrent, onBack, onActivated }: Props) {
   const info = useInstructionSheet();
   const [snapshot, setSnapshot] = useState<TrainingSnapshot | null>(null);
   const [snapshotReady, setSnapshotReady] = useState(false);
@@ -155,7 +157,11 @@ export default function PlanSetupView({ program, seed, onBack, onActivated }: Pr
   // wizard (an advanced lifter's first block arrived with it unchecked because
   // the default read the not-yet-saved profile) — until the user touches it.
   const deloadTouched = useRef(false);
-  const [startDate, setStartDate] = useState(nextMonday());
+  const activeInfo = useMemo(() => getActiveBlockInfo(), []);
+  const pending = useMemo(() => getPendingActivation(), []);
+  // Planning ahead is the default: the new block waits for the running one.
+  const [startDate, setStartDate] = useState(() =>
+    replaceCurrent ? nextMonday() : nextBlockStart(activeInfo?.block ?? null));
 
   // Sport-support answers
   const savedSport = saved.sport ?? defaultSportContext();
@@ -210,7 +216,6 @@ export default function PlanSetupView({ program, seed, onBack, onActivated }: Pr
   // surface it on the experience question.
   const inferred = useMemo(() => (snapshot ? inferExperience(snapshot) : null), [snapshot]);
 
-  const activeInfo = useMemo(() => getActiveBlockInfo(), []);
   const plannerRetro = useMemo(() => {
     if (activeInfo && snapshot && snapshot.sessions.length > 0) {
       return computeBlockRetrospective(activeInfo.block, snapshot);
@@ -218,22 +223,9 @@ export default function PlanSetupView({ program, seed, onBack, onActivated }: Pr
     return getLatestRetrospective();
   }, [activeInfo, snapshot]);
 
-  const [openWithRecovery] = useState(() => {
-    // A recovery opener follows a block that just ENDED. A mid-block replan
-    // (the user re-planning while a block is still running) is a continuation,
-    // not a return from a break.
-    const latest = getLatestRetrospective();
-    const running = getActiveBlockInfo();
-    const midBlock = running != null && !blockEnded(running.block) && !running.block.openEnded;
-    // ...and not when the block just closed ON its deload: a recovery week
-    // right after a deload week is two easy weeks back to back, each backing
-    // off from the last — 20% off by the time training resumes.
-    const previous = running?.block ?? getLatestCompletedBlock();
-    const endedOnDeload = previous?.phases.at(-1) === 'deload';
-    return !midBlock && !endedOnDeload && latest != null && Date.now() - latest.to < 21 * 86_400_000;
-  });
-
   const startDateValid = parsePlanDate(startDate) != null;
+  const cutWeeks = startDateValid ? weeksCutShort(activeInfo?.block ?? null, startDate, now) : 0;
+  const startsLater = startDateValid && blockAnchor({ startDate }).getTime() > now;
   const order = orderFor(goal, sportId);
   // Switching goal can shorten the flow underneath us; clamp rather than crash.
   const qId = order[Math.min(qIndex, order.length - 1)];
@@ -295,7 +287,10 @@ export default function PlanSetupView({ program, seed, onBack, onActivated }: Pr
     // so a beginner whose data says otherwise still gets the better plan.
     const effExp = effectiveExperience(profile, snapshot);
     const input: PlannerInput = {
-      goal, daysPerWeek, weeks, includeDeload, openWithRecovery, startDate,
+      goal, daysPerWeek, weeks, includeDeload, startDate,
+      openWithRecovery: opensWithRecovery(
+        activeInfo?.block ?? null, getLatestCompletedBlock(), getLatestRetrospective()?.to ?? null, startDate,
+      ),
       notes: '',
       experience: effExp,
       equipmentAccess: equipment,
@@ -663,7 +658,7 @@ export default function PlanSetupView({ program, seed, onBack, onActivated }: Pr
         <div className="plan-setup-footer">
           {activateError && <p className="setup-error" role="alert">{activateError} — nothing was changed; try again.</p>}
           <button className="setup-primary-btn" disabled={!canActivate} onClick={handleActivate}>
-            {activating ? 'Activating…' : `Activate plan — starts ${startDate}`}
+            {activating ? 'Activating…' : startsLater ? `Schedule plan — starts ${fmtDay(startDate)}` : 'Activate plan — starts now'}
           </button>
         </div>
       </div>
@@ -951,10 +946,33 @@ export default function PlanSetupView({ program, seed, onBack, onActivated }: Pr
               aria-invalid={!startDateValid}
             />
             {!startDateValid && <p className="setup-hint setup-hint--error">Pick a valid date.</p>}
+            {cutWeeks > 0 ? (
+              <>
+                <p className="setup-hint">
+                  ⚠ This ends your current block {cutWeeks} week{cutWeeks === 1 ? '' : 's'} early.
+                </p>
+                <button className="setup-chip" onClick={() => setStartDate(nextBlockStart(activeInfo?.block ?? null))}>
+                  Start after it ends instead
+                </button>
+              </>
+            ) : startsLater && activeInfo && (
+              <p className="setup-hint">
+                Your current training keeps running until then. The new workouts install on the start date.
+              </p>
+            )}
+            {pending && (
+              <p className="setup-hint">
+                This replaces the block you already have scheduled for {fmtDay(pending.block.startDate)}.
+              </p>
+            )}
           </Question>
         );
     }
   }
+}
+
+function fmtDay(planDate: string): string {
+  return parsePlanDate(planDate)!.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 function experienceRank(x: ExperienceLevel): number {

@@ -7,6 +7,9 @@ import {
   productiveWeeks,
   validatePhases,
   nextMonday,
+  nextBlockStart,
+  weeksCutShort,
+  opensWithRecovery,
   parsePlanDate,
 } from './plan';
 import type { PhaseKind, TrainingBlock } from './plan';
@@ -122,5 +125,42 @@ describe('date helpers', () => {
     const value = nextMonday(new Date('2026-07-07T12:00:00')); // a Tuesday
     expect(value).toBe('2026-07-13');
     expect(parsePlanDate(value)!.getDay()).toBe(1);
+  });
+});
+
+describe('planning the next block while one is running', () => {
+  const now = ts('2026-06-17T12:00:00'); // week 2 of 4; the block ends Mon 2026-07-06
+  const noDeload: PhaseKind[] = ['accumulation', 'accumulation', 'intensification', 'intensification'];
+
+  it('starts after the running block ends, not next Monday', () => {
+    expect(nextBlockStart(makeBlock(), now)).toBe('2026-07-06');
+    expect(weeksCutShort(makeBlock(), '2026-07-06', now)).toBe(0);
+  });
+
+  it('starts next Monday when nothing has to finish first', () => {
+    expect(nextBlockStart(null, now)).toBe('2026-06-22');
+    expect(nextBlockStart(makeBlock({ phases: [], openEnded: true }), now)).toBe('2026-06-22');
+    expect(nextBlockStart(makeBlock(), ts('2026-07-15T12:00:00'))).toBe('2026-07-20'); // already over
+  });
+
+  it('agrees with next Monday during the final week', () => {
+    expect(nextBlockStart(makeBlock(), ts('2026-07-01T12:00:00'))).toBe('2026-07-06');
+  });
+
+  it('counts the weeks an earlier start would cut off', () => {
+    expect(weeksCutShort(makeBlock(), '2026-06-22', now)).toBe(2);
+    expect(weeksCutShort(makeBlock(), '2026-06-24', now)).toBe(2); // snaps to its Monday
+    expect(weeksCutShort(makeBlock({ phases: [], openEnded: true }), '2026-06-22', now)).toBe(0);
+    expect(weeksCutShort(null, '2026-06-22', now)).toBe(0);
+  });
+
+  it('opens with recovery only after a finished block that did not close on a deload', () => {
+    const block = makeBlock({ phases: noDeload });
+    expect(opensWithRecovery(block, null, null, '2026-07-06', now)).toBe(true);
+    expect(opensWithRecovery(makeBlock(), null, null, '2026-07-06', now)).toBe(false); // closes on its deload
+    expect(opensWithRecovery(block, null, now, '2026-06-22', now)).toBe(false);        // cuts in: a continuation
+    expect(opensWithRecovery(block, null, null, '2026-08-10', now)).toBe(false);       // a month off already
+    expect(opensWithRecovery(null, block, now - 86_400_000, '2026-06-22', now)).toBe(true);
+    expect(opensWithRecovery(null, null, null, '2026-06-22', now)).toBe(false);
   });
 });

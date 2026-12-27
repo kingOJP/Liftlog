@@ -145,6 +145,20 @@ final class PlanStoreWriteTests: XCTestCase {
         XCTAssertFalse(PlanStore.deferActiveBlockToNextWeek(now: now + 1))
     }
 
+    /// "Start it today instead" on a block queued weeks ahead: it must begin today,
+    /// not sit active with no phase until its original date.
+    func testStartingAQueuedBlockEarlyRedatesItToToday() throws {
+        let monday = PlanMath.toPlanDate(PlanMath.mondayOf(now))
+        PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: monday), now: now)
+        let ahead = PlanMath.toPlanDate(PlanMath.mondayOf(now) + 21.5 * 86_400_000)
+        PlanStore.activateProposal(proposal(goal: .strength, startDate: ahead), now: now)
+        XCTAssertTrue(try PlanStore.startPendingActivation(now: now, force: true, snapshot: { try self.store.loadSnapshot() }))
+        let block = try XCTUnwrap(PlanStore.getActiveBlockInfo()?.block)
+        XCTAssertEqual(block.focus, .strength)
+        XCTAssertEqual(block.startDate, PlanMath.toPlanDate(now))
+        XCTAssertNotNil(PlanMath.currentPhase(block, now))
+    }
+
     func testCancelPendingBumpsTheClockSoItWinsOnMerge() {
         _ = PlanStore.activateProposal(proposal(goal: .strength, startDate: PlanMath.nextMonday(now)), now: now)
         XCTAssertTrue(PlanStore.cancelPendingActivation(now: now + 5))

@@ -69,10 +69,23 @@ describe('dosage', () => {
     }
   });
 
-  it('never drops a beginner below 8 reps, axial work included', () => {
-    // Technique before intensity — the beginner floor outranks the axial tier.
-    expect(dosage('strength', main, deadlift, 'beginner'))
-      .toMatchObject({ sets: 3, repLow: 8, repHigh: 12 });
+  it('lets a beginner work in fives on a strength goal, but never below', () => {
+    // An intermediate gets 3–5 here; a beginner stops at the floor of 5.
+    expect(dosage('strength', main, deadlift, 'beginner')).toEqual({ sets: 3, repLow: 5, repHigh: 8 });
+    for (const goal of ['strength', 'hypertrophy', 'fat-loss', 'athletic', 'general', 'sport-support'] as const) {
+      for (const slot of [main, accessory]) {
+        for (const p of [deadlift, backSquat, curl]) {
+          expect(dosage(goal, slot, p, 'beginner').repLow!).toBeGreaterThanOrEqual(5);
+        }
+      }
+    }
+  });
+
+  it('follows the goal for a beginner instead of one range for everything', () => {
+    const bench = profileFor('flat-barbell-bench-press');
+    expect(dosage('strength', main, bench, 'beginner')).toEqual({ sets: 3, repLow: 5, repHigh: 8 });
+    expect(dosage('hypertrophy', main, bench, 'beginner')).toEqual({ sets: 3, repLow: 6, repHigh: 10 });
+    expect(dosage('fat-loss', main, bench, 'beginner')).toEqual({ sets: 3, repLow: 8, repHigh: 12 });
   });
 });
 
@@ -88,7 +101,7 @@ describe('dosage — Olympic lifts', () => {
     }
   });
 
-  it('does not apply the beginner 8-rep floor: fatigue is what breaks the technique', () => {
+  it('does not apply the beginner 5-rep floor: fatigue is what breaks the technique', () => {
     expect(dosage('hypertrophy', { main: true }, clean, 'beginner')).toEqual({ sets: 3, repLow: 3, repHigh: 5 });
   });
 });
@@ -205,7 +218,7 @@ describe('sport-support dosage', () => {
 
   it('still protects a beginner — no near-maximal work while learning', () => {
     expect(dosage('sport-support', main, backSquat, 'beginner').repLow!)
-      .toBeGreaterThanOrEqual(8);
+      .toBeGreaterThanOrEqual(5);
   });
 
   it('reaches the day editor and quick workouts through the cascade', () => {
@@ -284,8 +297,8 @@ describe('strength intensity structure (audit F9, decision D4)', () => {
     expect(phaseRange(main46, 'hypertrophy', 'peak')).toBeNull();
     expect(phaseRange({ ...main46, main: undefined }, 'strength', 'peak')).toBeNull();
     expect(phaseRange({ ...main46, rangeSource: 'user' }, 'strength', 'peak')).toBeNull();
-    // a beginner's 8–12 main work is above the strength tier and never moves
-    expect(phaseRange({ ...main46, repLow: 8, repHigh: 12 }, 'strength', 'peak')).toBeNull();
+    // a beginner's 5–8 main work is above the strength tier and never moves
+    expect(phaseRange({ ...main46, repLow: 5, repHigh: 8 }, 'strength', 'peak')).toBeNull();
   });
 
   it('applies the shift to a whole day without touching accessories', () => {

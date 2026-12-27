@@ -44,6 +44,33 @@ public enum PlanMath {
     public static func blockAnchor(_ b: TrainingBlock) -> Double { blockAnchor(startDate: b.startDate) }
     public static func nextMonday(_ now: Double = LiftLogEnv.now()) -> String { toPlanDate(JSDate.addDays(mondayOf(now), 7)) }
 
+    /// Default start for a newly planned block: the Monday after the running
+    /// block's last week, or next Monday when nothing has to finish first.
+    public static func nextBlockStart(_ running: TrainingBlock?, _ now: Double = LiftLogEnv.now()) -> String {
+        let soonest = nextMonday(now)
+        guard let end = running.flatMap({ blockEndTs($0) }), end > parsePlanDate(soonest)! else { return soonest }
+        return toPlanDate(end)
+    }
+
+    /// Weeks of the running block a new one starting on `startDate` would cut off.
+    public static func weeksCutShort(_ running: TrainingBlock?, _ startDate: String, _ now: Double = LiftLogEnv.now()) -> Int {
+        guard let running, running.openEnded != true, !blockEnded(running, now) else { return 0 }
+        return max(0, running.phases.count - max(0, blockWeekIndex(running, blockAnchor(startDate: startDate))))
+    }
+
+    /// Should a block starting on `startDate` open with a recovery week? Only
+    /// after a block that will have ended by then, and never after a closing deload.
+    public static func opensWithRecovery(_ running: TrainingBlock?, _ lastCompleted: TrainingBlock?, _ lastReviewedTo: Double?,
+                                         _ startDate: String, _ now: Double = LiftLogEnv.now()) -> Bool {
+        let window = 21 * dayMs
+        if let running, running.openEnded != true, let end = blockEndTs(running) {
+            let gap = blockAnchor(startDate: startDate) - end
+            return gap >= 0 && gap < window && running.phases.last != .deload
+        }
+        guard let lastReviewedTo else { return false }
+        return now - lastReviewedTo < window && (running ?? lastCompleted)?.phases.last != .deload
+    }
+
     public static func blockWeekIndex(_ b: TrainingBlock, _ now: Double = LiftLogEnv.now()) -> Int {
         let days = JS.round((JSDate.startOfDay(now) - blockAnchor(b)) / dayMs)
         return Int((days / 7).rounded(.down))

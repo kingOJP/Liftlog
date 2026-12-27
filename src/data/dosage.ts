@@ -91,6 +91,9 @@ export function isHeavyAxial(profile: ExerciseProfile): boolean {
     HEAVY_AXIAL_PATTERNS.has(profile.workoutType);
 }
 
+/** The fewest reps a beginner is prescribed (Olympic lifts aside). */
+export const BEGINNER_REP_FLOOR = 5;
+
 /**
  * The dose for an exercise in a slot, given the plan's goal and the athlete.
  * The single source of truth — the planner, the day editor, the mid-workout add
@@ -115,8 +118,8 @@ export function dosage(
   }
   // Olympic lifts and complexes are technique-limited: speed and bar path
   // break down long before the muscles are tired, so they are always done in
-  // low-rep sets. This is the one place a beginner gets fewer than 8 reps —
-  // for these lifts, more reps is the riskier prescription, not the safer one.
+  // low-rep sets. This is the one place a beginner goes under 5 reps — for
+  // these lifts, more reps is the riskier prescription, not the safer one.
   if (profile.workoutType === 'Olympic Lift') {
     return experience === 'beginner'
       ? { sets: 3, repLow: 3, repHigh: 5 }
@@ -146,15 +149,19 @@ export function dosage(
     return { sets: 2, repLow: 8, repHigh: 12 };
   }
 
-  // Beginners: submaximal loads, moderate reps, and fewer sets. Rep ranges
-  // never drop below 8 — a novice building technique should not be grinding
-  // near-maximal singles/triples, whatever their stated goal, and that holds on
-  // the axial lifts too. Lower set counts keep total volume in the range a new
-  // lifter actually recovers from.
+  // Beginners: fewer sets than everyone else, so total volume stays in the range
+  // a new lifter actually recovers from — but the rep range follows the goal like
+  // anyone's. The only limit is a floor of 5: sets of five are how most novice
+  // strength programmes teach the big lifts, while the threes and singles below
+  // that are near-maximal work technique isn't ready for.
   if (experience === 'beginner') {
-    if (slot.main && compound) return { sets: 3, repLow: 8, repHigh: 12 };
-    if (compound) return { sets: 2, repLow: 8, repHigh: 12 };
-    return { sets: 2, repLow: 10, repHigh: 15 };
+    if (!compound) return { sets: 2, repLow: 10, repHigh: 15 };
+    const sets = slot.main ? 3 : 2;
+    const heavyMain = slot.main &&
+      (goal === 'strength' || goal === 'athletic' || goal === 'sport-support');
+    if (heavyMain || isHeavyAxial(profile)) return { sets, repLow: BEGINNER_REP_FLOOR, repHigh: 8 };
+    if (goal === 'strength' || (slot.main && goal === 'hypertrophy')) return { sets, repLow: 6, repHigh: 10 };
+    return { sets, repLow: 8, repHigh: 12 };
   }
 
   // Heavy axial work is capped well below the other compounds. Chasing a rep
@@ -286,8 +293,8 @@ type SlotLike = Pick<Exercise, 'main' | 'repLow' | 'repHigh' | 'rangeSource' | '
 
 /**
  * Is this a strength block's main lift, dosed by the plan in the strength tier
- * (ceiling ≤ 6)? Beginners never qualify — their main work is 8–12 by the
- * beginner floor — and a range the lifter typed themselves is theirs to keep.
+ * (ceiling ≤ 6)? Beginners never qualify — their main work is 5–8, so
+ * no phase shift can take it under the beginner floor — and a range the lifter typed themselves is theirs to keep.
  */
 export function strengthMainSlot(slot: SlotLike, goal: Goal | null | undefined): boolean {
   return goal === 'strength' && slot.main === true && slot.progression !== 'manual' &&

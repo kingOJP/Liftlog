@@ -773,6 +773,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -800,6 +839,45 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following scheduled 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -835,6 +913,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     1
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -862,6 +979,45 @@
     "ended": false,
     "phase": "intensification",
     "current": "intensification"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following scheduled 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     1
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -897,6 +1053,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     1
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -924,6 +1119,45 @@
     "ended": false,
     "phase": "deload",
     "current": "deload"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following scheduled 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -959,6 +1193,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-04-06",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -986,6 +1259,45 @@
     "ended": true,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following scheduled 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1021,6 +1333,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -1048,6 +1399,45 @@
     "ended": true,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following scheduled 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1083,6 +1473,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-05-18",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -1114,6 +1543,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following scheduled 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-02",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at scheduled 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -1141,6 +1609,45 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following scheduled 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-04",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1202,6 +1709,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -1228,6 +1773,44 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following dst 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     2
+    ],
+    "recovery": [
+     true,
+     false,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1262,6 +1845,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -1288,6 +1909,44 @@
     "ended": false,
     "phase": "peak",
     "current": "peak"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following dst 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1322,6 +1981,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -1348,6 +2045,44 @@
     "ended": true,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following dst 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1382,6 +2117,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-04-06",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -1408,6 +2181,44 @@
     "ended": true,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following dst 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1442,6 +2253,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -1468,6 +2317,44 @@
     "ended": true,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following dst 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1502,6 +2389,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-05-18",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -1532,6 +2457,44 @@
    "now": 1773846000000
   },
   {
+   "name": "following dst 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-02",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at dst 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -1558,6 +2521,44 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following dst 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "peak"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     2
+    ],
+    "recovery": [
+     true,
+     false,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1623,6 +2624,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -1651,6 +2692,46 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following fall 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1687,6 +2768,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -1715,6 +2836,46 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following fall 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1751,6 +2912,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -1779,6 +2980,46 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following fall 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1815,6 +3056,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -1843,6 +3124,46 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following fall 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1879,6 +3200,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -1907,6 +3268,46 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following fall 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -1943,6 +3344,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -1975,6 +3416,46 @@
    "now": 1773846000000
   },
   {
+   "name": "following fall 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at fall 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -2003,6 +3484,46 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following fall 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-10-28",
+     "phases": [
+      "intro",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-11-30",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     5
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2058,6 +3579,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-02-23",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -2081,6 +3637,41 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openEnded 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-03-09",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2112,6 +3703,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -2135,6 +3761,41 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openEnded 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2166,6 +3827,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -2189,6 +3885,41 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openEnded 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2220,6 +3951,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-04-06",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -2243,6 +4009,41 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openEnded 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2274,6 +4075,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -2297,6 +4133,41 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openEnded 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2328,6 +4199,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-05-18",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -2355,6 +4261,41 @@
    "now": 1773846000000
   },
   {
+   "name": "following openEnded 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-02",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openEnded 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -2378,6 +4319,41 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openEnded 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1,
+     "openEnded": true
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-03-09",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2435,6 +4411,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-02-23",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -2459,6 +4471,42 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openClosed 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-03-09",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2491,6 +4539,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -2515,6 +4599,42 @@
     "ended": false,
     "phase": null,
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openClosed 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2547,6 +4667,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-03-23",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -2571,6 +4727,42 @@
     "ended": false,
     "phase": null,
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openClosed 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-03-30",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2603,6 +4795,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-04-06",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -2627,6 +4855,42 @@
     "ended": false,
     "phase": null,
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openClosed 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2659,6 +4923,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -2683,6 +4983,42 @@
     "ended": false,
     "phase": null,
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openClosed 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2715,6 +5051,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-05-18",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -2743,6 +5115,42 @@
    "now": 1773846000000
   },
   {
+   "name": "following openClosed 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-02",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at openClosed 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -2767,6 +5175,42 @@
     "ended": false,
     "phase": null,
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following openClosed 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2025-12-31",
+     "phases": [],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "completed",
+     "activatedAt": 1,
+     "openEnded": true,
+     "completedAt": 1772982000000
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-03-09",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     true,
+     true,
+     true,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2830,6 +5274,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -2857,6 +5340,45 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following pending 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2892,6 +5414,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -2919,6 +5480,45 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following pending 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -2954,6 +5554,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -2981,6 +5620,45 @@
     "ended": false,
     "phase": null,
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following pending 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3016,6 +5694,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     2
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -3043,6 +5760,45 @@
     "ended": false,
     "phase": null,
     "current": "intensification"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following pending 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     1
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3078,6 +5834,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -3105,6 +5900,45 @@
     "ended": false,
     "phase": null,
     "current": "deload"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following pending 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3140,6 +5974,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-05-18",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -3171,6 +6044,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following pending 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-02",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at pending 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -3198,6 +6110,45 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following pending 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-03-23",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "pending",
+     "activatedAt": 1
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3261,6 +6212,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1771254000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1771254000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-02-23",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1772550000000",
    "fn": "blockAt",
    "args": [
@@ -3288,6 +6278,45 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following badDate 1772550000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1772550000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3323,6 +6352,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1773759600000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773759600000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1773846000000",
    "fn": "blockAt",
    "args": [
@@ -3350,6 +6418,45 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following badDate 1773846000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773846000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3385,6 +6492,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1773932400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773932400000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-03-23",
+    "cut": [
+     0,
+     3
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1774364400000",
    "fn": "blockAt",
    "args": [
@@ -3412,6 +6558,45 @@
     "ended": false,
     "phase": "accumulation",
     "current": "accumulation"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following badDate 1774364400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774364400000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-03-30",
+    "cut": [
+     0,
+     2
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3447,6 +6632,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1774969200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1774969200000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-04-06",
+    "cut": [
+     0,
+     1
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1775574000000",
    "fn": "blockAt",
    "args": [
@@ -3474,6 +6698,45 @@
     "ended": false,
     "phase": "deload",
     "current": "deload"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following badDate 1775574000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1775574000000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-04-13",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3509,6 +6772,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1776178800000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776178800000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1776265200000",
    "fn": "blockAt",
    "args": [
@@ -3536,6 +6838,45 @@
     "ended": true,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following badDate 1776265200000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1776265200000
+   ],
+   "output": {
+    "start": "2026-04-20",
+    "none": "2026-04-20",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },
@@ -3571,6 +6912,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1779030000000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1779030000000
+   ],
+   "output": {
+    "start": "2026-05-18",
+    "none": "2026-05-18",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1793597400000",
    "fn": "blockAt",
    "args": [
@@ -3602,6 +6982,45 @@
    "now": 1773846000000
   },
   {
+   "name": "following badDate 1793597400000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1793597400000
+   ],
+   "output": {
+    "start": "2026-11-02",
+    "none": "2026-11-02",
+    "cut": [
+     0,
+     0
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "at badDate 1773032340000",
    "fn": "blockAt",
    "args": [
@@ -3629,6 +7048,45 @@
     "ended": false,
     "phase": null,
     "current": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "following badDate 1773032340000",
+   "fn": "following",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-30",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "intensification",
+      "deload"
+     ],
+     "program": [],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    1773032340000
+   ],
+   "output": {
+    "start": "2026-04-13",
+    "none": "2026-03-09",
+    "cut": [
+     0,
+     4
+    ],
+    "recovery": [
+     false,
+     false,
+     false,
+     false
+    ]
    },
    "now": 1773846000000
   },

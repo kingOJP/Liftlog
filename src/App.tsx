@@ -50,7 +50,7 @@ type View =
   | { screen: 'settings' }
   | { screen: 'glossary' }
   | { screen: 'journey' }
-  | { screen: 'plan-setup'; seed?: PlanSeed }
+  | { screen: 'plan-setup'; seed?: PlanSeed; replaceCurrent?: boolean }
   // 1RMs + goals. Reachable from several places (journey, metrics, a workout
   // card), so it remembers where to return to.
   | { screen: 'strength'; exerciseId?: string; back: View }
@@ -428,7 +428,7 @@ function App() {
         return (
           <JourneyView
             onBack={() => setView({ screen: 'dashboard' })}
-            onPlanNew={() => setView({ screen: 'plan-setup' })}
+            onPlanNew={replaceCurrent => setView({ screen: 'plan-setup', replaceCurrent })}
             onViewStrength={exerciseId => setView({ screen: 'strength', exerciseId, back: view })}
             onChanged={() => { setProgram(getStoredProgram()); sync(); }}
           />
@@ -438,6 +438,7 @@ function App() {
           <PlanSetupView
             program={program}
             seed={view.seed}
+            replaceCurrent={view.replaceCurrent}
             onBack={() => setView({ screen: 'journey' })}
             onActivated={() => {
               // The activated block's program is now the live program

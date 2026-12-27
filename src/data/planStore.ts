@@ -451,6 +451,10 @@ export async function startPendingActivation(
     }
   }
 
+  // Started ahead of its date: the block begins today. Keeping the future date
+  // would install a block with no current phase until that date came round.
+  if (blockAnchor(pending.block).getTime() > now) pending.block.startDate = toPlanDate(new Date(now));
+
   delete state.pendingActivation;
   commitActivation(state, pending, outgoingRetro, now);
   return true;

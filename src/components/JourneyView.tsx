@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import {
-  PHASE_INFO, blockEndTs, blockEnded, blockWeekIndex, currentPhase, goalLabel,
+  PHASE_INFO, blockEndTs, blockEnded, blockWeekIndex, currentPhase, goalLabel, nextBlockStart, parsePlanDate,
 } from '../data/plan';
 import type { BlockRetrospective, TrainingBlock, TrainingPlan } from '../data/plan';
 import {
@@ -19,7 +19,8 @@ import './JourneyView.css';
 
 interface Props {
   onBack: () => void;
-  onPlanNew: () => void;
+  /** open the plan wizard; `replaceCurrent` = start now instead of after the running block */
+  onPlanNew: (replaceCurrent?: boolean) => void;
   /** open the Strength screen (1RMs + goals), optionally on one lift */
   onViewStrength: (exerciseId?: string) => void;
   /** called after any stored change (so the app can push a sync) */
@@ -233,7 +234,7 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onChang
           <section className="journey-section journey-section--accent">
             <span className="journey-label">Block review</span>
             <Retro retro={justWrapped} />
-            <button className="journey-primary-btn" onClick={onPlanNew}>
+            <button className="journey-primary-btn" onClick={() => onPlanNew()}>
               Plan the next block
             </button>
           </section>
@@ -288,18 +289,25 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onChang
               </button>
             ) : (
               <div className="journey-actions">
-                <button className="journey-secondary-btn" onClick={onPlanNew}>
-                  Plan next block
+                <button className="journey-primary-btn" onClick={() => onPlanNew()}>
+                  {activeBlock.openEnded ? 'Plan my first block'
+                    : pending ? 'Plan a different next block' : 'Plan the next block'}
                 </button>
                 {!activeBlock.openEnded && (
-                  <button className="journey-secondary-btn journey-secondary-btn--muted" onClick={wrapUpBlock} disabled={!snapshot}>
-                    End early &amp; review
-                  </button>
-                )}
-                {activeBlock.openEnded && (
-                  <button className="journey-primary-btn" onClick={onPlanNew}>
-                    Plan my first block
-                  </button>
+                  <>
+                    {!pending && (
+                      <p className="journey-hint">
+                        Starts {fmtDate(parsePlanDate(nextBlockStart(activeBlock))!.getTime())}, once this
+                        block is done. Your current workouts don't change until then.
+                      </p>
+                    )}
+                    <button className="journey-secondary-btn journey-secondary-btn--muted" onClick={() => onPlanNew(true)}>
+                      Replace this block
+                    </button>
+                    <button className="journey-secondary-btn journey-secondary-btn--muted" onClick={wrapUpBlock} disabled={!snapshot}>
+                      End early &amp; review
+                    </button>
+                  </>
                 )}
               </div>
             )}
@@ -320,7 +328,7 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onChang
                   ? 'Tell the coach your goal and it designs a complete training plan around your history — you review and adjust everything before it starts.'
                   : 'Your last block is wrapped up. Everything it taught the coach feeds the next one.'}
             </p>
-            <button className="journey-primary-btn" onClick={onPlanNew}>
+            <button className="journey-primary-btn" onClick={() => onPlanNew()}>
               {pending ? 'Plan a different block' : state.plans.length === 0 ? 'Create my training plan' : 'Plan the next block'}
             </button>
           </section>

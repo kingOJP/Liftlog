@@ -8,6 +8,10 @@ import LiftLogCore
 struct PlanSetupView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    /// The athlete asked to replace the running block: start next Monday, not after it ends.
+    private let replaceCurrent: Bool
+
+    init(replaceCurrent: Bool = false) { self.replaceCurrent = replaceCurrent }
 
     // ── The question flow ──
     enum Question: Hashable {
@@ -111,20 +115,15 @@ struct PlanSetupView: View {
         priorityMuscles = saved.priorityMuscles
         includeDeload = saved.experience != .beginner
         sport = saved.sport ?? PlanMath.defaultSportContext()
-        startDate = Fmt.date(PlanMath.parsePlanDate(PlanMath.nextMonday()) ?? LiftLogEnv.now())
+        startDate = Fmt.date(PlanMath.parsePlanDate(replaceCurrent ? PlanMath.nextMonday() : PlanMath.nextBlockStart(runningBlock)) ?? LiftLogEnv.now())
         snapshot = model.snapshot()
     }
 
-    /// A recovery opener follows a block that just ENDED — not a mid-block
-    /// replan, and not a block that closed on its deload (two easy weeks back
-    /// to back compound).
+    private var runningBlock: TrainingBlock? { PlanStore.getActiveBlockInfo()?.block }
+    private var startsLater: Bool { PlanMath.blockAnchor(startDate: startDateValue) > LiftLogEnv.now() }
+
     private var openWithRecovery: Bool {
-        let running = PlanStore.getActiveBlockInfo()
-        let midBlock = running.map { !PlanMath.blockEnded($0.block) && $0.block.openEnded != true } ?? false
-        let previous = running?.block ?? PlanStore.getLatestCompletedBlock()
-        let endedOnDeload = previous?.phases.last == .deload
-        guard let latest = PlanStore.getLatestRetrospective() else { return false }
-        return !midBlock && !endedOnDeload && LiftLogEnv.now() - latest.to < 21 * 86_400_000
+        PlanMath.opensWithRecovery(runningBlock, PlanStore.getLatestCompletedBlock(), PlanStore.getLatestRetrospective()?.to, startDateValue)
     }
 
     private var plannerRetro: BlockRetrospective? {
@@ -391,8 +390,18 @@ struct PlanSetupView: View {
                 .tint(Theme.accent)
                 .padding(8)
                 .background(RoundedRectangle(cornerRadius: 14).fill(Theme.card))
-            if PlanMath.mondayOf(startDate.timeIntervalSince1970 * 1000) > LiftLogEnv.now() {
+            let cut = PlanMath.weeksCutShort(runningBlock, startDateValue)
+            if cut > 0 {
+                hint("⚠ This ends your current block \(cut) week\(cut == 1 ? "" : "s") early.")
+                Button("Start after it ends instead") {
+                    if let ts = PlanMath.parsePlanDate(PlanMath.nextBlockStart(runningBlock)) { startDate = Fmt.date(ts) }
+                }
+                .buttonStyle(SecondaryButtonStyle())
+            } else if startsLater, runningBlock != nil {
                 hint("Your current training keeps running until then — the new workouts install on the start date.")
+            }
+            if let pending = PlanStore.getPlanState().pendingActivation {
+                hint("This replaces the block you already have scheduled for \(Fmt.planDate(pending.block.startDate)).")
             }
         }
     }
@@ -493,7 +502,7 @@ struct PlanSetupView: View {
             .padding(16)
         }
         .safeAreaInset(edge: .bottom) {
-            Button("Activate plan — starts \(Fmt.planDate(startDateValue))", action: activate)
+            Button(startsLater ? "Schedule plan — starts \(Fmt.planDate(startDateValue))" : "Activate plan — starts now", action: activate)
                 .buttonStyle(PrimaryButtonStyle()).disabled(!canActivate)
                 .padding(16).background(Theme.bg.opacity(0.92))
         }

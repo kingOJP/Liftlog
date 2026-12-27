@@ -101,13 +101,13 @@ describe('the cascade, from the app layer', () => {
     saveTrainingProfile({ ...defaultTrainingProfile(), experience: 'beginner' });
     const dose = prescribeFor('barbell-back-squat', { name: 'Barbell Back Squat', slot: { main: true } });
     // No near-maximal work while technique is still the constraint.
-    expect(dose!.repLow).toBeGreaterThanOrEqual(8);
+    expect(dose).toMatchObject({ sets: 3, repLow: 5, repHigh: 8 });
   });
 
   it('treats an account that never onboarded as a beginner', () => {
     planFor('strength');
     const dose = prescribeFor('barbell-back-squat', { name: 'Barbell Back Squat', slot: { main: true } });
-    expect(dose!.repLow).toBeGreaterThanOrEqual(8);
+    expect(dose).toMatchObject({ sets: 3, repLow: 5, repHigh: 8 });
   });
 });
 

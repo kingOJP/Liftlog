@@ -4,7 +4,7 @@ import { Fixture, DEFAULT_NOW } from '../harness';
 import {
   GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO,
   goalLabel, experienceLabel, proximityLabel, enduranceHours, isEasyPhase, isOpenerPhase, parsePlanDate, toPlanDate,
-  mondayOf, nextMonday, blockWeekIndex, blockLengthWeeks, blockEnded, blockEndTs, blockPhaseAt, phaseResolverFor,
+  mondayOf, nextMonday, blockWeekIndex, blockLengthWeeks, blockEnded, blockEndTs, nextBlockStart, weeksCutShort, opensWithRecovery, blockPhaseAt, phaseResolverFor,
   currentPhase, productiveWeeks, validatePhases, defaultSportContext, defaultTrainingProfile,
 } from '../../../src/data/plan';
 import type { Goal, ExperienceLevel, RaceProximity, EnduranceLoad, PhaseKind, TrainingBlock, TrainingPlan } from '../../../src/data/plan';
@@ -46,6 +46,19 @@ it('plan fixture', () => {
       f.record(`at ${name} ${t}`, 'blockAt', [b, t], (x: TrainingBlock, ts: number) => ({
         week: blockWeekIndex(x, ts), ended: blockEnded(x, ts), phase: blockPhaseAt(x, ts), current: currentPhase(x, ts),
       }));
+      f.record(`following ${name} ${t}`, 'following', [b, t], (x: TrainingBlock, ts: number) => {
+        const after = nextBlockStart(x, ts);
+        const soonest = nextMonday(new Date(ts));
+        return {
+          start: after,
+          none: nextBlockStart(null, ts),
+          cut: [weeksCutShort(x, after, ts), weeksCutShort(x, soonest, ts)],
+          recovery: [
+            opensWithRecovery(x, null, ts, after, ts), opensWithRecovery(x, null, ts, soonest, ts),
+            opensWithRecovery(null, x, ts, soonest, ts), opensWithRecovery(null, x, null, soonest, ts),
+          ],
+        };
+      });
     }
   }
   const plans: TrainingPlan[] = [

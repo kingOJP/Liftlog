@@ -402,6 +402,54 @@ export function blockEndTs(block: TrainingBlock): number | null {
   return addWeeks(blockAnchor(block).getTime(), block.phases.length);
 }
 
+/**
+ * When a newly planned block should start by default: the Monday after the
+ * running block's last week, so planning ahead never cuts it short. With
+ * nothing scheduled to finish first (no block, an open-ended one, or one that
+ * is already over) that is simply next Monday.
+ */
+export function nextBlockStart(running: TrainingBlock | null, now = Date.now()): string {
+  const soonest = nextMonday(new Date(now));
+  const end = running ? blockEndTs(running) : null;
+  return end != null && end > parsePlanDate(soonest)!.getTime() ? toPlanDate(new Date(end)) : soonest;
+}
+
+/**
+ * How many weeks of the running block a new one starting on `startDate` would
+ * cut off. 0 = the running block gets to finish.
+ */
+export function weeksCutShort(running: TrainingBlock | null, startDate: string, now = Date.now()): number {
+  if (!running || running.openEnded || blockEnded(running, now)) return 0;
+  const from = Math.max(0, blockWeekIndex(running, blockAnchor({ startDate }).getTime()));
+  return Math.max(0, running.phases.length - from);
+}
+
+/** How long after a block ends an easy re-entry week still makes sense. */
+const RECOVERY_WINDOW_MS = 21 * DAY_MS;
+
+/**
+ * Should a block starting on `startDate` open with a recovery week? Only when
+ * it follows a block that will have ENDED by then: a replan that cuts into the
+ * running block is a continuation, not a return from a break. And never after
+ * a block that closes on its deload — two easy weeks back to back, each backing
+ * off from the last, is 20% off by the time training resumes.
+ */
+export function opensWithRecovery(
+  running: TrainingBlock | null,
+  lastCompleted: TrainingBlock | null,
+  /** end of the training the latest retrospective covers */
+  lastReviewedTo: number | null,
+  startDate: string,
+  now = Date.now(),
+): boolean {
+  if (running && !running.openEnded) {
+    const gap = blockAnchor({ startDate }).getTime() - blockEndTs(running)!;
+    return gap >= 0 && gap < RECOVERY_WINDOW_MS && running.phases.at(-1) !== 'deload';
+  }
+  const previous = running ?? lastCompleted;
+  return lastReviewedTo != null && now - lastReviewedTo < RECOVERY_WINDOW_MS && previous?.phases.at(-1) !== 'deload';
+}
+
 /** Answers "which planned phase governed this moment?" for any timestamp. */
 export type PhaseResolver = (ts: number) => PhaseKind | null;
 
