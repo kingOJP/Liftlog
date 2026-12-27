@@ -47,6 +47,10 @@ struct ExerciseCardView: View {
     private var done: Bool { plan != nil ? planComplete : !entries.isEmpty }
     private var lastWork: SetEntry? { entries.last { !$0.warmup } }
     private var pattern: MovementPattern? { Analytics.movementPatternFor(exercise.id) }
+    /// The one-sided option this movement offers (single arm / single leg), if any.
+    private var limbs: [Limb] {
+        Variations.limbOptionsFor(pattern, Analytics.resolveExerciseIdentity(exercise.id, exercise.name).weightType, name: exercise.name)
+    }
     private var targetLabel: String { ProgramMath.prescriptionLabel(exercise) + (timed ? "s" : "") }
     /// Hide the input row when the plan is done until the lifter asks for an extra set.
     private var showInput: Bool { plan == nil || !planComplete || extraSet || rowKind != .work }
@@ -63,7 +67,7 @@ struct ExerciseCardView: View {
         .onChange(of: planSignature) { _, _ in workingWeight = nil; prefill(force: true) }
         .onChange(of: expanded) { _, open in if open { prefill(force: false) } else { focus = nil } }
         .sheet(item: Binding(get: { editing.map { EditTarget(index: $0) } }, set: { editing = $0?.index })) { t in
-            EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), pattern: pattern, unit: unit,
+            EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), pattern: pattern, limbs: limbs, unit: unit,
                          onSave: { onEdit(t.index, $0); editing = nil },
                          onDelete: { onDelete(t.index); editing = nil })
             .presentationDetents([.medium])
@@ -234,7 +238,7 @@ struct ExerciseCardView: View {
     }
 
     private func rowTag(_ s: SetEntry) -> String? {
-        Variations.variationLabel(SetVariation(technique: s.isExtension ? nil : s.technique, grip: s.grip))
+        Variations.variationLabel(SetVariation(technique: s.isExtension ? nil : s.technique, grip: s.grip, limb: s.limb))
     }
 
     private var loggedRows: some View {
@@ -325,7 +329,9 @@ struct ExerciseCardView: View {
     @ViewBuilder private var variationMenu: some View {
         let techniques = Variations.techniqueOptionsFor(pattern, unit: unit)
         let grips = Variations.gripOptionsFor(pattern)
-        if !techniques.isEmpty || !grips.isEmpty {
+        // A limb already chosen stays clearable even where it is no longer offered.
+        let sides = sticky.limb.map { limbs.contains($0) ? limbs : limbs + [$0] } ?? limbs
+        if !techniques.isEmpty || !grips.isEmpty || !sides.isEmpty {
             Menu {
                 if !techniques.isEmpty {
                     Section("Rep style") {
@@ -343,6 +349,18 @@ struct ExerciseCardView: View {
                         ForEach(grips, id: \.self) { g in
                             Button { sticky.grip = g } label: {
                                 if sticky.grip == g { Label(Variations.gripInfo(g).label, systemImage: "checkmark") } else { Text(Variations.gripInfo(g).label) }
+                            }
+                        }
+                    }
+                }
+                if !sides.isEmpty {
+                    Section("Side") {
+                        Button { sticky.limb = nil } label: {
+                            if sticky.limb == nil { Label("Both", systemImage: "checkmark") } else { Text("Both") }
+                        }
+                        ForEach(sides, id: \.self) { l in
+                            Button { sticky.limb = l } label: {
+                                if sticky.limb == l { Label(Variations.limbInfo(l).label, systemImage: "checkmark") } else { Text(Variations.limbInfo(l).label) }
                             }
                         }
                     }
@@ -410,9 +428,9 @@ struct ExerciseCardView: View {
         var entry: SetEntry
         switch rowKind {
         case .warmup: entry = SetEntry(weight: weight, reps: reps, warmup: true, technique: nil, grip: sticky.grip)
-        case .extended(let t): entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: t, grip: sticky.grip)
+        case .extended(let t): entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: t, grip: sticky.grip, limb: sticky.limb)
         case .work:
-            entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: sticky.technique, grip: sticky.grip)
+            entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: sticky.technique, grip: sticky.grip, limb: sticky.limb)
             // A load of the lifter's own becomes today's working weight for the rows that follow.
             if !timed, let p = activePrescription, p.weight.map({ JS.string(Units.toDisplay($0)) }) != weightText { workingWeight = weightText }
         }
@@ -430,6 +448,7 @@ struct EditSetSheet: View {
     let timed: Bool
     let label: String
     let pattern: MovementPattern?
+    let limbs: [Limb]
     let unit: MeasureUnit
     let onSave: (SetEntry) -> Void
     let onDelete: () -> Void
@@ -458,6 +477,13 @@ struct EditSetSheet: View {
                     Picker("Grip", selection: $entry.grip) {
                         Text("Default").tag(Grip?.none)
                         ForEach(grips, id: \.self) { Text(Variations.gripInfo($0).label).tag(Grip?.some($0)) }
+                    }
+                }
+                let sides = entry.limb.map { limbs.contains($0) ? limbs : limbs + [$0] } ?? limbs
+                if !sides.isEmpty {
+                    Picker("Side", selection: $entry.limb) {
+                        Text("Both").tag(Limb?.none)
+                        ForEach(sides, id: \.self) { Text(Variations.limbInfo($0).label).tag(Limb?.some($0)) }
                     }
                 }
                 Section { Button("Delete this set", role: .destructive, action: onDelete) }

@@ -1120,6 +1120,4365 @@
    "now": 1773846000000
   },
   {
+   "name": "limb info",
+   "fn": "limbInfo",
+   "args": [],
+   "output": {
+    "single-arm": {
+     "label": "Single arm",
+     "short": "single arm"
+    },
+    "single-leg": {
+     "label": "Single leg",
+     "short": "single leg"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"limb\":\"single-arm\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "key": "||single-arm",
+    "style": {
+     "limb": "single-arm"
+    },
+    "has": true,
+    "label": "single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "key": "|close|single-arm",
+    "style": {
+     "grip": "close",
+     "limb": "single-arm"
+    },
+    "has": true,
+    "label": "close grip · single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "key": "paused||single-arm",
+    "style": {
+     "technique": "paused",
+     "limb": "single-arm"
+    },
+    "has": true,
+    "label": "paused · single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "key": "paused|close|single-arm",
+    "style": {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    },
+    "has": true,
+    "label": "paused · close grip · single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "key": "drop||single-arm",
+    "style": {
+     "limb": "single-arm"
+    },
+    "has": true,
+    "label": "drop · single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "key": "drop|close|single-arm",
+    "style": {
+     "grip": "close",
+     "limb": "single-arm"
+    },
+    "has": true,
+    "label": "drop · close grip · single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"limb\":\"single-leg\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "key": "||single-leg",
+    "style": {
+     "limb": "single-leg"
+    },
+    "has": true,
+    "label": "single leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "key": "|close|single-leg",
+    "style": {
+     "grip": "close",
+     "limb": "single-leg"
+    },
+    "has": true,
+    "label": "close grip · single leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "key": "paused||single-leg",
+    "style": {
+     "technique": "paused",
+     "limb": "single-leg"
+    },
+    "has": true,
+    "label": "paused · single leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "key": "paused|close|single-leg",
+    "style": {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    },
+    "has": true,
+    "label": "paused · close grip · single leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "key": "drop||single-leg",
+    "style": {
+     "limb": "single-leg"
+    },
+    "has": true,
+    "label": "drop · single leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "variation {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "variation",
+   "args": [
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "key": "drop|close|single-leg",
+    "style": {
+     "grip": "close",
+     "limb": "single-leg"
+    },
+    "has": true,
+    "label": "drop · close grip · single leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "styleOf strips unknown limb",
+   "fn": "styleOfRaw",
+   "args": [
+    {
+     "technique": "paused",
+     "limb": "one-handed"
+    }
+   ],
+   "output": {
+    "technique": "paused"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "styleOf raw limb",
+   "fn": "styleOfRaw",
+   "args": [
+    {
+     "grip": "neutral",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "grip": "neutral",
+    "limb": "single-leg"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "same [{\"limb\":\"single-arm\"},{}]",
+   "fn": "sameVariation",
+   "args": [
+    {
+     "limb": "single-arm"
+    },
+    {}
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "same [{\"limb\":\"single-arm\",\"technique\":\"drop\"},{\"limb\":\"single-arm\"}]",
+   "fn": "sameVariation",
+   "args": [
+    {
+     "limb": "single-arm",
+     "technique": "drop"
+    },
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": true,
+   "now": 1773846000000
+  },
+  {
+   "name": "same [{\"limb\":\"single-arm\"},{\"limb\":\"single-leg\"}]",
+   "fn": "sameVariation",
+   "args": [
+    {
+     "limb": "single-arm"
+    },
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null null",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null Barbell",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null Machine",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options null Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    null,
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction null",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Abduction Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Abduction",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction null",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Adduction Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Adduction",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation null",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Anti-Rotation Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Anti-Rotation",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise null",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Calf Raise Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Calf Raise",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry null",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Carry Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Carry",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch null",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Crunch Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Crunch",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl null",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Curl Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Curl",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip null",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Dip Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Dip",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull null",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Face Pull Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Face Pull",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly null",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Fly Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Fly",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge null",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Hinge Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Hinge",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust null",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Hip Thrust Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Hip Thrust",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press null",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Horizontal Press Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Horizontal Press",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump null",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Jump Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Jump",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise null",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lateral Raise Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Lateral Raise",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl null",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Curl Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Curl",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension null",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Extension Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Extension",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press null",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Leg Press Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Leg Press",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-leg"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge null",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Lunge Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Lunge",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift null",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Olympic Lift Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Olympic Lift",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank null",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Plank Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Plank",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down null",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Down Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Down",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over null",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Over Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Over",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up null",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Pull Up Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Pull Up",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly null",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Reverse Fly Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Reverse Fly",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation null",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Rotation Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Rotation",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row null",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Row Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug null",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Shrug Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Shrug",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat null",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "Dumbbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "Kettlebell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "Machine",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Squat Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Squat",
+    "Resistance Band",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension null",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Tricep Extension Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Tricep Extension",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press null",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    null,
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press Barbell",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "Barbell",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press Bodyweight",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "Bodyweight",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press Dumbbell",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "Dumbbell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press EZ Bar",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "EZ Bar",
+    null
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press Kettlebell",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "Kettlebell",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press Machine",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "Machine",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options Vertical Press Resistance Band",
+   "fn": "limbOptions",
+   "args": [
+    "Vertical Press",
+    "Resistance Band",
+    null
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named Bent Over One Arm Dumbbell Row",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "Bent Over One Arm Dumbbell Row"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named Kettlebell Single-Arm Row",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "Kettlebell Single-Arm Row"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named Single Leg Press",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "Single Leg Press"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named UNILATERAL row",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "UNILATERAL row"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named One-leg curl",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "One-leg curl"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named Dumbbell Row",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "Dumbbell Row"
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "limb options named Singles",
+   "fn": "limbOptions",
+   "args": [
+    "Row",
+    "Dumbbell",
+    "Singles"
+   ],
+   "output": [
+    "single-arm"
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    null
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "Barbell"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "Bodyweight"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "Dumbbell"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "EZ Bar"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "Kettlebell"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "Machine"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 0 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    0,
+    "Resistance Band"
+   ],
+   "output": 0,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    null
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "Barbell"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "Bodyweight"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "Dumbbell"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "EZ Bar"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "Kettlebell"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "Machine"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided -5 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    -5,
+    "Resistance Band"
+   ],
+   "output": -5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    null
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "Barbell"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "Bodyweight"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "Dumbbell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "EZ Bar"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "Kettlebell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "Machine"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 2.5 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    2.5,
+    "Resistance Band"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    null
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "Barbell"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "Bodyweight"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "Dumbbell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "EZ Bar"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "Kettlebell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "Machine"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 5 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    5,
+    "Resistance Band"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    null
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "Barbell"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "Bodyweight"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "Dumbbell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "EZ Bar"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "Kettlebell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "Machine"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 9 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    9,
+    "Resistance Band"
+   ],
+   "output": 2.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    null
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "Barbell"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "Bodyweight"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "Dumbbell"
+   ],
+   "output": 10,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "EZ Bar"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "Kettlebell"
+   ],
+   "output": 10,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "Machine"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 12 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    12,
+    "Resistance Band"
+   ],
+   "output": 5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    null
+   ],
+   "output": 22.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "Barbell"
+   ],
+   "output": 22.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "Bodyweight"
+   ],
+   "output": 22.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "Dumbbell"
+   ],
+   "output": 40,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "EZ Bar"
+   ],
+   "output": 22.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "Kettlebell"
+   ],
+   "output": 40,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "Machine"
+   ],
+   "output": 22.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 45 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    45,
+    "Resistance Band"
+   ],
+   "output": 22.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    null
+   ],
+   "output": 25,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "Barbell"
+   ],
+   "output": 25,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "Bodyweight"
+   ],
+   "output": 25,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "Dumbbell"
+   ],
+   "output": 45,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "EZ Bar"
+   ],
+   "output": 25,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "Kettlebell"
+   ],
+   "output": 45,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "Machine"
+   ],
+   "output": 25,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 50 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    50,
+    "Resistance Band"
+   ],
+   "output": 25,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    null
+   ],
+   "output": 47.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "Barbell"
+   ],
+   "output": 47.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "Bodyweight"
+   ],
+   "output": 47.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "Dumbbell"
+   ],
+   "output": 85,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "EZ Bar"
+   ],
+   "output": 47.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "Kettlebell"
+   ],
+   "output": 85,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "Machine"
+   ],
+   "output": 47.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 95 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    95,
+    "Resistance Band"
+   ],
+   "output": 47.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    null
+   ],
+   "output": 60,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "Barbell"
+   ],
+   "output": 60,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "Bodyweight"
+   ],
+   "output": 60,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "Dumbbell"
+   ],
+   "output": 105,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "EZ Bar"
+   ],
+   "output": 60,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "Kettlebell"
+   ],
+   "output": 105,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "Machine"
+   ],
+   "output": 60,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 120 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    120,
+    "Resistance Band"
+   ],
+   "output": 60,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    null
+   ],
+   "output": 62.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "Barbell"
+   ],
+   "output": 62.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "Bodyweight"
+   ],
+   "output": 62.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "Dumbbell"
+   ],
+   "output": 110,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "EZ Bar"
+   ],
+   "output": 62.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "Kettlebell"
+   ],
+   "output": 110,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "Machine"
+   ],
+   "output": 62.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 125 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    125,
+    "Resistance Band"
+   ],
+   "output": 62.5,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    null
+   ],
+   "output": 75,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "Barbell"
+   ],
+   "output": 75,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "Bodyweight"
+   ],
+   "output": 75,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "Dumbbell"
+   ],
+   "output": 135,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "EZ Bar"
+   ],
+   "output": 75,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "Kettlebell"
+   ],
+   "output": 135,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "Machine"
+   ],
+   "output": 75,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 150 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    150,
+    "Resistance Band"
+   ],
+   "output": 75,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 null",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    null
+   ],
+   "output": 165,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 Barbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "Barbell"
+   ],
+   "output": 165,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 Bodyweight",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "Bodyweight"
+   ],
+   "output": 165,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 Dumbbell",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "Dumbbell"
+   ],
+   "output": 295,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 EZ Bar",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "EZ Bar"
+   ],
+   "output": 165,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 Kettlebell",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "Kettlebell"
+   ],
+   "output": 295,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 Machine",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "Machine"
+   ],
+   "output": 165,
+   "now": 1773846000000
+  },
+  {
+   "name": "oneSided 333 Resistance Band",
+   "fn": "oneSidedLoad",
+   "args": [
+    333,
+    "Resistance Band"
+   ],
+   "output": 165,
+   "now": 1773846000000
+  },
+  {
    "name": "styleOf strips unknowns",
    "fn": "styleOfRaw",
    "args": [
@@ -3762,6 +8121,512 @@
    "now": 1773846000000
   },
   {
+   "name": "adjust Horizontal Press {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Horizontal Press {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Chest",
+      "weight": 1
+     },
+     {
+      "muscle": "Triceps",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Delts",
+      "weight": 0.5
+     }
+    ],
+    "Horizontal Press",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "adjust Row null",
    "fn": "adjustInvolvement",
    "args": [
@@ -5772,6 +10637,512 @@
    "now": 1773846000000
   },
   {
+   "name": "adjust Row {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Row {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "Row",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "adjust Pull Down null",
    "fn": "adjustInvolvement",
    "args": [
@@ -7321,6 +12692,392 @@
     {
      "muscle": "Biceps",
      "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Pull Down {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Lats",
+      "weight": 1
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.25
+     }
+    ],
+    "Pull Down",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
     }
    ],
    "now": 1773846000000
@@ -9364,6 +15121,488 @@
    "now": 1773846000000
   },
   {
+   "name": "adjust Hip Hinge {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Hip Hinge {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Hamstrings",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Lower Back",
+      "weight": 0.5
+     }
+    ],
+    "Hip Hinge",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "adjust Curl null",
    "fn": "adjustInvolvement",
    "args": [
@@ -10602,6 +16841,296 @@
    "now": 1773846000000
   },
   {
+   "name": "adjust Curl {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Curl {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Biceps",
+      "weight": 1
+     }
+    ],
+    "Curl",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Biceps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "adjust Shrug null",
    "fn": "adjustInvolvement",
    "args": [
@@ -11801,6 +18330,296 @@
     {
      "technique": "partials",
      "grip": "mixed"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Traps",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Shrug {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Traps",
+      "weight": 1
+     }
+    ],
+    "Shrug",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
     }
    ],
    "output": [
@@ -13394,6 +20213,392 @@
    "now": 1773846000000
   },
   {
+   "name": "adjust Lunge {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Lunge {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     },
+     {
+      "muscle": "Glutes",
+      "weight": 0.75
+     }
+    ],
+    "Lunge",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "adjust Squat null",
    "fn": "adjustInvolvement",
    "args": [
@@ -14565,6 +21770,296 @@
     {
      "technique": "partials",
      "grip": "mixed"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"paused\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "paused",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"drop\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "drop",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"paused\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "paused",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"drop\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "drop",
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "adjust Squat {\"technique\":\"drop\",\"grip\":\"close\",\"limb\":\"single-leg\"}",
+   "fn": "adjustInvolvement",
+   "args": [
+    [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "Squat",
+    {
+     "technique": "drop",
+     "grip": "close",
+     "limb": "single-leg"
     }
    ],
    "output": [

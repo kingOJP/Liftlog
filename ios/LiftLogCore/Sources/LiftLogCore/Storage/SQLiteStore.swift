@@ -124,7 +124,7 @@ extension SQLiteDatabase.Value {
 /// (CLAUDE.md "IndexedDB schema"). Weights are stored in lbs, as in the PWA.
 public final class LiftLogStore: KeyValueStore {
     public let db: SQLiteDatabase
-    public static let schemaVersion = 2
+    public static let schemaVersion = 3
 
     public init(path: String? = nil) throws {
         db = try SQLiteDatabase(path: path)
@@ -166,6 +166,7 @@ public final class LiftLogStore: KeyValueStore {
         // every existing row keeps its data (the no-lost-data rule).
         let columns = Set(try db.query("PRAGMA table_info(set_logs)").compactMap { $0["name"]?.text })
         if !columns.contains("at") { try db.exec("ALTER TABLE set_logs ADD COLUMN at REAL") }   // v2: per-set timestamp
+        if !columns.contains("limb") { try db.exec("ALTER TABLE set_logs ADD COLUMN limb TEXT") }   // v3: one side at a time
         try db.exec("PRAGMA user_version = \(Self.schemaVersion)")
     }
 
@@ -233,16 +234,18 @@ public final class LiftLogStore: KeyValueStore {
                    setNumber: r["setNumber"]?.int ?? 0, weight: r["weight"]?.double ?? 0, reps: r["reps"]?.double ?? 0,
                    order: r["order"]?.int, warmup: r["warmup"]?.int.map { $0 != 0 }, repLow: r["repLow"]?.int,
                    repHigh: r["repHigh"]?.int, technique: r["technique"]?.text.flatMap(SetTechnique.init(rawValue:)),
-                   grip: r["grip"]?.text.flatMap(Grip.init(rawValue:)), at: r["at"]?.double)
+                   grip: r["grip"]?.text.flatMap(Grip.init(rawValue:)), limb: r["limb"]?.text.flatMap(Limb.init(rawValue:)),
+                   at: r["at"]?.double)
         }
     }
 
     func insertSet(_ s: SetLog, sessionId: Int) throws {
         try db.run("""
-            INSERT INTO set_logs(sessionId, exerciseId, setNumber, weight, reps, "order", warmup, repLow, repHigh, technique, grip, at)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+            INSERT INTO set_logs(sessionId, exerciseId, setNumber, weight, reps, "order", warmup, repLow, repHigh, technique, grip, limb, at)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             [.int(Int64(sessionId)), .text(s.exerciseId), .int(Int64(s.setNumber)), .double(s.weight), .double(s.reps),
-             .opt(s.order), .opt(s.warmup), .opt(s.repLow), .opt(s.repHigh), .opt(s.technique?.rawValue), .opt(s.grip?.rawValue), .opt(s.at)])
+             .opt(s.order), .opt(s.warmup), .opt(s.repLow), .opt(s.repHigh), .opt(s.technique?.rawValue), .opt(s.grip?.rawValue),
+             .opt(s.limb?.rawValue), .opt(s.at)])
     }
 }

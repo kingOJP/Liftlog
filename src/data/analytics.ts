@@ -284,8 +284,8 @@ export function musclesForSet(id: string, variation: SetVariation | null | undef
 }
 
 /** A program slot's muscles, read through the variation it prescribes (if any). */
-export function musclesForSlot(slot: { id: string; technique?: SetVariation['technique']; grip?: SetVariation['grip'] }): MuscleInvolvement[] {
-  return musclesForSet(slot.id, { technique: slot.technique, grip: slot.grip });
+export function musclesForSlot(slot: { id: string } & SetVariation): MuscleInvolvement[] {
+  return musclesForSet(slot.id, { technique: slot.technique, grip: slot.grip, limb: slot.limb });
 }
 
 // The exercise's movement pattern, same precedence as musclesForExercise:
@@ -331,7 +331,7 @@ export function muscleSetTotals(
   for (const session of snapshot.sessions) {
     if (!include(session)) continue;
     for (const log of snapshot.setsBySession.get(session.id!) ?? []) {
-      const variation = { technique: log.technique, grip: log.grip };
+      const variation = { technique: log.technique, grip: log.grip, limb: log.limb };
       const key = `${log.exerciseId}|${variationKey(variation)}`;
       let involvement = involvementCache.get(key);
       if (!involvement) {

@@ -2,8 +2,8 @@ import { LEGACY_ID_MAP } from '../data/legacyIds';
 import { addSessionTombstones } from '../data/sessionTombstones';
 import { planSessionMerge, mergePlanIsEmpty } from '../data/syncMerge';
 import type { SessionDoc, SessionMergePlan } from '../data/syncMerge';
-import type { SetTechnique, Grip } from '../data/variations';
-import { isSetTechnique, isGrip } from '../data/variations';
+import type { SetTechnique, Grip, Limb } from '../data/variations';
+import { isSetTechnique, isGrip, isLimb } from '../data/variations';
 
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
@@ -59,9 +59,13 @@ export interface SetLog {
    * so legacy rows and docs are untouched; schemaless like `order`. Extensions
    * count half a set of volume and never feed e1RM or the progression engine;
    * rep styles and grips shift muscle emphasis and are compared like-for-like.
+   * `limb` marks a set done one side at a time (single arm / single leg): the
+   * weight is what that side moved (one dumbbell; the stack for a cable), the
+   * reps are per side, and it is compared like-for-like the same way.
    */
   technique?: SetTechnique;
   grip?: Grip;
+  limb?: Limb;
   /**
    * When this set was logged (epoch ms) — Stage 0 of the adaptive-engine
    * roadmap. Rest intervals and set pacing are known exactly, for free, at
@@ -175,6 +179,7 @@ export interface SetInput {
   repHigh?: number;
   technique?: SetTechnique;
   grip?: Grip;
+  limb?: Limb;
   at?: number;
 }
 
@@ -192,6 +197,7 @@ function setLogRecord(sessionId: number, s: SetInput): SetLog {
     // sync is dropped rather than stored as a string the engines can't read.
     ...(isSetTechnique(s.technique) ? { technique: s.technique } : {}),
     ...(isGrip(s.grip) ? { grip: s.grip } : {}),
+    ...(isLimb(s.limb) ? { limb: s.limb } : {}),
     ...(typeof s.at === 'number' && s.at > 0 ? { at: s.at } : {}),
   } as SetLog;
 }
@@ -597,7 +603,7 @@ function queueSessionDoc(tx: IDBTransaction, doc: SessionDoc, localId?: number):
         exerciseId: s.exerciseId, setNumber: s.setNumber, weight: s.weight, reps: s.reps,
         order: s.order ?? undefined, warmup: s.warmup ?? undefined,
         repLow: s.repLow ?? undefined, repHigh: s.repHigh ?? undefined,
-        technique: s.technique ?? undefined, grip: s.grip ?? undefined,
+        technique: s.technique ?? undefined, grip: s.grip ?? undefined, limb: s.limb ?? undefined,
         at: s.at ?? undefined,
       }));
     }

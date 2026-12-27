@@ -466,6 +466,42 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ]
    ],
@@ -503,11 +539,15 @@
       10,
       11,
       12,
-      13
+      13,
+      21,
+      22
      ],
      "6": [
       14,
-      15
+      15,
+      23,
+      24
      ],
      "7": [
       16
@@ -541,11 +581,15 @@
       10,
       11,
       12,
-      13
+      13,
+      21,
+      22
      ],
      "6": [
       14,
-      15
+      15,
+      23,
+      24
      ],
      "7": [
       16
@@ -1184,6 +1228,42 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ]
    ],
@@ -1553,6 +1633,42 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ]
    ],
@@ -1561,6 +1677,22 @@
      {
       "ts": 1773504600000,
       "value": 560
+     }
+    ],
+    "seated-cable-row": [
+     {
+      "ts": 1773330480000,
+      "value": 80
+     },
+     {
+      "ts": 1773504600000,
+      "value": 160
+     }
+    ],
+    "leg-extension": [
+     {
+      "ts": 1773504600000,
+      "value": 70
      }
     ],
     "barbell-bench-press": [
@@ -1943,6 +2075,82 @@
    }
   },
   {
+   "name": "identity seated-cable-row",
+   "fn": "identity",
+   "args": [
+    "seated-cable-row"
+   ],
+   "output": {
+    "identity": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      null
+     ],
+     "workoutType": "Row",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "muscles": [
+     {
+      "muscle": "Upper Back",
+      "weight": 1
+     },
+     {
+      "muscle": "Lats",
+      "weight": 0.5
+     },
+     {
+      "muscle": "Biceps",
+      "weight": 0.5
+     }
+    ],
+    "primary": "Upper Back",
+    "pattern": "Row"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "identity leg-extension",
+   "fn": "identity",
+   "args": [
+    "leg-extension"
+   ],
+   "output": {
+    "identity": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      null,
+      null,
+      null
+     ],
+     "workoutType": "Leg Extension",
+     "equipment": "Machine",
+     "weightType": "Machine"
+    },
+    "muscles": [
+     {
+      "muscle": "Quads",
+      "weight": 1
+     }
+    ],
+    "primary": "Quads",
+    "pattern": "Leg Extension"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
    "name": "identity fallback name",
    "fn": "identityNamed",
    "args": [
@@ -2041,6 +2249,59 @@
     {
      "technique": "paused",
      "grip": "neutral"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set barbell-bench-press {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "barbell-bench-press",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set barbell-bench-press {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "barbell-bench-press",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set barbell-bench-press {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "barbell-bench-press",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
     }
    ],
    "output": [],
@@ -2161,6 +2422,86 @@
     {
      "technique": "paused",
      "grip": "neutral"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Delts",
+     "weight": 1
+    },
+    {
+     "muscle": "Traps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set cable-lateral-raises {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "cable-lateral-raises",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Delts",
+     "weight": 1
+    },
+    {
+     "muscle": "Traps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set cable-lateral-raises {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "cable-lateral-raises",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Delts",
+     "weight": 1
+    },
+    {
+     "muscle": "Traps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set cable-lateral-raises {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "cable-lateral-raises",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
     }
    ],
    "output": [
@@ -2330,6 +2671,106 @@
    }
   },
   {
+   "name": "set incline-db-press-1782325116469 {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "incline-db-press-1782325116469",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set incline-db-press-1782325116469 {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "incline-db-press-1782325116469",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set incline-db-press-1782325116469 {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "incline-db-press-1782325116469",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Chest",
+     "weight": 1
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Triceps",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
    "name": "set my-custom-1782325116469 null",
    "fn": "musclesForSet",
    "args": [
@@ -2414,6 +2855,59 @@
    }
   },
   {
+   "name": "set my-custom-1782325116469 {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "my-custom-1782325116469",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set my-custom-1782325116469 {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "my-custom-1782325116469",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set my-custom-1782325116469 {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "my-custom-1782325116469",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
    "name": "set unknown-thing null",
    "fn": "musclesForSet",
    "args": [
@@ -2487,6 +2981,59 @@
     {
      "technique": "paused",
      "grip": "neutral"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set unknown-thing {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "unknown-thing",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set unknown-thing {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "unknown-thing",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set unknown-thing {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "unknown-thing",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
     }
    ],
    "output": [],
@@ -2651,6 +3198,98 @@
    }
   },
   {
+   "name": "set romanian-deadlifts {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "romanian-deadlifts",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set romanian-deadlifts {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "romanian-deadlifts",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set romanian-deadlifts {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "romanian-deadlifts",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Hamstrings",
+     "weight": 1
+    },
+    {
+     "muscle": "Glutes",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Lower Back",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
    "name": "set plank null",
    "fn": "musclesForSet",
    "args": [
@@ -2744,6 +3383,74 @@
     {
      "technique": "paused",
      "grip": "neutral"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Abs",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set plank {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "plank",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Abs",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set plank {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "plank",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Abs",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set plank {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "plank",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
     }
    ],
    "output": [
@@ -2909,6 +3616,528 @@
    }
   },
   {
+   "name": "set lat-pull-down {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "lat-pull-down",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Upper Back",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set lat-pull-down {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "lat-pull-down",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Upper Back",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set lat-pull-down {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "lat-pull-down",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Lats",
+     "weight": 1
+    },
+    {
+     "muscle": "Upper Back",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.75
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row null",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    null
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"grip\":\"close\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "grip": "close"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"grip\":\"wide\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "grip": "wide"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.25
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Delts",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"technique\":\"deficit\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "technique": "deficit"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"technique\":\"paused\",\"grip\":\"neutral\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "technique": "paused",
+     "grip": "neutral"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set seated-cable-row {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "seated-cable-row",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.75
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension null",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    null
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"grip\":\"close\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "grip": "close"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"grip\":\"wide\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "grip": "wide"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"technique\":\"deficit\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "technique": "deficit"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"technique\":\"paused\",\"grip\":\"neutral\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "technique": "paused",
+     "grip": "neutral"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"limb\":\"single-leg\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "limb": "single-leg"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "set leg-extension {\"technique\":\"paused\",\"grip\":\"close\",\"limb\":\"single-arm\"}",
+   "fn": "musclesForSet",
+   "args": [
+    "leg-extension",
+    {
+     "technique": "paused",
+     "grip": "close",
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Quads",
+     "weight": 1
+    }
+   ],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
    "name": "slot",
    "fn": "musclesForSlot",
    "args": [
@@ -2920,6 +4149,42 @@
     }
    ],
    "output": [],
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"incline-db-press-1782325116469\",\"name\":\"Incline Dumbbell Press\"},{\"id\":\"my-custom-1782325116469\",\"name\":\"My Custom Lift\"}]",
+    "liftlog_exercise_meta": "{\"cable-lateral-raises\":{\"primaryMuscle\":\"Delts\",\"secondaryMuscle1\":\"Traps\",\"secondaryMuscle2\":null,\"secondaryMuscle3\":null,\"workoutType\":\"Lateral Raise\",\"equipment\":\"Cable Machine\",\"weightType\":\"Machine\"}}"
+   }
+  },
+  {
+   "name": "slot one arm",
+   "fn": "musclesForSlot",
+   "args": [
+    {
+     "id": "seated-cable-row",
+     "name": "R",
+     "sets": 3,
+     "limb": "single-arm"
+    }
+   ],
+   "output": [
+    {
+     "muscle": "Upper Back",
+     "weight": 1
+    },
+    {
+     "muscle": "Lats",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Biceps",
+     "weight": 0.5
+    },
+    {
+     "muscle": "Obliques",
+     "weight": 0.25
+    }
+   ],
    "now": 1773846000000,
    "storage": {
     "liftlog_library_v3": "1",
@@ -3236,6 +4501,42 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ],
     null
@@ -3243,17 +4544,18 @@
    "output": {
     "totals": {
      "Abs": 1,
-     "Quads": 2,
+     "Quads": 3,
      "Glutes": 1.25,
      "Hamstrings": 1.75,
+     "Upper Back": 3.75,
+     "Lats": 2.75,
+     "Biceps": 1.75,
      "Delts": 2,
      "Traps": 0.75,
-     "Upper Back": 0.75,
+     "Obliques": 0.5,
      "Lower Back": 0.75,
      "Chest": 1,
-     "Triceps": 0.5,
-     "Lats": 1,
-     "Biceps": 0.25
+     "Triceps": 0.5
     },
     "unmappedSets": 8,
     "unmapped": [
@@ -3578,6 +4880,42 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ],
     1772982000000
@@ -3585,12 +4923,15 @@
    "output": {
     "totals": {
      "Abs": 1,
-     "Quads": 1.5,
+     "Quads": 2.5,
      "Glutes": 0.75,
      "Hamstrings": 0.75,
+     "Upper Back": 3.25,
+     "Lats": 1.75,
+     "Biceps": 1.5,
      "Delts": 1.5,
      "Traps": 0.75,
-     "Upper Back": 0.25
+     "Obliques": 0.5
     },
     "unmappedSets": 3,
     "unmapped": [
@@ -3914,12 +5255,50 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ],
     null
    ],
    "output": {
     "byHead": {
+     "Quads::Vastus Lateralis": 1,
+     "Quads::Vastus Medialis": 1,
      "Delts::Side Delt": 1,
      "Delts::Rear Delt": 0.5,
      "Hamstrings::Medial Hamstrings": 1
@@ -3927,6 +5306,7 @@
     "unspecified": {
      "Abs": 1,
      "Quads": 1.5,
+     "Upper Back": 3,
      "Chest": 1,
      "Lats": 1
     }
@@ -4247,18 +5627,57 @@
       "weight": 285,
       "reps": 4,
       "warmup": true
+     },
+     {
+      "id": 21,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 22,
+      "sessionId": 5,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 9,
+      "limb": "single-arm",
+      "grip": "close"
+     },
+     {
+      "id": 23,
+      "sessionId": 6,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 6,
+      "exerciseId": "leg-extension",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 12,
+      "limb": "single-leg"
      }
     ],
     1772982000000
    ],
    "output": {
     "byHead": {
+     "Quads::Vastus Lateralis": 1,
+     "Quads::Vastus Medialis": 1,
      "Delts::Side Delt": 1,
      "Delts::Rear Delt": 0.5
     },
     "unspecified": {
      "Abs": 1,
-     "Quads": 1.5
+     "Quads": 1.5,
+     "Upper Back": 3
     }
    },
    "now": 1773846000000,

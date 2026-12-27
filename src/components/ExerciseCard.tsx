@@ -3,14 +3,14 @@ import type { Exercise } from '../data/program';
 import { prescriptionLabel } from '../data/program';
 import type { WeightRec, ExerciseSession, SetPlan } from '../data/recommendations';
 import { unitFor } from '../data/exercises';
-import { movementPatternFor } from '../data/analytics';
+import { movementPatternFor, resolveExerciseIdentity } from '../data/analytics';
 import { unitLabel } from '../data/taxonomy';
 import type { MeasureUnit } from '../data/taxonomy';
 import {
-  TECHNIQUE_INFO, GRIP_INFO, extensionOptionsFor, gripOptionsFor, techniqueOptionsFor,
+  TECHNIQUE_INFO, GRIP_INFO, LIMB_INFO, extensionOptionsFor, gripOptionsFor, limbOptionsFor, techniqueOptionsFor,
   isExtension, styleOf, variationKey, variationLabel,
 } from '../data/variations';
-import type { Grip, SetTechnique, SetVariation } from '../data/variations';
+import type { Grip, Limb, SetTechnique, SetVariation } from '../data/variations';
 import { InfoButton } from './InstructionSheet';
 import Icon from './Icon';
 import { fmtWeight, fromDisplay, toDisplay, unitLabelFor } from '../data/units';
@@ -129,7 +129,7 @@ const DIRECTION_ICON: Record<WeightRec['direction'], string> = {
 
 /** The small tag after a logged row's numbers: "paused · close grip". An extension's kind is already its label. */
 function rowTag(s: SetVariation): string | null {
-  return variationLabel({ technique: isExtension(s.technique) ? undefined : s.technique, grip: s.grip });
+  return variationLabel({ technique: isExtension(s.technique) ? undefined : s.technique, grip: s.grip, limb: s.limb });
 }
 
 /** "Drop" / "Rest-pause" / "Partials" — the row label for a continuation, short enough for the label column. */
@@ -142,9 +142,10 @@ function extensionShort(t: SetTechnique): string {
 function rowTagForRow(row: Draft): string | null {
   if (row.kind === 'extension') {
     const grip = row.grip ? ` · ${GRIP_INFO[row.grip].short}` : '';
-    return `${TECHNIQUE_INFO[row.technique!].short}${grip}`;
+    const limb = row.limb ? ` · ${LIMB_INFO[row.limb].short}` : '';
+    return `${TECHNIQUE_INFO[row.technique!].short}${grip}${limb}`;
   }
-  return variationLabel({ technique: row.technique, grip: row.grip });
+  return variationLabel({ technique: row.technique, grip: row.grip, limb: row.limb });
 }
 
 interface PanelProps {
@@ -152,6 +153,8 @@ interface PanelProps {
   techniques: SetTechnique[];
   extensions: SetTechnique[];
   grips: Grip[];
+  /** the one-sided option for this movement, if any (single arm / single leg) */
+  limbs: Limb[];
   onChange: (next: SetVariation) => void;
 }
 
@@ -160,9 +163,13 @@ interface PanelProps {
  * sideways rather than wrapping so it never grows the card by more than two
  * lines. "Straight" / "Standard" are the absence of a value, not a value.
  */
-function VariationPanel({ value, techniques, extensions, grips, onChange }: PanelProps) {
+function VariationPanel({ value, techniques, extensions, grips, limbs, onChange }: PanelProps) {
   const technique = value.technique ?? null;
   const grip = value.grip ?? null;
+  const limb = value.limb ?? null;
+  // A limb already set (by the slot, or a set logged before the exercise's
+  // metadata changed) stays clearable even where it is no longer offered.
+  const limbChoices = limb && !limbs.includes(limb) ? [...limbs, limb] : limbs;
   const chip = (active: boolean, label: string, onClick: () => void, title?: string) => (
     <button
       type="button"
@@ -194,6 +201,16 @@ function VariationPanel({ value, techniques, extensions, grips, onChange }: Pane
           <div className="var-chips">
             {chip(grip == null, 'Standard', () => onChange({ ...value, grip: undefined }))}
             {grips.map(g => chip(grip === g, GRIP_INFO[g].label, () => onChange({ ...value, grip: g })))}
+          </div>
+        </div>
+      )}
+      {limbChoices.length > 0 && (
+        <div className="var-row">
+          <span className="var-label">Side</span>
+          <div className="var-chips">
+            {chip(limb == null, 'Both', () => onChange({ ...value, limb: undefined }))}
+            {limbChoices.map(l => chip(limb === l, LIMB_INFO[l].label, () => onChange({ ...value, limb: l }),
+              'One side at a time — log the weight that side moved and the reps per side'))}
           </div>
         </div>
       )}
@@ -267,7 +284,8 @@ export default function ExerciseCard({
   const techniqueOptions = techniqueOptionsFor(pattern, unit);
   const extensionOptions = extensionOptionsFor(unit);
   const gripOptions = gripOptionsFor(pattern);
-  const canVary = techniqueOptions.length > 0 || gripOptions.length > 0 || extensionOptions.length > 0;
+  const limbOptions = limbOptionsFor(pattern, resolveExerciseIdentity(exercise.id, exercise.name).weightType, exercise.name);
+  const canVary = techniqueOptions.length > 0 || gripOptions.length > 0 || extensionOptions.length > 0 || limbOptions.length > 0;
 
   // Working sets are numbered on their own; warm-ups and extensions carry a
   // label, not a number, so "Set 1" always means the first real work set and
@@ -328,6 +346,7 @@ export default function ExerciseCard({
         kind: 'extension',
         technique: next.technique,
         ...(next.grip ? { grip: next.grip } : {}),
+        ...(next.limb ? { limb: next.limb } : {}),
         weight: lastWork && sameLoad ? (workingWeight ?? String(toDisplay(lastWork.weight))) : '',
         reps: '',
       });
@@ -341,7 +360,7 @@ export default function ExerciseCard({
       if (remaining[0]) setDraft(null);
       else setDraft({ kind: 'work', ...style, weight: workingWeight ?? (lastWork ? String(toDisplay(lastWork.weight)) : ''), reps: '' });
     } else if (draft) {
-      setDraft({ ...draft, technique: style.technique, grip: style.grip });
+      setDraft({ ...draft, technique: style.technique, grip: style.grip, limb: style.limb });
     }
   }
 
@@ -357,6 +376,7 @@ export default function ExerciseCard({
       ...(warmup ? { warmup: true } : {}),
       ...(!warmup && row.technique ? { technique: row.technique } : {}),
       ...(!warmup && row.grip ? { grip: row.grip } : {}),
+      ...(!warmup && row.limb ? { limb: row.limb } : {}),
     });
     // Working sets set the day's load; warm-ups and drops deliberately don't.
     if (row.kind === 'work') setWorkingWeight(row.weight);
@@ -373,7 +393,7 @@ export default function ExerciseCard({
   // where there is no lighter weight to drop to). The panel offers the rest.
   function addExtension() {
     setShowVariation(false);
-    setRowVariation({ technique: (lastWork?.weight ?? 0) === 0 ? 'rest-pause' : 'drop', grip: sticky.grip });
+    setRowVariation({ technique: (lastWork?.weight ?? 0) === 0 ? 'rest-pause' : 'drop', grip: sticky.grip, limb: sticky.limb });
   }
 
   function addExtraSet() {
@@ -391,7 +411,11 @@ export default function ExerciseCard({
     setEditWeight(String(toDisplay(s.weight)));
     setEditReps(String(s.reps));
     setEditWarmup(!!s.warmup);
-    setEditVariation({ ...(s.technique ? { technique: s.technique } : {}), ...(s.grip ? { grip: s.grip } : {}) });
+    setEditVariation({
+      ...(s.technique ? { technique: s.technique } : {}),
+      ...(s.grip ? { grip: s.grip } : {}),
+      ...(s.limb ? { limb: s.limb } : {}),
+    });
     setEditShowVariation(false);
   }
 
@@ -409,6 +433,7 @@ export default function ExerciseCard({
         // A warm-up has no technique (it isn't a working set to pause or drop)
         ...(!editWarmup && editVariation.technique ? { technique: editVariation.technique } : {}),
         ...(editVariation.grip ? { grip: editVariation.grip } : {}),
+        ...(editVariation.limb ? { limb: editVariation.limb } : {}),
       });
     }
     setEditingIndex(null);
@@ -622,7 +647,7 @@ export default function ExerciseCard({
                     {canVary && !editWarmup && (
                       <button
                         type="button"
-                        className={`var-btn var-btn--sm${editVariation.technique || editVariation.grip ? ' var-btn--on' : ''}`}
+                        className={`var-btn var-btn--sm${editVariation.technique || editVariation.grip || editVariation.limb ? ' var-btn--on' : ''}`}
                         onClick={() => setEditShowVariation(v => !v)}
                         aria-expanded={editShowVariation}
                         aria-label="How this set was done"
@@ -641,6 +666,7 @@ export default function ExerciseCard({
                       // A row can only continue a set that came before it
                       extensions={i > 0 ? extensionOptions : []}
                       grips={gripOptions}
+                      limbs={limbOptions}
                       onChange={setEditVariation}
                     />
                   )}
@@ -713,10 +739,11 @@ export default function ExerciseCard({
               </div>
               {showVariation && row.kind !== 'warmup' && (
                 <VariationPanel
-                  value={{ technique: row.technique, grip: row.grip }}
+                  value={{ technique: row.technique, grip: row.grip, limb: row.limb }}
                   techniques={techniqueOptions}
                   extensions={lastWork ? extensionOptions : []}
                   grips={gripOptions}
+                  limbs={limbOptions}
                   onChange={setRowVariation}
                 />
               )}
@@ -732,8 +759,8 @@ export default function ExerciseCard({
                     className={`var-btn${rowLabel ? ' var-btn--on' : ''}`}
                     onClick={() => setShowVariation(v => !v)}
                     aria-expanded={showVariation}
-                    aria-label="How this set is done — rep style and grip"
-                    title="Rep style and grip"
+                    aria-label="How this set is done — rep style, grip and side"
+                    title="Rep style, grip and side"
                   >
                     {rowLabel ?? <Icon name="sliders" size={16} />}
                   </button>

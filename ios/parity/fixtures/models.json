@@ -28,6 +28,7 @@
         "repHigh": 12,
         "technique": "paused",
         "grip": "neutral",
+        "limb": "single-arm",
         "progression": "manual"
        },
        {
@@ -73,6 +74,7 @@
        "repHigh": 12,
        "technique": "paused",
        "grip": "neutral",
+       "limb": "single-arm",
        "progression": "manual"
       },
       {
@@ -195,6 +197,15 @@
       "weight": 95,
       "reps": 10,
       "warmup": true
+     },
+     {
+      "id": 72,
+      "sessionId": 7,
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
      }
     ]
    ],
@@ -221,6 +232,15 @@
      "weight": 95,
      "reps": 10,
      "warmup": true
+    },
+    {
+     "id": 72,
+     "sessionId": 7,
+     "exerciseId": "seated-cable-row",
+     "setNumber": 1,
+     "weight": 60,
+     "reps": 10,
+     "limb": "single-arm"
     }
    ],
    "now": 1773846000000
@@ -252,6 +272,13 @@
        "weight": 165,
        "reps": 6.5,
        "technique": "drop"
+      },
+      {
+       "exerciseId": "seated-cable-row",
+       "setNumber": 1,
+       "weight": 60,
+       "reps": 10,
+       "limb": "single-arm"
       }
      ]
     }
@@ -279,6 +306,13 @@
       "weight": 165,
       "reps": 6.5,
       "technique": "drop"
+     },
+     {
+      "exerciseId": "seated-cable-row",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
      }
     ]
    },
@@ -304,6 +338,13 @@
         "reps": 7,
         "technique": "rest-pause",
         "grip": "wide"
+       }
+      ],
+      "seated-cable-row": [
+       {
+        "weight": 60,
+        "reps": 10,
+        "limb": "single-arm"
        }
       ]
      },
@@ -334,6 +375,7 @@
         "repHigh": 12,
         "technique": "paused",
         "grip": "neutral",
+        "limb": "single-arm",
         "progression": "manual"
        },
        {
@@ -370,6 +412,13 @@
        "technique": "rest-pause",
        "grip": "wide"
       }
+     ],
+     "seated-cable-row": [
+      {
+       "weight": 60,
+       "reps": 10,
+       "limb": "single-arm"
+      }
      ]
     },
     "order": [
@@ -399,6 +448,7 @@
        "repHigh": 12,
        "technique": "paused",
        "grip": "neutral",
+       "limb": "single-arm",
        "progression": "manual"
       },
       {
@@ -580,6 +630,7 @@
              "repHigh": 12,
              "technique": "paused",
              "grip": "neutral",
+             "limb": "single-arm",
              "progression": "manual"
             },
             {
@@ -653,6 +704,7 @@
            "repHigh": 12,
            "technique": "paused",
            "grip": "neutral",
+           "limb": "single-arm",
            "progression": "manual"
           },
           {
@@ -839,6 +891,7 @@
             "repHigh": 12,
             "technique": "paused",
             "grip": "neutral",
+            "limb": "single-arm",
             "progression": "manual"
            },
            {
@@ -912,6 +965,7 @@
           "repHigh": 12,
           "technique": "paused",
           "grip": "neutral",
+          "limb": "single-arm",
           "progression": "manual"
          },
          {

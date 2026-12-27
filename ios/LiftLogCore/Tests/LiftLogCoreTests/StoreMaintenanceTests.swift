@@ -192,7 +192,31 @@ final class SetTimestampTests: XCTestCase {
             let logs = try store.allSetLogs()
             XCTAssertEqual(logs.count, 1)
             XCTAssertEqual(logs[0].weight, 200); XCTAssertEqual(logs[0].technique, .paused); XCTAssertNil(logs[0].at)
+            XCTAssertNil(logs[0].limb, "a set from before the limb column reads as two-sided")
             XCTAssertEqual(try store.allSessions().first?.guid, "old")
         }
+    }
+}
+
+/// One side at a time: an additive column, carried through every layer, absent stays absent.
+final class SingleArmSetTests: XCTestCase {
+    func testALimbSurvivesSaveRewriteTheDocumentAndAPull() throws {
+        let store = try LiftLogStore()
+        LiftLogEnv.store = store
+        let id = try store.saveWorkout(dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 400_000, sets: [
+            SetInput(exerciseId: "seated-cable-row", setNumber: 1, weight: 60, reps: 10, limb: .singleArm),
+            SetInput(exerciseId: "seated-cable-row", setNumber: 2, weight: 60, reps: 9, technique: .paused, limb: .singleArm),
+            SetInput(exerciseId: "seated-cable-row", setNumber: 3, weight: 120, reps: 10),
+        ])
+        XCTAssertEqual(try store.sets(forSession: id).map(\.limb), [.singleArm, .singleArm, nil])
+        let docs = SyncMerge.groupWireSessions(try store.allSessions(), try store.allSetLogs())
+        XCTAssertEqual(docs[0].sets.map(\.limb), [.singleArm, .singleArm, nil])
+        // A two-sided set encodes with no `limb` key, so older documents stay byte-identical.
+        let json = String(decoding: try JSONEncoder().encode(docs[0].sets[2]), as: UTF8.self)
+        XCTAssertFalse(json.contains("\"limb\""))
+        let decoded = try JSONDecoder().decode(SessionDoc.self, from: try JSONEncoder().encode(docs[0]))
+        XCTAssertEqual(decoded.sets.map(\.limb), [.singleArm, .singleArm, nil])
+        // A limb from a newer vocabulary is dropped, never fatal to the session.
+        XCTAssertNil(try JSONDecoder().decode(SetLog.self, from: Data(#"{"sessionId":1,"exerciseId":"x","setNumber":1,"weight":0,"reps":5,"limb":"tail"}"#.utf8)).limb)
     }
 }

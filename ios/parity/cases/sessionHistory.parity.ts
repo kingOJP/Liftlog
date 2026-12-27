@@ -7,6 +7,7 @@ import { snapshotPositions, sessionExercisePositions } from '../../../src/data/p
 import type { Session, SetLog } from '../../../src/db/database';
 import type { SetVariation } from '../../../src/data/variations';
 import type { Exercise } from '../../../src/data/program';
+import type { WeightType } from '../../../src/data/taxonomy';
 
 const DAY = 86_400_000;
 const S = (id: number, daysAgo: number): Session => ({ id, guid: `g${id}`, dayId: 1, weekNumber: 1, startedAt: DEFAULT_NOW - daysAgo * DAY, completedAt: DEFAULT_NOW - daysAgo * DAY + 3_600_000 });
@@ -21,8 +22,11 @@ const LOGS: SetLog[] = [
   L(3, 'bench', 3, 185, 6, { technique: 'paused' }), L(4, 'row', 1, 135, 10, { order: 3 }), L(4, 'bench', 1, 195, 5, { order: 5, repLow: 4 }),
   L(4, 'curl', 1, 30, 12, { order: 3 }), L(5, 'bench', 1, 100, 10, { warmup: true }), L(5, 'bench', 1, 200, 4, { technique: 'tempo', grip: 'close' }),
   L(5, 'bench', 2, 200, 4, { technique: 'tempo', grip: 'close' }), L(5, 'bench', 3, 200, 3, { grip: 'close' }), L(5, 'squat', 1, 240, 6),
+  L(2, 'cable', 1, 120, 10), L(2, 'cable', 2, 125, 8), L(3, 'cable', 1, 95, 10), L(4, 'cable', 1, 60, 10, { limb: 'single-arm' }),
+  L(1, 'db', 1, 50, 10), L(1, 'db', 2, 12, 10), L(1, 'db', 3, 0, 15), L(3, 'db', 1, 2.5, 12),
 ];
 const VARS: SetVariation[] = [{}, { grip: 'close' }, { technique: 'paused' }, { technique: 'tempo', grip: 'close' }, { technique: 'deficit' }, { technique: 'drop' }];
+const LIMB_VARS: SetVariation[] = [{ limb: 'single-arm' }, { technique: 'paused', limb: 'single-arm' }, { limb: 'single-leg' }, { technique: 'paused' }];
 
 it('sessionHistory fixture', () => {
   const f = new Fixture('sessionHistory');
@@ -32,6 +36,7 @@ it('sessionHistory fixture', () => {
   const slots: Exercise[] = [
     { id: 'bench', name: 'Bench', sets: 3 }, { id: 'bench', name: 'Bench', sets: 3, technique: 'deficit' }, { id: 'bench', name: 'Bench', sets: 3, grip: 'wide' },
     { id: 'bench', name: 'Bench', sets: 3, technique: 'drop' }, { id: 'squat', name: 'Squat', sets: 3 }, { id: 'nope', name: 'Nope', sets: 3 },
+    { id: 'cable', name: 'Cable', sets: 3 }, { id: 'cable', name: 'Cable', sets: 3, limb: 'single-arm' },
   ];
   slots.forEach((ex, i) => {
     f.record(`expected ${i}`, 'expectedVariation', [ex, SESSIONS, LOGS], (e: Exercise, s: Session[], l: SetLog[]) => expectedVariation(e, buildSnapshot(s, l)));
@@ -44,6 +49,17 @@ it('sessionHistory fixture', () => {
           const snap = buildSnapshot(s, l);
           return exerciseHistory(snap, e, d, snapshotPositions(snap), vv);
         });
+      }
+    }
+  }
+  for (const id of ['cable', 'db', 'bench']) {
+    for (const v of LIMB_VARS) {
+      for (const wt of [null, 'Machine', 'Dumbbell', 'Kettlebell', 'Barbell'] as const) {
+        f.record(`history ${id} ${JSON.stringify(v)} ${wt}`, 'exerciseHistoryWeighted', [SESSIONS, LOGS, id, 4, v, wt],
+          (s: Session[], l: SetLog[], e: string, d: number, vv: SetVariation, w: WeightType | null) => {
+            const snap = buildSnapshot(s, l);
+            return exerciseHistory(snap, e, d, snapshotPositions(snap), vv, w);
+          });
       }
     }
   }

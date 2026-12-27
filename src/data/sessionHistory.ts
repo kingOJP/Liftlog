@@ -19,19 +19,28 @@
 // engine still has to say something, so the history falls back to the plain
 // sets and the caller is told (`borrowed`) so the goal line can say "expect
 // fewer reps" rather than pretending the number was earned under that style.
+//
+// One side at a time is the borrow that needs more than a caveat: a cable
+// stack moved by one arm is not the stack moved by two. So a one-sided
+// variation borrows from one-sided sets first (a paused single-arm row from
+// plain single-arm rows), and only then from two-sided sets with their loads
+// cut to a safe starting point (`oneSidedLoad`) — flagged `shaded`.
 
 import type { Exercise } from './program';
 import type { TrainingSnapshot } from './analytics';
 import { sessionTimestamp } from './analytics';
 import type { ExerciseSession } from './recommendations';
 import type { SetLog } from '../db/database';
+import type { WeightType } from './taxonomy';
 import type { SetVariation } from './variations';
-import { hasVariation, isExtension, sameVariation, styleOf, variationKey } from './variations';
+import { hasVariation, isExtension, isLimb, oneSidedLoad, sameVariation, styleOf, variationKey } from './variations';
 
 /** The way the lifter is expected to do this exercise today. */
-export function expectedVariation(ex: Pick<Exercise, 'id' | 'technique' | 'grip'>, snapshot: TrainingSnapshot | null): SetVariation {
+export function expectedVariation(ex: Pick<Exercise, 'id' | 'technique' | 'grip' | 'limb'>, snapshot: TrainingSnapshot | null): SetVariation {
   // A prescribed variation on the slot wins outright.
-  if (ex.technique != null || ex.grip != null) return styleOf({ technique: ex.technique, grip: ex.grip });
+  if (ex.technique != null || ex.grip != null || ex.limb != null) {
+    return styleOf({ technique: ex.technique, grip: ex.grip, limb: ex.limb });
+  }
   if (!snapshot) return {};
   // Otherwise, the way the last session was done — the dominant style of its
   // numbered sets. A one-off experiment is one tap to clear on the card.
@@ -63,6 +72,8 @@ export interface ExerciseHistory {
   history: ExerciseSession[];
   /** true when no session matched the variation and plain sets were used instead */
   borrowed: boolean;
+  /** true when the borrowed sets were two-sided and their loads were cut for a one-sided start */
+  shaded: boolean;
 }
 
 /**
@@ -77,13 +88,28 @@ export function exerciseHistory(
   depth: number,
   positions: Map<number, Map<string, number>>,
   variation: SetVariation,
+  /** the exercise's implement — decides how a two-sided load is cut for a one-sided start */
+  weightType: WeightType | null = null,
 ): ExerciseHistory {
   const matched = collect(snapshot, exerciseId, depth, positions, s => sameVariation(s, variation));
-  if (matched.length > 0 || !hasVariation(variation)) return { history: matched, borrowed: false };
+  if (matched.length > 0 || !hasVariation(variation)) return { history: matched, borrowed: false, shaded: false };
+  const limb = variation.limb;
+  if (limb) {
+    // One side at a time: sets done one-sided another way come first — the
+    // load is already the one-sided load, only the style differs.
+    const sameSide = collect(snapshot, exerciseId, depth, positions, s => s.limb === limb);
+    if (sameSide.length > 0) return { history: sameSide, borrowed: true, shaded: false };
+    // Then two-sided sets, cut to a safe one-sided starting load.
+    const twoSided = collect(snapshot, exerciseId, depth, positions, s => !isLimb(s.limb),
+      w => oneSidedLoad(w, weightType));
+    return { history: twoSided, borrowed: twoSided.length > 0, shaded: twoSided.length > 0 };
+  }
   // First time this way: borrow the plain sets so the lifter gets a number.
-  // (With nothing to borrow either, it is simply a first session.)
+  // (With nothing to borrow either, it is simply a first session.) A
+  // one-sided load read as a two-sided one is lighter, never heavier, so
+  // borrowing it unchanged is the safe direction.
   const plain = collect(snapshot, exerciseId, depth, positions, () => true);
-  return { history: plain, borrowed: plain.length > 0 };
+  return { history: plain, borrowed: plain.length > 0, shaded: false };
 }
 
 function collect(
@@ -92,6 +118,7 @@ function collect(
   depth: number,
   positions: Map<number, Map<string, number>>,
   keep: (s: SetLog) => boolean,
+  load: (weight: number) => number = w => w,
 ): ExerciseSession[] {
   const history: ExerciseSession[] = [];
   for (const session of snapshot.sessions) { // newest first
@@ -99,7 +126,7 @@ function collect(
       .filter(s => s.exerciseId === exerciseId && !isExtension(s.technique) && keep(s))
       .sort((a, b) => a.setNumber - b.setNumber)
       .map(s => ({
-        weight: s.weight, reps: s.reps,
+        weight: load(s.weight), reps: s.reps,
         ...(s.repLow != null && s.repHigh != null ? { repLow: s.repLow, repHigh: s.repHigh } : {}),
       }));
     if (exSets.length > 0) {

@@ -3,6 +3,7 @@ import {
   adjustInvolvement, setCredit, countsForStrength, isExtension, styleOf, sameVariation,
   variationLabel, variationKey, gripOptionsFor, techniqueOptionsFor, extensionOptionsFor,
   EXTENSION_SET_CREDIT, SET_TECHNIQUES, GRIPS, TECHNIQUE_INFO, GRIP_INFO,
+  limbOptionsFor, oneSidedLoad, hasVariation,
 } from './variations';
 import type { Involvement } from './variations';
 
@@ -137,5 +138,53 @@ describe('which options a movement offers', () => {
     expect(techniqueOptionsFor('Plank', 'seconds')).toEqual([]);
     expect(extensionOptionsFor('seconds')).toEqual([]);
     expect(extensionOptionsFor()).toEqual(['drop', 'rest-pause', 'partials']);
+  });
+});
+
+describe('one side at a time (limb)', () => {
+  it('is its own dimension — a set can be paused AND single-arm — and keeps every older key unchanged', () => {
+    expect(variationKey({ limb: 'single-arm' })).toBe('||single-arm');
+    expect(variationKey({ technique: 'paused', limb: 'single-arm' })).toBe('paused||single-arm');
+    // keys written before the limb existed are byte-identical, so stored style keys still match
+    expect(variationKey({ technique: 'paused' })).toBe('paused|');
+    expect(variationKey({ grip: 'close' })).toBe('|close');
+    expect(sameVariation({ limb: 'single-arm' }, {})).toBe(false);
+    expect(sameVariation({ technique: 'drop', limb: 'single-arm' }, { limb: 'single-arm' })).toBe(true);
+    expect(styleOf({ limb: 'one-handed' })).toEqual({});
+    expect(hasVariation({ limb: 'single-leg' })).toBe(true);
+  });
+
+  it('labels the set by its limb', () => {
+    expect(variationLabel({ limb: 'single-arm' })).toBe('single arm');
+    expect(variationLabel({ technique: 'paused', grip: 'neutral', limb: 'single-arm' })).toBe('paused · neutral grip · single arm');
+  });
+
+  it('is offered on dumbbell, cable and machine work, never on a barbell or an exercise already named one-sided', () => {
+    expect(limbOptionsFor('Row', 'Dumbbell')).toEqual(['single-arm']);
+    expect(limbOptionsFor('Pull Down', 'Machine')).toEqual(['single-arm']);
+    expect(limbOptionsFor('Leg Extension', 'Machine')).toEqual(['single-leg']);
+    expect(limbOptionsFor('Row', 'Barbell')).toEqual([]);
+    expect(limbOptionsFor('Curl', 'EZ Bar')).toEqual([]);
+    expect(limbOptionsFor('Squat', 'Dumbbell')).toEqual([]);
+    expect(limbOptionsFor('Row', 'Dumbbell', 'Bent Over One Arm Dumbbell Row')).toEqual([]);
+    expect(limbOptionsFor('Vertical Press', 'Kettlebell', 'Kettlebell Single-Arm Overhead Press')).toEqual([]);
+    expect(limbOptionsFor(null, 'Dumbbell')).toEqual([]);
+  });
+
+  it('brings the obliques in on a single-arm press or row, and leaves the prime mover alone', () => {
+    const press = adjustInvolvement(bench, 'Horizontal Press', { limb: 'single-arm' });
+    expect(press).toContainEqual({ muscle: 'Obliques', weight: 0.25 });
+    expect(press.find(m => m.weight === 1)?.muscle).toBe('Chest');
+    expect(adjustInvolvement(pulldown, 'Pull Down', { limb: 'single-arm' })).toEqual(pulldown);
+  });
+
+  it('cuts a two-sided load to a safe one-sided start: ×0.9 per dumbbell, ×0.5 for a shared stack', () => {
+    expect(oneSidedLoad(50, 'Dumbbell')).toBe(45);
+    expect(oneSidedLoad(12, 'Dumbbell')).toBe(10);
+    expect(oneSidedLoad(5, 'Dumbbell')).toBe(5);
+    expect(oneSidedLoad(150, 'Machine')).toBe(75);
+    expect(oneSidedLoad(95, 'Machine')).toBe(47.5);
+    expect(oneSidedLoad(95, null)).toBe(47.5);
+    expect(oneSidedLoad(0, 'Machine')).toBe(0);
   });
 });

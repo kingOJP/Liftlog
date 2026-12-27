@@ -1,4 +1,4 @@
-# Set variations: technique and grip
+# Set variations: technique, grip and limb
 
 How a set was done, as opposed to which movement it was. Two optional, per-set fields
 ride on every logged set, and may be prescribed on a program slot:
@@ -103,6 +103,61 @@ document (`SessionDoc.sets`, D1 `sets_json`). The worker validates shape only (o
 string ≤ 24 chars) so a newer client's vocabulary is carried rather than refereed; the client
 drops values it doesn't know on write. `Exercise.technique` / `Exercise.grip` ride the
 program document. No migration anywhere.
+
+## One side at a time (limb)
+
+A third dimension, added after the first two: `limb` is `single-arm` or `single-leg`, absent
+for both sides together. It is a **variation, not a separate exercise**, for the same reason a
+grip is: a single-arm cable row is the row done one side at a time, and keeping one exercise
+id keeps its history connected. That connection is what lets a future engine learn how a
+lifter's single-arm load relates to their two-arm load (see "Learned variation factors"
+below). Separate ids would cut the link for good. It is its own dimension rather than a rep
+style because a set can be paused **and** single-arm.
+
+- **Like for like.** `variationKey` appends the limb (`||single-arm`, `paused||single-arm`).
+  Keys without it are byte-identical to before, so a stored or cached key never changes
+  meaning. A single-arm set is prescribed only from single-arm history and trended separately
+  from the two-arm one, so it gets its own working weight and PRs.
+- **Logging convention.** Weight is what one side moved: the dumbbell in that hand, or the
+  stack for a cable or machine. Reps are per side. One row covers both sides, and it counts
+  as one set toward each muscle (each side got the full stimulus). Separate left and right
+  rows were left out: they double the taps for no coaching gain yet.
+- **Where it's offered.** `limbOptionsFor(pattern, weightType, name)`: arm patterns (rows,
+  presses, curls, tricep extensions, lateral raises, flys, reverse flys, pulldowns) and leg
+  machine patterns (leg extension, leg curl, leg press), only with a dumbbell, kettlebell,
+  machine or band. It is never offered on a barbell or EZ bar, or on an exercise whose name
+  already says it is one-sided (`bent-over-db-row`, `kettlebell-single-arm-row`,
+  `kettlebell-single-arm-press` keep their ids and history).
+- **What stays a separate exercise.** A one-limb version that is a genuinely different
+  movement: Bulgarian split squat, single-leg RDL, pistol squat, single-leg calf raise.
+- **Pinning.** `Exercise.limb` on a slot ("Dumbbell Row · single arm") makes every set default
+  to it, the same as a pinned grip.
+- **Cold start.** The first single-arm session has only two-sided sets to start from.
+  `exerciseHistory(…, weightType)` borrows one-sided sets done another way first (their load
+  is already one-sided). Failing that it borrows two-sided sets cut by `oneSidedLoad`: ×0.9
+  for a per-hand implement (the same dumbbell, less stable), ×0.5 for a shared stack (one side
+  moves it alone). The result snaps down to a weight that exists. The history is flagged
+  `shaded`, and the goal line says the load is a light starting point. The reverse direction
+  (a two-sided set borrowing one-sided history) reads lighter, never heavier, so it is not
+  cut.
+- **Muscle shift.** Single-arm presses and rows add Obliques at 0.25: anti-rotation demand
+  measurably rises when the load is on one side. Nothing else moves.
+- **Wire and storage.** `SetLog.limb` is schemaless like `technique`/`grip`: on the wire, in
+  `sets_json`, in the draft. The worker checks shape only. The Swift store adds a `limb`
+  column (schema v3, additive). An older client that *edits* a session holding single-arm
+  sets would drop the field when it rewrites that session. That window is closed by the PWA's
+  update toast and an unreleased iPhone app. A pull alone never loses it, because an equal
+  clock never overwrites the server copy.
+
+### Learned variation factors (next)
+
+The fixed ×0.9 / ×0.5 are starting points on the safe side, not facts. The bilateral deficit
+(one limb at a time summed out-produces both together, roughly 5–20% in the literature)
+varies by lifter and lift. The next step is `variationFactor(exerciseId, variation)`: the
+lifter's own median ratio of working weights between a variant and the plain lift, from
+sessions trained both ways. It would drive cold starts for every variation (paused, close
+grip, single arm), not just this one, plus cross-variant e1RM views. It needs logged data to
+learn from, which this version starts collecting.
 
 ## Not done, on purpose
 

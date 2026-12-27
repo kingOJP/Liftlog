@@ -9,12 +9,14 @@ public struct Involvement: Codable, Hashable, Sendable {
 
 public struct TechniqueInfo: Codable, Hashable, Sendable { public let label: String; public let short: String; public let blurb: String }
 public struct GripInfo: Codable, Hashable, Sendable { public let label: String; public let short: String }
+public typealias LimbInfo = GripInfo
 
 public enum Variations {
     public static let repStyles: [SetTechnique] = [.paused, .tempo, .deficit]
     public static let setExtensions: [SetTechnique] = [.drop, .restPause, .partials]
     public static let setTechniques: [SetTechnique] = repStyles + setExtensions
     public static let grips: [Grip] = [.close, .wide, .neutral, .underhand, .overhand, .mixed]
+    public static let limbs: [Limb] = [.singleArm, .singleLeg]
     public static let extensionSetCredit = 0.5
 
     public static func techniqueInfo(_ t: SetTechnique) -> TechniqueInfo {
@@ -39,20 +41,34 @@ public enum Variations {
         }
     }
 
+    public static func limbInfo(_ l: Limb) -> LimbInfo {
+        switch l {
+        case .singleArm: LimbInfo(label: "Single arm", short: "single arm")
+        case .singleLeg: LimbInfo(label: "Single leg", short: "single leg")
+        }
+    }
+
     public static func isExtension(_ t: SetTechnique?) -> Bool { t.map(setExtensions.contains) ?? false }
     public static func isRepStyle(_ t: SetTechnique?) -> Bool { t.map(repStyles.contains) ?? false }
 
-    /// The like-for-like comparison key of a set: rep style + grip (extensions are not a style).
-    public static func styleOf(technique: String?, grip: String?) -> SetVariation {
+    /// The like-for-like comparison key of a set: rep style + grip + limb (extensions are not a style).
+    public static func styleOf(technique: String?, grip: String?, limb: String? = nil) -> SetVariation {
         let t = technique.flatMap(SetTechnique.init(rawValue:))
-        return SetVariation(technique: isRepStyle(t) ? t : nil, grip: grip.flatMap(Grip.init(rawValue:)))
+        return SetVariation(technique: isRepStyle(t) ? t : nil, grip: grip.flatMap(Grip.init(rawValue:)),
+                            limb: limb.flatMap(Limb.init(rawValue:)))
     }
-    public static func styleOf(_ v: SetVariation) -> SetVariation { styleOf(technique: v.technique?.rawValue, grip: v.grip?.rawValue) }
-    public static func styleOf(_ s: SetLog) -> SetVariation { styleOf(technique: s.technique?.rawValue, grip: s.grip?.rawValue) }
+    public static func styleOf(_ v: SetVariation) -> SetVariation {
+        styleOf(technique: v.technique?.rawValue, grip: v.grip?.rawValue, limb: v.limb?.rawValue)
+    }
+    public static func styleOf(_ s: SetLog) -> SetVariation {
+        styleOf(technique: s.technique?.rawValue, grip: s.grip?.rawValue, limb: s.limb?.rawValue)
+    }
 
+    /// "paused|close"; a one-sided set appends its limb ("||single-arm") so every older key is unchanged.
     public static func variationKey(_ v: SetVariation?) -> String {
         guard let v else { return "" }
         let k = "\(v.technique?.rawValue ?? "")|\(v.grip?.rawValue ?? "")"
+        if let l = v.limb { return "\(k)|\(l.rawValue)" }
         return k == "|" ? "" : k
     }
 
@@ -60,13 +76,14 @@ public enum Variations {
         variationKey(styleOf(a ?? SetVariation())) == variationKey(styleOf(b ?? SetVariation()))
     }
 
-    public static func hasVariation(_ v: SetVariation?) -> Bool { v.map { $0.technique != nil || $0.grip != nil } ?? false }
+    public static func hasVariation(_ v: SetVariation?) -> Bool { v.map { $0.technique != nil || $0.grip != nil || $0.limb != nil } ?? false }
 
     public static func variationLabel(_ v: SetVariation?) -> String? {
         guard let v else { return nil }
         var parts: [String] = []
         if let t = v.technique { parts.append(techniqueInfo(t).short) }
         if let g = v.grip { parts.append(gripInfo(g).short) }
+        if let l = v.limb { parts.append(limbInfo(l).short) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -105,6 +122,38 @@ public enum Variations {
         unit == .seconds ? [] : setExtensions
     }
 
+    // MARK: One side at a time
+
+    static let armPatterns: [MovementPattern] = [.curl, .fly, .horizontalPress, .lateralRaise, .pullDown, .reverseFly, .row, .tricepExtension, .verticalPress]
+    static let legPatterns: [MovementPattern] = [.legCurl, .legExtension, .legPress]
+    static let limbImplements: [WeightType] = [.dumbbell, .kettlebell, .machine, .resistanceBand]
+    static let oneSidedNames = ["single arm", "single-arm", "one arm", "one-arm", "single leg", "single-leg", "one leg", "one-leg", "unilateral"]
+
+    /// The one-sided option worth offering for a movement — empty when there is none.
+    public static func limbOptionsFor(_ pattern: MovementPattern?, _ weightType: WeightType?, name: String? = nil) -> [Limb] {
+        guard let pattern, let weightType, limbImplements.contains(weightType) else { return [] }
+        if let name {
+            let lower = name.lowercased()
+            if oneSidedNames.contains(where: { lower.contains($0) }) { return [] }
+        }
+        if armPatterns.contains(pattern) { return [.singleArm] }
+        if legPatterns.contains(pattern) { return [.singleLeg] }
+        return []
+    }
+
+    static let perHandImplements: [WeightType] = [.dumbbell, .kettlebell]
+    public static let perHandBorrow = 0.9
+    public static let sharedLoadBorrow = 0.5
+
+    /// A two-sided load cut to a safe one-sided starting point (variations.ts `oneSidedLoad`).
+    public static func oneSidedLoad(_ weight: Double, _ weightType: WeightType?) -> Double {
+        if weight <= 0 { return weight }
+        let perHand = weightType.map(perHandImplements.contains) ?? false
+        let step = perHand ? 5.0 : 2.5
+        let raw = weight * (perHand ? perHandBorrow : sharedLoadBorrow)
+        return Swift.max(step, (raw / step + 1e-9).rounded(.down) * step)
+    }
+
     static let shiftCap = 0.75
     typealias Shift = (muscle: MuscleGroup, delta: Double)
 
@@ -133,10 +182,18 @@ public enum Variations {
         }
     }
 
+    static func limbShifts(_ p: MovementPattern, _ l: Limb) -> [Shift] {
+        switch (p, l) {
+        case (.horizontalPress, .singleArm), (.verticalPress, .singleArm), (.row, .singleArm): [(.obliques, 0.25)]
+        default: []
+        }
+    }
+
     public static func adjustInvolvement(_ base: [Involvement], _ pattern: MovementPattern?, _ variation: SetVariation?) -> [Involvement] {
         guard let pattern, let variation else { return base }
         let shifts = (variation.grip.map { gripShifts(pattern, $0) } ?? [])
             + (variation.technique.map { techniqueShifts(pattern, $0) } ?? [])
+            + (variation.limb.map { limbShifts(pattern, $0) } ?? [])
         if shifts.isEmpty { return base }
         let primary = base.first(where: { $0.weight == 1 })?.muscle
         var out = base

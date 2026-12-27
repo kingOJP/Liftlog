@@ -32,6 +32,8 @@ const LOGS: SetLog[] = [
   set(5, 'barbell-squat', 275, 5), set(5, 'face-pulls', 40, 15, { technique: 'partials' }), set(6, 'leg-press', 400, 12), set(6, 'leg-press', 400, 10, { technique: 'rest-pause' }),
   set(7, 'barbell-bench-press', 200, 5), set(8, 'plank', 0, 60), set(8, 'barbell-bench-press', 0, 0), set(99, 'barbell-squat', 300, 3),
   set(4, 'barbell-squat', 285, 4, { warmup: true }),
+  set(5, 'seated-cable-row', 60, 10, { limb: 'single-arm' }), set(5, 'seated-cable-row', 60, 9, { limb: 'single-arm', grip: 'close' }),
+  set(6, 'seated-cable-row', 120, 10), set(6, 'leg-extension', 50, 12, { limb: 'single-leg' }),
 ];
 const storage = { liftlog_library_v3: '1', liftlog_exercises: [
   { id: 'incline-db-press-1782325116469', name: 'Incline Dumbbell Press' }, { id: 'my-custom-1782325116469', name: 'My Custom Lift' },
@@ -55,17 +57,20 @@ it('analytics fixture', () => {
   for (const [w, r] of [[100, 10], [225, 5], [0, 12], [135.5, 1], [60, 0]]) f.record(`epley ${w}x${r}`, 'epley1RM', [w, r], epley1RM);
   f.record('e1rm series', 'e1rmSeries', [SESSIONS, LOGS], (s: Session[], l: SetLog[]) => obj(e1rmSeries(buildSnapshot(s, l))), { storage });
   for (const s of ['Barbell Bench-Press!', '  Incline DB  press ', 'ÄBC 123', '']) f.record(`norm ${s}`, 'normalizeName', [s], normalizeName);
-  const IDS = ['barbell-bench-press', 'cable-lateral-raises', 'incline-db-press-1782325116469', 'my-custom-1782325116469', 'unknown-thing', 'romanian-deadlifts', 'plank', 'lat-pull-down'];
+  const IDS = ['barbell-bench-press', 'cable-lateral-raises', 'incline-db-press-1782325116469', 'my-custom-1782325116469', 'unknown-thing', 'romanian-deadlifts', 'plank', 'lat-pull-down', 'seated-cable-row', 'leg-extension'];
   for (const id of IDS) {
     f.record(`identity ${id}`, 'identity', [id], (x: string) => ({
       identity: resolveExerciseIdentity(x), muscles: musclesForExercise(x), primary: primaryMuscleFor(x), pattern: movementPatternFor(x),
     }), { storage });
   }
   f.record('identity fallback name', 'identityNamed', ['some-id-1782325116469', 'Barbell Squat'], (id: string, name: string) => resolveExerciseIdentity(id, name), { storage });
-  const VARS: (SetVariation | null)[] = [null, { grip: 'close' }, { grip: 'wide' }, { technique: 'deficit' }, { technique: 'paused', grip: 'neutral' }];
+  const VARS: (SetVariation | null)[] = [null, { grip: 'close' }, { grip: 'wide' }, { technique: 'deficit' }, { technique: 'paused', grip: 'neutral' },
+    { limb: 'single-arm' }, { limb: 'single-leg' }, { technique: 'paused', grip: 'close', limb: 'single-arm' }];
   for (const id of IDS) for (const v of VARS) f.record(`set ${id} ${JSON.stringify(v)}`, 'musclesForSet', [id, v], musclesForSet, { storage });
   const slot = { id: 'barbell-bench-press', name: 'B', sets: 3, grip: 'close' as const };
   f.record('slot', 'musclesForSlot', [slot], musclesForSlot, { storage });
+  const oneArmSlot = { id: 'seated-cable-row', name: 'R', sets: 3, limb: 'single-arm' as const };
+  f.record('slot one arm', 'musclesForSlot', [oneArmSlot], musclesForSlot, { storage });
   f.record('muscle totals all', 'muscleSetTotals', [SESSIONS, LOGS, null], (...a: [Session[], SetLog[], null]) => totalsView(muscleSetTotals(buildSnapshot(a[0], a[1]))), { storage });
   f.record('muscle totals recent', 'muscleSetTotals', [SESSIONS, LOGS, DEFAULT_NOW - 10 * DAY], (s: Session[], l: SetLog[], since: number) =>
     totalsView(muscleSetTotals(buildSnapshot(s, l), x => sessionTimestamp(x) >= since)), { storage });

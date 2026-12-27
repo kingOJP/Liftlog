@@ -505,4 +505,19 @@ describe('set variations on the set log', () => {
     expect('technique' in log).toBe(false);
     expect('grip' in log).toBe(false);
   });
+
+  it('stores a single-arm set\'s limb, and drops a limb value this build does not know', async () => {
+    const id = await saveWorkout({
+      dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 61_000,
+      sets: [
+        { exerciseId: 'cable-row', setNumber: 1, weight: 60, reps: 10, limb: 'single-arm' },
+        { exerciseId: 'cable-row', setNumber: 2, weight: 60, reps: 10, limb: 'one-finger' as unknown as 'single-arm' },
+        { exerciseId: 'cable-row', setNumber: 3, weight: 120, reps: 10 },
+      ],
+    });
+    const logs = await getSetLogsForSession(id);
+    expect(logs[0]).toMatchObject({ limb: 'single-arm' });
+    expect('limb' in logs[1]).toBe(false);
+    expect('limb' in logs[2]).toBe(false);
+  });
 });

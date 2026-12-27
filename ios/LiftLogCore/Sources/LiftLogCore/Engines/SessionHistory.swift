@@ -1,16 +1,21 @@
 import Foundation
 
 // Port of src/data/sessionHistory.ts — how the prescription engine reads an
-// exercise's past: like-for-like by rep style and grip.
+// exercise's past: like-for-like by rep style, grip and limb, with a one-sided
+// first session started from two-sided sets cut to a safe load.
 
 public struct ExerciseHistory: Hashable, Sendable {
     public var history: [ExerciseSession]
     public var borrowed: Bool
+    /// The borrowed sets were two-sided and their loads were cut for a one-sided start.
+    public var shaded: Bool = false
 }
 
 public enum SessionHistory {
     public static func expectedVariation(_ ex: Exercise, _ snap: TrainingSnapshot?) -> SetVariation {
-        if ex.technique != nil || ex.grip != nil { return Variations.styleOf(SetVariation(technique: ex.technique, grip: ex.grip)) }
+        if ex.technique != nil || ex.grip != nil || ex.limb != nil {
+            return Variations.styleOf(SetVariation(technique: ex.technique, grip: ex.grip, limb: ex.limb))
+        }
         guard let snap else { return SetVariation() }
         for session in snap.sessions {
             let sets = (snap.setsBySession[session.id ?? -1] ?? [])
@@ -33,17 +38,25 @@ public enum SessionHistory {
     }
 
     public static func exerciseHistory(_ snap: TrainingSnapshot, _ exerciseId: String, _ depth: Int,
-                                       _ positions: [Int: [String: Int]], _ variation: SetVariation) -> ExerciseHistory {
+                                       _ positions: [Int: [String: Int]], _ variation: SetVariation,
+                                       weightType: WeightType? = nil) -> ExerciseHistory {
         let matched = collect(snap, exerciseId, depth, positions) {
-            Variations.sameVariation(SetVariation(technique: $0.technique, grip: $0.grip), variation)
+            Variations.sameVariation(SetVariation(technique: $0.technique, grip: $0.grip, limb: $0.limb), variation)
         }
         if !matched.isEmpty || !Variations.hasVariation(variation) { return ExerciseHistory(history: matched, borrowed: false) }
+        if let limb = variation.limb {
+            let sameSide = collect(snap, exerciseId, depth, positions) { $0.limb == limb }
+            if !sameSide.isEmpty { return ExerciseHistory(history: sameSide, borrowed: true) }
+            let twoSided = collect(snap, exerciseId, depth, positions, { $0.limb == nil }) { Variations.oneSidedLoad($0, weightType) }
+            return ExerciseHistory(history: twoSided, borrowed: !twoSided.isEmpty, shaded: !twoSided.isEmpty)
+        }
         let plain = collect(snap, exerciseId, depth, positions) { _ in true }
         return ExerciseHistory(history: plain, borrowed: !plain.isEmpty)
     }
 
     static func collect(_ snap: TrainingSnapshot, _ exerciseId: String, _ depth: Int,
-                        _ positions: [Int: [String: Int]], _ keep: (SetLog) -> Bool) -> [ExerciseSession] {
+                        _ positions: [Int: [String: Int]], _ keep: (SetLog) -> Bool,
+                        load: (Double) -> Double = { $0 }) -> [ExerciseSession] {
         var history: [ExerciseSession] = []
         for session in snap.sessions {
             let sets = (snap.setsBySession[session.id ?? -1] ?? [])
@@ -51,8 +64,8 @@ public enum SessionHistory {
                 .jsSorted { Double($0.setNumber - $1.setNumber) }
                 .map { s -> LoggedSet in
                     s.repLow != nil && s.repHigh != nil
-                        ? LoggedSet(weight: s.weight, reps: s.reps, repLow: s.repLow, repHigh: s.repHigh)
-                        : LoggedSet(weight: s.weight, reps: s.reps)
+                        ? LoggedSet(weight: load(s.weight), reps: s.reps, repLow: s.repLow, repHigh: s.repHigh)
+                        : LoggedSet(weight: load(s.weight), reps: s.reps)
                 }
             if !sets.isEmpty {
                 history.append(ExerciseSession(completedAt: Analytics.sessionTimestamp(session), sets: sets,

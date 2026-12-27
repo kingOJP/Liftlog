@@ -282,7 +282,7 @@ function median(values: number[]): number | null {
 const pct = pctChange;
 
 /** The variation most of a session's sets were done with (ties → first seen). */
-function dominantStyle(sets: Array<{ technique?: string; grip?: string }>): string {
+function dominantStyle(sets: Array<{ technique?: string; grip?: string; limb?: string }>): string {
   const counts = new Map<string, number>();
   for (const s of sets) {
     const k = variationKey(styleOf(s));
@@ -295,8 +295,8 @@ function dominantStyle(sets: Array<{ technique?: string; grip?: string }>): stri
 
 /** "paused · close grip" from a style key, for evidence strings. */
 function styleLabel(style: string): string {
-  const [technique, grip] = style.split('|');
-  return variationLabel(styleOf({ technique, grip })) ?? 'straight sets';
+  const [technique, grip, limb] = style.split('|');
+  return variationLabel(styleOf({ technique, grip, limb })) ?? 'straight sets';
 }
 
 export function assessExercise(

@@ -12,7 +12,7 @@ import './HistoryView.css';
 
 // "paused · close grip" — how a set was done; an extension's kind is its label already
 function setTag(s: SetLog): string | null {
-  return variationLabel({ technique: isExtension(s.technique) ? undefined : s.technique, grip: s.grip });
+  return variationLabel({ technique: isExtension(s.technique) ? undefined : s.technique, grip: s.grip, limb: s.limb });
 }
 
 interface Props {

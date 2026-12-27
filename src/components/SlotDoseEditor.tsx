@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { Exercise } from '../data/program';
 import { parseDose } from '../data/dosage';
-import { movementPatternFor } from '../data/analytics';
+import { movementPatternFor, resolveExerciseIdentity } from '../data/analytics';
 import { unitFor } from '../data/exercises';
-import { GRIP_INFO, TECHNIQUE_INFO, gripOptionsFor, techniqueOptionsFor } from '../data/variations';
+import { GRIP_INFO, LIMB_INFO, TECHNIQUE_INFO, gripOptionsFor, limbOptionsFor, techniqueOptionsFor } from '../data/variations';
 import './DayEditView.css';
 
 interface Props {
@@ -32,6 +32,11 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
   const pattern = movementPatternFor(exercise.id);
   const techniques = techniqueOptionsFor(pattern, unitFor(exercise.id));
   const grips = gripOptionsFor(pattern);
+  // One side at a time: "Dumbbell Row · single arm" is pinned here, so the day
+  // reads like its own exercise while the history stays the row's. A pin the
+  // movement no longer offers (its metadata changed) stays clearable.
+  const offered = limbOptionsFor(pattern, resolveExerciseIdentity(exercise.id, exercise.name).weightType, exercise.name);
+  const limbs = exercise.limb && !offered.includes(exercise.limb) ? [...offered, exercise.limb] : offered;
 
   function commit(nextSets = sets, nextLow = low, nextHigh = high) {
     const fallback = suggested ? { sets: suggested.sets, repLow: suggested.repLow, repHigh: suggested.repHigh } : null;
@@ -98,7 +103,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
           My own
         </button>
       </div>
-      {(techniques.length > 0 || grips.length > 0) && (
+      {(techniques.length > 0 || grips.length > 0 || limbs.length > 0) && (
         <div className="slot-variation">
           {techniques.length > 0 && (
             <div className="slot-variation-row" role="radiogroup" aria-label="Rep style">
@@ -147,13 +152,36 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
               </div>
             </div>
           )}
+          {limbs.length > 0 && (
+            <div className="slot-variation-row" role="radiogroup" aria-label="Side">
+              <span className="slot-variation-label">Side</span>
+              <div className="slot-variation-chips">
+                <button
+                  type="button" role="radio" aria-checked={exercise.limb == null}
+                  className={`var-chip${exercise.limb == null ? ' var-chip--on' : ''}`}
+                  onClick={() => onChange({ limb: undefined })}
+                >
+                  Both
+                </button>
+                {limbs.map(l => (
+                  <button
+                    key={l} type="button" role="radio" aria-checked={exercise.limb === l}
+                    className={`var-chip${exercise.limb === l ? ' var-chip--on' : ''}`}
+                    onClick={() => onChange({ limb: l })}
+                  >
+                    {LIMB_INFO[l].label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
       <p className="slot-dose-hint">
         {manual
           ? 'No chip, no targets — last time’s weight is pre-filled and the rest is yours.'
           : 'The coach prescribes each set from your history and this range.'}
-        {exercise.technique || exercise.grip
+        {exercise.technique || exercise.grip || exercise.limb
           ? ' Sets default to this variation, and the coach reads only sessions done the same way.'
           : ''}
       </p>

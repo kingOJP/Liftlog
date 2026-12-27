@@ -26,7 +26,7 @@ public enum ProgramMath {
         let sets = "\(ex.sets) set\(ex.sets == 1 ? "" : "s")"
         var base = sets
         if let lo = ex.repLow, let hi = ex.repHigh { base = "\(sets) · \(rangeLabel(lo, hi)) reps" }
-        if let v = Variations.variationLabel(SetVariation(technique: ex.technique, grip: ex.grip)) { base = "\(base) · \(v)" }
+        if let v = Variations.variationLabel(SetVariation(technique: ex.technique, grip: ex.grip, limb: ex.limb)) { base = "\(base) · \(v)" }
         return ex.progression == .manual ? "\(base) · your own progression" : base
     }
 

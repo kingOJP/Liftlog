@@ -570,6 +570,43 @@
    "now": 1773846000000
   },
   {
+   "name": "labels g",
+   "fn": "labels",
+   "args": [
+    {
+     "id": "g",
+     "name": "G",
+     "sets": 3,
+     "repLow": 10,
+     "repHigh": 15,
+     "limb": "single-arm"
+    }
+   ],
+   "output": {
+    "label": "3 × 10–15",
+    "detail": "3 sets · 10–15 reps · single arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "labels h",
+   "fn": "labels",
+   "args": [
+    {
+     "id": "h",
+     "name": "H",
+     "sets": 3,
+     "technique": "tempo",
+     "limb": "single-leg"
+    }
+   ],
+   "output": {
+    "label": "3 sets",
+    "detail": "3 sets · tempo · single leg"
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "rangeLabel",
    "fn": "rangeLabel",
    "args": [

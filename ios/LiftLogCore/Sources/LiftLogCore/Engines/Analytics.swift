@@ -163,7 +163,7 @@ public enum Analytics {
         return Variations.adjustInvolvement(baseInvolvement(identity), identity.workoutType, variation)
     }
     public static func musclesForSlot(_ slot: Exercise) -> [Involvement] {
-        musclesForSet(slot.id, SetVariation(technique: slot.technique, grip: slot.grip))
+        musclesForSet(slot.id, SetVariation(technique: slot.technique, grip: slot.grip, limb: slot.limb))
     }
     public static func movementPatternFor(_ id: String) -> MovementPattern? { resolveExerciseIdentity(id).workoutType }
 
@@ -174,7 +174,7 @@ public enum Analytics {
         var cache: [String: [Involvement]] = [:]
         for session in snap.sessions where include(session) {
             for log in snap.setsBySession[session.id ?? -1] ?? [] {
-                let variation = SetVariation(technique: log.technique, grip: log.grip)
+                let variation = SetVariation(technique: log.technique, grip: log.grip, limb: log.limb)
                 let key = "\(log.exerciseId)|\(Variations.variationKey(variation))"
                 let involvement = cache[key] ?? musclesForSet(log.exerciseId, variation)
                 cache[key] = involvement

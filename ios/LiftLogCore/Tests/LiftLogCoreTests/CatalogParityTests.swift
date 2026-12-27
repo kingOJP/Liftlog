@@ -50,8 +50,14 @@ final class CatalogParityTests: XCTestCase {
             },
             "styleOfRaw": { c in
                 let raw: [String: String] = try c.arg(0)
-                return Variations.styleOf(technique: raw["technique"], grip: raw["grip"])
+                return Variations.styleOf(technique: raw["technique"], grip: raw["grip"], limb: raw["limb"])
             },
+            "limbInfo": { _ in Dictionary(uniqueKeysWithValues: Limb.allCases.map { ($0.rawValue, Variations.limbInfo($0)) }) },
+            "limbOptions": { c in
+                let p: MovementPattern? = try c.arg(0), w: WeightType? = try c.arg(1), name: String? = try c.arg(2)
+                return Variations.limbOptionsFor(p, w, name: name)
+            },
+            "oneSidedLoad": { c in Variations.oneSidedLoad(try c.arg(0), try c.arg(1)) },
             "sameVariation": { c in Variations.sameVariation(try c.arg(0), try c.arg(1)) },
             "options": { c in
                 let p: MovementPattern? = try c.arg(0)

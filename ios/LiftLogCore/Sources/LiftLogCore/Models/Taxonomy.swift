@@ -53,10 +53,19 @@ public enum Grip: String, Codable, CaseIterable, Hashable, Sendable {
     case close, wide, neutral, underhand, overhand, mixed
 }
 
+/// One side at a time (src/data/variations.ts `Limb`). Absent = both sides together.
+public enum Limb: String, Codable, CaseIterable, Hashable, Sendable {
+    case singleArm = "single-arm"
+    case singleLeg = "single-leg"
+}
+
 public struct SetVariation: Codable, Hashable, Sendable {
     public var technique: SetTechnique?
     public var grip: Grip?
-    public init(technique: SetTechnique? = nil, grip: Grip? = nil) { self.technique = technique; self.grip = grip }
+    public var limb: Limb?
+    public init(technique: SetTechnique? = nil, grip: Grip? = nil, limb: Limb? = nil) {
+        self.technique = technique; self.grip = grip; self.limb = limb
+    }
 }
 
 extension KeyedDecodingContainer {
