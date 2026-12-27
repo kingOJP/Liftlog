@@ -3,7 +3,7 @@ import { Fixture } from '../harness';
 import { toDisplay, fromDisplay, fmtWeight, unitLabelFor, getWeightUnit } from '../../../src/data/units';
 import type { WeightUnit } from '../../../src/data/units';
 
-const WEIGHTS = [0, 2.5, 45, 135, 185.5, 225, 315.25, 1000];
+const WEIGHTS = [-60, 0, 2.5, 45, 135, 185.5, 225, 315.25, 1000];
 const DISPLAY = [0, 1, 20, 61.2, 84.1, 100, 142.5];
 const UNITS: WeightUnit[] = ['lb', 'kg'];
 

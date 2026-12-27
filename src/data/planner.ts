@@ -663,6 +663,13 @@ const BEGINNER_STARTERS: Array<{ muscle: MuscleGroup; patterns: MovementPattern[
 
 function startersFor(slot: Slot, ctx: SelectCtx): string[] {
   if (ctx.experience !== 'beginner') return [];
+  // The assisted pull-up machine is the road to a first pull-up, so it leads
+  // where pulling your own bodyweight is part of the goal, follows the
+  // pull-down where the goal is muscle, and isn't suggested otherwise.
+  if (slot.muscle === 'Lats' && slot.patterns?.includes('Pull Up')) {
+    if (ctx.goal === 'strength' || ctx.goal === 'athletic') return ['assisted-pull-ups', 'lat-pull-down'];
+    if (ctx.goal === 'hypertrophy') return ['lat-pull-down', 'assisted-pull-ups'];
+  }
   return BEGINNER_STARTERS.find(s =>
     s.muscle === slot.muscle && s.patterns.some(p => slot.patterns?.includes(p)))?.ids ?? [];
 }

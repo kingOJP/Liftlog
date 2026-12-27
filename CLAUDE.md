@@ -187,7 +187,7 @@ Long-term milestones (roughly):
     `swift test` runs in a container without a Mac.
 
 29. ✅ Exercise library audit (December 2026, `docs/exercise-library-audit-2026-12.md`) — an
-    external 227-entry catalogue audited against the catalog: 76 exercises added (165 total; 174 with the 9 added after review),
+    external 227-entry catalogue audited against the catalog: 76 exercises added (165 total; 174 with the 9 added after review, 176 with the assisted machines),
     each with instructions, difficulty and prerequisites; a new `Adduction` movement pattern.
     A grip or one-limb version of an existing movement is a set variation, not a new exercise.
     Assisted machines (inverted load), cardio, mobility, most conditioning drills and
@@ -558,7 +558,7 @@ src/
     settings.ts                — device-local settings (localStorage): the week-numbering
                                   anchor (managed automatically — first-use stamp, then the
                                   journey via planStore.ensureWeekAnchor) + rest-timer default
-    exercises.ts               — Single source of truth for the ~174 built-in exercises
+    exercises.ts               — Single source of truth for the ~176 built-in exercises
                                   (ExerciseDef), EXERCISES array, EXERCISE_MAP, getExerciseMeta(),
                                   saveExerciseMeta() — metadata overrides in localStorage.
                                   Includes the curated catalog expansion that feeds the
@@ -1755,7 +1755,7 @@ serves first-run onboarding and every replan; it saves the profile on activate.
 
 ## Exercise data architecture
 
-`src/data/exercises.ts` is the single source of truth for the ~174 built-in exercises
+`src/data/exercises.ts` is the single source of truth for the ~176 built-in exercises
 (the original 28 plus a curated catalog expansion that feeds the substitution engine's
 candidate pool — catalog-only exercises join the user's library when swapped into the
 program, not before):
@@ -2087,6 +2087,16 @@ PROGRAM references) that are otherwise only checked by hand.
   deleted by `purgeEmptySessions()` (startup + around every sync). This also cleaned up the
   legacy duplicate-workout problem for good.
 - **Weight 0 is valid** — bodyweight exercises log with 0 lbs; only reps must be positive.
+- **Assisted machines store help as a NEGATIVE load** — weight type `Assisted Machine`
+  (`assisted-pull-ups`, `assisted-dips`): 60 lbs of help is −60, unassisted is 0, so "more is
+  stronger" holds in every comparison. The screens show and take the number on the stack
+  ("60 lbs assist", box labelled "help"; `fmtWeight`/`shortWeight` own the wording) and only
+  convert the sign at the edge. `assistedProgression` (recommendations.ts) takes 10 lbs of help
+  off when the range is topped, adds 10 after a confirmed miss or a stall, 20 in an easy week,
+  and stops at 0, where the bodyweight engine takes over. About 5 lbs of help is worth a rep
+  (`ASSIST_LB_PER_REP`, progression.ts). Help never subtracts from tonnage (`setTonnage`), feeds
+  e1RM or takes a 1RM. The planner starts a beginner on assisted pull-ups for strength, offers
+  it behind the pull-down for muscle growth, and doesn't suggest it for other goals.
 - **A drop set is more set, not a new set** (`docs/set-variations.md`). Extension rows are
   unnumbered on the card (the plan's next row is still Set 3 after a drop on Set 2), count
   `EXTENSION_SET_CREDIT` (0.5) toward weekly muscle volume, and never reach e1RM, strength

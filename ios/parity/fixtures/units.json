@@ -2,6 +2,26 @@
  "engine": "units",
  "cases": [
   {
+   "name": "toDisplay -60 lb",
+   "fn": "toDisplay",
+   "args": [
+    -60,
+    "lb"
+   ],
+   "output": -60,
+   "now": 1773846000000
+  },
+  {
+   "name": "fmtWeight -60 lb",
+   "fn": "fmtWeight",
+   "args": [
+    -60,
+    "lb"
+   ],
+   "output": "60 lbs assist",
+   "now": 1773846000000
+  },
+  {
    "name": "toDisplay 0 lb",
    "fn": "toDisplay",
    "args": [
@@ -252,6 +272,26 @@
    "storage": {
     "liftlog_weight_unit": "lb"
    }
+  },
+  {
+   "name": "toDisplay -60 kg",
+   "fn": "toDisplay",
+   "args": [
+    -60,
+    "kg"
+   ],
+   "output": -27.2,
+   "now": 1773846000000
+  },
+  {
+   "name": "fmtWeight -60 kg",
+   "fn": "fmtWeight",
+   "args": [
+    -60,
+    "kg"
+   ],
+   "output": "27.2 kg assist",
+   "now": 1773846000000
   },
   {
    "name": "toDisplay 0 kg",

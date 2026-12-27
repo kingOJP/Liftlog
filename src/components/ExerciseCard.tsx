@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import type { Exercise } from '../data/program';
 import { prescriptionLabel } from '../data/program';
 import type { WeightRec, ExerciseSession, SetPlan } from '../data/recommendations';
-import { unitFor } from '../data/exercises';
+import { getExerciseMeta, unitFor } from '../data/exercises';
 import { unitLabel } from '../data/taxonomy';
 import type { MeasureUnit } from '../data/taxonomy';
 import {
@@ -14,7 +14,7 @@ import { variationOptionsFor } from '../data/variationOptions';
 import type { VariationOptions } from '../data/variationOptions';
 import { InfoButton } from './InstructionSheet';
 import Icon from './Icon';
-import { fmtWeight, fromDisplay, toDisplay, unitLabelFor } from '../data/units';
+import { fmtWeight, fromDisplay, shortWeight, toDisplay, unitLabelFor } from '../data/units';
 import type { ReplacementSuggestion } from '../data/substitution';
 import { useInstructionSheet } from './useInstructionSheet';
 import './ExerciseCard.css';
@@ -82,8 +82,12 @@ function formatLastSets(sets: ExerciseSession['sets'], unit: MeasureUnit): strin
   if (uniqueWeights.size === 1) {
     return `${fmtWeight(sets[0].weight)} × ${sets.map(s => s.reps).join(', ')}`;
   }
-  return sets.map(s => `${toDisplay(s.weight)}×${s.reps}`).join(', ');
+  return sets.map(s => `${shortWeight(s.weight)}×${s.reps}`).join(', ');
 }
+
+// A stored load as the text in a weight box. Assistance is stored negative but
+// typed as the number on the stack, so the box never shows a minus sign.
+const inputWeight = (w: number): string => String(toDisplay(Math.abs(w)));
 
 // The sets still to come, in the same compressed shape as "last time":
 // "190 lbs × 10, 9" — or "45s, 40s" for a hold. Loads the lifter has chosen
@@ -96,7 +100,7 @@ function formatUpcoming(
   const counts = sets.map(s => count(s.targetReps)).join(', ');
   const hasTargets = sets.some(s => s.targetReps != null);
   if (unit === 'seconds') return hasTargets ? counts : null;
-  const loads = sets.map(s => workingWeight ?? (s.weight == null ? null : String(toDisplay(s.weight))));
+  const loads = sets.map(s => workingWeight ?? (s.weight == null ? null : inputWeight(s.weight)));
   // No load known yet (a first session): just the rep targets.
   if (loads.every(l => l == null)) return hasTargets ? `${counts} ${unitLabel(unit)}` : null;
   if (new Set(loads).size === 1) return `${loads[0]} ${weightUnit} × ${counts}`;
@@ -111,7 +115,7 @@ function doneLabel(sets: Array<{ weight: number; reps: number }>, timed: boolean
   const counts = new Map<number, number>();
   for (const s of sets) counts.set(s.weight, (counts.get(s.weight) ?? 0) + 1);
   const [top] = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
-  return `${n} set${n === 1 ? '' : 's'}${top > 0 ? ` · ${fmtWeight(top)}` : ''}`;
+  return `${n} set${n === 1 ? '' : 's'}${top !== 0 ? ` · ${fmtWeight(top)}` : ''}`;
 }
 
 function lastSessionLabel(ts: number): string {
@@ -325,8 +329,16 @@ export default function ExerciseCard({
 
   // Prescribed loads are stored in lbs; the inputs show the user's unit.
   const prescribedWeight = (w: number | null) =>
-    workingWeight ?? (w == null ? '' : String(toDisplay(w)));
-  const weightUnit = unitLabelFor();
+    workingWeight ?? (w == null ? '' : inputWeight(w));
+  // On an assisted machine the number is help, not load: label it so, and store
+  // it negative (see WeightType in taxonomy.ts).
+  const assisted = getExerciseMeta(exercise.id).weightType === 'Assisted Machine'
+    || sets.some(s => s.weight < 0) || !!plan?.sets.some(s => (s.weight ?? 0) < 0);
+  const weightUnit = unitLabelFor() + (assisted ? ' help' : '');
+  const storedWeight = (text: string): number => {
+    const w = fromDisplay(parseFloat(text));
+    return assisted && w !== 0 ? -w : w;
+  };
 
   // The active input row: the draft, else the next prescribed set, else (no
   // plan at all — e.g. editing a past session) a blank row.
@@ -365,7 +377,7 @@ export default function ExerciseCard({
         technique: next.technique,
         ...(next.grip ? { grip: next.grip } : {}),
         ...(next.limb ? { limb: next.limb } : {}),
-        weight: lastWork && sameLoad ? (workingWeight ?? String(toDisplay(lastWork.weight))) : '',
+        weight: lastWork && sameLoad ? (workingWeight ?? inputWeight(lastWork.weight)) : '',
         reps: '',
       });
       return;
@@ -376,7 +388,7 @@ export default function ExerciseCard({
       // Back to a numbered set: the next prescribed row if one is left, else a
       // free extra set at today's load.
       if (remaining[0]) setDraft(null);
-      else setDraft({ kind: 'work', ...style, weight: workingWeight ?? (lastWork ? String(toDisplay(lastWork.weight)) : ''), reps: '' });
+      else setDraft({ kind: 'work', ...style, weight: workingWeight ?? (lastWork ? inputWeight(lastWork.weight) : ''), reps: '' });
     } else if (draft) {
       setDraft({ ...draft, technique: style.technique, grip: style.grip, limb: style.limb });
     }
@@ -384,10 +396,10 @@ export default function ExerciseCard({
 
   function handleLogSet() {
     if (!row) return;
-    const w = timed ? 0 : fromDisplay(parseFloat(row.weight));
+    const w = timed ? 0 : storedWeight(row.weight);
     const r = Number(row.reps);
     // Weight of 0 is valid (bodyweight exercises); reps must be a positive whole number.
-    if (!isFinite(w) || w < 0 || !isWholeCount(row.reps)) return;
+    if (!isFinite(w) || (assisted ? w > 0 : w < 0) || !isWholeCount(row.reps)) return;
     const warmup = row.kind === 'warmup';
     onLogSet({
       weight: w, reps: r,
@@ -418,7 +430,7 @@ export default function ExerciseCard({
     setDraft({
       kind: 'work',
       ...sticky,
-      weight: workingWeight ?? (lastWork ? String(toDisplay(lastWork.weight)) : ''),
+      weight: workingWeight ?? (lastWork ? inputWeight(lastWork.weight) : ''),
       reps: lastWork ? wholeText(lastWork.reps) : '',
     });
   }
@@ -426,7 +438,7 @@ export default function ExerciseCard({
   function startEdit(index: number) {
     const s = sets[index];
     setEditingIndex(index);
-    setEditWeight(String(toDisplay(s.weight)));
+    setEditWeight(inputWeight(s.weight));
     setEditReps(String(s.reps));
     setEditWarmup(!!s.warmup);
     setEditVariation({
@@ -439,12 +451,12 @@ export default function ExerciseCard({
 
   function confirmEdit() {
     if (editingIndex === null) return;
-    const w = timed ? 0 : fromDisplay(parseFloat(editWeight));
+    const w = timed ? 0 : storedWeight(editWeight);
     const stored = sets[editingIndex].reps;
     // An untouched count is kept as recorded (even a legacy fraction); a changed one must be whole.
     const untouched = editReps === String(stored);
     const r = untouched ? stored : Number(editReps);
-    if (isFinite(w) && w >= 0 && (untouched || isWholeCount(editReps))) {
+    if (isFinite(w) && (assisted ? w <= 0 : w >= 0) && (untouched || isWholeCount(editReps))) {
       onEditSet(editingIndex, {
         weight: w, reps: r,
         ...(editWarmup ? { warmup: true } : {}),
@@ -488,13 +500,16 @@ export default function ExerciseCard({
     : null;
   // Nothing to prescribe a load from: no history and no max. The 1RM is the one
   // input that turns "find a weight" into a number, so offer it right here.
-  const offerMax = !!onSetMax && !!plan && plan.rec == null && !lastSession && !timed
+  const offerMax = !!onSetMax && !!plan && plan.rec == null && !lastSession && !timed && !assisted
     && exercise.repLow != null && sets.length === 0;
 
   const upcomingLabel = upcoming.length > 0 ? formatUpcoming(upcoming, unit, weightUnit, workingWeight) : null;
 
   const recLabel = recommendation
-    ? `${DIRECTION_ICON[recommendation.direction]} ${
+    // Less help is progress, so on an assisted machine the arrow follows the
+    // number while the colour still follows the verdict.
+    ? `${DIRECTION_ICON[recommendation.weight < 0 && recommendation.direction !== 'hold'
+        ? (recommendation.direction === 'up' ? 'down' : 'up') : recommendation.direction]} ${
         recommendation.targetReps != null
           ? `${recommendation.targetReps} ${timed ? 'sec' : 'reps'}`
           : fmtWeight(recommendation.weight)
@@ -719,7 +734,7 @@ export default function ExerciseCard({
                       className="num-input"
                       type="number"
                       inputMode="decimal"
-                      placeholder="Weight"
+                      placeholder={assisted ? 'Help' : 'Weight'}
                       aria-label={`Weight for ${row.kind === 'warmup' ? 'warm-up' : row.kind === 'extension' ? TECHNIQUE_INFO[row.technique!].label.toLowerCase() : `set ${nextSetNum}`}`}
                       value={row.weight}
                       onChange={e => updateRow({ weight: e.target.value })}

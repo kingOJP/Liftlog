@@ -4,7 +4,7 @@ Source: an external exercise catalogue spreadsheet (227 entries) compiled from A
 JEFIT, WorkoutX, ExerciseHow2, ExerciseLibrary.com and the NSCA movement-pattern guide. It
 was audited against the 89-exercise built-in catalog (`src/data/exercises.ts`).
 
-Result: **85 exercises added** (76 in the audit, 9 after review; catalog now 174), three existing difficulty tags changed,
+Result: **85 exercises added** (76 in the audit, 9 after review; catalog then 174, 176 with the assisted machines), three existing difficulty tags changed,
 four prerequisite lists extended, two movement patterns added (`Adduction`, and `Olympic Lift` after review). Everything
 else in the spreadsheet was already in the app or doesn't fit its model (both listed below).
 
@@ -80,17 +80,17 @@ Declined:
   incline curls, reverse curls, barbell shrugs). They stay beginner. The beginner tag is what
   steers novices toward low-risk work.
 - **Close Grip Bench Press → Chest primary.** It stays Triceps, the reason it's programmed.
-- **Dumbbell RDL → beginner.** Reasonable on its own, but the planner's advanced-lifter nudge
-  then swaps it for a single-leg RDL on squat days. Revisit together with the planner, not as a
-  catalog tag.
+
+## Changed since
+
+- **Assisted Pull Ups, Assisted Dips** were left out because more weight on an assisted machine
+  makes it *easier* and every engine reads load as difficulty. They were added once help could be
+  stored honestly: the `Assisted Machine` weight type logs 60 lbs of help as −60.
+- **Dumbbell RDL is now beginner.** The planner gates exercises by level, so it can be a
+  novice's hinge without an experienced lifter being swapped off it.
 
 ## Not added, and why
 
-- **Assisted Pull-Up, Assisted Dip.** On an assisted machine more weight is *easier*. Every
-  engine reads load as difficulty: the progression engine would add assistance as the lifter
-  got stronger, and e1RM would fall as they improved. This needs a weight-type the engines
-  understand before it can be logged honestly. Use Inverted Row / Bench Dips / Lat Pull Down
-  as the regressions instead (the first two were added for that).
 - **Tibialis Raise, Seated Tibialis Raise.** No muscle group. Adding one means a heatmap
   region, a volume band and a Swift model change. Filing it under Calves would credit the
   wrong muscle.

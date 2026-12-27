@@ -361,6 +361,26 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     ],
     faults: ['Kipping or swinging', 'Half reps from a bent-arm start'],
   },
+  'assisted-pull-ups': {
+    setup: 'Pick the help on the stack (more weight makes it easier), kneel or stand on the pad and take a grip a little wider than your shoulders.',
+    cues: [
+      'Start from straight arms with your shoulders pulled down.',
+      'Drive your elbows toward your ribs and bring your chest up to the bar.',
+      'Get your chin over the bar, then take two seconds on the way down.',
+      'When the reps get easy, take help off the stack.',
+    ],
+    faults: ['Bouncing off the pad', 'Setting so much help that the machine does the pull', 'Stopping short at the bottom'],
+  },
+  'assisted-dips': {
+    setup: 'Pick the help on the stack (more weight makes it easier), kneel or stand on the pad and lock your arms out on the handles.',
+    cues: [
+      'Lean forward slightly and keep your shoulders down.',
+      'Lower until your upper arms are about level with the floor.',
+      'Press back up to straight arms without shrugging.',
+      'When the reps get easy, take help off the stack.',
+    ],
+    faults: ['Bouncing off the pad', 'Dropping deeper than your shoulders like', 'Shoulders creeping up to your ears'],
+  },
   'chin-ups': {
     setup: 'Hang from the bar with palms facing you, hands about shoulder width apart.',
     cues: [

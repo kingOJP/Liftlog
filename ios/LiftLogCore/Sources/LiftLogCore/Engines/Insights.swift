@@ -101,7 +101,7 @@ public enum Insights {
         }
         var weekVolume: [Double: Double] = [:]
         for s in sessions {
-            let v = (snap.setsBySession[s.id ?? -1] ?? []).reduce(0) { $0 + $1.weight * $1.reps }
+            let v = (snap.setsBySession[s.id ?? -1] ?? []).reduce(0) { $0 + Analytics.setTonnage($1) }
             weekVolume[Analytics.sessionWeekStart(s), default: 0] += v
         }
         let thisWeekVol = weekVolume[coachWeek] ?? 0

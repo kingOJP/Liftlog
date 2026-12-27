@@ -39,6 +39,8 @@ public enum Progression {
 
     public static let progressScore = 0.22
     public static let declineScore = -0.22
+    /// How much help removed on an assisted machine costs about one rep.
+    public static let assistLbPerRep = 5.0
     public static let stallScore = 0.1
 
     static func clamp(_ x: Double, _ lo: Double, _ hi: Double) -> Double { Swift.min(hi, Swift.max(lo, x)) }

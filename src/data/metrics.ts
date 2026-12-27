@@ -1,7 +1,7 @@
 import { addWeeks, shortDateLabel, startOfWeek, weekStartLabel, weeksBetween } from './program';
 import { getExerciseName } from './programStore';
 import type { TrainingSnapshot } from './analytics';
-import { e1rmSeries, muscleSetTotals, sessionTimestamp, sessionWeekStart } from './analytics';
+import { e1rmSeries, muscleSetTotals, sessionTimestamp, sessionWeekStart, setTonnage } from './analytics';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -79,7 +79,7 @@ export function computeRangeSummary(snapshot: TrainingSnapshot, from: number, to
     if (logs.length === 0) continue;
     const ts = sessionTimestamp(session);
     let sessionVolume = 0;
-    for (const s of logs) sessionVolume += s.weight * s.reps;
+    for (const s of logs) sessionVolume += setTonnage(s);
     if (ts >= from && ts <= to) { workouts++; volume += sessionVolume; }
     else if (ts >= prevFrom && ts < from) prevVolume += sessionVolume;
   }
@@ -118,7 +118,7 @@ export function computeMetrics(snapshot: TrainingSnapshot, now = Date.now()): Me
     if (logs.length === 0) continue;
 
     let sessionVolume = 0;
-    for (const s of logs) sessionVolume += s.weight * s.reps;
+    for (const s of logs) sessionVolume += setTonnage(s);
     totalVolume += sessionVolume;
 
     const weekStart = sessionWeekStart(session);
@@ -160,7 +160,7 @@ export function computeMetrics(snapshot: TrainingSnapshot, now = Date.now()): Me
     if (logs.length === 0) continue;
     const ts = sessionTimestamp(session);
     const byExercise = new Map<string, number>();
-    for (const l of logs) byExercise.set(l.exerciseId, (byExercise.get(l.exerciseId) ?? 0) + l.weight * l.reps);
+    for (const l of logs) byExercise.set(l.exerciseId, (byExercise.get(l.exerciseId) ?? 0) + setTonnage(l));
     for (const [exerciseId, value] of byExercise) {
       const arr = volumeSeries.get(exerciseId);
       if (arr) arr.push({ ts, value });

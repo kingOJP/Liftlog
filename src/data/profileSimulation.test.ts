@@ -96,7 +96,7 @@ function seedCapacity(exerciseId: string, level: ExperienceLevel): number {
   if (unitFor(exerciseId) === 'seconds') return 45 * scale;
   const wt = getExerciseMeta(exerciseId).weightType;
   if (wt === 'Bodyweight') return 12 * scale;
-  const base = { Barbell: 200, Dumbbell: 60, Machine: 160, Kettlebell: 50, 'EZ Bar': 90, 'Resistance Band': 40 }[wt ?? 'Machine'] ?? 120;
+  const base = { Barbell: 200, Dumbbell: 60, Machine: 160, Kettlebell: 50, 'EZ Bar': 90, 'Assisted Machine': 0, 'Resistance Band': 40 }[wt ?? 'Machine'] ?? 120;
   // Lower-body compounds are stronger than pressing; crude but enough.
   const def = EXERCISE_MAP.get(exerciseId);
   const legs = def?.primaryMuscle === 'Quads' || def?.primaryMuscle === 'Glutes' || def?.primaryMuscle === 'Hamstrings';

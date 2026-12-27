@@ -221,7 +221,8 @@ describe('regression mode (audit F11)', () => {
   it('offers a loadable, no-harder way to train the same muscle', () => {
     const [best] = suggestReplacements(pullDay.exercises[0], pullDay, null, 3, NOW, null, { regression: true });
     expect(best).toBeDefined();
-    expect(best.exercise.id).toBe('lat-pull-down');
+    // The same movement with the machine carrying some of you
+    expect(best.exercise.id).toBe('assisted-pull-ups');
     expect(best.exercise.weightType).not.toBe('Bodyweight');
     expect(best.reasons.join(' ')).toMatch(/start below bodyweight/);
   });

@@ -45,7 +45,7 @@ public struct RangeSummary: Codable, Hashable, Sendable {
 public enum Metrics {
     public static let volumeWeeks = 8
 
-    private static func sessionVolume(_ logs: [SetLog]) -> Double { logs.reduce(0) { $0 + $1.weight * $1.reps } }
+    private static func sessionVolume(_ logs: [SetLog]) -> Double { logs.reduce(0) { $0 + Analytics.setTonnage($1) } }
 
     public static func computeRangeSummary(_ snap: TrainingSnapshot, _ from: Double, _ to: Double) -> RangeSummary {
         let prevFrom = from - (to - from)
@@ -98,7 +98,7 @@ public enum Metrics {
             if logs.isEmpty { continue }
             let ts = Analytics.sessionTimestamp(session)
             var byEx = OrderedDict<String, Double>()
-            for l in logs { byEx[l.exerciseId] = (byEx[l.exerciseId] ?? 0) + l.weight * l.reps }
+            for l in logs { byEx[l.exerciseId] = (byEx[l.exerciseId] ?? 0) + Analytics.setTonnage(l) }
             for id in byEx.keys { volumeSeries[id, default: []].append((ts, byEx[id]!)) }
         }
         for k in volumeSeries.keys { volumeSeries[k] = JS.sorted(volumeSeries[k]!) { $0.ts - $1.ts } }

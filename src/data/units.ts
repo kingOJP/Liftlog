@@ -58,5 +58,12 @@ export function unitLabelFor(unit: WeightUnit = getWeightUnit()): string {
 
 /** "190 lbs" / "86.2 kg" — THE weight formatter for labels and reason strings. */
 export function fmtWeight(lbs: number, unit: WeightUnit = getWeightUnit()): string {
+  // Below zero is help from an assisted machine, never a "negative weight"
+  if (lbs < 0) return `${toDisplay(-lbs, unit)} ${unitLabelFor(unit)} assist`;
   return `${toDisplay(lbs, unit)} ${unitLabelFor(unit)}`;
+}
+
+/** The bare number for a compact "60×8" list, still saying when it is assistance. */
+export function shortWeight(lbs: number): string {
+  return lbs < 0 ? `${toDisplay(-lbs)} assist ` : String(toDisplay(lbs));
 }

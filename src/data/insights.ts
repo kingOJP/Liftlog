@@ -17,6 +17,7 @@ import { addWeeks, startOfWeek, weekStartLabel, dayInPhase } from './program';
 import type { WorkoutDay } from './program';
 import type { TrainingSnapshot } from './analytics';
 import {
+  setTonnage,
   SETS_TARGET_LOW,
   SETS_TARGET_HIGH,
   muscleSetTotals,
@@ -199,7 +200,7 @@ export function computeCoaching(
   const weekVolume = new Map<number, number>();
   for (const session of sessions) {
     let v = 0;
-    for (const s of setsBySession.get(session.id!) ?? []) v += s.weight * s.reps;
+    for (const s of setsBySession.get(session.id!) ?? []) v += setTonnage(s);
     const w = sessionWeekStart(session);
     weekVolume.set(w, (weekVolume.get(w) ?? 0) + v);
   }

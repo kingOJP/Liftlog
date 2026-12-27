@@ -38,7 +38,13 @@ struct ExerciseCardView: View {
     private var unit: MeasureUnit { Catalog.unitFor(exercise.id) }
     private var timed: Bool { unit == .seconds }
     private var countLabel: String { Taxonomy.unitLabel(unit) }
-    private var weightUnit: String { Units.unitLabelFor() }
+    /// On an assisted machine the number is help, not load: labelled so, and stored negative.
+    private var assisted: Bool {
+        Catalog.getExerciseMeta(exercise.id).weightType == .assistedMachine || entries.contains { $0.weight < 0 }
+            || (plan?.sets.contains { ($0.weight ?? 0) < 0 } ?? false)
+    }
+    private var weightUnit: String { Units.unitLabelFor() + (assisted ? " help" : "") }
+    private func boxText(_ w: Double) -> String { JS.string(Units.toDisplay(abs(w))) }
     private var workingSoFar: Int { entries.filter(\.isWorking).count }
     private var remaining: [PrescribedSet] { plan.map { Array($0.sets.dropFirst(min(workingSoFar, $0.sets.count))) } ?? [] }
     private var activePrescription: PrescribedSet? { rowKind == .work && !extraSet ? remaining.first : nil }
@@ -64,7 +70,7 @@ struct ExerciseCardView: View {
         .onChange(of: planSignature) { _, _ in workingWeight = nil; prefill(force: true) }
         .onChange(of: expanded) { _, open in if open { prefill(force: false) } else { focus = nil } }
         .sheet(item: Binding(get: { editing.map { EditTarget(index: $0) } }, set: { editing = $0?.index })) { t in
-            EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), exerciseId: exercise.id, exerciseName: exercise.name,
+            EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), exerciseId: exercise.id, exerciseName: exercise.name, assisted: assisted,
                          onSave: { onEdit(t.index, $0); editing = nil },
                          onDelete: { onDelete(t.index); editing = nil })
             .presentationDetents([.medium])
@@ -85,10 +91,10 @@ struct ExerciseCardView: View {
         if let p = activePrescription {
             // No prescription yet (a first session): follow what the lifter just did.
             let lastWorking = entries.last { $0.isWorking }
-            weightText = workingWeight ?? p.weight.map { JS.string(Units.toDisplay($0)) } ?? lastWorking.map { JS.string(Units.toDisplay($0.weight)) } ?? ""
+            weightText = workingWeight ?? p.weight.map(boxText) ?? lastWorking.map { boxText($0.weight) } ?? ""
             repsText = p.targetReps.map { JS.string(JS.round($0)) } ?? lastWorking.map { JS.string(JS.round($0.reps)) } ?? ""
         } else {
-            weightText = workingWeight ?? (lastWork.map { JS.string(Units.toDisplay($0.weight)) } ?? "")
+            weightText = workingWeight ?? (lastWork.map { boxText($0.weight) } ?? "")
             repsText = ""
         }
         let sig = Variations.variationKey(context?.variation)
@@ -144,11 +150,13 @@ struct ExerciseCardView: View {
         var counts: [Double: Int] = [:]
         for s in sets { counts[s.weight, default: 0] += 1 }
         let top = counts.max { a, b in a.value != b.value ? a.value < b.value : a.key < b.key }?.key ?? 0
-        return "\(n) set\(n == 1 ? "" : "s")" + (top > 0 ? " · \(Units.fmtWeight(top))" : "")
+        return "\(n) set\(n == 1 ? "" : "s")" + (top != 0 ? " · \(Units.fmtWeight(top))" : "")
     }
 
     private func recLabel(_ r: WeightRec) -> String {
-        let arrow = r.direction == .up ? "↑" : r.direction == .down ? "↓" : "→"
+        // Less help is progress: the arrow follows the number, the colour the verdict.
+        let flip = r.weight < 0
+        let arrow = r.direction == .hold ? "→" : (r.direction == .up) != flip ? "↑" : "↓"
         if let t = r.targetReps { return "\(arrow) \(JS.string(t)) \(timed ? "sec" : "reps")" }
         return "\(arrow) \(Units.fmtWeight(r.weight))"
     }
@@ -224,7 +232,7 @@ struct ExerciseCardView: View {
         if timed { return sets.map { "\(JS.string($0.reps))s" }.joined(separator: ", ") }
         let weights = Set(sets.map(\.weight))
         if weights.count == 1, let w = sets.first?.weight { return "\(Units.fmtWeight(w)) × \(sets.map { JS.string($0.reps) }.joined(separator: ", "))" }
-        return sets.map { "\(JS.string(Units.toDisplay($0.weight)))×\(JS.string($0.reps))" }.joined(separator: ", ")
+        return sets.map { "\(Units.shortWeight($0.weight))×\(JS.string($0.reps))" }.joined(separator: ", ")
     }
 
     private func label(for index: Int) -> String {
@@ -289,7 +297,7 @@ struct ExerciseCardView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 if !timed {
-                    field("Weight", text: $weightText, unit: weightUnit, keyboard: .decimalPad, focus: .weight)
+                    field(assisted ? "Help" : "Weight", text: $weightText, unit: weightUnit, keyboard: .decimalPad, focus: .weight)
                 }
                 field(timed ? "Seconds" : "Reps", text: $repsText, unit: timed ? "sec" : "reps", keyboard: .numberPad, focus: .reps)
                 Button(action: log) {
@@ -312,7 +320,7 @@ struct ExerciseCardView: View {
                         ForEach(ext, id: \.self) { t in
                             Button(Variations.techniqueInfo(t).label) {
                                 rowKind = .extended(t)
-                                if t != .drop, let w = lastWork { weightText = JS.string(Units.toDisplay(w.weight)) } else { weightText = "" }
+                                if t != .drop, let w = lastWork { weightText = boxText(w.weight) } else { weightText = "" }
                                 repsText = ""
                             }
                         }
@@ -404,7 +412,7 @@ struct ExerciseCardView: View {
         let counts = sets.map { count($0.targetReps) }.joined(separator: ", ")
         let hasTargets = sets.contains { $0.targetReps != nil }
         if timed { return hasTargets ? counts : nil }
-        let loads = sets.map { s in workingWeight ?? s.weight.map { JS.string(Units.toDisplay($0)) } }
+        let loads = sets.map { s in workingWeight ?? s.weight.map(boxText) }
         if loads.allSatisfy({ $0 == nil }) { return hasTargets ? "\(counts) \(countLabel)" : nil }
         if Set(loads.map { $0 ?? "—" }).count == 1 { return "\(loads[0] ?? "—") \(weightUnit) × \(counts)" }
         return zip(loads, sets).map { "\($0 ?? "—")×\(count($1.targetReps))" }.joined(separator: ", ")
@@ -424,7 +432,8 @@ struct ExerciseCardView: View {
     private func log() {
         guard canLog, let reps = Double(repsText.trimmingCharacters(in: .whitespaces)) else { return }
         let display = Double(weightText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let weight = timed ? 0 : Units.fromDisplay(display)
+        let typed = timed ? 0 : Units.fromDisplay(display)
+        let weight = assisted && typed != 0 ? -typed : typed
         var entry: SetEntry
         switch rowKind {
         case .warmup: entry = SetEntry(weight: weight, reps: reps, warmup: true, technique: nil, grip: sticky.grip)
@@ -432,7 +441,7 @@ struct ExerciseCardView: View {
         case .work:
             entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: sticky.technique, grip: sticky.grip, limb: sticky.limb)
             // A load of the lifter's own becomes today's working weight for the rows that follow.
-            if !timed, let p = activePrescription, p.weight.map({ JS.string(Units.toDisplay($0)) }) != weightText { workingWeight = weightText }
+            if !timed, let p = activePrescription, p.weight.map(boxText) != weightText { workingWeight = weightText }
         }
         Haptics.tap()
         onLog(entry)
@@ -449,6 +458,8 @@ struct EditSetSheet: View {
     let label: String
     let exerciseId: String
     let exerciseName: String
+    /// The number typed is help from an assisted machine, stored negative.
+    let assisted: Bool
     let onSave: (SetEntry) -> Void
     let onDelete: () -> Void
     @State private var weightText = ""
@@ -459,7 +470,7 @@ struct EditSetSheet: View {
             Form {
                 Section(label) {
                     if !timed {
-                        HStack { Text("Weight"); Spacer(); TextField("0", text: $weightText).keyboardType(.decimalPad).multilineTextAlignment(.trailing); Text(Units.unitLabelFor()).foregroundStyle(.secondary) }
+                        HStack { Text(assisted ? "Help" : "Weight"); Spacer(); TextField("0", text: $weightText).keyboardType(.decimalPad).multilineTextAlignment(.trailing); Text(Units.unitLabelFor()).foregroundStyle(.secondary) }
                     }
                     HStack { Text(timed ? "Seconds" : "Reps"); Spacer(); TextField("0", text: $repsText).keyboardType(.numberPad).multilineTextAlignment(.trailing) }
                     Toggle("Warm-up", isOn: $entry.warmup)
@@ -495,7 +506,10 @@ struct EditSetSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
                         var e = entry
-                        if !timed { e.weight = Units.fromDisplay(Double(weightText.replacingOccurrences(of: ",", with: ".")) ?? 0) }
+                        if !timed {
+                            let typed = Units.fromDisplay(Double(weightText.replacingOccurrences(of: ",", with: ".")) ?? 0)
+                            e.weight = assisted && typed != 0 ? -typed : typed
+                        }
                         e.reps = Double(repsText) ?? e.reps
                         onSave(e)
                     }
@@ -503,7 +517,7 @@ struct EditSetSheet: View {
                 }
             }
             .onAppear {
-                weightText = JS.string(Units.toDisplay(entry.weight))
+                weightText = JS.string(Units.toDisplay(abs(entry.weight)))
                 repsText = JS.string(JS.round(entry.reps))
             }
         }

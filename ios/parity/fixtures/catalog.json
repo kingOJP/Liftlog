@@ -179,7 +179,9 @@
     "dumbbell-thruster",
     "barbell-thruster",
     "sled-push",
-    "sled-pull"
+    "sled-pull",
+    "assisted-pull-ups",
+    "assisted-dips"
    ],
    "now": 1773846000000
   },
@@ -2221,6 +2223,7 @@
     "unit": "reps",
     "timed": false,
     "prereqs": [
+     "assisted-pull-ups",
      "lat-pull-down",
      "straight-arm-pulldowns"
     ],
@@ -7267,6 +7270,84 @@
    "now": 1773846000000
   },
   {
+   "name": "lookup assisted-pull-ups",
+   "fn": "lookup",
+   "args": [
+    "assisted-pull-ups"
+   ],
+   "output": {
+    "def": {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps",
+      null
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Lats",
+     "secondaryMuscle1": "Upper Back",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup assisted-dips",
+   "fn": "lookup",
+   "args": [
+    "assisted-dips"
+   ],
+   "output": {
+    "def": {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts",
+      null
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Lower Chest"
+    ],
+    "meta": {
+     "primaryMuscle": "Chest",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "within level beginner",
    "fn": "withinLevel",
    "args": [
@@ -7368,6 +7449,8 @@
     "dumbbell-side-bend",
     "sled-push",
     "sled-pull",
+    "assisted-pull-ups",
+    "assisted-dips",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7525,6 +7608,8 @@
     "dumbbell-thruster",
     "sled-push",
     "sled-pull",
+    "assisted-pull-ups",
+    "assisted-dips",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7710,6 +7795,8 @@
     "barbell-thruster",
     "sled-push",
     "sled-pull",
+    "assisted-pull-ups",
+    "assisted-dips",
     "my-own-lift"
    ],
    "now": 1773846000000

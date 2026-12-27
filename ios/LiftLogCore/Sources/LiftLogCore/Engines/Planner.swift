@@ -450,6 +450,10 @@ public enum Planner {
 
     static func startersFor(_ slot: Slot, _ ctx: SelectCtx) -> [String] {
         guard ctx.experience == .beginner else { return [] }
+        if slot.muscle == .lats && slot.has(.pullUp) {
+            if ctx.goal == .strength || ctx.goal == .athletic { return ["assisted-pull-ups", "lat-pull-down"] }
+            if ctx.goal == .hypertrophy { return ["lat-pull-down", "assisted-pull-ups"] }
+        }
         return beginnerStarters.first { s in
             s.muscle == slot.muscle && s.patterns.contains { slot.has($0) }
         }?.ids ?? []

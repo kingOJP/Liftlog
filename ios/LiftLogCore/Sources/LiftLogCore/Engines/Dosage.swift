@@ -177,6 +177,6 @@ public enum Dosage {
     }
 
     public static func topSetScheme(_ slot: Exercise, _ goal: Goal?, _ experience: ExperienceLevel?, _ weightType: WeightType?) -> Bool {
-        strengthMainSlot(slot, goal) && experience != .beginner && weightType != .bodyweight
+        strengthMainSlot(slot, goal) && experience != .beginner && weightType != .bodyweight && weightType != .assistedMachine
     }
 }

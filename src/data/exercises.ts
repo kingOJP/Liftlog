@@ -346,6 +346,10 @@ export const EXERCISES: ExerciseDef[] = [
   // Sleds — timed like the carries (the sled's load is not logged)
   { id: 'sled-push',                name: 'Sled Push',                        primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Carry',            equipment: 'None',              weightType: 'Machine',    unit: 'seconds' },
   { id: 'sled-pull',                name: 'Sled Pull (Backward)',             primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Carry',            equipment: 'None',              weightType: 'Machine',    unit: 'seconds' },
+  // Assisted machines — the stack takes weight off you, so the load is stored
+  // negative (see WeightType in taxonomy.ts)
+  { id: 'assisted-pull-ups',        name: 'Assisted Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Machine',           weightType: 'Assisted Machine' },
+  { id: 'assisted-dips',            name: 'Assisted Dips',                    primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Dip',              equipment: 'Machine',           weightType: 'Assisted Machine' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
@@ -424,6 +428,7 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   'back-extensions': 'beginner',
   // The hinge a new lifter can learn on: light, and nothing on the back.
   'dumbbell-rdl': 'beginner',
+  'assisted-pull-ups': 'beginner', 'assisted-dips': 'beginner',
   'overhead-tricep-ext': 'beginner', 'tricep-cable-pushdown': 'beginner',
   'cable-pushdown': 'beginner', 'cable-kick-backs': 'beginner',
   'incline-db-curls': 'beginner', 'hammer-curls': 'beginner', 'reverse-curls': 'beginner',
@@ -502,7 +507,7 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
 // Advanced lifts a novice should earn: at least one prerequisite trained (or
 // an intermediate+ profile) before the planner will program them.
 export const PREREQUISITES: Record<string, string[]> = {
-  'chin-ups':              ['lat-pull-down', 'straight-arm-pulldowns'],
+  'chin-ups':              ['assisted-pull-ups', 'lat-pull-down', 'straight-arm-pulldowns'],
   'conventional-deadlift': ['romanian-deadlifts', 'dumbbell-rdl', 'kettlebell-deadlift', 'trap-bar-deadlift'],
   'barbell-back-squat':    ['goblet-squat', 'leg-press', 'hack-squat'],
   'weighted-pull-ups':     ['chin-ups', 'lat-pull-down'],
@@ -633,7 +638,7 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   // and forward-lean dip/push work toward the sternocostal (lower) fibers.
   'incline-barbell-press': ['Upper Chest'], 'incline-dumbbell-press': ['Upper Chest'],
   'dumbbell-bench-press': ['Lower Chest'], 'flat-barbell-bench-press': ['Lower Chest'],
-  'dumbbell-fly': ['Lower Chest'], 'weighted-dips': ['Lower Chest'], 'push-ups': ['Lower Chest'],
+  'dumbbell-fly': ['Lower Chest'], 'weighted-dips': ['Lower Chest'], 'assisted-dips': ['Lower Chest'], 'push-ups': ['Lower Chest'],
   'incline-machine-chest-press': ['Upper Chest'], 'incline-dumbbell-fly': ['Upper Chest'],
   'low-to-high-cable-fly': ['Upper Chest'], 'decline-push-ups': ['Upper Chest'],
   'decline-barbell-bench-press': ['Lower Chest'], 'decline-dumbbell-press': ['Lower Chest'],

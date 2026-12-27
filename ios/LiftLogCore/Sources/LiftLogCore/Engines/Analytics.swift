@@ -89,6 +89,8 @@ public enum Analytics {
         return byDay.mapValues { ds in ds.reduce(0, +) / Double(ds.count) }
     }
 
+    /// A set's tonnage. Assistance (a negative load) never subtracts from it.
+    public static func setTonnage(_ s: SetLog) -> Double { Swift.max(0, s.weight) * s.reps }
     public static func epley1RM(_ weight: Double, _ reps: Double) -> Double { weight * (1 + reps / 30) }
 
     public static func e1rmSeries(_ snap: TrainingSnapshot) -> [String: [E1rmPoint]] {

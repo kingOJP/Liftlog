@@ -666,6 +666,7 @@
      "mechanics": "compound",
      "difficulty": "intermediate",
      "prerequisites": [
+      "assisted-pull-ups",
       "lat-pull-down",
       "straight-arm-pulldowns"
      ],
@@ -2714,6 +2715,38 @@
      "difficulty": "beginner",
      "prerequisites": [],
      "unit": "seconds"
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
     }
    ],
    "now": 1773846000000
@@ -2821,18 +2854,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -2843,7 +2876,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -2952,29 +2985,29 @@
     },
     {
      "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Flat Barbell Bench Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -3083,18 +3116,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -3105,7 +3138,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -3214,29 +3247,29 @@
     },
     {
      "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Flat Barbell Bench Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -3345,18 +3378,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -3367,7 +3400,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -3476,29 +3509,29 @@
     },
     {
      "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Flat Barbell Bench Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -5535,18 +5568,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -5557,7 +5590,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -7594,29 +7627,29 @@
     },
     {
      "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Flat Barbell Bench Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -9653,18 +9686,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -9675,7 +9708,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -11712,29 +11745,29 @@
     },
     {
      "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Flat Barbell Bench Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -13771,18 +13804,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -13793,7 +13826,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -15830,29 +15863,29 @@
     },
     {
      "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Flat Barbell Bench Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -15961,18 +15994,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -15983,7 +16016,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -16092,29 +16125,29 @@
     },
     {
      "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -16223,18 +16256,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -16245,7 +16278,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -16354,29 +16387,29 @@
     },
     {
      "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -16485,18 +16518,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -16507,7 +16540,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -16616,29 +16649,29 @@
     },
     {
      "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -18675,18 +18708,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -18697,7 +18730,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -20734,29 +20767,29 @@
     },
     {
      "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -22793,18 +22826,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -22815,7 +22848,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -24852,29 +24885,29 @@
     },
     {
      "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -26911,18 +26944,18 @@
     },
     {
      "exercise": {
-      "id": "weighted-dips",
-      "name": "Weighted Dips",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
       "workoutType": "Dip",
-      "equipment": "Dip Station",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -26933,7 +26966,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a dip station — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -28970,29 +29003,29 @@
     },
     {
      "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
       "primaryMuscle": "Chest",
       "secondaryMuscles": [
        "Triceps",
        "Delts"
       ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
+      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 69,
+     "score": 74,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Covers nearly the same muscles"
      ],
      "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -67478,6 +67511,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -67491,38 +67551,9 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
-      ],
-      "unit": "reps"
-     },
-     "score": 54,
-     "reasons": [
-      "Trains Lats directly, like Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Upper Back",
-       "Biceps"
-      ],
-      "workoutType": "Pull Up",
-      "equipment": "Pull Up Bar",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
       ],
       "unit": "reps"
      },
@@ -67611,6 +67642,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Loadable, so you can start below bodyweight and build up to the real thing",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -67634,34 +67692,6 @@
      ],
      "cautions": [
       "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-row",
-      "name": "Chest Supported Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 27,
-     "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout",
-      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -67739,6 +67769,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -67752,38 +67809,9 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
-      ],
-      "unit": "reps"
-     },
-     "score": 54,
-     "reasons": [
-      "Trains Lats directly, like Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Upper Back",
-       "Biceps"
-      ],
-      "workoutType": "Pull Up",
-      "equipment": "Pull Up Bar",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
       ],
       "unit": "reps"
      },
@@ -67872,6 +67900,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Loadable, so you can start below bodyweight and build up to the real thing",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -67895,34 +67950,6 @@
      ],
      "cautions": [
       "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-row",
-      "name": "Chest Supported Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 27,
-     "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout",
-      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -68000,6 +68027,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -68013,38 +68067,9 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
-      ],
-      "unit": "reps"
-     },
-     "score": 54,
-     "reasons": [
-      "Trains Lats directly, like Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Upper Back",
-       "Biceps"
-      ],
-      "workoutType": "Pull Up",
-      "equipment": "Pull Up Bar",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
       ],
       "unit": "reps"
      },
@@ -68133,6 +68158,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Loadable, so you can start below bodyweight and build up to the real thing",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -68156,34 +68208,6 @@
      ],
      "cautions": [
       "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-row",
-      "name": "Chest Supported Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 27,
-     "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout",
-      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -70213,22 +70237,19 @@
     },
     {
      "exercise": {
-      "id": "chin-ups",
-      "name": "Chin Ups",
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Biceps",
-       "Upper Back"
+       "Upper Back",
+       "Biceps"
       ],
       "workoutType": "Pull Up",
-      "equipment": "Pull Up Bar",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [
-       "lat-pull-down",
-       "straight-arm-pulldowns"
-      ],
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -70238,7 +70259,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a pull up bar — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -72244,6 +72265,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Loadable, so you can start below bodyweight and build up to the real thing",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -72260,34 +72308,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-db-row",
-      "name": "Chest Supported Dumbbell Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps",
-       "Delts"
-      ],
-      "workoutType": "Row",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 36,
      "reasons": [
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
@@ -74324,22 +74344,19 @@
     },
     {
      "exercise": {
-      "id": "chin-ups",
-      "name": "Chin Ups",
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Biceps",
-       "Upper Back"
+       "Upper Back",
+       "Biceps"
       ],
       "workoutType": "Pull Up",
-      "equipment": "Pull Up Bar",
-      "weightType": "Bodyweight",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
       "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [
-       "lat-pull-down",
-       "straight-arm-pulldowns"
-      ],
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -74349,7 +74366,7 @@
       "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Needs a pull up bar — not seen in your training yet"
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -76355,6 +76372,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Loadable, so you can start below bodyweight and build up to the real thing",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -76371,34 +76415,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-db-row",
-      "name": "Chest Supported Dumbbell Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps",
-       "Delts"
-      ],
-      "workoutType": "Row",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 36,
      "reasons": [
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
@@ -78411,6 +78427,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -78424,38 +78467,9 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
-      ],
-      "unit": "reps"
-     },
-     "score": 54,
-     "reasons": [
-      "Trains Lats directly, like Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Upper Back",
-       "Biceps"
-      ],
-      "workoutType": "Pull Up",
-      "equipment": "Pull Up Bar",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
       ],
       "unit": "reps"
      },
@@ -80472,6 +80486,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Loadable, so you can start below bodyweight and build up to the real thing",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -80488,34 +80529,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-db-row",
-      "name": "Chest Supported Dumbbell Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps",
-       "Delts"
-      ],
-      "workoutType": "Row",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 33,
      "reasons": [
       "Loadable, so you can start below bodyweight and build up to the real thing",
       "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
@@ -181881,6 +181894,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Barbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -181924,33 +181964,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Barbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Incline Barbell Press",
       "Covers nearly the same muscles",
@@ -182066,6 +182079,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Dumbbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -182109,33 +182149,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Dumbbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Dumbbell Bench Press",
       "Covers nearly the same muscles",
@@ -182253,6 +182266,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Chest directly, like Cable Fly",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -182296,32 +182336,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Trains Chest directly, like Cable Fly",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 38,
      "reasons": [
       "Trains Chest directly, like Cable Fly",
       "Covers nearly the same muscles"
@@ -183698,6 +183712,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -183711,6 +183752,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -183776,31 +183818,6 @@
      "reasons": [
       "Trains Lats directly, like Lat Pull Down",
       "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 43,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
      ],
      "cautions": []
     }
@@ -183911,6 +183928,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Lats directly, like Straight Arm Pull Downs",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -183924,6 +183968,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -183968,31 +184013,6 @@
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
      ]
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 31,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Straight Arm Pull Downs",
-      "Covers nearly the same muscles",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
     }
    ],
    "now": 1773846000000
@@ -184090,6 +184110,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -184103,6 +184124,33 @@
      ],
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Lats directly, like Weighted Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
      ]
     },
     {
@@ -184149,31 +184197,6 @@
      "reasons": [
       "Trains Lats directly, like Weighted Pull Ups",
       "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 40,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Weighted Pull Ups",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
      ],
      "cautions": []
     }
@@ -186776,6 +186799,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -186809,33 +186859,6 @@
       "secondaryMuscles": [
        "Triceps",
        "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-barbell-press",
-      "name": "Incline Barbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
       ],
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
@@ -186961,6 +186984,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -187000,33 +187050,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -187146,6 +187169,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Machine Chest Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -187189,33 +187239,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Machine Chest Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Machine Chest Press",
       "Covers nearly the same muscles",
@@ -187331,6 +187354,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Chest directly, like Pec Deck Fly",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -187374,32 +187424,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Trains Chest directly, like Pec Deck Fly",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 38,
      "reasons": [
       "Trains Chest directly, like Pec Deck Fly",
       "Covers nearly the same muscles"
@@ -187516,6 +187540,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Chest directly, like Dumbbell Fly",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -187555,32 +187606,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 41,
-     "reasons": [
-      "Trains Chest directly, like Dumbbell Fly",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -187649,6 +187674,33 @@
     5
    ],
    "output": [
+    {
+     "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Chest directly, like Weighted Dips",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Dip)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
     {
      "exercise": {
       "id": "cable-fly",
@@ -187750,31 +187802,6 @@
      "cautions": [
       "Duplicates the Horizontal Press pattern already in this workout"
      ]
-    },
-    {
-     "exercise": {
-      "id": "bench-dips",
-      "name": "Bench Dips",
-      "primaryMuscle": "Triceps",
-      "secondaryMuscles": [
-       "Chest",
-       "Delts"
-      ],
-      "workoutType": "Dip",
-      "equipment": "Bench",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 51,
-     "reasons": [
-      "Works Chest as a secondary mover — a lighter stimulus than Weighted Dips",
-      "Covers nearly the same muscles",
-      "Same movement pattern (Dip)"
-     ],
-     "cautions": []
     }
    ],
    "now": 1773846000000
@@ -187909,6 +187936,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Push Ups",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "decline-barbell-bench-press",
       "name": "Decline Barbell Bench Press",
       "primaryMuscle": "Chest",
@@ -187919,33 +187973,6 @@
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
       "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
-     "reasons": [
-      "Trains Chest directly, like Push Ups",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [],
@@ -189740,6 +189767,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Lats directly, like Chin Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "straight-arm-pulldowns",
       "name": "Straight Arm Pull Downs",
       "primaryMuscle": "Lats",
@@ -189782,31 +189836,6 @@
      "reasons": [
       "Trains Lats directly, like Chin Ups",
       "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 40,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Chin Ups",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
      ],
      "cautions": []
     }
@@ -189916,6 +189945,32 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 37,
+     "reasons": [
+      "Trains Lats directly, like Dumbbell Pullover",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -189929,6 +189984,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -189971,31 +190027,6 @@
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
      ]
-    },
-    {
-     "exercise": {
-      "id": "chest-supported-db-row",
-      "name": "Chest Supported Dumbbell Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps",
-       "Delts"
-      ],
-      "workoutType": "Row",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 23,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Dumbbell Pullover",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
     }
    ],
    "now": 1773846000000
@@ -198069,6 +198100,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Decline Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -198112,33 +198170,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Decline Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Decline Barbell Bench Press",
       "Covers nearly the same muscles",
@@ -198254,6 +198285,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Decline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -198297,33 +198355,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Decline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Decline Dumbbell Press",
       "Covers nearly the same muscles",
@@ -198439,6 +198470,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Dumbbell Floor Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -198478,33 +198536,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Dumbbell Floor Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -198624,6 +198655,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Smith Machine Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -198667,33 +198725,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Smith Machine Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Smith Machine Bench Press",
       "Covers nearly the same muscles",
@@ -198809,6 +198840,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Machine Chest Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -198852,33 +198910,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Machine Chest Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Incline Machine Chest Press",
       "Covers nearly the same muscles",
@@ -198994,6 +199025,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Standing Cable Chest Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -199031,33 +199089,6 @@
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
       "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
-     "reasons": [
-      "Trains Chest directly, like Standing Cable Chest Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-dumbbell-press",
-      "name": "Decline Dumbbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [],
@@ -199206,6 +199237,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Push Ups",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "decline-push-ups",
       "name": "Decline Push Ups",
       "primaryMuscle": "Chest",
@@ -199222,33 +199280,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Push Ups",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Incline Push Ups",
       "Covers nearly the same muscles",
@@ -199391,6 +199422,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Decline Push Ups",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "incline-push-ups",
       "name": "Incline Push Ups",
       "primaryMuscle": "Chest",
@@ -199407,33 +199465,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Decline Push Ups",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Decline Push Ups",
       "Covers nearly the same muscles",
@@ -199576,6 +199607,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Archer Push Ups",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "decline-push-ups",
       "name": "Decline Push Ups",
       "primaryMuscle": "Chest",
@@ -199588,33 +199646,6 @@
       "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Archer Push Ups",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-push-ups",
-      "name": "Incline Push Ups",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -199736,6 +199767,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Fly",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -199775,32 +199833,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 41,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Fly",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -199921,6 +199953,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Chest directly, like Low-to-High Cable Fly",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -199964,32 +200023,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Trains Chest directly, like Low-to-High Cable Fly",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 38,
      "reasons": [
       "Trains Chest directly, like Low-to-High Cable Fly",
       "Covers nearly the same muscles"
@@ -200106,6 +200139,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 42,
+     "reasons": [
+      "Trains Chest directly, like High-to-Low Cable Fly",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -200149,32 +200209,6 @@
       "unit": "reps"
      },
      "score": 41,
-     "reasons": [
-      "Trains Chest directly, like High-to-Low Cable Fly",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "decline-barbell-bench-press",
-      "name": "Decline Barbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Triceps",
-       "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 38,
      "reasons": [
       "Trains Chest directly, like High-to-Low Cable Fly",
       "Covers nearly the same muscles"
@@ -213374,6 +213408,380 @@
    "now": 1773846000000
   },
   {
+   "name": "any assisted-pull-ups",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Down",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 68,
+     "reasons": [
+      "Trains Lats directly, like Assisted Pull Ups",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "chin-ups",
+      "name": "Chin Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Biceps",
+       "Upper Back"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [
+       "assisted-pull-ups",
+       "lat-pull-down",
+       "straight-arm-pulldowns"
+      ],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Lats directly, like Assisted Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "chin-ups",
+       "lat-pull-down"
+      ],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Lats directly, like Assisted Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back"
+      ],
+      "workoutType": "Pull Over",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Lats directly, like Assisted Pull Ups",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-pullover",
+      "name": "Dumbbell Pullover",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Chest"
+      ],
+      "workoutType": "Pull Over",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 53,
+     "reasons": [
+      "Trains Lats directly, like Assisted Pull Ups",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any assisted-dips",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "weighted-dips",
+      "name": "Weighted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Dip Station",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Chest directly, like Assisted Dips",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Dip)"
+     ],
+     "cautions": [
+      "Needs a dip station — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "cable-fly",
+      "name": "Cable Fly",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts"
+      ],
+      "workoutType": "Fly",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Chest directly, like Assisted Dips",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts"
+      ],
+      "workoutType": "Fly",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Chest directly, like Assisted Dips",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "decline-barbell-bench-press",
+      "name": "Decline Barbell Bench Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 50,
+     "reasons": [
+      "Trains Chest directly, like Assisted Dips",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Duplicates the Horizontal Press pattern already in this workout"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "decline-dumbbell-press",
+      "name": "Decline Dumbbell Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 50,
+     "reasons": [
+      "Trains Chest directly, like Assisted Dips",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Duplicates the Horizontal Press pattern already in this workout"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "level beginner flat-barbell-bench-press false",
    "fn": "suggestForLevel",
    "args": [
@@ -213474,6 +213882,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "dumbbell-bench-press",
       "name": "Dumbbell Bench Press",
       "primaryMuscle": "Chest",
@@ -213511,33 +213946,6 @@
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
       "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "standing-cable-chest-press",
-      "name": "Standing Cable Chest Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
@@ -213657,6 +214065,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "dumbbell-bench-press",
       "name": "Dumbbell Bench Press",
       "primaryMuscle": "Chest",
@@ -213694,33 +214129,6 @@
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
       "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "standing-cable-chest-press",
-      "name": "Standing Cable Chest Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
@@ -214118,27 +214526,30 @@
     },
     {
      "exercise": {
-      "id": "band-pull-apart",
-      "name": "Band Pull Apart",
-      "primaryMuscle": "Delts",
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
        "Upper Back",
-       "Traps"
+       "Biceps"
       ],
-      "workoutType": "Reverse Fly",
-      "equipment": "None",
-      "weightType": "Resistance Band",
-      "mechanics": "isolation",
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 24,
+     "score": 26,
      "reasons": [
       "Works Upper Back as a secondary mover — a lighter stimulus than Barbell Rows",
-      "Brings a movement pattern the day doesn't have yet"
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
-     "cautions": []
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
     }
    ],
    "now": 1773846000000
@@ -214210,6 +214621,33 @@
       "Brings a movement pattern the day doesn't have yet"
      ],
      "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
     },
     {
      "exercise": {
@@ -217219,6 +217657,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "dumbbell-bench-press",
       "name": "Dumbbell Bench Press",
       "primaryMuscle": "Chest",
@@ -217256,33 +217721,6 @@
       "workoutType": "Horizontal Press",
       "equipment": "None",
       "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-push-ups",
-      "name": "Incline Push Ups",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
@@ -219330,6 +219768,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "dumbbell-bench-press",
       "name": "Dumbbell Bench Press",
       "primaryMuscle": "Chest",
@@ -219373,33 +219838,6 @@
       "unit": "reps"
      },
      "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-push-ups",
-      "name": "Incline Push Ups",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 50,
      "reasons": [
       "Trains Chest directly, like Incline Dumbbell Press",
       "Covers nearly the same muscles",
@@ -227596,6 +228034,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -227609,6 +228074,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -227672,33 +228138,6 @@
       "unit": "reps"
      },
      "score": 25,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "inverted-row",
-      "name": "Inverted Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Squat Rack",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 22,
      "reasons": [
       "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
       "Covers nearly the same muscles",
@@ -244143,6 +244582,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -244176,33 +244642,6 @@
       "secondaryMuscles": [
        "Triceps",
        "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-barbell-press",
-      "name": "Incline Barbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
       ],
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
@@ -244326,6 +244765,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -244365,33 +244831,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -244885,6 +245324,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -244898,6 +245364,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -244956,33 +245423,6 @@
       "unit": "reps"
      },
      "score": 25,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "None",
-      "weightType": "Kettlebell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 22,
      "reasons": [
       "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
       "Covers nearly the same muscles",
@@ -247922,6 +248362,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -247955,33 +248422,6 @@
       "secondaryMuscles": [
        "Triceps",
        "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-barbell-press",
-      "name": "Incline Barbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
       ],
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
@@ -250033,6 +250473,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -250072,33 +250539,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -258323,6 +258763,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -258336,6 +258803,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -258379,33 +258847,6 @@
      ],
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 25,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
      ]
     }
    ],
@@ -274832,6 +275273,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -274865,33 +275333,6 @@
       "secondaryMuscles": [
        "Triceps",
        "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-barbell-press",
-      "name": "Incline Barbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
       ],
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
@@ -275015,6 +275456,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -275054,33 +275522,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -275576,6 +276017,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -275589,6 +276057,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -275658,32 +276127,6 @@
      "cautions": [
       "Needs a bench — not seen in your training yet"
      ]
-    },
-    {
-     "exercise": {
-      "id": "ab-wheel-rollout",
-      "name": "Ab Wheel Rollout",
-      "primaryMuscle": "Abs",
-      "secondaryMuscles": [
-       "Lats"
-      ],
-      "workoutType": "Plank",
-      "equipment": "None",
-      "weightType": "Bodyweight",
-      "mechanics": "isolation",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "plank",
-       "dead-bug"
-      ],
-      "unit": "reps"
-     },
-     "score": 25,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
     }
    ],
    "now": 1773846000000
@@ -278631,6 +279074,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -278664,33 +279134,6 @@
       "secondaryMuscles": [
        "Triceps",
        "Delts"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Barbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Flat Barbell Bench Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "incline-barbell-press",
-      "name": "Incline Barbell Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
       ],
       "workoutType": "Horizontal Press",
       "equipment": "Bench",
@@ -280742,6 +281185,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-dips",
       "name": "Weighted Dips",
       "primaryMuscle": "Chest",
@@ -280781,33 +281251,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Chest directly, like Incline Dumbbell Press",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Horizontal Press pattern already in this workout"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-bench-press",
-      "name": "Dumbbell Bench Press",
-      "primaryMuscle": "Chest",
-      "secondaryMuscles": [
-       "Delts",
-       "Triceps"
-      ],
-      "workoutType": "Horizontal Press",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -289032,6 +289475,33 @@
     },
     {
      "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "chin-ups",
       "name": "Chin Ups",
       "primaryMuscle": "Lats",
@@ -289045,6 +289515,7 @@
       "mechanics": "compound",
       "difficulty": "intermediate",
       "prerequisites": [
+       "assisted-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -289089,33 +289560,6 @@
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
      ]
-    },
-    {
-     "exercise": {
-      "id": "ab-wheel-rollout",
-      "name": "Ab Wheel Rollout",
-      "primaryMuscle": "Abs",
-      "secondaryMuscles": [
-       "Lats"
-      ],
-      "workoutType": "Plank",
-      "equipment": "None",
-      "weightType": "Bodyweight",
-      "mechanics": "isolation",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "plank",
-       "dead-bug"
-      ],
-      "unit": "reps"
-     },
-     "score": 28,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Brings a movement pattern the day doesn't have yet",
-      "Bonus work for Abs, which is under its weekly target"
-     ],
-     "cautions": []
     }
    ],
    "now": 1773846000000

@@ -38,6 +38,9 @@ public enum Equipment: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 public enum WeightType: String, Codable, CaseIterable, Hashable, Sendable {
+    /// The one type where the stack HELPS: stored as a negative load (60 lbs of
+    /// help = −60, unassisted = 0), so more is always stronger.
+    case assistedMachine = "Assisted Machine"
     case barbell = "Barbell", bodyweight = "Bodyweight", dumbbell = "Dumbbell", ezBar = "EZ Bar"
     case kettlebell = "Kettlebell", machine = "Machine", resistanceBand = "Resistance Band"
 }

@@ -24,6 +24,7 @@ for (let w = 0; w < 10; w++) {
   if (w < 6) add(id, 'romanian-deadlifts', 225, [8, 8]); else add(id, 'romanian-deadlifts', 205, [8, 8], { technique: 'paused' });
   if (w % 2 === 0) add(id, 'cable-lateral-raises', 20 - w, [15, 15, 12]);
   if (w === 4) add(id, 'barbell-bench-press', 135, [12], { technique: 'drop' });
+  add(id, 'assisted-pull-ups', w === 9 ? 0 : -80 + w * 5, [10 - (w % 3), 8], { order: 3 });
   if (w >= 8) add(id, 'leg-press', 300, [20, 15], { grip: 'wide' });
   if (w >= 6) add(id, 'cable-lateral-raises', 10, [15, 15, 15], { limb: 'single-arm' });
 }

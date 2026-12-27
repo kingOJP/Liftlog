@@ -1183,6 +1183,7 @@
     "mechanics": "compound",
     "difficulty": "intermediate",
     "prerequisites": [
+     "assisted-pull-ups",
      "lat-pull-down",
      "straight-arm-pulldowns"
     ],
@@ -4807,6 +4808,62 @@
     "difficulty": "beginner",
     "prerequisites": [],
     "unit": "seconds"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile assisted-pull-ups",
+   "fn": "profileFor",
+   "args": [
+    "assisted-pull-ups"
+   ],
+   "output": {
+    "id": "assisted-pull-ups",
+    "name": "Assisted Pull Ups",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": [
+     "Upper Back",
+     "Biceps"
+    ],
+    "workoutType": "Pull Up",
+    "equipment": "Machine",
+    "weightType": "Assisted Machine",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile assisted-dips",
+   "fn": "profileFor",
+   "args": [
+    "assisted-dips"
+   ],
+   "output": {
+    "id": "assisted-dips",
+    "name": "Assisted Dips",
+    "primaryMuscle": "Chest",
+    "secondaryMuscles": [
+     "Triceps",
+     "Delts"
+    ],
+    "workoutType": "Dip",
+    "equipment": "Machine",
+    "weightType": "Assisted Machine",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "reps"
    },
    "now": 1773846000000,
    "storage": {
@@ -100185,6 +100242,2430 @@
     "sets": 2,
     "repLow": 30,
     "repHigh": 45
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial assisted-pull-ups",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-pull-ups sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial assisted-dips",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose assisted-dips sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips",
+     "primaryMuscle": "Chest",
+     "secondaryMuscles": [
+      "Triceps",
+      "Delts"
+     ],
+     "workoutType": "Dip",
+     "equipment": "Machine",
+     "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
    },
    "now": 1773846000000
   },

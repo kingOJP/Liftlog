@@ -6,6 +6,7 @@ import { isEasyPhase } from './plan';
 import { epley1RM } from './analytics';
 import { backoffFactor } from './dosage';
 import {
+  ASSIST_LB_PER_REP,
   compositeScore, deadband, pctChange, stallWindowFor, holdsInsteadOfDeload,
   STALL_SCORE, PROGRESS_SCORE,
 } from './progression';
@@ -243,6 +244,8 @@ const DEFAULT_EXPERIENCE: ExperienceLevel = 'intermediate';
 // Floating-point slack for the weekly cap comparison (see increaseTo).
 const CAP_EPSILON = 1e-6;
 const DAY_MS = 86_400_000;
+/** One pin on a typical assist stack. */
+const ASSIST_STEP = 10;
 const WEEK_MS = 7 * DAY_MS;
 // Sessions of history the fatigue drop-off model is fitted from.
 const FATIGUE_SAMPLE_SESSIONS = 3;
@@ -345,7 +348,8 @@ function countedSets(session: ExerciseSession, sets: number): LoggedSet[] {
  * they don't reach the credited pool at all.
  */
 function equivalentReps(set: LoggedSet, weight: number): number {
-  if (weight <= 0 || set.weight <= weight) return set.reps;
+  if (weight === 0 || set.weight <= weight) return set.reps;
+  if (weight < 0) return set.reps + (set.weight - weight) / ASSIST_LB_PER_REP;
   return set.reps + (((set.weight - weight) / weight) * 100) / PCT_LOAD_PER_REP;
 }
 
@@ -664,7 +668,8 @@ function repSum(sets: LoggedSet[]): number {
  * back about 3 reps.
  */
 function predictReps(reps: number, fromWeight: number, toWeight: number): number {
-  if (fromWeight <= 0) return reps;
+  if (fromWeight < 0) return reps - (toWeight - fromWeight) / ASSIST_LB_PER_REP;
+  if (fromWeight === 0) return reps;
   const pctChange = ((toWeight - fromWeight) / fromWeight) * 100;
   return reps - pctChange / PCT_LOAD_PER_REP;
 }
@@ -766,6 +771,11 @@ export function calculateRecommendation(
   const withContext = (rec: WeightRec): WeightRec => skippedShifted
     ? { ...rec, reason: `${rec.reason} (last session ran later in your workout than usual — not held against you)` }
     : rec;
+
+  // Below zero the machine is helping: its own progression, toward no help.
+  if (weight < 0) {
+    return withContext(assistedProgression(baseline, last, exercise, weight, goal, experience, phase ?? null, ctx.phaseOf));
+  }
 
   // No rep range to judge against. This is ad-hoc work by someone with no plan
   // and no history with the movement — every progression branch below is
@@ -1202,7 +1212,7 @@ function firstSessionFromMax(
   if (!max || max.weight <= 0) return null;
   if (exercise.repLow == null || exercise.repHigh == null) return null;
   // Count-progressed work has no load to anchor.
-  if (ctx.weightType === 'Bodyweight' || ctx.unit === 'seconds') return null;
+  if (ctx.weightType === 'Bodyweight' || ctx.weightType === 'Assisted Machine' || ctx.unit === 'seconds') return null;
 
   const anchor = loadFromMax(max.weight, exercise.repHigh, ctx.weightType);
   const range = `${exercise.repLow}–${exercise.repHigh}`;
@@ -1222,6 +1232,74 @@ function firstSessionFromMax(
     kind: 'reanchor',
     reason: `First time logging this one — your ${fmtWeight(max.weight)} 1RM puts ${range} reps at ${fmtWeight(anchor)} (${pctOfMax(anchor, max.weight)}% of max)`,
   };
+}
+
+// ── Assisted machines (negative loads) ───────────────────────────────────────
+
+/**
+ * Progression on an assisted pull-up or dip machine. The same double
+ * progression as every other lift — reach the top of the range with your best
+ * work here, then make it harder — where "harder" is taking help off, until
+ * there is none left and the bodyweight engine takes over at 0.
+ */
+function assistedProgression(
+  baseline: ExerciseSession[],
+  last: ExerciseSession,
+  exercise: Pick<Exercise, 'sets' | 'repLow' | 'repHigh'>,
+  weight: number,
+  goal: Goal,
+  experience: ExperienceLevel,
+  phase: PhaseKind | null,
+  phaseOf: PrescriptionContext['phaseOf'],
+): WeightRec {
+  if (isEasyPhase(phase)) {
+    if (phase === 'intro' && baseline.every(h => isEasyPhase(phaseOf?.(h.completedAt) ?? null))) {
+      return { weight, direction: 'hold', kind: 'hold', reason: 'Intro week — repeat the help you used first time; the point is a second clean exposure' };
+    }
+    // A deload backs off from the last session, the others from the best
+    // recent one, so easy weeks in a row don't pile up (see the loaded engine).
+    const from = phase === 'deload' ? weight : Math.max(...baseline.map(h => workingWeight(h.sets)));
+    const target = Math.min(0, from) - 2 * ASSIST_STEP;
+    return { weight: target, direction: 'down', kind: 'deload', reason: `Planned easy week — a little more help (${fmtWeight(target)}), crisp reps` };
+  }
+  if (exercise.repLow == null || exercise.repHigh == null) {
+    return { weight, direction: 'hold', kind: 'hold', reason: 'No rep target set — log a few sessions and the coach will learn your working range' };
+  }
+  const ex: PrescribedSlot = { sets: Math.max(1, exercise.sets), repLow: exercise.repLow, repHigh: exercise.repHigh };
+  const c = credit(last, ex.sets);
+  const best = bestWorkAt(baseline.slice(1), weight, ex);
+
+  if (c.count >= ex.sets && c.best >= ex.repHigh && (best == null || c.total >= best)) {
+    // Well past the range means the help was set far too high: take two steps.
+    const target = Math.min(0, weight + (c.average >= ex.repHigh + RANGE_MISMATCH_REPS ? 2 : 1) * ASSIST_STEP);
+    const earned = `${Math.round(c.total)} reps with a set at ${ex.repHigh}`;
+    return target === 0
+      ? { weight: 0, targetReps: ex.repLow, direction: 'up', kind: 'increase', reason: `${earned} on almost no help — try it unassisted` }
+      : { weight: target, direction: 'up', kind: 'increase', reason: `${earned} — take some help off: ${fmtWeight(target)}` };
+  }
+
+  const strict = countedSets(last, ex.sets);
+  const average = Math.max(repSum(strict) / strict.length, c.average);
+  const more = weight - ASSIST_STEP;
+  if (average < ex.repLow) {
+    const previous = baseline[1];
+    const repeated = previous != null && workingWeight(previous.sets) === weight
+      && (creditedAverage(previous, ex.sets) ?? ex.repLow) < ex.repLow;
+    if (repeated || (goal !== 'fat-loss' && average <= ex.repLow - BIG_MISS_REPS)) {
+      return { weight: more, direction: 'down', kind: 'decrease', reason: `Reps fell under ${ex.repLow} — add a little help (${fmtWeight(more)}) and get full reps back` };
+    }
+    return { weight, direction: 'hold', kind: 'hold', reason: `Short of ${ex.repLow} reps, but one session isn't a trend — same help, aim for the range again` };
+  }
+
+  const window = baseline.slice(0, stallWindowFor(experience));
+  const flat = window.length >= stallWindowFor(experience)
+    && window[0].completedAt - window[window.length - 1].completedAt <= STALL_WINDOW_DAYS * DAY_MS
+    && window.every(h => workingWeight(h.sets) === weight)
+    && !window.slice(0, -1).some(h => credit(h, ex.sets).total > credit(window[window.length - 1], ex.sets).total);
+  if (flat && !holdsInsteadOfDeload(goal, experience)) {
+    return { weight: more, direction: 'down', kind: 'deload', reason: `Stalled ${window.length} sessions — a little more help (${fmtWeight(more)}) and build back up` };
+  }
+  return { weight, direction: 'hold', kind: 'hold', reason: `In range — same help, add reps. A set at ${ex.repHigh} with your best total here earns less help` };
 }
 
 // ── Rep progression (bodyweight at 0 lbs) ─────────────────────────────────────
@@ -1519,6 +1597,8 @@ export function buildSetPlan(
       })),
       goal: timed
         ? `First time on this one — hold ${ex.repLow}–${ex.repHigh} seconds with clean form, and stop before the form goes.`
+        : ctx.weightType === 'Assisted Machine'
+          ? `First time on this machine — more weight on the stack makes it easier. Set enough help for ${ex.repLow}–${ex.repHigh} controlled reps with 1–2 in reserve.`
         : ctx.weightType === 'Bodyweight'
           ? `First time on this one — ${ex.repLow}–${ex.repHigh} controlled reps, stopping while they still look good.`
           : `First time on this lift — find a weight you can control for ${ex.repLow}–${ex.repHigh} reps with 1–2 in reserve.`,
@@ -1575,7 +1655,7 @@ export function buildSetPlan(
       ? clamp(rec.targetReps!, floor, topClamp)
       : anchoredFirstSession
         ? clamp(ex.repHigh - 1, ex.repLow, ex.repHigh)
-        : lastAvg != null && lastWeight != null && lastWeight > 0
+        : lastAvg != null && lastWeight != null && lastWeight !== 0
           ? clamp(Math.round(predictReps(lastAvg, lastWeight, rec.weight)), ex.repLow, ex.repHigh)
           : ex.repLow;
 
@@ -1592,7 +1672,7 @@ export function buildSetPlan(
   // on a set, and beat your own best work here. Stating the real number matters
   // — the old line quoted `sets × repHigh`, a total the targets above it never
   // added up to, so the plan and the goal disagreed on every single card.
-  const toBeat = rec.weight > 0 ? bestWorkAt(freshBaseline(history), rec.weight, ex) : null;
+  const toBeat = rec.weight !== 0 ? bestWorkAt(freshBaseline(history), rec.weight, ex) : null;
   const holdGoal = toBeat == null
     ? `Hit every target (${planTotal} reps) — a set at ${ex.repHigh} reps earns the next increase.`
     : `Hit every target (${planTotal} reps) — a set at ${ex.repHigh}, and ${Math.round(toBeat)}+ total at ${fmtWeight(rec.weight)}, earns the next increase.`;
@@ -1605,8 +1685,15 @@ export function buildSetPlan(
     ? `Hit every hold (${planTotal}s total) — a hold at ${ex.repHigh}s${countToBeat != null ? `, and ${Math.round(countToBeat)}s+ in total,` : ''} earns a longer target.`
     : `Hit every target (${planTotal} reps) — a set at ${ex.repHigh}${countToBeat != null ? `, and ${Math.round(countToBeat)}+ in total,` : ''} earns a harder target or added load.`;
 
+  const assistedGoal = rec.kind === 'increase'
+    ? `Less help today: ${fmtWeight(rec.weight)} — around ${planTotal} reps. A set at ${ex.repHigh} earns the next step off.`
+    : rec.kind === 'hold'
+      ? `Hit every target (${planTotal} reps) — a set at ${ex.repHigh}${toBeat != null ? `, and ${Math.round(toBeat)}+ in total,` : ''} earns less help.`
+      : `Rebuild at ${fmtWeight(rec.weight)}: ${planTotal} clean reps, then start taking help off again.`;
+
   const goal = bodyweight
     ? countGoal
+    : rec.weight < 0 ? assistedGoal
     : anchoredFirstSession
       ? `First session at ${fmtWeight(rec.weight)}, set from your 1RM. Around ${planTotal} reps with 1–2 in reserve — the coach corrects from what you actually hit.`
     : rec.kind === 'reanchor'

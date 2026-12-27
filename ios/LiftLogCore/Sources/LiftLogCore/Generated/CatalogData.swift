@@ -178,6 +178,8 @@ enum CatalogData {
         ExerciseDef(id: "barbell-thruster", name: "Barbell Thruster", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Delts")!, .init(rawValue: "Glutes")!, .init(rawValue: "Triceps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "Squat Rack")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
         ExerciseDef(id: "sled-push", name: "Sled Push", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Machine")!, unit: .init(rawValue: "seconds")!),
         ExerciseDef(id: "sled-pull", name: "Sled Pull (Backward)", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Machine")!, unit: .init(rawValue: "seconds")!),
+        ExerciseDef(id: "assisted-pull-ups", name: "Assisted Pull Ups", primaryMuscle: .init(rawValue: "Lats")!, secondaryMuscles: [.init(rawValue: "Upper Back")!, .init(rawValue: "Biceps")!, nil], workoutType: .init(rawValue: "Pull Up")!, equipment: .init(rawValue: "Machine")!, weightType: .init(rawValue: "Assisted Machine")!, unit: nil),
+        ExerciseDef(id: "assisted-dips", name: "Assisted Dips", primaryMuscle: .init(rawValue: "Chest")!, secondaryMuscles: [.init(rawValue: "Triceps")!, .init(rawValue: "Delts")!, nil], workoutType: .init(rawValue: "Dip")!, equipment: .init(rawValue: "Machine")!, weightType: .init(rawValue: "Assisted Machine")!, unit: nil),
     ]
 
     static let difficulty: [String: ExerciseDifficulty] = [
@@ -203,6 +205,8 @@ enum CatalogData {
         "straight-arm-pulldowns": .beginner,
         "back-extensions": .beginner,
         "dumbbell-rdl": .beginner,
+        "assisted-pull-ups": .beginner,
+        "assisted-dips": .beginner,
         "overhead-tricep-ext": .beginner,
         "tricep-cable-pushdown": .beginner,
         "cable-pushdown": .beginner,
@@ -311,7 +315,7 @@ enum CatalogData {
     ]
 
     static let prerequisites: [String: [String]] = [
-        "chin-ups": ["lat-pull-down", "straight-arm-pulldowns"],
+        "chin-ups": ["assisted-pull-ups", "lat-pull-down", "straight-arm-pulldowns"],
         "conventional-deadlift": ["romanian-deadlifts", "dumbbell-rdl", "kettlebell-deadlift", "trap-bar-deadlift"],
         "barbell-back-squat": ["goblet-squat", "leg-press", "hack-squat"],
         "weighted-pull-ups": ["chin-ups", "lat-pull-down"],
@@ -361,6 +365,7 @@ enum CatalogData {
         "flat-barbell-bench-press": ["Lower Chest"],
         "dumbbell-fly": ["Lower Chest"],
         "weighted-dips": ["Lower Chest"],
+        "assisted-dips": ["Lower Chest"],
         "push-ups": ["Lower Chest"],
         "incline-machine-chest-press": ["Upper Chest"],
         "incline-dumbbell-fly": ["Upper Chest"],

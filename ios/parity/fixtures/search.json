@@ -1421,6 +1421,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "bench"
@@ -2135,6 +2143,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "press dumbbell"
@@ -2849,6 +2865,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "curl"
@@ -3576,6 +3600,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "plank side"
@@ -4285,6 +4317,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "zzz"
@@ -4992,6 +5032,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "kettlebell"
@@ -5710,6 +5758,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "leg"
@@ -6429,6 +6485,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "row"
@@ -7146,6 +7210,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     ""
@@ -7324,7 +7396,9 @@
     "dumbbell-thruster",
     "barbell-thruster",
     "sled-push",
-    "sled-pull"
+    "sled-pull",
+    "assisted-pull-ups",
+    "assisted-dips"
    ],
    "now": 1773846000000
   },

@@ -320,6 +320,14 @@
      "name": "Arnold Press"
     },
     {
+     "id": "assisted-dips",
+     "name": "Assisted Dips"
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups"
+    },
+    {
      "id": "back-extensions",
      "name": "Back Extensions"
     },
@@ -1709,6 +1717,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      }
     ],
     "deleted": [],
@@ -2411,6 +2427,14 @@
       {
        "id": "sled-pull",
        "name": "Sled Pull (Backward)"
+      },
+      {
+       "id": "assisted-pull-ups",
+       "name": "Assisted Pull Ups"
+      },
+      {
+       "id": "assisted-dips",
+       "name": "Assisted Dips"
       }
      ],
      "liftlog_deleted_exercises": null,
@@ -3121,6 +3145,14 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
      },
      {
       "id": "my-thing-1782325116469",
@@ -3838,6 +3870,14 @@
        "name": "Sled Pull (Backward)"
       },
       {
+       "id": "assisted-pull-ups",
+       "name": "Assisted Pull Ups"
+      },
+      {
+       "id": "assisted-dips",
+       "name": "Assisted Dips"
+      },
+      {
        "id": "bench-press",
        "name": "Bench Press",
        "updatedAt": 10
@@ -4054,6 +4094,14 @@
     {
      "id": "arnold-press",
      "name": "Arnold Press"
+    },
+    {
+     "id": "assisted-dips",
+     "name": "Assisted Dips"
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups"
     },
     {
      "id": "back-extensions",

@@ -205,3 +205,10 @@ export function stallWindowFor(experience: ExperienceLevel = 'intermediate'): nu
 export function holdsInsteadOfDeload(goal: Goal, experience?: ExperienceLevel | null): boolean {
   return holdingCounts(goal) || experience === 'beginner';
 }
+
+/**
+ * On an assisted machine, how much help removed costs about one rep. ~3% of the
+ * load moved, which for body weight is about 5 lbs. Shared by the prescription
+ * and progress engines, so they value the same change the same way.
+ */
+export const ASSIST_LB_PER_REP = 5;

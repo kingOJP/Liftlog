@@ -32,6 +32,14 @@ const HISTORIES: Record<string, ExerciseSession[]> = {
   topSet: [],
   weeklyCap: hist(2, [110, [12, 12, 12]], [105, [12, 12, 12]], [100, [12, 12, 12]]),
   breakout: hist(3, [100, [11, 11, 11, 10]], [100, [10, 10, 10, 9]], [100, [9, 9, 9, 8]]),
+  assistedTopped: hist(3, [-60, [12, 11, 10]], [-60, [10, 10, 9]]),
+  assistedFarOver: hist(3, [-60, [15, 15, 14]]),
+  assistedMid: hist(3, [-50, [10, 9, 9]], [-60, [12, 12, 11]]),
+  assistedUnder: hist(3, [-40, [7, 6, 6]], [-40, [7, 7, 6]]),
+  assistedMiss: hist(3, [-40, [5, 4, 4]]),
+  assistedOffDay: hist(3, [-40, [8, 7, 7]], [-40, [10, 9, 9]]),
+  assistedStall: hist(3, [-40, [9, 9, 8]], [-40, [9, 9, 8]], [-40, [9, 9, 8]], [-40, [9, 9, 8]], [-40, [9, 9, 8]], [-40, [9, 9, 8]]),
+  assistedLast: hist(3, [-10, [12, 12, 12]]),
   heavyExtra: hist(3, [185, [9, 9, 8]], [185, [9, 9, 8]]).map((h, i) => (i === 0 ? { ...h, sets: [...h.sets, { weight: 205, reps: 7 }] } : h)),
 };
 HISTORIES.topSet = [
@@ -54,6 +62,7 @@ const CTXS: Ctx[] = [
   { oneRepMax: { weight: 180, updatedAt: DEFAULT_NOW } }, { oneRepMax: { weight: 120, updatedAt: DEFAULT_NOW } },
   { oneRepMax: { weight: 300, updatedAt: 0 } }, { weightType: 'Dumbbell' }, { weightType: 'Bodyweight' }, { unit: 'seconds' },
   { scheme: 'top-set', goal: 'strength' }, { scheme: 'top-set', phase: 'peak' }, { scheme: 'top-set', phase: 'deload' },
+  { weightType: 'Assisted Machine' },
 ];
 const toCtx = (c: Ctx): PrescriptionContext => {
   const { easyPast, ...rest } = c;

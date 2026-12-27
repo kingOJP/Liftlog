@@ -341,5 +341,5 @@ export function topSetScheme(
   slot: SlotLike, goal: Goal | null | undefined, experience: ExperienceLevel | undefined,
   weightType: WeightType | null | undefined,
 ): boolean {
-  return strengthMainSlot(slot, goal) && experience !== 'beginner' && weightType !== 'Bodyweight';
+  return strengthMainSlot(slot, goal) && experience !== 'beginner' && weightType !== 'Bodyweight' && weightType !== 'Assisted Machine';
 }

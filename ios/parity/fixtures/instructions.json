@@ -9,6 +9,8 @@
     "ab-wheel-rollout",
     "archer-push-ups",
     "arnold-press",
+    "assisted-dips",
+    "assisted-pull-ups",
     "back-extensions",
     "band-pull-apart",
     "banded-hip-abduction",
@@ -3791,6 +3793,50 @@
      "Standing up straight so the knees stop working",
      "Pulling with the arms",
      "Long, stumbling steps"
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "for \"assisted-pull-ups\"",
+   "fn": "for",
+   "args": [
+    "assisted-pull-ups"
+   ],
+   "output": {
+    "setup": "Pick the help on the stack (more weight makes it easier), kneel or stand on the pad and take a grip a little wider than your shoulders.",
+    "cues": [
+     "Start from straight arms with your shoulders pulled down.",
+     "Drive your elbows toward your ribs and bring your chest up to the bar.",
+     "Get your chin over the bar, then take two seconds on the way down.",
+     "When the reps get easy, take help off the stack."
+    ],
+    "faults": [
+     "Bouncing off the pad",
+     "Setting so much help that the machine does the pull",
+     "Stopping short at the bottom"
+    ]
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "for \"assisted-dips\"",
+   "fn": "for",
+   "args": [
+    "assisted-dips"
+   ],
+   "output": {
+    "setup": "Pick the help on the stack (more weight makes it easier), kneel or stand on the pad and lock your arms out on the handles.",
+    "cues": [
+     "Lean forward slightly and keep your shoulders down.",
+     "Lower until your upper arms are about level with the floor.",
+     "Press back up to straight arms without shrugging.",
+     "When the reps get easy, take help off the stack."
+    ],
+    "faults": [
+     "Bouncing off the pad",
+     "Dropping deeper than your shoulders like",
+     "Shoulders creeping up to your ears"
     ]
    },
    "now": 1773846000000

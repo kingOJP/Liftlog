@@ -589,7 +589,7 @@ describe('library expansion and the planner', () => {
           const p = buildPlanProposal(input({ experience, goal, daysPerWeek }), [], null);
           // Named beginner starters: the established hip thrust is a barbell
           // lift, which a beginner isn't given.
-          const starters = experience === 'beginner' ? ['hip-thrust-machine', 'dumbbell-hip-thrust'] : [];
+          const starters = experience === 'beginner' ? ['hip-thrust-machine', 'dumbbell-hip-thrust', 'assisted-pull-ups'] : [];
           const unexpected = expansionIds(p).filter(id => !starters.includes(id));
           expect(unexpected, `${experience} ${goal} ${daysPerWeek}d`).toEqual([]);
         }
@@ -646,6 +646,15 @@ describe('exercise level and the beginner start', () => {
     }
     const gym = ids(buildPlanProposal(input({ experience: 'beginner', daysPerWeek: 2 }), [], null));
     expect(gym).toEqual(expect.arrayContaining(['leg-press', 'machine-chest-press', 'seated-cable-row', 'lat-pull-down']));
+  });
+
+  it('offers the assisted pull-up machine where a first pull-up fits the goal', () => {
+    const has = (goal: PlannerInput['goal'], extra = {}) =>
+      ids(buildPlanProposal(input({ experience: 'beginner', goal, daysPerWeek: 3, ...extra }), [], null)).includes('assisted-pull-ups');
+    expect(has('strength')).toBe(true);
+    expect(has('fat-loss')).toBe(false);
+    expect(has('general')).toBe(false);
+    expect(has('strength', { equipmentAccess: 'home-rack' })).toBe(false); // no machines there
   });
 
   it('gives a beginner with a full gym only beginner-level exercises', () => {

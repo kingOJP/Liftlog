@@ -24747,11 +24747,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
+        "sets": 3,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -24935,8 +24935,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -25028,6 +25028,14 @@
       "sets": 9
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
+      "muscle": "Upper Back",
+      "sets": 8.5
+     },
+     {
       "muscle": "Glutes",
       "sets": 8.5
      },
@@ -25040,20 +25048,12 @@
       "sets": 8
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -26252,11 +26252,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
+        "sets": 3,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -26440,8 +26440,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -26533,6 +26533,14 @@
       "sets": 9
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
+      "muscle": "Upper Back",
+      "sets": 8.5
+     },
+     {
       "muscle": "Glutes",
       "sets": 8.5
      },
@@ -26545,20 +26553,12 @@
       "sets": 8
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -27913,11 +27913,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
+        "sets": 3,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -28101,8 +28101,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -28194,6 +28194,14 @@
       "sets": 9
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
+      "muscle": "Upper Back",
+      "sets": 8.5
+     },
+     {
       "muscle": "Glutes",
       "sets": 8.5
      },
@@ -28206,20 +28214,12 @@
       "sets": 8
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -29722,8 +29722,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -29802,8 +29802,8 @@
       "reason": "Beginner-friendly Hamstrings work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 2,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -30579,8 +30579,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -30708,8 +30708,8 @@
       "reason": "Beginner-friendly Hamstrings work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 2,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -31657,8 +31657,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -31737,11 +31737,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
+        "sets": 3,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31869,8 +31869,8 @@
       "reason": "Beginner-friendly Delts work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -31925,8 +31925,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -32018,7 +32018,15 @@
       "sets": 10
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
       "muscle": "Triceps",
+      "sets": 8.5
+     },
+     {
+      "muscle": "Upper Back",
       "sets": 8.5
      },
      {
@@ -32030,20 +32038,12 @@
       "sets": 8.5
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -33167,8 +33167,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -33247,11 +33247,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
+        "sets": 3,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33379,8 +33379,8 @@
       "reason": "Beginner-friendly Delts work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -33435,8 +33435,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -33528,7 +33528,15 @@
       "sets": 10
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
       "muscle": "Triceps",
+      "sets": 8.5
+     },
+     {
+      "muscle": "Upper Back",
       "sets": 8.5
      },
      {
@@ -33540,20 +33548,12 @@
       "sets": 8.5
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -34833,8 +34833,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -34913,11 +34913,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
+        "sets": 3,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -35045,8 +35045,8 @@
       "reason": "Beginner-friendly Delts work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -35101,8 +35101,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -35194,7 +35194,15 @@
       "sets": 10
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
       "muscle": "Triceps",
+      "sets": 8.5
+     },
+     {
+      "muscle": "Upper Back",
       "sets": 8.5
      },
      {
@@ -35206,20 +35214,12 @@
       "sets": 8.5
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -43697,8 +43697,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -43776,8 +43776,8 @@
       "reason": "Beginner-friendly Hamstrings work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 2,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -44543,8 +44543,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -44671,8 +44671,8 @@
       "reason": "Beginner-friendly Hamstrings work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 2,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -45609,8 +45609,8 @@
         "rangeSource": "plan"
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -45689,11 +45689,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
+        "sets": 3,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -45821,8 +45821,8 @@
       "reason": "Beginner-friendly Delts work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -45877,8 +45877,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -45970,6 +45970,14 @@
       "sets": 9
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
+      "muscle": "Upper Back",
+      "sets": 8.5
+     },
+     {
       "muscle": "Glutes",
       "sets": 8.5
      },
@@ -45982,20 +45990,12 @@
       "sets": 8
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -47116,8 +47116,8 @@
         "rangeSource": "plan"
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -47196,11 +47196,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
+        "sets": 3,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -47328,8 +47328,8 @@
       "reason": "Beginner-friendly Delts work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -47384,8 +47384,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -47477,6 +47477,14 @@
       "sets": 9
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
+      "muscle": "Upper Back",
+      "sets": 8.5
+     },
+     {
       "muscle": "Glutes",
       "sets": 8.5
      },
@@ -47489,20 +47497,12 @@
       "sets": 8
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -48777,8 +48777,8 @@
         "rangeSource": "plan"
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -48857,11 +48857,11 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "straight-arm-pulldowns",
-        "name": "Straight Arm Pull Downs",
-        "sets": 2,
-        "repLow": 10,
-        "repHigh": 15,
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
+        "sets": 3,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -48989,8 +48989,8 @@
       "reason": "Beginner-friendly Delts work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -49045,8 +49045,8 @@
       "reason": "Beginner-friendly Calves work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "straight-arm-pulldowns",
-      "name": "Straight Arm Pull Downs",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
       "status": "new",
       "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
@@ -49138,6 +49138,14 @@
       "sets": 9
      },
      {
+      "muscle": "Biceps",
+      "sets": 9
+     },
+     {
+      "muscle": "Upper Back",
+      "sets": 8.5
+     },
+     {
       "muscle": "Glutes",
       "sets": 8.5
      },
@@ -49150,20 +49158,12 @@
       "sets": 8
      },
      {
-      "muscle": "Upper Back",
-      "sets": 8
-     },
-     {
       "muscle": "Quads",
       "sets": 8
      },
      {
-      "muscle": "Biceps",
-      "sets": 7.5
-     },
-     {
       "muscle": "Lats",
-      "sets": 6.5
+      "sets": 7.5
      },
      {
       "muscle": "Chest",
@@ -109810,8 +109810,8 @@
         "rangeSource": "plan"
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -109890,8 +109890,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -110022,11 +110022,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -110079,11 +110079,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "dumbbell-bench-press",
@@ -149323,8 +149323,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -149395,8 +149395,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -149518,11 +149518,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -149568,11 +149568,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "dumbbell-bench-press",
@@ -154351,8 +154351,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -154431,8 +154431,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -154563,11 +154563,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -154620,11 +154620,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "dumbbell-bench-press",
@@ -159438,8 +159438,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -159518,8 +159518,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -159650,11 +159650,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -159707,11 +159707,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "dumbbell-bench-press",
@@ -164517,8 +164517,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -164597,8 +164597,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -164729,11 +164729,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -164786,11 +164786,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "dumbbell-bench-press",
@@ -169604,8 +169604,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -169684,8 +169684,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -169816,11 +169816,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -169873,11 +169873,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "dumbbell-bench-press",
@@ -174691,8 +174691,8 @@
         "main": true
        },
        {
-        "id": "lat-pull-down",
-        "name": "Lat Pull Down",
+        "id": "assisted-pull-ups",
+        "name": "Assisted Pull Ups",
         "sets": 2,
         "repLow": 6,
         "repHigh": 10,
@@ -174771,8 +174771,8 @@
       "muscleGroups": "Upper — Shoulders, Back, Chest",
       "exercises": [
        {
-        "id": "chin-ups",
-        "name": "Chin Ups",
+        "id": "lat-pull-down",
+        "name": "Lat Pull Down",
         "sets": 3,
         "repLow": 5,
         "repHigh": 8,
@@ -174904,11 +174904,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "lat-pull-down",
-      "name": "Lat Pull Down",
+      "exerciseId": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
       "dayId": 1,
-      "status": "kept",
-      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
+      "status": "new",
+      "reason": "Beginner-friendly Lats work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "cable-kick-backs",
@@ -174961,11 +174961,11 @@
       "reason": "Kept — your strength on it is climbing, and momentum like that is never rotated away."
      },
      {
-      "exerciseId": "chin-ups",
-      "name": "Chin Ups",
+      "exerciseId": "lat-pull-down",
+      "name": "Lat Pull Down",
       "dayId": 3,
-      "status": "new",
-      "reason": "Direct Lats work (pull up) — an evidence-based pick for this slot."
+      "status": "kept",
+      "reason": "Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it."
      },
      {
       "exerciseId": "machine-chest-press",

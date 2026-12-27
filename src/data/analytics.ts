@@ -164,6 +164,14 @@ export function epley1RM(weight: number, reps: number): number {
   return weight * (1 + reps / 30);
 }
 
+/**
+ * A set's tonnage. Assistance (a negative load) lifts nothing for the "total
+ * lifted" numbers — it must never subtract from them.
+ */
+export function setTonnage(s: { weight: number; reps: number }): number {
+  return Math.max(0, s.weight) * s.reps;
+}
+
 export interface E1rmPoint {
   ts: number;
   value: number;

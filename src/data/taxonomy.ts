@@ -140,8 +140,11 @@ export type Equipment =
   | 'Bench' | 'Cable Machine' | 'Dip Station' | 'Machine' | 'None'
   | 'Pull Up Bar' | 'Smith Machine' | 'Squat Rack';
 
+// 'Assisted Machine' is the one weight type where the stack HELPS: the load is
+// stored as a negative number (60 lbs of help = −60, unassisted = 0), so more
+// is always stronger and no engine has to flip a comparison. See units.ts.
 export type WeightType =
-  | 'Barbell' | 'Bodyweight' | 'Dumbbell' | 'EZ Bar'
+  | 'Assisted Machine' | 'Barbell' | 'Bodyweight' | 'Dumbbell' | 'EZ Bar'
   | 'Kettlebell' | 'Machine' | 'Resistance Band';
 
 export const MUSCLE_GROUPS: MuscleGroup[] = [
@@ -164,6 +167,6 @@ export const EQUIPMENT_OPTIONS: Equipment[] = [
 ];
 
 export const WEIGHT_TYPES: WeightType[] = [
-  'Barbell', 'Bodyweight', 'Dumbbell', 'EZ Bar',
+  'Assisted Machine', 'Barbell', 'Bodyweight', 'Dumbbell', 'EZ Bar',
   'Kettlebell', 'Machine', 'Resistance Band',
 ];

@@ -138,7 +138,8 @@ public enum Recommendations {
         return Array(s.sets.filter { $0.weight == w }.prefix(sets))
     }
     static func equivalentReps(_ set: LoggedSet, _ weight: Double) -> Double {
-        if weight <= 0 || set.weight <= weight { return set.reps }
+        if weight == 0 || set.weight <= weight { return set.reps }
+        if weight < 0 { return set.reps + (set.weight - weight) / Progression.assistLbPerRep }
         return set.reps + (((set.weight - weight) / weight) * 100) / pctLoadPerRep
     }
 
@@ -242,7 +243,8 @@ struct Reanchor { var weight: Double; var direction: RecDirection; var avgReps: 
     static func repSum(_ sets: [LoggedSet]) -> Double { sets.reduce(0) { $0 + $1.reps } }
 
     static func predictReps(_ reps: Double, _ from: Double, _ to: Double) -> Double {
-        if from <= 0 { return reps }
+        if from < 0 { return reps - (to - from) / Progression.assistLbPerRep }
+        if from == 0 { return reps }
         return reps - (((to - from) / from) * 100) / pctLoadPerRep
     }
 
@@ -279,6 +281,9 @@ public static func calculateRecommendation(_ history: [ExerciseSession], _ exerc
         func withContext(_ r: WeightRec) -> WeightRec {
             guard skippedShifted else { return r }
             var o = r; o.reason = "\(r.reason) (last session ran later in your workout than usual — not held against you)"; return o
+        }
+        if weight < 0 {
+            return withContext(assistedProgression(baseline, last, exercise, weight, goal, experience, phase, ctx.phaseOf))
         }
         guard let repLow = exercise.repLow, let repHigh = exercise.repHigh else {
             if PlanMath.isEasyPhase(phase), weight > 0 {
@@ -424,7 +429,7 @@ static func pctOfMax(_ load: Double, _ max: Double) -> Double { JS.round((load /
 
     static func firstSessionFromMax(_ exercise: Exercise, _ ctx: PrescriptionContext) -> WeightRec? {
         guard let max = ctx.oneRepMax, max.weight > 0, let repLow = exercise.repLow, let repHigh = exercise.repHigh else { return nil }
-        if ctx.weightType == .bodyweight || ctx.unit == .seconds { return nil }
+        if ctx.weightType == .bodyweight || ctx.weightType == .assistedMachine || ctx.unit == .seconds { return nil }
         let anchor = loadFromMax(max.weight, Double(repHigh), ctx.weightType)
         let range = "\(repLow)–\(repHigh)"
         if PlanMath.isEasyPhase(ctx.phase) {
@@ -435,6 +440,66 @@ static func pctOfMax(_ load: Double, _ max: Double) -> Double { JS.round((load /
         }
         return WeightRec(weight: anchor, direction: .hold, kind: .reanchor,
             reason: "First time logging this one — your \(Units.fmtWeight(max.weight)) 1RM puts \(range) reps at \(Units.fmtWeight(anchor)) (\(JS.string(pctOfMax(anchor, max.weight)))% of max)")
+    }
+
+    /// One pin on a typical assist stack.
+    static let assistStep = 10.0
+
+    /// Assisted pull-up / dip machines (negative loads) — see
+    /// `assistedProgression` in recommendations.ts.
+    static func assistedProgression(_ baseline: [ExerciseSession], _ last: ExerciseSession, _ exercise: Exercise, _ weight: Double,
+                                    _ goal: Goal, _ experience: ExperienceLevel, _ phase: PhaseKind?,
+                                    _ phaseOf: PlanMath.PhaseResolver?) -> WeightRec {
+        if PlanMath.isEasyPhase(phase) {
+            if phase == .intro, baseline.allSatisfy({ PlanMath.isEasyPhase(phaseOf?($0.completedAt) ?? nil) }) {
+                return WeightRec(weight: weight, direction: .hold, kind: .hold,
+                    reason: "Intro week — repeat the help you used first time; the point is a second clean exposure")
+            }
+            let from = phase == .deload ? weight : baseline.map { workingWeight($0.sets) }.max()!
+            let target = Swift.min(0, from) - 2 * assistStep
+            return WeightRec(weight: target, direction: .down, kind: .deload,
+                reason: "Planned easy week — a little more help (\(Units.fmtWeight(target))), crisp reps")
+        }
+        guard let repLow = exercise.repLow, let repHigh = exercise.repHigh else {
+            return WeightRec(weight: weight, direction: .hold, kind: .hold,
+                reason: "No rep target set — log a few sessions and the coach will learn your working range")
+        }
+        let ex = PrescribedSlot(sets: Swift.max(1, exercise.sets), repLow: repLow, repHigh: repHigh)
+        let lo = Double(repLow), hi = Double(repHigh)
+        let c = credit(last, ex.sets)
+        let best = bestWorkAt(Array(baseline.dropFirst()), weight, ex)
+        if c.count >= ex.sets && c.best >= hi && (best == nil || c.total >= best!) {
+            let target = Swift.min(0, weight + (c.average >= hi + rangeMismatchReps ? 2 : 1) * assistStep)
+            let earned = "\(JS.string(JS.round(c.total))) reps with a set at \(repHigh)"
+            return target == 0
+                ? WeightRec(weight: 0, targetReps: lo, direction: .up, kind: .increase, reason: "\(earned) on almost no help — try it unassisted")
+                : WeightRec(weight: target, direction: .up, kind: .increase, reason: "\(earned) — take some help off: \(Units.fmtWeight(target))")
+        }
+        let strict = countedSets(last, ex.sets)
+        let average = Swift.max(strict.reduce(0) { $0 + $1.reps } / Double(strict.count), c.average)
+        let more = weight - assistStep
+        if average < lo {
+            let previous = baseline.count > 1 ? baseline[1] : nil
+            let repeated = previous.map { workingWeight($0.sets) == weight && (creditedAverage($0, ex.sets) ?? lo) < lo } ?? false
+            if repeated || (goal != .fatLoss && average <= lo - bigMissReps) {
+                return WeightRec(weight: more, direction: .down, kind: .decrease,
+                    reason: "Reps fell under \(repLow) — add a little help (\(Units.fmtWeight(more))) and get full reps back")
+            }
+            return WeightRec(weight: weight, direction: .hold, kind: .hold,
+                reason: "Short of \(repLow) reps, but one session isn't a trend — same help, aim for the range again")
+        }
+        let size = Progression.stallWindowFor(experience)
+        let window = Array(baseline.prefix(size))
+        if window.count >= size, let newest = window.first, let oldest = window.last,
+           newest.completedAt - oldest.completedAt <= stallWindowDays * dayMs,
+           window.allSatisfy({ workingWeight($0.sets) == weight }),
+           !window.dropLast().contains(where: { credit($0, ex.sets).total > credit(oldest, ex.sets).total }),
+           !Progression.holdsInsteadOfDeload(goal, experience) {
+            return WeightRec(weight: more, direction: .down, kind: .deload,
+                reason: "Stalled \(window.count) sessions — a little more help (\(Units.fmtWeight(more))) and build back up")
+        }
+        return WeightRec(weight: weight, direction: .hold, kind: .hold,
+            reason: "In range — same help, add reps. A set at \(repHigh) with your best total here earns less help")
     }
 
     static func repProgression(_ baseline: [ExerciseSession], _ last: ExerciseSession, _ ex: PrescribedSlot, _ goal: Goal,
@@ -563,6 +628,7 @@ static func topSetView(_ history: [ExerciseSession]) -> [ExerciseSession] {
         guard let rec else {
             return SetPlan(rec: nil, sets: (0..<count).map { PrescribedSet(setNumber: $0 + 1, weight: nil, targetReps: lo) },
                 goal: timed ? "First time on this one — hold \(repLow)–\(repHigh) seconds with clean form, and stop before the form goes."
+                    : ctx.weightType == .assistedMachine ? "First time on this machine — more weight on the stack makes it easier. Set enough help for \(repLow)–\(repHigh) controlled reps with 1–2 in reserve."
                     : ctx.weightType == .bodyweight ? "First time on this one — \(repLow)–\(repHigh) controlled reps, stopping while they still look good."
                     : "First time on this lift — find a weight you can control for \(repLow)–\(repHigh) reps with 1–2 in reserve.")
         }
@@ -585,12 +651,12 @@ static func topSetView(_ history: [ExerciseSession]) -> [ExerciseSession] {
             baseReps = clamp((lastCounted.first?.reps ?? lo) + 1, lo, bodyweight ? Swift.max(hi, rec.targetReps ?? 0) : hi)
         } else if bodyweight { baseReps = clamp(rec.targetReps!, floor, topClamp) }
         else if anchoredFirstSession { baseReps = clamp(hi - 1, lo, hi) }
-        else if let la = lastAvg, let lw = lastWeight, lw > 0 { baseReps = clamp(JS.round(predictReps(la, lw, rec.weight)), lo, hi) }
+        else if let la = lastAvg, let lw = lastWeight, lw != 0 { baseReps = clamp(JS.round(predictReps(la, lw, rec.weight)), lo, hi) }
         else { baseReps = lo }
         let drops = fatigueDrops(baseline, count, baseReps)
         let sets = (0..<count).map { PrescribedSet(setNumber: $0 + 1, weight: rec.weight, targetReps: clamp(baseReps + drops[$0], floor, topClamp)) }
         let planTotal = JS.string(sets.reduce(0) { $0 + ($1.targetReps ?? 0) })
-        let toBeat = rec.weight > 0 ? bestWorkAt(freshBaseline(history), rec.weight, ex) : nil
+        let toBeat = rec.weight != 0 ? bestWorkAt(freshBaseline(history), rec.weight, ex) : nil
         let holdGoal = toBeat == nil
             ? "Hit every target (\(planTotal) reps) — a set at \(repHigh) reps earns the next increase."
             : "Hit every target (\(planTotal) reps) — a set at \(repHigh), and \(JS.string(JS.round(toBeat!)))+ total at \(Units.fmtWeight(rec.weight)), earns the next increase."
@@ -599,7 +665,13 @@ static func topSetView(_ history: [ExerciseSession]) -> [ExerciseSession] {
             ? "Hit every hold (\(planTotal)s total) — a hold at \(repHigh)s\(countToBeat.map { ", and \(JS.string(JS.round($0)))s+ in total," } ?? "") earns a longer target."
             : "Hit every target (\(planTotal) reps) — a set at \(repHigh)\(countToBeat.map { ", and \(JS.string(JS.round($0)))+ in total," } ?? "") earns a harder target or added load."
         let w = Units.fmtWeight(rec.weight)
+        let assistedGoal = rec.kind == .increase
+            ? "Less help today: \(w) — around \(planTotal) reps. A set at \(repHigh) earns the next step off."
+            : rec.kind == .hold
+            ? "Hit every target (\(planTotal) reps) — a set at \(repHigh)\(toBeat.map { ", and \(JS.string(JS.round($0)))+ in total," } ?? "") earns less help."
+            : "Rebuild at \(w): \(planTotal) clean reps, then start taking help off again."
         let goal = bodyweight ? countGoal
+            : rec.weight < 0 ? assistedGoal
             : anchoredFirstSession ? "First session at \(w), set from your 1RM. Around \(planTotal) reps with 1–2 in reserve — the coach corrects from what you actually hit."
             : rec.kind == .reanchor ? "First session at \(w) — this is an estimate from your log, not a test. Around \(planTotal) reps with 1–2 in reserve, and the coach corrects from what you actually hit."
             : rec.kind == .increase ? "New load: \(w) — around \(planTotal) reps today. A set at \(repHigh) earns the next jump."
