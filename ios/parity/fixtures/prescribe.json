@@ -1881,8 +1881,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -1903,8 +1903,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -1923,8 +1923,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -1945,8 +1945,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -2253,8 +2253,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -2277,8 +2277,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -2299,8 +2299,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -2323,8 +2323,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -2545,8 +2545,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -2567,8 +2567,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -3825,8 +3825,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -3847,8 +3847,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -3867,8 +3867,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -3889,8 +3889,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -4197,8 +4197,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -4221,8 +4221,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -4243,8 +4243,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -4267,8 +4267,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -4489,8 +4489,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -4511,8 +4511,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -6674,8 +6674,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -6698,8 +6698,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -6720,8 +6720,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -6744,8 +6744,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -6933,8 +6933,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -6957,8 +6957,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -6979,8 +6979,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7003,8 +7003,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -7071,8 +7071,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7097,8 +7097,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -7121,8 +7121,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7147,8 +7147,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -7354,8 +7354,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7380,8 +7380,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -7404,8 +7404,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7430,8 +7430,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -7502,8 +7502,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7526,8 +7526,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7684,8 +7684,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -7708,8 +7708,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -8882,8 +8882,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -8906,8 +8906,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -8928,8 +8928,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -8952,8 +8952,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9141,8 +9141,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9165,8 +9165,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9187,8 +9187,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9211,8 +9211,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9279,8 +9279,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9305,8 +9305,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9329,8 +9329,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9355,8 +9355,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9562,8 +9562,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9588,8 +9588,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9612,8 +9612,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9638,8 +9638,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -9710,8 +9710,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9734,8 +9734,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9892,8 +9892,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -9916,8 +9916,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12476,8 +12476,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12500,8 +12500,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -12522,8 +12522,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12546,8 +12546,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -12614,8 +12614,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12640,8 +12640,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -12664,8 +12664,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12690,8 +12690,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -12897,8 +12897,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12923,8 +12923,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -12947,8 +12947,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -12973,8 +12973,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -13227,8 +13227,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -13251,8 +13251,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -14684,8 +14684,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -14708,8 +14708,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -14730,8 +14730,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -14754,8 +14754,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -14822,8 +14822,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -14848,8 +14848,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -14872,8 +14872,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -14898,8 +14898,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -15105,8 +15105,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -15131,8 +15131,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -15155,8 +15155,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -15181,8 +15181,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -15435,8 +15435,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -15459,8 +15459,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -17970,8 +17970,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -17994,8 +17994,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -18016,8 +18016,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -18040,8 +18040,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -18378,8 +18378,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -18404,8 +18404,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -18428,8 +18428,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -18454,8 +18454,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -18698,8 +18698,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -18722,8 +18722,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -20106,8 +20106,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -20130,8 +20130,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -20152,8 +20152,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -20176,8 +20176,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -20514,8 +20514,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -20540,8 +20540,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -20564,8 +20564,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -20590,8 +20590,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -20834,8 +20834,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -20858,8 +20858,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23382,8 +23382,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23406,8 +23406,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -23428,8 +23428,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23452,8 +23452,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -23520,8 +23520,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23546,8 +23546,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -23570,8 +23570,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23596,8 +23596,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -23803,8 +23803,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23829,8 +23829,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -23853,8 +23853,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -23879,8 +23879,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -24133,8 +24133,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -24157,8 +24157,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -25590,8 +25590,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -25614,8 +25614,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -25636,8 +25636,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -25660,8 +25660,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -25728,8 +25728,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -25754,8 +25754,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -25778,8 +25778,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -25804,8 +25804,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -26011,8 +26011,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -26037,8 +26037,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -26061,8 +26061,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -26087,8 +26087,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -26341,8 +26341,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -26365,8 +26365,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -28925,8 +28925,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -28949,8 +28949,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -28971,8 +28971,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -28995,8 +28995,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -29346,8 +29346,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -29372,8 +29372,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -29396,8 +29396,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -29422,8 +29422,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -29676,8 +29676,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -29700,8 +29700,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -31133,8 +31133,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -31157,8 +31157,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -31179,8 +31179,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -31203,8 +31203,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -31554,8 +31554,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -31580,8 +31580,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -31604,8 +31604,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -31630,8 +31630,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -31884,8 +31884,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -31908,8 +31908,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -34419,8 +34419,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -34443,8 +34443,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -34465,8 +34465,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -34489,8 +34489,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -34827,8 +34827,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -34853,8 +34853,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -34877,8 +34877,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -34903,8 +34903,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -35147,8 +35147,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -35171,8 +35171,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -36555,8 +36555,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -36579,8 +36579,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -36601,8 +36601,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -36625,8 +36625,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -36963,8 +36963,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -36989,8 +36989,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -37013,8 +37013,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -37039,8 +37039,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -37283,8 +37283,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -37307,8 +37307,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -39782,8 +39782,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -39806,8 +39806,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -39828,8 +39828,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -39852,8 +39852,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -40190,8 +40190,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -40216,8 +40216,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -40240,8 +40240,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -40266,8 +40266,8 @@
     "id": "leg-press",
     "name": "Leg Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -40510,8 +40510,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -40534,8 +40534,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -41918,8 +41918,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -41942,8 +41942,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -41964,8 +41964,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -41988,8 +41988,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -42326,8 +42326,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -42352,8 +42352,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -42376,8 +42376,8 @@
    ],
    "output": {
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -42402,8 +42402,8 @@
     "id": "barbell-overhead-press",
     "name": "Overhead Press",
     "sets": 3,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 5,
+    "repHigh": 8,
     "rangeSource": "plan"
    },
    "now": 1773846000000,
@@ -42646,8 +42646,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,
@@ -42670,8 +42670,8 @@
    ],
    "output": {
     "sets": 2,
-    "repLow": 8,
-    "repHigh": 12,
+    "repLow": 6,
+    "repHigh": 10,
     "source": "plan"
    },
    "now": 1773846000000,

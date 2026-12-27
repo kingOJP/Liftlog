@@ -22700,8 +22700,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -22709,8 +22709,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -22758,8 +22758,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -23546,8 +23546,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -23555,8 +23555,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -23604,8 +23604,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -23644,8 +23644,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -23653,8 +23653,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -24644,8 +24644,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -24653,8 +24653,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -24701,8 +24701,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -24759,8 +24759,8 @@
         "id": "machine-chest-press",
         "name": "Machine Chest Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -24824,8 +24824,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -26149,8 +26149,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -26158,8 +26158,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -26206,8 +26206,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -26264,8 +26264,8 @@
         "id": "machine-chest-press",
         "name": "Machine Chest Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -26329,8 +26329,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -27810,8 +27810,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -27819,8 +27819,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -27867,8 +27867,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -27925,8 +27925,8 @@
         "id": "machine-chest-press",
         "name": "Machine Chest Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -27990,8 +27990,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -29667,8 +29667,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -29676,8 +29676,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -29685,8 +29685,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -29716,8 +29716,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -29725,8 +29725,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -29734,8 +29734,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30528,8 +30528,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30537,8 +30537,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30546,8 +30546,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -30577,8 +30577,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30586,8 +30586,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30595,8 +30595,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30627,8 +30627,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30636,8 +30636,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -30645,16 +30645,16 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -31641,8 +31641,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31650,8 +31650,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31659,8 +31659,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31668,8 +31668,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -31699,8 +31699,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31708,8 +31708,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31717,8 +31717,8 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -31757,8 +31757,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31774,8 +31774,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -31822,8 +31822,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -31831,8 +31831,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -33151,8 +33151,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33160,8 +33160,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33169,8 +33169,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33178,8 +33178,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -33209,8 +33209,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33218,8 +33218,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33227,8 +33227,8 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -33267,8 +33267,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33284,8 +33284,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -33332,8 +33332,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -33341,8 +33341,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -34817,8 +34817,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -34826,8 +34826,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -34835,8 +34835,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -34844,8 +34844,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -34875,8 +34875,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -34884,8 +34884,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -34893,8 +34893,8 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -34933,8 +34933,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -34950,8 +34950,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -34998,8 +34998,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -35007,8 +35007,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -43650,8 +43650,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -43659,8 +43659,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -43708,8 +43708,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -44496,8 +44496,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -44505,8 +44505,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -44554,8 +44554,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -44594,8 +44594,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -44603,8 +44603,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -45594,8 +45594,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -45603,8 +45603,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -45651,8 +45651,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -45709,8 +45709,8 @@
         "id": "machine-chest-press",
         "name": "Machine Chest Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -45774,8 +45774,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -47101,8 +47101,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -47110,8 +47110,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -47158,8 +47158,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -47216,8 +47216,8 @@
         "id": "machine-chest-press",
         "name": "Machine Chest Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -47281,8 +47281,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -48762,8 +48762,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -48771,8 +48771,8 @@
         "id": "chest-supported-row",
         "name": "Chest Supported Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -48819,8 +48819,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -48877,8 +48877,8 @@
         "id": "machine-chest-press",
         "name": "Machine Chest Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -48942,8 +48942,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -109815,8 +109815,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -109824,8 +109824,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -109872,8 +109872,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -109921,8 +109921,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -109930,8 +109930,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -109995,8 +109995,8 @@
         "id": "kettlebell-goblet-squat",
         "name": "Kettlebell Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117430,8 +117430,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117439,8 +117439,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117487,8 +117487,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117496,8 +117496,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117536,8 +117536,8 @@
         "id": "weighted-pull-ups",
         "name": "Weighted Pull Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117545,8 +117545,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117601,8 +117601,8 @@
         "id": "single-leg-rdl",
         "name": "Single Leg Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117610,8 +117610,8 @@
         "id": "kettlebell-goblet-squat",
         "name": "Kettlebell Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -117619,8 +117619,8 @@
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan"
        },
        {
@@ -125049,8 +125049,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -125058,8 +125058,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -125106,8 +125106,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -125115,8 +125115,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -125155,8 +125155,8 @@
         "id": "push-ups",
         "name": "Push Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -125211,8 +125211,8 @@
         "id": "single-leg-rdl",
         "name": "Single Leg Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -125220,8 +125220,8 @@
         "id": "bulgarian-split-squat",
         "name": "Bulgarian Split Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132621,8 +132621,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132630,8 +132630,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132678,8 +132678,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132687,8 +132687,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132727,8 +132727,8 @@
         "id": "weighted-pull-ups",
         "name": "Weighted Pull Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132736,8 +132736,8 @@
         "id": "push-ups",
         "name": "Push Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132792,8 +132792,8 @@
         "id": "single-leg-rdl",
         "name": "Single Leg Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -132801,8 +132801,8 @@
         "id": "kettlebell-goblet-squat",
         "name": "Kettlebell Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan",
         "main": true
        },
@@ -149332,8 +149332,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149341,8 +149341,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149350,8 +149350,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149359,8 +149359,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -149390,8 +149390,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149399,8 +149399,8 @@
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149408,8 +149408,8 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -149431,8 +149431,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149440,8 +149440,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149457,8 +149457,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -149496,8 +149496,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -149505,8 +149505,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -154359,8 +154359,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154368,8 +154368,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154386,8 +154386,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -154417,8 +154417,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154435,16 +154435,16 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-step-up",
         "name": "Dumbbell Step Up",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -154466,8 +154466,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154475,8 +154475,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154492,8 +154492,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -154531,8 +154531,8 @@
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154540,8 +154540,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -154549,8 +154549,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -159446,8 +159446,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159455,8 +159455,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159464,8 +159464,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159473,8 +159473,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -159504,8 +159504,8 @@
         "id": "leg-press",
         "name": "Leg Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159522,16 +159522,16 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-step-up",
         "name": "Dumbbell Step Up",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -159553,8 +159553,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159562,8 +159562,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159579,8 +159579,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -159627,8 +159627,8 @@
         "id": "bulgarian-split-squat",
         "name": "Bulgarian Split Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -159636,8 +159636,8 @@
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -164525,8 +164525,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164534,8 +164534,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164543,8 +164543,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164552,8 +164552,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -164583,8 +164583,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164601,8 +164601,8 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -164632,8 +164632,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164641,8 +164641,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164658,8 +164658,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -164706,8 +164706,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -164715,8 +164715,8 @@
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -169612,8 +169612,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169621,8 +169621,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169630,8 +169630,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169639,8 +169639,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -169670,8 +169670,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169688,16 +169688,16 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-step-up",
         "name": "Dumbbell Step Up",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -169719,8 +169719,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169728,8 +169728,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169745,8 +169745,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -169784,8 +169784,8 @@
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169793,8 +169793,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -169802,8 +169802,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -174699,8 +174699,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174708,8 +174708,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174726,8 +174726,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -174757,8 +174757,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174775,16 +174775,16 @@
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-step-up",
         "name": "Dumbbell Step Up",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -174806,8 +174806,8 @@
         "id": "chin-ups",
         "name": "Chin Ups",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174815,8 +174815,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174832,8 +174832,8 @@
         "id": "seated-cable-row",
         "name": "Seated Cable Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -174871,8 +174871,8 @@
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174880,8 +174880,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -174889,8 +174889,8 @@
         "id": "cable-pull-through",
         "name": "Cable Pull Through",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -211190,8 +211190,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211199,8 +211199,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211208,8 +211208,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -211239,8 +211239,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211248,8 +211248,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211257,8 +211257,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211289,8 +211289,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211298,8 +211298,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211307,16 +211307,16 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -211670,8 +211670,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211679,8 +211679,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211688,8 +211688,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -211719,8 +211719,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211737,8 +211737,8 @@
         "id": "seated-db-overhead-press",
         "name": "Seated Dumbbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211769,8 +211769,8 @@
         "id": "barbell-back-squat",
         "name": "Barbell Back Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211778,8 +211778,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -211787,16 +211787,16 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -213120,8 +213120,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213129,8 +213129,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213138,8 +213138,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -213169,8 +213169,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213178,8 +213178,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213187,8 +213187,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213219,8 +213219,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213228,8 +213228,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213237,16 +213237,16 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213608,8 +213608,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213617,8 +213617,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213626,8 +213626,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -213657,8 +213657,8 @@
         "id": "conventional-deadlift",
         "name": "Conventional Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213675,8 +213675,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213707,8 +213707,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213716,8 +213716,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -213725,16 +213725,16 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215078,8 +215078,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215087,8 +215087,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215096,8 +215096,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215105,8 +215105,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -215136,8 +215136,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215145,8 +215145,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215154,8 +215154,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215186,8 +215186,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215195,8 +215195,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215204,16 +215204,16 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -215577,8 +215577,8 @@
         "id": "incline-barbell-press",
         "name": "Incline Barbell Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215586,8 +215586,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215595,8 +215595,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215604,8 +215604,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -215635,8 +215635,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215653,8 +215653,8 @@
         "id": "seated-db-overhead-press",
         "name": "Seated Dumbbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215685,8 +215685,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215694,8 +215694,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -215703,16 +215703,16 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -217082,8 +217082,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217091,8 +217091,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217100,8 +217100,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -217131,8 +217131,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217140,8 +217140,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217149,8 +217149,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217181,8 +217181,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217190,8 +217190,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217199,16 +217199,16 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -217561,8 +217561,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217570,8 +217570,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217579,8 +217579,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -217610,8 +217610,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217628,8 +217628,8 @@
         "id": "seated-db-overhead-press",
         "name": "Seated Dumbbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217660,8 +217660,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217669,8 +217669,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -217678,16 +217678,16 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -219003,8 +219003,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219012,8 +219012,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219021,8 +219021,8 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -219052,8 +219052,8 @@
         "id": "romanian-deadlifts",
         "name": "Romanian Deadlifts",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219061,8 +219061,8 @@
         "id": "lat-pull-down",
         "name": "Lat Pull Down",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219070,8 +219070,8 @@
         "id": "barbell-overhead-press",
         "name": "Barbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219102,8 +219102,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219111,8 +219111,8 @@
         "id": "flat-barbell-bench-press",
         "name": "Flat Barbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219120,16 +219120,16 @@
         "id": "barbell-rows",
         "name": "Barbell Rows",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "hip-thrusts",
         "name": "Hip Thrusts",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -219482,8 +219482,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219491,8 +219491,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219500,8 +219500,8 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
@@ -219531,8 +219531,8 @@
         "id": "dumbbell-rdl",
         "name": "Dumbbell Romanian Deadlift",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219549,8 +219549,8 @@
         "id": "seated-db-overhead-press",
         "name": "Seated Dumbbell Overhead Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219581,8 +219581,8 @@
         "id": "goblet-squat",
         "name": "Goblet Squat",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219590,8 +219590,8 @@
         "id": "dumbbell-bench-press",
         "name": "Dumbbell Bench Press",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 5,
+        "repHigh": 8,
         "rangeSource": "plan",
         "main": true
        },
@@ -219599,16 +219599,16 @@
         "id": "bent-over-db-row",
         "name": "Bent Over One Arm Dumbbell Row",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {
         "id": "dumbbell-hip-thrust",
         "name": "Dumbbell Hip Thrust",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 6,
+        "repHigh": 10,
         "rangeSource": "plan"
        },
        {

@@ -131,7 +131,7 @@ so the safety case for leaving them out is weaker. The other declines stand.
   (intermediate), and each is gated behind an easier lift (RDL, box jump, overhead press,
   goblet squat, kettlebell deadlift / press).
   - **Dose:** 3–5 reps (4 sets, 3 for a beginner) whatever the goal. This is the one exception
-    to the beginner 8-rep floor. On these lifts speed and bar path break down before the
+    to the beginner rep floor. On these lifts speed and bar path break down before the
     muscles tire, so more reps is the riskier prescription, not the safer one.
   - **e1RM:** still computed. At 3–5 reps the formula is inside its valid range. It measures
     the lift, not a squat or deadlift max.

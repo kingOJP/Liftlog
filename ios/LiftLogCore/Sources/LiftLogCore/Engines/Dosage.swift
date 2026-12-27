@@ -75,6 +75,9 @@ public enum Dosage {
         p.weightType == .barbell && p.workoutType.map(heavyAxialPatterns.contains) == true
     }
 
+    /// The fewest reps a beginner is prescribed (Olympic lifts aside).
+    public static let beginnerRepFloor = 5
+
     public static func dosage(_ goal: Goal, _ slot: DosageSlot, _ p: ExerciseProfile, _ experience: ExperienceLevel) -> RepPrescription {
         func rx(_ s: Int, _ lo: Int, _ hi: Int) -> RepPrescription { RepPrescription(sets: s, repLow: lo, repHigh: hi) }
         let main = slot.main == true
@@ -96,9 +99,12 @@ public enum Dosage {
             return rx(2, 8, 12)
         }
         if experience == .beginner {
-            if main && compound { return rx(3, 8, 12) }
-            if compound { return rx(2, 8, 12) }
-            return rx(2, 10, 15)
+            if !compound { return rx(2, 10, 15) }
+            let sets = main ? 3 : 2
+            let heavyMain = main && (goal == .strength || goal == .athletic || goal == .sportSupport)
+            if heavyMain || isHeavyAxial(p) { return rx(sets, beginnerRepFloor, 8) }
+            if goal == .strength || (main && goal == .hypertrophy) { return rx(sets, 6, 10) }
+            return rx(sets, 8, 12)
         }
         if isHeavyAxial(p) {
             if goal == .strength { return rx(4, 3, 5) }

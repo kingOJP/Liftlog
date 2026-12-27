@@ -182,11 +182,11 @@ describe('parseGuidance', () => {
 describe('experience-aware planning', () => {
   const flat = (id: string) => EXERCISE_MAP.get(id);
 
-  it('never programs sub-6 rep ranges for a beginner', () => {
+  it('never programs a beginner below 5 reps', () => {
     const p = buildPlanProposal(input({ experience: 'beginner', goal: 'strength', daysPerWeek: 3 }), [], null);
     for (const day of p.days) {
       for (const ex of day.exercises) {
-        expect(ex.repLow).toBeGreaterThanOrEqual(8);
+        expect(ex.repLow).toBeGreaterThanOrEqual(5);
       }
     }
   });
@@ -541,8 +541,8 @@ describe('a block designed around a goal lift', () => {
     const focused = buildPlanProposal(input({ experience: 'beginner', daysPerWeek: 3, focusExerciseIds: ['conventional-deadlift'] }), [], null);
     const dl = focused.days.flatMap(d => d.exercises).filter(e => e.id === 'conventional-deadlift');
     expect(dl).toHaveLength(1);
-    // ...but still dosed like a beginner: no sub-8 reps while learning it
-    expect(dl[0].repLow!).toBeGreaterThanOrEqual(8);
+    // ...but still dosed like a beginner: no sub-5 reps while learning it
+    expect(dl[0].repLow!).toBeGreaterThanOrEqual(5);
   });
 
   it('adds a slot when no day trains the goal lift\'s muscle', () => {

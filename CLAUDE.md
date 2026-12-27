@@ -199,7 +199,7 @@ Long-term milestones (roughly):
     lift). New exercises reach users through substitution, the pickers and hand-built days.
     Append future catalog additions after the expansion so they inherit the same rule.
     Added after review: the Olympic lifts and complexes (a new `Olympic Lift` pattern, always
-    dosed 3–5 reps, the one exception to the beginner 8-rep floor) and Sled Push / Sled Pull
+    dosed 3–5 reps, the one exception to the beginner 5-rep floor) and Sled Push / Sled Pull
     (timed). `onlyPlannedOnRequest()` keeps the planner from choosing any of them unless they
     are already the athlete's.
 
@@ -1377,8 +1377,11 @@ leg press and hip thrusts (same muscles, no spinal load) do not. Those lifts get
 Chasing a 3 × 12 rep total on a deadlift buys a lot of spinal fatigue and a degraded bar path
 for stimulus available more cheaply elsewhere.
 
-**The beginner floor outranks everything**, axial tier included: a novice never gets sub-8 reps
-whatever the goal, because technique is the constraint. Worth knowing that an account which
+**A beginner's rep range follows the goal, with a floor of 5** (`BEGINNER_REP_FLOOR`): main lifts
+are 5–8 on strength and sport-support, 6–10 on hypertrophy, 8–12 otherwise, and heavy axial work
+is 5–8. What stays beginner-specific is fewer sets (3 main, 2 elsewhere). It used to be a blanket
+8-rep minimum, which ruled out the sets of five most novice strength programmes are built on. The
+top-set scheme and phase rep shifts still don't apply to beginners. Worth knowing that an account which
 never completed onboarding has no stored profile, so `getProfileOrDefault()` returns beginner
 and the goal-specific tiers don't apply until they onboard or the data infers a higher level.
 
@@ -1662,8 +1665,8 @@ Future milestones: reactive rest-day suggestions and external cardio integration
 
 **Experience drives beginner-safe planning** (`planner.ts`, all keyed off the *effective*
 level):
-- **Dosage** — beginners get fewer sets and never sub-8 reps (no near-maximal work while
-  learning technique), whatever the goal; advanced lifters keep 4×4–6 main work.
+- **Dosage** — beginners get fewer sets, and rep ranges that follow the goal but never go
+  below 5 (no near-maximal work while learning technique); advanced lifters keep 4×4–6 main work.
 - **Split** — beginners are capped at full-body (2–3d) / upper-lower (4d); picking 5–6 days
   yields a 4-day layout + a warning that recovery, not gym time, is the early limiter.
 - **Selection** — every catalog exercise has an intrinsic `difficulty` tier + `prerequisites`
