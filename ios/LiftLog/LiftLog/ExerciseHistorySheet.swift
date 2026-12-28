@@ -34,7 +34,7 @@ struct ExerciseHistorySheet: View {
                     }
                     if !timed {
                         HStack(spacing: 10) {
-                            stat(Units.fmtWeight(bests.heaviest), "Heaviest")
+                            stat(Units.fmtWeight(bests.heaviest), bests.heaviest < 0 ? "Least help" : "Heaviest")
                             stat(bests.e1rm > 0 ? Units.fmtWeight(bests.e1rm.rounded()) : "—", "Best e1RM")
                             stat(JS.string(bests.reps), "Most reps")
                         }
@@ -93,12 +93,12 @@ struct ExerciseHistorySheet: View {
         }
         rows = out.sorted { $0.0 > $1.0 }
         e1rm = Analytics.e1rmSeries(snap)[exerciseId] ?? []
-        var heaviest = 0.0, best = 0.0, most = 0.0
+        var heaviest = -Double.infinity, best = 0.0, most = 0.0
         for r in rows { for s in r.sets where s.warmup != true && !Variations.isExtension(s.technique) {
             heaviest = max(heaviest, s.weight); most = max(most, s.reps)
             if s.weight > 0, s.reps <= 12, Variations.countsForStrength(s.technique) { best = max(best, Analytics.epley1RM(s.weight, s.reps)) }
         } }
-        bests = (heaviest, best, most)
+        bests = (heaviest.isFinite ? heaviest : 0, best, most)
         progress = Progress.assessSnapshot(snap, PlanStore.getTrainingGoal(), include: { _ in true }, phaseOf: PlanStore.getPhaseResolver())[exerciseId]
     }
 
@@ -106,7 +106,7 @@ struct ExerciseHistorySheet: View {
         let work = sets.filter { $0.warmup != true && !Variations.isExtension($0.technique) }
         if timed { return work.map { "\(JS.string($0.reps))s" }.joined(separator: ", ") }
         if Set(work.map(\.weight)).count == 1, let w = work.first?.weight { return "\(Units.fmtWeight(w)) × \(work.map { JS.string($0.reps) }.joined(separator: ", "))" }
-        return work.map { "\(JS.string(Units.toDisplay($0.weight)))×\(JS.string($0.reps))" }.joined(separator: ", ")
+        return work.map { "\(Units.shortWeight($0.weight))×\(JS.string($0.reps))" }.joined(separator: ", ")
     }
 
     private func extras(_ sets: [SetLog]) -> String? {

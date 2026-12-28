@@ -38,6 +38,9 @@ public enum Equipment: String, Codable, CaseIterable, Hashable, Sendable {
 }
 
 public enum WeightType: String, Codable, CaseIterable, Hashable, Sendable {
+    /// The one type where the stack HELPS: stored as a negative load (60 lbs of
+    /// help = −60, unassisted = 0), so more is always stronger.
+    case assistedMachine = "Assisted Machine"
     case barbell = "Barbell", bodyweight = "Bodyweight", dumbbell = "Dumbbell", ezBar = "EZ Bar"
     case kettlebell = "Kettlebell", machine = "Machine", resistanceBand = "Resistance Band"
 }
@@ -68,6 +71,26 @@ public struct SetVariation: Codable, Hashable, Sendable {
     public init(technique: SetTechnique? = nil, grip: Grip? = nil, limb: Limb? = nil) {
         self.technique = technique; self.grip = grip; self.limb = limb
     }
+}
+
+/// A change a plan makes partway through a block: the block week (1-based) it starts, and the new way.
+public struct LaterVariation: Codable, Hashable, Sendable {
+    public var week: Int
+    public var technique: SetTechnique?
+    public var grip: Grip?
+    public var limb: Limb?
+    public init(week: Int, _ v: SetVariation) {
+        self.week = week; technique = v.technique; grip = v.grip; limb = v.limb
+    }
+    enum CodingKeys: String, CodingKey { case week, technique, grip, limb }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        week = try c.decodeWhole(forKey: .week)
+        technique = c.decodeLenient(SetTechnique.self, forKey: .technique)
+        grip = c.decodeLenient(Grip.self, forKey: .grip)
+        limb = c.decodeLenient(Limb.self, forKey: .limb)
+    }
+    public var variation: SetVariation { SetVariation(technique: technique, grip: grip, limb: limb) }
 }
 
 extension KeyedDecodingContainer {

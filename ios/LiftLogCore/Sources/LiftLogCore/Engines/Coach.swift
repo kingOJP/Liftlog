@@ -42,12 +42,15 @@ public enum Coach {
     static let maxSetsAdded = 2, maxSetsRemoved = 2, minExerciseSets = 2, maxExerciseSets = 5, minDaySessions = 2
     static let highVolumeBuffer = 2.0, suggestGap = 3.0
     public static let minutesPerSet = 3
+    static let sessionOverheadMin = 10
+    /// About how long a workout runs, from its working sets.
+    public static func minutesFor(_ sets: Int) -> Int { sessionOverheadMin + sets * minutesPerSet }
     static let durationTolerance = 0.15
     static let dayMs = 86_400_000.0
 
     public static func estimatedMinutesFor(_ day: WorkoutDay) -> Double {
         let sets = day.exercises.reduce(0) { $0 + Swift.max(1, $1.sets) }
-        return JS.round(Double(sets * minutesPerSet) / 5) * 5
+        return JS.round(Double(minutesFor(sets)) / 5) * 5
     }
 
     static func fmtRate(_ rate: Double) -> String {
@@ -57,10 +60,13 @@ public enum Coach {
 
     public static func computeProgramPlan(_ program: [WorkoutDay], _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now(),
                                           phase: PhaseKind? = nil, goal: Goal? = nil, phaseOf: PlanMath.PhaseResolver? = nil,
-                                          experience: ExperienceLevel? = nil, decisions: [CoachDecision] = []) -> ProgramPlan {
+                                          experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
+                                          rulesRun: Bool = false, gear: Gear? = nil) -> ProgramPlan {
         let declined = Set(decisions.filter { !$0.accepted }.map(\.key))
         let sessions = snap.sessions
         if PlanMath.isEasyPhase(phase) { return .empty }
+        // A published plan is followed as written until its rules hand over (Loading.rulesInForce)
+        if rulesRun { return .empty }
         if sessions.count < minSessionsToAdapt || program.isEmpty { return .empty }
         let band = Analytics.volumeTargetFor(goal, experience)
         let mayAddSets = goal != .sportSupport && phase != .maintenance
@@ -133,9 +139,8 @@ public enum Coach {
             guard let best = candidates.first else {
                 if band.low - rate >= suggestGap {
                     let inProgram = Set(program.flatMap { $0.exercises.map(\.id) })
-                    let pool = Catalog.exercises.filter { $0.primaryMuscle == muscle && !inProgram.contains($0.id) && !ProgramStore.isRetiredExercise($0.id)
-                        && (experience != .beginner || Catalog.difficultyFor($0.id) != .advanced) }
-                    let pick = (experience == .beginner ? pool.first { Catalog.difficultyFor($0.id) == .beginner } : nil) ?? pool.first
+                    let pick = Catalog.exercises.first { $0.primaryMuscle == muscle && !inProgram.contains($0.id) && !ProgramStore.isRetiredExercise($0.id)
+                        && (experience == nil || Catalog.withinLevel($0.id, experience!)) && (gear?.fits($0.weightType, $0.equipment) ?? true) }
                     if let pick {
                         let shortest = program.jsSorted { a, b in
                             Double(a.exercises.reduce(0) { $0 + $1.sets } - b.exercises.reduce(0) { $0 + $1.sets })

@@ -1421,6 +1421,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "bench"
@@ -2135,6 +2155,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "press dumbbell"
@@ -2849,6 +2889,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "curl"
@@ -3576,6 +3636,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "plank side"
@@ -4285,6 +4365,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "zzz"
@@ -4992,6 +5092,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "kettlebell"
@@ -5710,6 +5830,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "leg"
@@ -6429,6 +6569,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "row"
@@ -7146,6 +7306,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     ""
@@ -7324,7 +7504,12 @@
     "dumbbell-thruster",
     "barbell-thruster",
     "sled-push",
-    "sled-pull"
+    "sled-pull",
+    "assisted-pull-ups",
+    "assisted-dips",
+    "negative-pull-ups",
+    "bodyweight-squat",
+    "bodyweight-split-squat"
    ],
    "now": 1773846000000
   },

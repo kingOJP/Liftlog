@@ -10,6 +10,7 @@ import type { Coaching } from '../data/insights';
 import {
   getPlanState, getActiveBlockInfo, getActivePhase, getPendingActivation, getTrainingGoal,
   getPhaseResolver, getProfileOrDefault, getCoachDecisions, planHasChosenGoal, getStrengthState,
+  getActiveWeek, getGear,
 } from '../data/planStore';
 import { PHASE_INFO, blockEnded, blockWeekIndex, goalLabel, mondayOf } from '../data/plan';
 import { bestLoggedMax, currentMax, etaLabel, projectGoal, strengthTrend } from '../data/strength';
@@ -17,6 +18,7 @@ import { effectiveExperience } from '../data/experience';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { fmtWeight, toDisplay } from '../data/units';
 import { dayInPhase } from '../data/program';
+import { rulesInForce, sizedDayForWeek } from '../data/loading';
 import DayCard from './DayCard';
 import Icon from './Icon';
 import './Dashboard.css';
@@ -86,7 +88,9 @@ export default function Dashboard({
   // three sessions in its build weeks and drops to one through the taper. The
   // dashboard shows this week's workouts; the rest of the block's days are still
   // in the program, just not scheduled now.
-  const scheduled = program.filter(day => dayInPhase(day, phase));
+  // A slot can sit out a week too (a plan that alternates lifts).
+  const week = getActiveWeek();
+  const scheduled = program.filter(day => dayInPhase(day, phase)).map(day => sizedDayForWeek(day, week));
   const gatedOut = program.length - scheduled.length;
 
   // One snapshot read powers both the week progress and the coach card
@@ -101,7 +105,7 @@ export default function Dashboard({
       setCompletedDayIds(new Set(
         snapshot.sessions.filter(s => sessionTimestamp(s) >= weekStart).map(s => s.dayId),
       ));
-      setCoaching(computeCoaching(program, snapshot, Date.now(), phase, goal, getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions()));
+      setCoaching(computeCoaching(program, snapshot, Date.now(), phase, goal, getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear()));
 
       const strength = getStrengthState();
       const target = strength.goals[0];

@@ -170,6 +170,10 @@ export interface TrainingProfile {
    * prose. The free-text `injuries` is a supplement, parsed conservatively.
    */
   injuryAreas?: InjuryArea[];
+  /** a beginner who already knows the barbell lifts; opens up the barbell plans */
+  barbell?: boolean;
+  /** how long a workout may take, in minutes; absent = never asked */
+  sessionMinutes?: number;
   /** present once the athlete has planned a 'sport-support' block */
   sport?: SportContext;
   updatedAt: number;
@@ -262,6 +266,8 @@ export interface TrainingBlock {
   replacedProgram?: WorkoutDay[];
   /** the experience level the block was planned at (sets its volume band) */
   experience?: ExperienceLevel;
+  /** the published plan it was built from (planTemplates.ts) */
+  templateId?: string;
   retrospective?: BlockRetrospective;
   /**
    * The user's answers to the in-block coach's set adjustments, keyed by

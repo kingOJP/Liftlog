@@ -43,5 +43,9 @@ it('retrospective fixture', () => {
   for (const [bn, b] of Object.entries(BLOCKS)) for (const [hn, h] of Object.entries(HISTS)) for (const now of [DEFAULT_NOW, DEFAULT_NOW - 20 * DAY, DEFAULT_NOW + 60 * DAY])
     f.record(`retro ${bn} ${hn} ${now}`, 'computeBlockRetrospective', [b, h.sessions, h.logs, now],
       (bb: TrainingBlock, s: Session[], l: SetLog[], t: number) => computeBlockRetrospective(bb, buildSnapshot(s, l), t));
+  // A lift the plan changed halfway, an even split included
+  for (const from of [4, 13, 20]) f.record(`retro changed ${from}`, 'computeBlockRetrospective', [BLOCKS.hyp6, HISTS.up.sessions,
+    HISTS.up.logs.map(l => (l.sessionId >= from && l.exerciseId !== 'barbell-rows' ? { ...l, weight: l.weight / 2, limb: 'single-arm' as const } : l)), DEFAULT_NOW],
+    (bb: TrainingBlock, s: Session[], l: SetLog[], t: number) => computeBlockRetrospective(bb, buildSnapshot(s, l), t));
   f.write();
 });

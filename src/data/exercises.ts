@@ -234,8 +234,8 @@ export const EXERCISES: ExerciseDef[] = [
   // Back
   { id: 'pendlay-row',              name: 'Pendlay Row',                      primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', 'Lower Back'], workoutType: 'Row',              equipment: 'None',              weightType: 'Barbell'    },
   { id: 'chest-supported-db-row',   name: 'Chest Supported Dumbbell Row',     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', 'Delts'],      workoutType: 'Row',              equipment: 'Bench',             weightType: 'Dumbbell'   },
-  // A bar set in a rack (or a Smith machine) — and a pull-up's regression.
-  { id: 'inverted-row',             name: 'Inverted Row',                     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', null],         workoutType: 'Row',              equipment: 'Squat Rack',        weightType: 'Bodyweight' },
+  // Any low bar will do, so it isn't tied to a rack — and a pull-up's regression.
+  { id: 'inverted-row',             name: 'Inverted Row',                     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', null],         workoutType: 'Row',              equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
   // Bird dog resists rotation from all fours — classified alongside dead bug,
   // but the spinal extensors hold the position, so it files under Lower Back.
   { id: 'bird-dog',                 name: 'Bird Dog',                         primaryMuscle: 'Lower Back',  secondaryMuscles: ['Glutes', 'Obliques', null],     workoutType: 'Anti-Rotation',    equipment: 'None',              weightType: 'Bodyweight' },
@@ -346,6 +346,14 @@ export const EXERCISES: ExerciseDef[] = [
   // Sleds — timed like the carries (the sled's load is not logged)
   { id: 'sled-push',                name: 'Sled Push',                        primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Carry',            equipment: 'None',              weightType: 'Machine',    unit: 'seconds' },
   { id: 'sled-pull',                name: 'Sled Pull (Backward)',             primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Calves', null],       workoutType: 'Carry',            equipment: 'None',              weightType: 'Machine',    unit: 'seconds' },
+  // Assisted machines — the stack takes weight off you, so the load is stored
+  // negative (see WeightType in taxonomy.ts)
+  { id: 'assisted-pull-ups',        name: 'Assisted Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Machine',           weightType: 'Assisted Machine' },
+  { id: 'assisted-dips',            name: 'Assisted Dips',                    primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Dip',              equipment: 'Machine',           weightType: 'Assisted Machine' },
+  // First rungs of the bodyweight plan's ladders (planTemplates.ts)
+  { id: 'negative-pull-ups',        name: 'Negative Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
+  { id: 'bodyweight-squat',         name: 'Bodyweight Squat',                 primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', null, null],           workoutType: 'Squat',            equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'bodyweight-split-squat',   name: 'Bodyweight Split Squat',           primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', null],   workoutType: 'Lunge',            equipment: 'None',              weightType: 'Bodyweight' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
@@ -422,6 +430,10 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   'seated-cable-row': 'beginner', 'chest-supported-row': 'beginner',
   'lat-pull-down': 'beginner', 'straight-arm-pulldowns': 'beginner',
   'back-extensions': 'beginner',
+  // The hinge a new lifter can learn on: light, and nothing on the back.
+  'dumbbell-rdl': 'beginner',
+  'assisted-pull-ups': 'beginner', 'assisted-dips': 'beginner',
+  'negative-pull-ups': 'beginner', 'bodyweight-squat': 'beginner', 'bodyweight-split-squat': 'beginner',
   'overhead-tricep-ext': 'beginner', 'tricep-cable-pushdown': 'beginner',
   'cable-pushdown': 'beginner', 'cable-kick-backs': 'beginner',
   'incline-db-curls': 'beginner', 'hammer-curls': 'beginner', 'reverse-curls': 'beginner',
@@ -500,7 +512,7 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
 // Advanced lifts a novice should earn: at least one prerequisite trained (or
 // an intermediate+ profile) before the planner will program them.
 export const PREREQUISITES: Record<string, string[]> = {
-  'chin-ups':              ['lat-pull-down', 'straight-arm-pulldowns'],
+  'chin-ups':              ['assisted-pull-ups', 'negative-pull-ups', 'lat-pull-down', 'straight-arm-pulldowns'],
   'conventional-deadlift': ['romanian-deadlifts', 'dumbbell-rdl', 'kettlebell-deadlift', 'trap-bar-deadlift'],
   'barbell-back-squat':    ['goblet-squat', 'leg-press', 'hack-squat'],
   'weighted-pull-ups':     ['chin-ups', 'lat-pull-down'],
@@ -563,6 +575,36 @@ export function isTimedExercise(id: string): boolean {
   return unitFor(id) === 'seconds';
 }
 
+export const LEVEL_LABEL: Record<ExerciseDifficulty, string> = {
+  beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced',
+};
+
+/** The level as the UI names it; null for a custom exercise, which has no rating. */
+export function levelLabelFor(id: string): string | null {
+  return catalogDefFor(id) ? LEVEL_LABEL[difficultyFor(id)] : null;
+}
+
+/**
+ * Is this exercise at or below the athlete's level? THE level gate, shared by
+ * the planner, the coach's gap suggestions and the substitution engine.
+ *
+ *   beginner      beginner-rated exercises, and no barbells: a new lifter starts
+ *                 on machines and dumbbells
+ *   intermediate  everything not rated advanced
+ *   advanced      everything
+ *
+ * Custom exercises always pass — the athlete made them. Callers add their own
+ * exceptions (already trained, a prerequisite trained, a goal lift), and the
+ * manual pickers never apply this: it limits what the app suggests, not what
+ * somebody may choose.
+ */
+export function withinLevel(id: string, experience: 'beginner' | 'intermediate' | 'advanced'): boolean {
+  const def = catalogDefFor(id);
+  if (!def) return true;
+  if (experience === 'beginner' && def.weightType === 'Barbell') return false;
+  return DIFFICULTY_RANK[difficultyFor(id)] <= DIFFICULTY_RANK[experience];
+}
+
 export function prerequisitesFor(id: string): string[] {
   const def = catalogDefFor(id);
   return (def && PREREQUISITES[def.id]) ?? [];
@@ -601,7 +643,7 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   // and forward-lean dip/push work toward the sternocostal (lower) fibers.
   'incline-barbell-press': ['Upper Chest'], 'incline-dumbbell-press': ['Upper Chest'],
   'dumbbell-bench-press': ['Lower Chest'], 'flat-barbell-bench-press': ['Lower Chest'],
-  'dumbbell-fly': ['Lower Chest'], 'weighted-dips': ['Lower Chest'], 'push-ups': ['Lower Chest'],
+  'dumbbell-fly': ['Lower Chest'], 'weighted-dips': ['Lower Chest'], 'assisted-dips': ['Lower Chest'], 'push-ups': ['Lower Chest'],
   'incline-machine-chest-press': ['Upper Chest'], 'incline-dumbbell-fly': ['Upper Chest'],
   'low-to-high-cable-fly': ['Upper Chest'], 'decline-push-ups': ['Upper Chest'],
   'decline-barbell-bench-press': ['Lower Chest'], 'decline-dumbbell-press': ['Lower Chest'],

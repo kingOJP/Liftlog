@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { WorkoutDay, Exercise } from '../data/program';
-import { prescriptionLabel, slotDisplayName } from '../data/program';
+import { laterLabel, prescriptionLabel, slotDisplayName, weeksLabel } from '../data/program';
+import { openingLabel } from '../data/loading';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import type { MuscleGroup } from '../data/taxonomy';
@@ -16,9 +17,12 @@ import type {
 import { SPORTS, sportLabel, eventsFor, defaultEventFor, nigglesFor } from '../data/sports';
 import { buildPlanProposal, defaultBlockWeeks } from '../data/planner';
 import type { PlannerInput, PlanProposal, ExerciseDecision } from '../data/planner';
+import { barbellPlanFor, planChoices, planTemplate } from '../data/planTemplates';
+import type { PlanChoice } from '../data/planTemplates';
 import {
   activateProposal, getActiveBlockInfo, getLatestRetrospective,
   getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
+  getLatestTemplateId,
 } from '../data/planStore';
 import { effectiveExperience, inferExperience } from '../data/experience';
 import { unitFor } from '../data/exercises';
@@ -56,15 +60,15 @@ interface Props {
 // are interleaved by conversational flow, not grouped by tier — the user just
 // answers a short series of quick taps.
 type QId =
-  | 'goal' | 'experience' | 'trainingAge' | 'days'
-  | 'equipment' | 'injuries' | 'priority' | 'schedule' | 'startDate'
+  | 'goal' | 'experience' | 'trainingAge' | 'days' | 'time'
+  | 'equipment' | 'barbell' | 'injuries' | 'priority' | 'schedule' | 'startDate'
   // sport-support only
   | 'sport' | 'sportEvent' | 'raceProximity' | 'sportLoad' | 'weakLink'
   | 'niggles' | 'sportWeeks';
 
 const BASE_ORDER: QId[] = [
-  'goal', 'experience', 'trainingAge', 'days',
-  'equipment', 'injuries', 'priority', 'schedule', 'startDate',
+  'goal', 'experience', 'trainingAge', 'days', 'time',
+  'equipment', 'barbell', 'injuries', 'priority', 'schedule', 'startDate',
 ];
 
 // Supporting another sport asks a different set of questions, because the
@@ -78,25 +82,56 @@ const SPORT_ORDER: QId[] = [
   'experience', 'days', 'equipment', 'niggles', 'injuries', 'sportWeeks', 'startDate',
 ];
 
+// The injuries question is switched off for now. Everything behind it still works:
+// the screen below, the saved answers and the planner's rules. While it is off,
+// answers saved earlier are kept but not used, because nobody could see or change
+// them. What it needs before it comes back is under Future milestones in CLAUDE.md.
+const ASK_INJURIES: boolean = false;
+
 // Questions that only apply to some sports. Triathlon is the only multi-sport
 // event here, so it is the only one with a weak discipline to bias toward.
 const SPORT_ONLY_QUESTIONS: Partial<Record<QId, SportId[]>> = {
   weakLink: ['triathlon'],
 };
 
-function orderFor(goal: Goal, sport: SportId): QId[] {
-  if (goal !== 'sport-support') return BASE_ORDER;
-  return SPORT_ORDER.filter(q => {
+// Beginners start on machines and dumbbells. One who already knows the barbell
+// lifts has other plans open to them, so they are asked, but only when one of
+// those plans fits the rest of their answers.
+function orderFor(goal: Goal, sport: SportId, experience: ExperienceLevel, equipment: EquipmentAccess, sessionMinutes: number): QId[] {
+  const asked = (q: QId) => q !== 'injuries' || ASK_INJURIES;
+  if (goal !== 'sport-support') {
+    const ask = experience === 'beginner' && barbellPlanFor(goal, equipment, sessionMinutes);
+    return BASE_ORDER.filter(q => asked(q) && (q !== 'barbell' || ask));
+  }
+  return SPORT_ORDER.filter(asked).filter(q => {
     const limited = SPORT_ONLY_QUESTIONS[q];
     return !limited || limited.includes(sport);
   });
 }
+
+/** "4 days a week, up to about 55 minutes" */
+const scheduleLine = (p: PlanProposal) =>
+  `${p.days.length} days a week, up to about ${Math.round(p.longestWorkout / 5) * 5} minutes`;
+
+/** A plan the athlete can choose, already built for them. */
+interface PlanOption { note: string | null; proposal: PlanProposal }
 
 type Stage = 'questions' | 'structure' | 'workouts';
 
 const WEEK_OPTIONS = [4, 5, 6, 8];
 const SPORT_WEEK_OPTIONS = [4, 6, 8, 10, 12];
 const DAY_OPTIONS = [2, 3, 4, 5, 6];
+
+// Minutes a workout may take. The last one never cuts anything, so it reads as
+// "no limit"; a sport block sets its own short sessions and doesn't ask.
+const TIME_OPTIONS: { label: string; minutes: number }[] = [
+  { label: '30 min', minutes: 30 },
+  { label: '45 min', minutes: 45 },
+  { label: '1 hour', minutes: 60 },
+  { label: '75 min', minutes: 75 },
+  { label: 'As long as it takes', minutes: 120 },
+];
+const DEFAULT_MINUTES = 60;
 
 const TRAINING_AGE_OPTIONS: { label: string; months: number }[] = [
   { label: 'Just starting', months: 0 },
@@ -147,7 +182,9 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
   const [experience, setExperience] = useState<ExperienceLevel>(saved.experience);
   const [trainingAgeMonths, setTrainingAgeMonths] = useState<number | undefined>(saved.trainingAgeMonths);
   const [daysPerWeek, setDaysPerWeek] = useState(saved.daysPerWeek);
+  const [sessionMinutes, setSessionMinutes] = useState(saved.sessionMinutes ?? DEFAULT_MINUTES);
   const [equipment, setEquipment] = useState<EquipmentAccess>(saved.equipment);
+  const [barbell, setBarbell] = useState<boolean | undefined>(saved.barbell);
   const [injuries, setInjuries] = useState(saved.injuries);
   const [injuryAreas, setInjuryAreas] = useState<InjuryArea[]>(saved.injuryAreas ?? []);
   const [priorityMuscles, setPriorityMuscles] = useState<MuscleGroup[]>(saved.priorityMuscles);
@@ -184,6 +221,10 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
 
   // Proposal + review
   const [proposal, setProposal] = useState<PlanProposal | null>(null);
+  // The recommended plan first, then the others that could also work
+  const [options, setOptions] = useState<PlanOption[]>([]);
+  const [showOthers, setShowOthers] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [days, setDays] = useState<WorkoutDay[]>([]);
   const [decisions, setDecisions] = useState<Map<string, ExerciseDecision>>(new Map());
   const [swapTarget, setSwapTarget] = useState<{ dayId: number; exerciseId: string } | null>(null);
@@ -226,7 +267,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
   const startDateValid = parsePlanDate(startDate) != null;
   const cutWeeks = startDateValid ? weeksCutShort(activeInfo?.block ?? null, startDate, now) : 0;
   const startsLater = startDateValid && blockAnchor({ startDate }).getTime() > now;
-  const order = orderFor(goal, sportId);
+  const order = orderFor(goal, sportId, experience, equipment, sessionMinutes);
   // Switching goal can shorten the flow underneath us; clamp rather than crash.
   const qId = order[Math.min(qIndex, order.length - 1)];
 
@@ -265,6 +306,21 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
     };
   }
 
+  function review(p: PlanProposal) {
+    setProposal(p);
+    setDays(p.days.map(d => ({ ...d, exercises: [...d.exercises] })));
+    setDecisions(new Map(p.decisions.map(d => [`${d.dayId}:${d.exerciseId}`, d])));
+    setSwapTarget(null);
+    setPicker(null);
+  }
+
+  function choosePlan(p: PlanProposal) {
+    review(p);
+    setShowOthers(false);
+    window.scrollTo(0, 0);
+    bodyRef.current?.focus({ preventScroll: true });
+  }
+
   function buildProfile(): TrainingProfile {
     return {
       injuries: injuries.trim(),
@@ -274,6 +330,9 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       experience,
       trainingAgeMonths,
       priorityMuscles,
+      ...(barbell != null ? { barbell } : {}),
+      // A sport block never asks, so it keeps whatever was answered before
+      ...(goal !== 'sport-support' ? { sessionMinutes } : saved.sessionMinutes != null ? { sessionMinutes: saved.sessionMinutes } : {}),
       // Kept once set, even if the athlete plans a lifting block next: the sport
       // doesn't stop existing, and a later sport block pre-fills from it.
       ...(goal === 'sport-support' || saved.sport ? { sport: goal === 'sport-support' ? sportContext() : saved.sport } : {}),
@@ -295,20 +354,30 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       experience: effExp,
       equipmentAccess: equipment,
       priorityMuscles,
-      injuries: injuries.trim(),
-      injuryAreas,
+      injuries: ASK_INJURIES ? injuries.trim() : '',
+      injuryAreas: ASK_INJURIES ? injuryAreas : [],
       // A goal change is one of the things that earns an introductory week.
       previousGoal: activeGoal ?? null,
-      ...(goal === 'sport-support' ? { sport: sportContext() } : {}),
+      previousTemplateId: getLatestTemplateId(),
+      ...(barbell ? { barbell } : {}),
+      ...(goal === 'sport-support' ? { sport: sportContext() } : { sessionMinutes }),
       ...(focusExerciseIds.length > 0 ? { focusExerciseIds } : {}),
     };
-    const p = buildPlanProposal(input, program, snapshot, plannerRetro, getPhaseResolver());
+    const phaseOf = getPhaseResolver();
+    // The recommended plan and the two others, built up front so choosing
+    // between them is instant. A sport-support block has only the one.
+    const choices = planChoices({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles, barbell, sessionMinutes });
+    const build = (c: PlanChoice) => buildPlanProposal(
+      { ...input, daysPerWeek: c.daysPerWeek, ...(c.templateId ? { templateId: c.templateId } : {}) },
+      program, snapshot, plannerRetro, phaseOf,
+    );
+    const built: PlanOption[] = choices.length > 0
+      ? choices.map(c => ({ note: c.note, proposal: build(c) }))
+      : [{ note: null, proposal: buildPlanProposal(input, program, snapshot, plannerRetro, phaseOf) }];
     setPlanExperience(effExp);
-    setProposal(p);
-    setDays(p.days.map(d => ({ ...d, exercises: [...d.exercises] })));
-    setDecisions(new Map(p.decisions.map(d => [`${d.dayId}:${d.exerciseId}`, d])));
-    setSwapTarget(null);
-    setPicker(null);
+    setOptions(built);
+    setShowOthers(false);
+    review(built[0].proposal);
     setStage('structure');
   }
 
@@ -410,8 +479,10 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
     const ex = day?.exercises.find(e => e.id === swapTarget.exerciseId);
     if (!day || !ex) return [];
     const allIds = new Set(days.flatMap(d => d.exercises.map(e => e.id)));
-    return suggestReplacements(ex, day, snapshot, 5, now, goal).filter(s => !allIds.has(s.exercise.id)).slice(0, 3);
-  }, [swapTarget, days, snapshot, now, goal]);
+    const only = planTemplate(proposal?.input.templateId)?.only;
+    const gear = { access: equipment, ...(only ? { only } : {}) };
+    return suggestReplacements(ex, day, snapshot, 5, now, goal, { experience, gear }).filter(s => !allIds.has(s.exercise.id)).slice(0, 3);
+  }, [swapTarget, days, snapshot, now, goal, experience, equipment, proposal]);
 
   function togglePriority(muscles: MuscleGroup[]) {
     setPriorityMuscles(prev => {
@@ -465,6 +536,8 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
 
   // ── Structure review ──────────────────────────────────────────────────────────
   if (stage === 'structure' && proposal) {
+    const current = options.find(o => o.proposal === proposal);
+    const others = options.filter(o => o.proposal !== proposal);
     return (
       <div className="plan-setup">
         <header className="plan-setup-header">
@@ -474,7 +547,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
             <span className="plan-setup-step">Review the structure</span>
           </div>
         </header>
-        <div className="plan-setup-body">
+        <div className="plan-setup-body" ref={bodyRef} tabIndex={-1}>
           <div className={`confidence confidence--${proposal.confidence.level}`}>
             <span className="confidence-level">
               {proposal.confidence.level === 'high' ? 'Personalized to your training'
@@ -485,9 +558,36 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
           </div>
 
           <section className="setup-section">
-            <span className="setup-label">Training split</span>
+            <span className="setup-label">{proposal.input.templateId ? 'Your training plan' : 'Training split'}</span>
             <div className="structure-split">{proposal.splitName}</div>
+            <span className="plan-option-days">{scheduleLine(proposal)}</span>
             <p className="setup-hint">{proposal.splitReason}</p>
+            {current?.note && (
+              <p className="setup-hint plan-option-why">
+                <strong>{current === options[0] ? 'Why this one:' : 'How it compares:'}</strong> {current.note}
+              </p>
+            )}
+            {others.length > 0 && (
+              <button className="plan-options-toggle" aria-expanded={showOthers} aria-controls="plan-options"
+                onClick={() => setShowOthers(v => !v)}>
+                {showOthers ? 'Hide the other plans' : `See ${others.length} other plans that could work`}
+              </button>
+            )}
+            {showOthers && (
+              <div className="plan-options" id="plan-options">
+                {others.map(o => (
+                  <button className="opt-card" key={o.proposal.splitName + o.proposal.days.length} onClick={() => choosePlan(o.proposal)}>
+                    <span className="opt-card-label">
+                      {o.proposal.splitName}
+                      {o === options[0] && <em className="plan-option-badge">Recommended</em>}
+                    </span>
+                    <span className="plan-option-days">{scheduleLine(o.proposal)}</span>
+                    <span className="opt-card-blurb">{o.proposal.splitReason}</span>
+                    <span className="opt-card-blurb plan-option-why">{o.note}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
 
           <section className="setup-section">
@@ -565,8 +665,9 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
                         <div className="review-ex-main">
                           <span className="review-ex-name">{slotDisplayName(ex)}</span>
                           <span className="review-ex-dose">
-                            {prescriptionLabel(ex)}{ex.repLow != null && unitFor(ex.id) === 'seconds' ? 's' : ''}
+                            {openingLabel(ex) ?? prescriptionLabel(ex)}{ex.weeks ? ` · ${weeksLabel(ex.weeks)}` : ''}{ex.repLow != null && unitFor(ex.id) === 'seconds' ? 's' : ''}
                           </span>
+                          {ex.later && <span className="review-ex-dose review-ex-later">{laterLabel(ex)}</span>}
                         </div>
                         <div className="review-ex-actions">
                           <div className="review-ex-order">
@@ -749,6 +850,21 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
           </Question>
         );
 
+      case 'time':
+        return (
+          <Question title="How much time do you want to spend in the gym?" subtitle="Per workout, warm-up included. Less time means fewer exercises: the big lifts stay and the smaller ones go.">
+            <div className="chip-grid">
+              {TIME_OPTIONS.map(o => (
+                <button key={o.minutes}
+                  className={`setup-chip setup-chip--lg${sessionMinutes === o.minutes ? ' setup-chip--active' : ''}`}
+                  onClick={() => pick(setSessionMinutes, o.minutes)}>
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </Question>
+        );
+
       case 'equipment':
         return (
           <Question title="What can you train with?" subtitle="Every exercise picked will fit what you've got.">
@@ -757,6 +873,18 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
                 <OptionCard key={e.id} active={equipment === e.id} label={e.label} blurb={e.blurb}
                   onClick={() => pick(setEquipment, e.id)} />
               ))}
+            </div>
+          </Question>
+        );
+
+      case 'barbell':
+        return (
+          <Question title="Are you comfortable with barbell lifts?" subtitle="The squat, bench press, overhead press and deadlift.">
+            <div className="opt-list">
+              <OptionCard active={barbell === false} label="Not yet" blurb="Start on machines and dumbbells, which build the same muscle and are easier to learn"
+                onClick={() => pick(setBarbell, false)} />
+              <OptionCard active={barbell === true} label="Yes, I know the lifts" blurb="Opens up plans built on the barbell from day one"
+                onClick={() => pick(setBarbell, true)} />
             </div>
           </Question>
         );

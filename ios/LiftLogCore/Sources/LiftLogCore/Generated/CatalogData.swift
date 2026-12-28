@@ -107,7 +107,7 @@ enum CatalogData {
         ExerciseDef(id: "high-to-low-cable-fly", name: "High-to-Low Cable Fly", primaryMuscle: .init(rawValue: "Chest")!, secondaryMuscles: [.init(rawValue: "Delts")!, nil, nil], workoutType: .init(rawValue: "Fly")!, equipment: .init(rawValue: "Cable Machine")!, weightType: .init(rawValue: "Machine")!, unit: nil),
         ExerciseDef(id: "pendlay-row", name: "Pendlay Row", primaryMuscle: .init(rawValue: "Upper Back")!, secondaryMuscles: [.init(rawValue: "Lats")!, .init(rawValue: "Biceps")!, .init(rawValue: "Lower Back")!], workoutType: .init(rawValue: "Row")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
         ExerciseDef(id: "chest-supported-db-row", name: "Chest Supported Dumbbell Row", primaryMuscle: .init(rawValue: "Upper Back")!, secondaryMuscles: [.init(rawValue: "Lats")!, .init(rawValue: "Biceps")!, .init(rawValue: "Delts")!], workoutType: .init(rawValue: "Row")!, equipment: .init(rawValue: "Bench")!, weightType: .init(rawValue: "Dumbbell")!, unit: nil),
-        ExerciseDef(id: "inverted-row", name: "Inverted Row", primaryMuscle: .init(rawValue: "Upper Back")!, secondaryMuscles: [.init(rawValue: "Lats")!, .init(rawValue: "Biceps")!, nil], workoutType: .init(rawValue: "Row")!, equipment: .init(rawValue: "Squat Rack")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
+        ExerciseDef(id: "inverted-row", name: "Inverted Row", primaryMuscle: .init(rawValue: "Upper Back")!, secondaryMuscles: [.init(rawValue: "Lats")!, .init(rawValue: "Biceps")!, nil], workoutType: .init(rawValue: "Row")!, equipment: .init(rawValue: "Pull Up Bar")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
         ExerciseDef(id: "bird-dog", name: "Bird Dog", primaryMuscle: .init(rawValue: "Lower Back")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Obliques")!, nil], workoutType: .init(rawValue: "Anti-Rotation")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
         ExerciseDef(id: "standing-db-shoulder-press", name: "Standing Dumbbell Shoulder Press", primaryMuscle: .init(rawValue: "Delts")!, secondaryMuscles: [.init(rawValue: "Triceps")!, .init(rawValue: "Traps")!, nil], workoutType: .init(rawValue: "Vertical Press")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Dumbbell")!, unit: nil),
         ExerciseDef(id: "arnold-press", name: "Arnold Press", primaryMuscle: .init(rawValue: "Delts")!, secondaryMuscles: [.init(rawValue: "Triceps")!, nil, nil], workoutType: .init(rawValue: "Vertical Press")!, equipment: .init(rawValue: "Bench")!, weightType: .init(rawValue: "Dumbbell")!, unit: nil),
@@ -178,6 +178,11 @@ enum CatalogData {
         ExerciseDef(id: "barbell-thruster", name: "Barbell Thruster", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Delts")!, .init(rawValue: "Glutes")!, .init(rawValue: "Triceps")!], workoutType: .init(rawValue: "Olympic Lift")!, equipment: .init(rawValue: "Squat Rack")!, weightType: .init(rawValue: "Barbell")!, unit: nil),
         ExerciseDef(id: "sled-push", name: "Sled Push", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Machine")!, unit: .init(rawValue: "seconds")!),
         ExerciseDef(id: "sled-pull", name: "Sled Pull (Backward)", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Calves")!, nil], workoutType: .init(rawValue: "Carry")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Machine")!, unit: .init(rawValue: "seconds")!),
+        ExerciseDef(id: "assisted-pull-ups", name: "Assisted Pull Ups", primaryMuscle: .init(rawValue: "Lats")!, secondaryMuscles: [.init(rawValue: "Upper Back")!, .init(rawValue: "Biceps")!, nil], workoutType: .init(rawValue: "Pull Up")!, equipment: .init(rawValue: "Machine")!, weightType: .init(rawValue: "Assisted Machine")!, unit: nil),
+        ExerciseDef(id: "assisted-dips", name: "Assisted Dips", primaryMuscle: .init(rawValue: "Chest")!, secondaryMuscles: [.init(rawValue: "Triceps")!, .init(rawValue: "Delts")!, nil], workoutType: .init(rawValue: "Dip")!, equipment: .init(rawValue: "Machine")!, weightType: .init(rawValue: "Assisted Machine")!, unit: nil),
+        ExerciseDef(id: "negative-pull-ups", name: "Negative Pull Ups", primaryMuscle: .init(rawValue: "Lats")!, secondaryMuscles: [.init(rawValue: "Upper Back")!, .init(rawValue: "Biceps")!, nil], workoutType: .init(rawValue: "Pull Up")!, equipment: .init(rawValue: "Pull Up Bar")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
+        ExerciseDef(id: "bodyweight-squat", name: "Bodyweight Squat", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, nil, nil], workoutType: .init(rawValue: "Squat")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
+        ExerciseDef(id: "bodyweight-split-squat", name: "Bodyweight Split Squat", primaryMuscle: .init(rawValue: "Quads")!, secondaryMuscles: [.init(rawValue: "Glutes")!, .init(rawValue: "Hamstrings")!, nil], workoutType: .init(rawValue: "Lunge")!, equipment: .init(rawValue: "None")!, weightType: .init(rawValue: "Bodyweight")!, unit: nil),
     ]
 
     static let difficulty: [String: ExerciseDifficulty] = [
@@ -202,6 +207,12 @@ enum CatalogData {
         "lat-pull-down": .beginner,
         "straight-arm-pulldowns": .beginner,
         "back-extensions": .beginner,
+        "dumbbell-rdl": .beginner,
+        "assisted-pull-ups": .beginner,
+        "assisted-dips": .beginner,
+        "negative-pull-ups": .beginner,
+        "bodyweight-squat": .beginner,
+        "bodyweight-split-squat": .beginner,
         "overhead-tricep-ext": .beginner,
         "tricep-cable-pushdown": .beginner,
         "cable-pushdown": .beginner,
@@ -310,7 +321,7 @@ enum CatalogData {
     ]
 
     static let prerequisites: [String: [String]] = [
-        "chin-ups": ["lat-pull-down", "straight-arm-pulldowns"],
+        "chin-ups": ["assisted-pull-ups", "negative-pull-ups", "lat-pull-down", "straight-arm-pulldowns"],
         "conventional-deadlift": ["romanian-deadlifts", "dumbbell-rdl", "kettlebell-deadlift", "trap-bar-deadlift"],
         "barbell-back-squat": ["goblet-squat", "leg-press", "hack-squat"],
         "weighted-pull-ups": ["chin-ups", "lat-pull-down"],
@@ -360,6 +371,7 @@ enum CatalogData {
         "flat-barbell-bench-press": ["Lower Chest"],
         "dumbbell-fly": ["Lower Chest"],
         "weighted-dips": ["Lower Chest"],
+        "assisted-dips": ["Lower Chest"],
         "push-ups": ["Lower Chest"],
         "incline-machine-chest-press": ["Upper Chest"],
         "incline-dumbbell-fly": ["Upper Chest"],

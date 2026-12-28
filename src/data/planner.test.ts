@@ -3,7 +3,7 @@ import { buildSnapshot, volumeTargetFor } from './analytics';
 import type { TrainingSnapshot } from './analytics';
 import type { Session, SetLog } from '../db/database';
 import type { WorkoutDay } from './program';
-import { EXERCISE_MAP, onlyPlannedOnRequest, selectionTier } from './exercises';
+import { EXERCISE_MAP, difficultyFor, onlyPlannedOnRequest, selectionTier, withinLevel } from './exercises';
 import type { BlockRetrospective } from './plan';
 import { validatePhases } from './plan';
 import { buildPlanProposal, buildPhases, parseGuidance, stimulusChange } from './planner';
@@ -157,6 +157,18 @@ describe('buildPlanProposal', () => {
     const chest = p.muscleWeeklySets.find(m => m.muscle === 'Chest');
     expect(chest).toBeDefined();
     expect(chest!.sets).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('notes the athlete never wrote', () => {
+  const input = { goal: 'hypertrophy', daysPerWeek: 4, weeks: 6, includeDeload: true, startDate: '2026-12-28', openWithRecovery: false, experience: 'intermediate' } as const;
+  const notes = (extra: { notes: string; injuries?: string }) =>
+    buildPlanProposal({ ...input, ...extra }, [], null, null).guidanceNotes.join(' ');
+
+  it('are not claimed to be saved with the plan', () => {
+    expect(notes({ notes: '', injuries: '' })).not.toMatch(/Notes saved/);
+    expect(notes({ notes: '' })).not.toMatch(/Notes saved/);
+    expect(notes({ notes: '', injuries: 'sore ankle' })).toMatch(/Notes saved/);
   });
 });
 
@@ -461,7 +473,9 @@ describe('block-over-block volume growth is capped (audit F6)', () => {
 
   it('judges a beginner against the beginner band', () => {
     expect(volumeTargetFor('hypertrophy', 'beginner')).toEqual({ low: 6, high: 12 });
-    expect(volumeTargetFor('hypertrophy', 'intermediate')).toEqual({ low: 10, high: 20 });
+    expect(volumeTargetFor('hypertrophy', 'intermediate')).toEqual({ low: 8, high: 16 });
+    expect(volumeTargetFor('hypertrophy', 'advanced')).toEqual({ low: 10, high: 20 });
+    expect(volumeTargetFor('hypertrophy', null)).toEqual({ low: 10, high: 20 });
     expect(volumeTargetFor('sport-support', 'beginner')).toEqual({ low: 4, high: 10 });
   });
 });
@@ -587,7 +601,11 @@ describe('library expansion and the planner', () => {
       for (const goal of ['hypertrophy', 'strength', 'fat-loss', 'general'] as const) {
         for (const daysPerWeek of [2, 3, 4, 5, 6]) {
           const p = buildPlanProposal(input({ experience, goal, daysPerWeek }), [], null);
-          expect(expansionIds(p), `${experience} ${goal} ${daysPerWeek}d`).toEqual([]);
+          // Named beginner starters: the established hip thrust is a barbell
+          // lift, which a beginner isn't given.
+          const starters = experience === 'beginner' ? ['hip-thrust-machine', 'dumbbell-hip-thrust', 'assisted-pull-ups'] : [];
+          const unexpected = expansionIds(p).filter(id => !starters.includes(id));
+          expect(unexpected, `${experience} ${goal} ${daysPerWeek}d`).toEqual([]);
         }
       }
     }
@@ -624,5 +642,55 @@ describe('library expansion and the planner', () => {
     const p = buildPlanProposal(
       input({ experience: 'advanced', goal: 'strength', daysPerWeek: 4, focusExerciseIds: ['power-clean'] }), [], null);
     expect(p.days.flatMap(d => d.exercises).map(e => e.id)).toContain('power-clean');
+  });
+});
+
+describe('exercise level and the beginner start', () => {
+  const ids = (p: ReturnType<typeof buildPlanProposal>) => p.days.flatMap(d => d.exercises).map(e => e.id);
+
+  it('starts a beginner on machines and dumbbells, never a barbell, whatever the goal', () => {
+    for (const goal of ['hypertrophy', 'strength', 'fat-loss', 'general'] as const) {
+      for (const daysPerWeek of [2, 3, 4]) {
+        for (const equipmentAccess of ['full-gym', 'home-rack', 'dumbbells-only', 'minimal'] as const) {
+          const plan = ids(buildPlanProposal(input({ experience: 'beginner', goal, daysPerWeek, equipmentAccess }), [], null));
+          expect(plan.filter(id => EXERCISE_MAP.get(id)?.weightType === 'Barbell'),
+            `${goal} ${daysPerWeek}d ${equipmentAccess}`).toEqual([]);
+        }
+      }
+    }
+    const gym = ids(buildPlanProposal(input({ experience: 'beginner', daysPerWeek: 2 }), [], null));
+    expect(gym).toEqual(expect.arrayContaining(['leg-press', 'machine-chest-press', 'seated-cable-row', 'lat-pull-down']));
+  });
+
+  it('offers the assisted pull-up machine where a first pull-up fits the goal', () => {
+    const has = (goal: PlannerInput['goal'], extra = {}) =>
+      ids(buildPlanProposal(input({ experience: 'beginner', goal, daysPerWeek: 3, ...extra }), [], null)).includes('assisted-pull-ups');
+    expect(has('strength')).toBe(true);
+    expect(has('fat-loss')).toBe(false);
+    expect(has('general')).toBe(false);
+    expect(has('strength', { equipmentAccess: 'home-rack' })).toBe(false); // no machines there
+  });
+
+  it('gives a beginner with a full gym only beginner-level exercises', () => {
+    for (const daysPerWeek of [2, 3, 4]) {
+      const plan = ids(buildPlanProposal(input({ experience: 'beginner', daysPerWeek }), [], null));
+      expect(plan.filter(id => !withinLevel(id, 'beginner')), `${daysPerWeek}d`).toEqual([]);
+    }
+  });
+
+  it('gives an intermediate no advanced lift, except the ones a strength block is built on', () => {
+    const muscle = ids(buildPlanProposal(input({ experience: 'intermediate', daysPerWeek: 4 }), [], null));
+    expect(muscle.filter(id => difficultyFor(id) === 'advanced')).toEqual([]);
+    const strength = ids(buildPlanProposal(input({ experience: 'intermediate', goal: 'strength', daysPerWeek: 4 }), [], null));
+    expect(strength).toEqual(expect.arrayContaining(['barbell-back-squat', 'conventional-deadlift']));
+  });
+
+  it('keeps the barbell bench a beginner already trains', () => {
+    const current: WorkoutDay[] = [{
+      id: 1, label: 'Day 1', muscleGroups: 'Chest',
+      exercises: [{ id: 'flat-barbell-bench-press', name: 'Flat Barbell Bench Press', sets: 3, repLow: 5, repHigh: 8 }],
+    }];
+    expect(ids(buildPlanProposal(input({ experience: 'beginner', daysPerWeek: 2, goal: 'strength' }), current, null)))
+      .toContain('flat-barbell-bench-press');
   });
 });

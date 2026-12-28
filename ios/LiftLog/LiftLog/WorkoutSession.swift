@@ -13,23 +13,29 @@ struct SetEntry: Hashable {
     var limb: Limb?
     /// When the set was logged (epoch ms) — stamped by `WorkoutSession.logSet`, never by the card.
     var at: Double?
+    /// The set's own target, when a published plan's loading rule set one.
+    var repLow: Int?
+    var repHigh: Int?
 
     var variation: SetVariation { SetVariation(technique: technique, grip: grip, limb: limb) }
     var isExtension: Bool { Variations.isExtension(technique) }
     /// A numbered working set — warm-ups and extension rows never count toward the plan.
     var isWorking: Bool { !warmup && !isExtension }
 
-    var draft: DraftSet { DraftSet(weight: weight, reps: reps, warmup: warmup, technique: technique, grip: grip, limb: limb, at: at) }
+    var draft: DraftSet { DraftSet(weight: weight, reps: reps, warmup: warmup, technique: technique, grip: grip, limb: limb, at: at,
+                                       repLow: repLow, repHigh: repHigh) }
     init(weight: Double, reps: Double, warmup: Bool = false, technique: SetTechnique? = nil, grip: Grip? = nil,
-         limb: Limb? = nil, at: Double? = nil) {
+         limb: Limb? = nil, at: Double? = nil, repLow: Int? = nil, repHigh: Int? = nil) {
         self.weight = weight; self.reps = reps; self.warmup = warmup; self.technique = technique; self.grip = grip
-        self.limb = limb; self.at = at
+        self.limb = limb; self.at = at; self.repLow = repLow; self.repHigh = repHigh
     }
     init(_ d: DraftSet) {
-        self.init(weight: d.weight, reps: d.reps, warmup: d.warmup == true, technique: d.technique, grip: d.grip, limb: d.limb, at: d.at)
+        self.init(weight: d.weight, reps: d.reps, warmup: d.warmup == true, technique: d.technique, grip: d.grip, limb: d.limb, at: d.at,
+                  repLow: d.repLow, repHigh: d.repHigh)
     }
     init(_ s: SetLog) {
-        self.init(weight: s.weight, reps: s.reps, warmup: s.warmup == true, technique: s.technique, grip: s.grip, limb: s.limb, at: s.at)
+        self.init(weight: s.weight, reps: s.reps, warmup: s.warmup == true, technique: s.technique, grip: s.grip, limb: s.limb, at: s.at,
+                  repLow: s.repLow, repHigh: s.repHigh)
     }
 }
 
@@ -57,6 +63,9 @@ final class WorkoutSession {
     var isEditMode: Bool { existingSessionId != nil }
     let phase: PhaseKind?
     let goal: Goal
+    /// The block week, and the day as it is trained in it (a plan can alternate lifts).
+    let week: Int?
+    let thisWeek: WorkoutDay
 
     private(set) var effectiveDay: WorkoutDay
     private(set) var added: [Exercise] = []
@@ -88,7 +97,11 @@ final class WorkoutSession {
         program = ProgramStore.getStoredProgram()
         origin = route.origin
         existingSessionId = route.existingSessionId
-        effectiveDay = route.day
+        let blockWeek = route.existingSessionId == nil && route.origin == .program ? PlanStore.getActiveWeek() : nil
+        week = blockWeek
+        let trained = Loading.dayForWeek(route.day, blockWeek)
+        thisWeek = trained
+        effectiveDay = trained
         phase = route.existingSessionId == nil ? PlanStore.getActivePhase() : nil
         goal = PlanStore.getTrainingGoal()
         coachDecisions = route.existingSessionId == nil ? PlanStore.getCoachDecisions() : []
@@ -108,7 +121,7 @@ final class WorkoutSession {
                 restoredDraft = DraftStore.hasSets(draft)
             }
         }
-        activeId = (day.exercises.first { workingCount($0.id) < $0.sets } ?? day.exercises.first)?.id
+        activeId = (thisWeek.exercises.first { workingCount($0.id) < $0.sets } ?? thisWeek.exercises.first)?.id
     }
 
     var allExercises: [Exercise] { effectiveDay.exercises + added }
@@ -157,8 +170,9 @@ final class WorkoutSession {
     private func recomputePlan() {
         guard let snap = snapshot else { return }
         let plan = Coach.computeProgramPlan(program, snap, phase: phase, goal: goal, phaseOf: PlanStore.getPhaseResolver(),
-                                            experience: PlanStore.getProfileOrDefault().experience, decisions: coachDecisions)
-        effectiveDay = Dosage.applyPhaseRanges(Coach.applyPlanToDay(day, plan), goal, phase)
+                                            experience: PlanStore.getProfileOrDefault().experience, decisions: coachDecisions,
+                                            rulesRun: Loading.rulesInForce(program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
+        effectiveDay = Dosage.applyPhaseRanges(Coach.applyPlanToDay(thisWeek, plan), goal, phase)
         planChanges = plan.days[day.id]?.changes ?? []
         recomputeContexts()
     }
@@ -169,26 +183,47 @@ final class WorkoutSession {
         let experience = Experience.effectiveExperience(PlanStore.getProfileOrDefault(), snap)
         let resolver = PlanStore.getPhaseResolver()
         let present = Set(allExercises.map(\.id))
+        let loading = week == nil ? nil : PlanStore.getLoadingContext(snap, program, dayId: day.id)
+        let followed = PlanStore.getFollowedPrograms(program)
         var out: [String: ExerciseContext] = [:]
         for ex in allExercises {
             let depth = Recommendations.historyDepthFor(experience)
-            let variation = SessionHistory.expectedVariation(ex, snap)
+            let variation = SessionHistory.expectedVariation(ex, snap, followed)
             let weightType = Catalog.getExerciseMeta(ex.id).weightType
-            let h = SessionHistory.exerciseHistory(snap, ex.id, depth, positions, variation, weightType: weightType)
+            let h = SessionHistory.exerciseHistory(snap, ex.id, depth, positions, variation, weightType: weightType,
+                                                   skip: loading.map { Loading.otherDose($0, ex.id) })
             let max = PlanStore.getOneRepMax(ex.id)
             let ctx = PrescriptionContext(
                 weightType: weightType, phase: phase, goal: goal, experience: experience, unit: Catalog.unitFor(ex.id),
                 oneRepMax: max.map { OneRepMaxInput(weight: $0.weight, updatedAt: $0.updatedAt) }, phaseOf: resolver,
                 scheme: Dosage.topSetScheme(ex, goal, experience, weightType) ? .topSet : .straight)
-            var plan = Recommendations.buildSetPlan(h.history, ex, ctx)
+            // A published plan's own loading comes first; the coach has everything
+            // else, and the lift itself once the plan hands it over.
+            let ruled = loading.flatMap { Loading.loadingPlan(ex, $0) }
+            if case .plan(let own)? = ruled {
+                out[ex.id] = ExerciseContext(plan: own, last: h.shaded ? nil : h.history.first, history: h.history, oneRepMax: max?.weight, variation: variation)
+                continue
+            }
+            let heavy = h.history.map { s in var s = s; s.sets = Loading.heavySets(s.sets); return s }
+            var plan = Recommendations.buildSetPlan(heavy, ex, ctx)
+            if case .handover(let why)? = ruled {
+                plan.goal = (why == .weeks ? "The plan's opening weeks are done, so the coach sets this lift now. "
+                    : "You missed reps twice in a row, so the coach sets this lift now. ") + plan.goal
+            }
             if h.shaded {
-                plan.goal = "First time logging this \(Variations.variationLabel(variation) ?? "variation") — the load is a light starting point from your two-sided sets. Pick the weight that fits; next time is built on what you do today. \(plan.goal)"
+                plan.goal = "First time logging it this way (\(Variations.variationLabel(variation) ?? "variation")) — the load is a light starting point from your usual sets. Pick the weight that fits; next time is built on what you do today. \(plan.goal)"
             } else if h.borrowed {
-                plan.goal = "First time logging this \(Variations.variationLabel(variation) ?? "variation") — the load comes from your other sets, so expect fewer reps. \(plan.goal)"
+                plan.goal = "First time logging it this way (\(Variations.variationLabel(variation) ?? "variation")) — the load comes from your other sets, so expect fewer reps. \(plan.goal)"
+            }
+            // The first time a plan asks for a variation, say what it means
+            if h.borrowed || h.history.isEmpty, let howTo = Variations.variationHowTo(ex.variation) { plan.goal = "\(howTo) \(plan.goal)" }
+            // The plan's own mid-block change, met for the first time
+            if h.borrowed, let later = ex.later, Variations.sameVariation(ex.variation, later.variation) {
+                plan.goal = "Your plan changes how you do this one from week \(later.week). \(plan.goal)"
             }
             var regression: ReplacementSuggestion?
             if Recommendations.needsRegression(h.history, ex),
-               let best = Substitution.suggestReplacements(ex, effectiveDay, snap, limit: 1, now: sessionStart, goal: goal, regression: true).first,
+               let best = Substitution.suggestReplacements(ex, effectiveDay, snap, limit: 1, now: sessionStart, goal: goal, regression: true, gear: PlanStore.getGear()).first,
                !present.contains(best.exercise.id) {
                 regression = best
             }
@@ -239,7 +274,13 @@ final class WorkoutSession {
         // A set added while editing a past session has no known time, so it carries none.
         var entry = entry
         let now = LiftLogEnv.now()
-        if !isEditMode { entry.at = now }
+        if !isEditMode {
+            entry.at = now
+            // Under a plan's own loading each set has its own target, recorded with it.
+            if entry.isWorking, let plan = contexts[id]?.plan, plan.byRule == true, let target = Loading.targetRange(plan, workingCount(id)) {
+                entry.repLow = target.repLow; entry.repHigh = target.repHigh
+            }
+        }
         sets[id, default: []].append(entry)
         lastSetAt = now
         if !isEditMode && !entry.warmup { restRunId += 1 }
@@ -263,6 +304,7 @@ final class WorkoutSession {
         // Correcting a set's numbers doesn't change when it was done.
         var entry = entry
         entry.at = list[index].at
+        entry.repLow = list[index].repLow; entry.repHigh = list[index].repHigh
         list[index] = entry
         sets[id] = list
         lastSetAt = LiftLogEnv.now()
@@ -318,8 +360,11 @@ final class WorkoutSession {
             let list = sets[id] ?? []
             let orderIdx = order.firstIndex(of: id)
             let slot = slots[id]
-            let range: (Int, Int)? = (slot?.repLow).flatMap { lo in (slot?.repHigh).map { (lo, $0) } }
+            let slotRange: (Int, Int)? = (slot?.repLow).flatMap { lo in (slot?.repHigh).map { (lo, $0) } }
+            let byRule = contexts[id]?.plan.byRule == true
             for (i, s) in list.enumerated() {
+                let own: (Int, Int)? = s.repLow.flatMap { lo in s.repHigh.map { (lo, $0) } }
+                let range = own ?? (byRule ? nil : slotRange)
                 inputs.append(SetInput(exerciseId: id, setNumber: i + 1, weight: s.weight, reps: s.reps, order: orderIdx,
                                        warmup: s.warmup ? true : nil, repLow: range?.0, repHigh: range?.1,
                                        technique: s.technique, grip: s.grip, limb: s.limb, at: s.at))

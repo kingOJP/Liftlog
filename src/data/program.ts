@@ -1,6 +1,6 @@
 import { getProgramStart } from './settings';
 import type { PhaseKind } from './plan';
-import type { SetTechnique, Grip, Limb } from './variations';
+import type { SetTechnique, Grip, LaterVariation, Limb } from './variations';
 import { variationName } from './variations';
 
 /**
@@ -52,6 +52,22 @@ export interface Exercise {
   technique?: SetTechnique;
   grip?: Grip;
   limb?: Limb;
+  /**
+   * The published plan's own loading rule for this lift (an id in
+   * data/loading.ts). `sets`/`repLow`/`repHigh` are then the dose the coach
+   * uses once the rule has run its course. An id this build doesn't know is
+   * ignored, and so is the rule once the lifter edits the dose or takes over
+   * the progression.
+   */
+  loading?: string;
+  /** the block weeks (1-based) this slot is trained in; absent = every week */
+  weeks?: number[];
+  /**
+   * A planned change: from this block week (1-based) on, the sets are done this
+   * way instead of the slot's own (planVariations.ts sets it, dayForWeek in
+   * loading.ts applies it). A variation the lifter picks themselves replaces it.
+   */
+  later?: LaterVariation;
   archived?: boolean;
 }
 
@@ -199,19 +215,33 @@ export function slotDisplayName(ex: Pick<Exercise, 'name' | 'technique' | 'grip'
   return variationName(ex.name, { technique: ex.technique, grip: ex.grip, limb: ex.limb });
 }
 
+/** "From week 4: Wide Grip Seated Cable Row" — a slot's planned change; null when it has none. */
+export function laterLabel(ex: Pick<Exercise, 'name' | 'later'>): string | null {
+  return ex.later ? `From week ${ex.later.week}: ${variationName(ex.name, ex.later)}` : null;
+}
+
 /**
  * "3 sets · 8–12 reps", or "3 sets" when unprescribed — the long form. A slot
  * A prescribed variation is no longer repeated here: it is in the slot's name
  * (`slotDisplayName`), where it can't be missed.
  */
 export function prescriptionDetail(
-  ex: Pick<Exercise, 'sets' | 'repLow' | 'repHigh' | 'progression' | 'technique' | 'grip' | 'limb'>,
+  ex: Pick<Exercise, 'sets' | 'repLow' | 'repHigh' | 'progression' | 'technique' | 'grip' | 'limb' | 'weeks'>,
 ): string {
   const sets = `${ex.sets} set${ex.sets === 1 ? '' : 's'}`;
-  const base = ex.repLow != null && ex.repHigh != null
+  let base = ex.repLow != null && ex.repHigh != null
     ? `${sets} · ${rangeLabel(ex.repLow, ex.repHigh)} reps`
     : sets;
+  if (ex.weeks) base = `${base} · ${weeksLabel(ex.weeks)}`;
   return ex.progression === 'manual' ? `${base} · your own progression` : base;
+}
+
+/** "odd weeks", "even weeks" or "weeks 2, 4" — when a slot isn't trained every week. */
+export function weeksLabel(weeks: number[]): string {
+  if (weeks.length > 2 && weeks.every((w, i) => w === weeks[0] + 2 * i) && weeks[0] <= 2) {
+    return weeks[0] === 1 ? 'odd weeks' : 'even weeks';
+  }
+  return `week${weeks.length === 1 ? '' : 's'} ${weeks.join(', ')}`;
 }
 
 // ── Calendar weeks (Monday-anchored) ─────────────────────────────────────────

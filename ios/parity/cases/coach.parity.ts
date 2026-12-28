@@ -2,6 +2,7 @@
 // Coach card (volume status, highlights, opportunities, next day).
 import { it } from 'vitest';
 import { Fixture, DEFAULT_NOW } from '../harness';
+import type { Gear } from '../../../src/data/gear';
 import { computeProgramPlan, applyPlanToDay, estimatedMinutesFor } from '../../../src/data/coach';
 import type { ProgramPlan } from '../../../src/data/coach';
 import { computeCoaching } from '../../../src/data/insights';
@@ -45,18 +46,22 @@ const plans: TrainingPlan[] = [{ id: 'p', goal: 'hypertrophy', origin: 'planned'
   id: 'b', name: 'B', focus: 'hypertrophy', startDate: '2026-02-09', program: [], intent: '', progression: '', status: 'active', activatedAt: 1,
   phases: ['accumulation', 'accumulation', 'deload', 'accumulation', 'accumulation', 'accumulation'],
 }] }];
-interface Opts { goal?: Goal | null; experience?: ExperienceLevel | null; phase?: PhaseKind | null; decisions?: CoachDecision[]; phased?: boolean; now?: number }
+interface Opts { goal?: Goal | null; experience?: ExperienceLevel | null; phase?: PhaseKind | null; decisions?: CoachDecision[]; phased?: boolean; now?: number; rulesRun?: boolean; gear?: Gear }
 const CONTEXTS: Opts[] = [
   {}, { goal: 'hypertrophy' }, { goal: 'sport-support' }, { goal: 'fat-loss', experience: 'beginner' }, { goal: 'strength', experience: 'advanced' },
   { phase: 'deload' }, { phase: 'maintenance' }, { phase: 'accumulation', phased: true }, { experience: 'beginner' },
   { decisions: [{ key: '1:cable-lateral-raises:add-set', accepted: false, at: 1 }, { key: '2:ez-bar-curls:add-set', accepted: false, at: 1 }, { key: '3:barbell-back-squat:remove-set', accepted: false, at: 1 }, { key: '1:cable-pushdown:add-set', accepted: true, at: 1 }] },
-  { now: DEFAULT_NOW + 20 * DAY }, { now: DEFAULT_NOW + 40 * DAY },
+  { gear: { access: 'minimal', only: 'bodyweight' } }, { gear: { access: 'dumbbells-only' }, experience: 'beginner' },
+  { rulesRun: true }, { now: DEFAULT_NOW + 20 * DAY }, { now: DEFAULT_NOW + 40 * DAY },
 ];
 const planObj = (p: ProgramPlan) => ({
   ready: p.ready, changes: p.changes, suggestions: p.suggestions,
   weeklyMuscleSets: Object.fromEntries([...p.weeklyMuscleSets].sort((a, b) => (a[0] < b[0] ? -1 : 1))),
   days: Object.fromEntries([...p.days].sort((a, b) => a[0] - b[0]).map(([k, v]) => [String(k), v])),
 });
+
+/** a week at too little volume to grow on, with every slot already at its most sets */
+const FULL: WorkoutDay[] = SHORT.map(d => ({ ...d, exercises: d.exercises.map(e => ({ ...e, sets: 5 })) }));
 
 it('coach fixture', () => {
   const f = new Fixture('coach');
@@ -66,12 +71,12 @@ it('coach fixture', () => {
       const args = [program, h.sessions, h.logs, o] as [WorkoutDay[], Session[], SetLog[], Opts];
       f.record(`plan ${hn} ${i}`, 'computeProgramPlan', args, (p, s, l, c) => {
         const plan = computeProgramPlan(p, buildSnapshot(s, l), c.now ?? DEFAULT_NOW, c.phase ?? null, c.goal ?? null,
-          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? []);
+          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? [], c.rulesRun ?? false, c.gear ?? null);
         return { plan: planObj(plan), applied: p.map(d => applyPlanToDay(d, plan)) };
       });
       f.record(`coaching ${hn} ${i}`, 'computeCoaching', args, (p, s, l, c) => {
         const r = computeCoaching(p, buildSnapshot(s, l), c.now ?? DEFAULT_NOW, c.phase ?? null, c.goal ?? 'general',
-          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? []);
+          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? [], c.rulesRun ?? false, c.gear ?? null);
         return { ...r, plan: planObj(r.plan) };
       });
     });
@@ -86,6 +91,12 @@ it('coach fixture', () => {
     const r = computeCoaching(p, buildSnapshot(s, l), DEFAULT_NOW);
     return { ...r, plan: planObj(r.plan) };
   });
+  for (const gear of [undefined, { access: 'home-rack' }, { access: 'dumbbells-only' }, { access: 'minimal' }, { access: 'minimal', only: 'bodyweight' }, { only: 'dumbbells' }] as (Gear | undefined)[])
+    for (const experience of ['beginner', 'advanced'] as const)
+      f.record(`plan gear ${gear?.access} ${gear?.only} ${experience}`, 'computeProgramPlan', [FULL, HISTS.few.sessions, HISTS.few.logs, { gear, experience }] as [WorkoutDay[], Session[], SetLog[], Opts], (p, s, l, c) => {
+        const plan = computeProgramPlan(p, buildSnapshot(s, l), DEFAULT_NOW, null, null, null, c.experience ?? null, [], false, c.gear ?? null);
+        return { plan: planObj(plan), applied: p.map(d => applyPlanToDay(d, plan)) };
+      });
   for (const d of [...PROGRAM, ...SHORT]) f.record(`minutes ${d.label}`, 'estimatedMinutesFor', [d], estimatedMinutesFor);
   f.write();
 });

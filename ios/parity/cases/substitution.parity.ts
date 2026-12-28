@@ -4,6 +4,7 @@ import { Fixture, DEFAULT_NOW } from '../harness';
 import { candidateProfiles, suggestReplacements } from '../../../src/data/substitution';
 import { buildSnapshot } from '../../../src/data/analytics';
 import { EXERCISES } from '../../../src/data/exercises';
+import type { Gear } from '../../../src/data/gear';
 import type { Goal } from '../../../src/data/plan';
 import type { Exercise, WorkoutDay } from '../../../src/data/program';
 import type { Session, SetLog } from '../../../src/db/database';
@@ -34,5 +35,12 @@ it('substitution fixture', () => {
         suggestReplacements(tt, dd, s && l ? buildSnapshot(s, l) : null, lim, DEFAULT_NOW, g, { regression: r }));
   for (const id of EXERCISES.map(e => e.id)) f.record(`any ${id}`, 'suggestReplacements', [ex(id), DAYS[0], null, null, null, false, 5],
     (tt: Exercise, dd: WorkoutDay, _s: null, _l: null, _g: null, _r: boolean, lim: number) => suggestReplacements(tt, dd, null, lim, DEFAULT_NOW, null));
+  for (const level of ['beginner', 'intermediate', 'advanced'] as const) for (const hist of [false, true]) for (const [d, t] of targets)
+    f.record(`level ${level} ${t.id} ${hist}`, 'suggestForLevel', [t, d, hist ? sessions : null, hist ? logs : null, level],
+      (tt: Exercise, dd: WorkoutDay, s: Session[] | null, l: SetLog[] | null, x: 'beginner' | 'intermediate' | 'advanced') =>
+        suggestReplacements(tt, dd, s && l ? buildSnapshot(s, l) : null, 5, DEFAULT_NOW, null, { experience: x }));
+  for (const gear of [{ access: 'home-rack' }, { access: 'dumbbells-only' }, { access: 'minimal' }, { access: 'minimal', only: 'bodyweight' }, { access: 'full-gym', only: 'dumbbells' }] as Gear[]) for (const [d, t] of targets)
+    f.record(`gear ${gear.access} ${gear.only} ${t.id}`, 'suggestWithGear', [t, d, gear],
+      (tt: Exercise, dd: WorkoutDay, g: Gear) => suggestReplacements(tt, dd, null, 5, DEFAULT_NOW, null, { gear: g }));
   f.write();
 });

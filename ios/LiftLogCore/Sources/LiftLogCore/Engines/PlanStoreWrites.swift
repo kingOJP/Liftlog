@@ -149,7 +149,8 @@ extension PlanStore {
             id: PlanMath.generatePlanId(), name: "", focus: proposal.input.goal, startDate: proposal.input.startDate,
             phases: proposal.phases, openEnded: nil, program: proposal.days, intent: proposal.intent,
             progression: proposal.progression, status: .pending, activatedAt: now, completedAt: nil, completedBy: nil,
-            replacedBlockId: nil, replacedProgram: nil, experience: proposal.input.experience, retrospective: nil, coachDecisions: nil)
+            replacedBlockId: nil, replacedProgram: nil, experience: proposal.input.experience, templateId: proposal.input.templateId,
+            retrospective: nil, coachDecisions: nil)
         let notes = proposal.input.notes.trimmingCharacters(in: .whitespacesAndNewlines)
         let pending = PendingActivation(goal: proposal.input.goal, goalNotes: notes.isEmpty ? nil : notes, block: block, createdAt: now)
 

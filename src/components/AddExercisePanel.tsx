@@ -3,7 +3,7 @@ import type { Exercise, LibraryExercise } from '../data/program';
 import {
   addToExerciseLibrary, findExerciseByName, generateExerciseId, pickableExercises,
 } from '../data/programStore';
-import { getExerciseMeta } from '../data/exercises';
+import { getExerciseMeta, levelLabelFor } from '../data/exercises';
 import type { TrainingSnapshot } from '../data/analytics';
 import type { MuscleGroup } from '../data/taxonomy';
 import { MUSCLE_GROUPS } from '../data/taxonomy';
@@ -185,7 +185,7 @@ export default function AddExercisePanel({
                   <div className="add-search-text">
                     <span className="add-search-name">{ex.name}</span>
                     <span className="add-search-meta">
-                      {[muscle].filter(Boolean).join(' · ')}
+                      {[muscle, levelLabelFor(ex.id)].filter(Boolean).join(' · ')}
                     </span>
                   </div>
                   <InfoButton name={ex.name} onClick={() => info.open(ex.id, ex.name)} />

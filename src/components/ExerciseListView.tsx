@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { isRetiredExercise } from '../data/legacyIds';
 import { getExerciseLibrary } from '../data/programStore';
-import { getExerciseMeta } from '../data/exercises';
+import { getExerciseMeta, levelLabelFor } from '../data/exercises';
 import { filterExercises } from '../data/search';
 import './ExerciseListView.css';
 
@@ -38,7 +38,7 @@ export default function ExerciseListView({ onBack, onSelectExercise }: Props) {
       </div>
       <div className="exercise-list-body">
         {shown.map(ex => {
-          const muscle = getExerciseMeta(ex.id).primaryMuscle;
+          const detail = [getExerciseMeta(ex.id).primaryMuscle, levelLabelFor(ex.id)].filter(Boolean).join(' · ');
           return (
             <button
               key={ex.id}
@@ -47,7 +47,7 @@ export default function ExerciseListView({ onBack, onSelectExercise }: Props) {
             >
               <span className="exercise-list-text">
                 <span className="exercise-list-name">{ex.name}</span>
-                {muscle && <span className="exercise-list-muscle">{muscle}</span>}
+                {detail && <span className="exercise-list-muscle">{detail}</span>}
               </span>
               <span className="exercise-list-chevron">›</span>
             </button>

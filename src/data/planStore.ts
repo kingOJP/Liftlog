@@ -24,6 +24,10 @@ import { computeBlockRetrospective } from './retrospective';
 import type { PlanProposal } from './planner';
 import type { OneRepMax, StrengthGoal, StrengthState } from './strength';
 import { emptyStrengthState } from './strength';
+import { loadingWeek } from './loading';
+import { planTemplate } from './planTemplates';
+import type { Gear } from './gear';
+import type { LoadingContext } from './loading';
 
 const PLAN_KEY = 'liftlog_plan';
 
@@ -172,6 +176,42 @@ export function getActiveBlockInfo(): { plan: TrainingPlan; block: TrainingBlock
   const plan = getActivePlan();
   const block = plan?.blocks.find(b => b.status === 'active');
   return plan && block ? { plan, block } : null;
+}
+
+/**
+ * What a published plan's loading rules replay (data/loading.ts): every block
+ * that has started, the running one last. Null when no scheduled block runs.
+ */
+export function getLoadingContext(
+  snapshot: TrainingSnapshot, program: WorkoutDay[], dayId: number, now = Date.now(),
+): LoadingContext | null {
+  const active = getActiveBlockInfo()?.block;
+  if (!active || active.openEnded) return null;
+  const earlier = getPlanState().plans.flatMap(p => p.blocks)
+    .filter(b => b.status === 'completed' && blockAnchor(b).getTime() < blockAnchor(active).getTime())
+    .sort((a, b) => blockAnchor(a).getTime() - blockAnchor(b).getTime());
+  return { snapshot, blocks: [...earlier, active], program, dayId, now, maxOf: getOneRepMax };
+}
+
+/** The live program and every program the journey has run, for telling a plan's way of doing a lift from a habit. */
+export function getFollowedPrograms(program: WorkoutDay[]): WorkoutDay[][] {
+  return [program, ...getPlanState().plans.flatMap(p => p.blocks).filter(b => b.status !== 'pending').map(b => b.program)];
+}
+
+/** The running block's 0-based week, or null when no scheduled block is running. */
+export function getActiveWeek(now = Date.now()): number | null {
+  return loadingWeek(getActiveBlockInfo()?.block, now);
+}
+
+/** The published plan behind the running block, or the last one finished. */
+export function getLatestTemplateId(): string | undefined {
+  return (getActiveBlockInfo()?.block ?? getLatestCompletedBlock())?.templateId;
+}
+
+/** What the coach may suggest training with: their equipment, inside the plan they are running. */
+export function getGear(): Gear {
+  const only = planTemplate(getActiveBlockInfo()?.block.templateId)?.only;
+  return { access: getProfileOrDefault().equipment, ...(only ? { only } : {}) };
 }
 
 /**
@@ -333,6 +373,7 @@ export function activateProposal(
     status: 'pending',
     activatedAt: now,
     experience: proposal.input.experience,
+    ...(proposal.input.templateId ? { templateId: proposal.input.templateId } : {}),
   };
   const pending: PendingActivation = {
     goal: proposal.input.goal,

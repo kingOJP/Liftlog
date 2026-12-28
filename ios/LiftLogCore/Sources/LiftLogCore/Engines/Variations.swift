@@ -30,6 +30,17 @@ public enum Variations {
         }
     }
 
+    /// What to actually do, for the first time a plan asks for this; nil when the name says it all.
+    public static func variationHowTo(_ v: SetVariation?) -> String? {
+        var parts: [String] = []
+        if let t = v?.technique {
+            let info = techniqueInfo(t)
+            parts.append("\(info.label): \(info.blurb.prefix(1).lowercased())\(info.blurb.dropFirst())")
+        }
+        if let l = v?.limb, l != .twoArm { parts.append("Do one side, then the other: the weight and reps are for each side.") }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
+    }
+
     public static func gripInfo(_ g: Grip) -> GripInfo {
         switch g {
         case .close: GripInfo(label: "Close", short: "close grip")

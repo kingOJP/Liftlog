@@ -33,6 +33,7 @@
 //     the load, gut the sets.
 
 import type { MuscleGroup, MovementPattern } from './taxonomy';
+import type { Grip, Limb, SetTechnique, SetVariation } from './variations';
 import type {
   PhaseKind, SportContext, SportId, SportEvent, Discipline, ExperienceLevel,
   EnduranceLoad, RaceProximity,
@@ -65,6 +66,9 @@ export interface Slot {
   /** takes the event's main-lift rep range (bilateral squat/hinge only — a
    *  step-up or chin-up is a main slot but not a 4×4–6 lift) */
   heavy?: boolean;
+  /** the lowest level that gets this slot: the rest of the original waits until
+   *  the athlete is ready for it. Absent = everyone */
+  from?: ExperienceLevel;
   /** may repeat an exercise already programmed on ANOTHER day (full-body
    *  A/B alternation of the big compounds); never twice in one day */
   reuse?: boolean;
@@ -74,6 +78,18 @@ export interface Slot {
   dose?: SlotDose;
   /** why this slot exists, in coach voice; shown on the exercise in review */
   why?: string;
+  /** the exercise a published plan uses here (planTemplates.ts), by name */
+  original?: string;
+  /** the plan's own loading rule for that lift (loading.ts); dropped if another lift fills the slot */
+  loading?: string;
+  /** the block weeks (1-based) the slot is trained in; absent = every week */
+  weeks?: number[];
+  /** how the plan does this lift; a part the picked exercise doesn't offer is dropped */
+  technique?: SetTechnique;
+  grip?: Grip;
+  limb?: Limb;
+  /** how the plan does it in the second half of the block */
+  later?: SetVariation;
 }
 
 export interface DayTemplate {

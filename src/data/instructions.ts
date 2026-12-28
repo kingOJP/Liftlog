@@ -361,6 +361,56 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     ],
     faults: ['Kipping or swinging', 'Half reps from a bent-arm start'],
   },
+  'assisted-pull-ups': {
+    setup: 'Pick the help on the stack (more weight makes it easier), kneel or stand on the pad and take a grip a little wider than your shoulders.',
+    cues: [
+      'Start from straight arms with your shoulders pulled down.',
+      'Drive your elbows toward your ribs and bring your chest up to the bar.',
+      'Get your chin over the bar, then take two seconds on the way down.',
+      'When the reps get easy, take help off the stack.',
+    ],
+    faults: ['Bouncing off the pad', 'Setting so much help that the machine does the pull', 'Stopping short at the bottom'],
+  },
+  'assisted-dips': {
+    setup: 'Pick the help on the stack (more weight makes it easier), kneel or stand on the pad and lock your arms out on the handles.',
+    cues: [
+      'Lean forward slightly and keep your shoulders down.',
+      'Lower until your upper arms are about level with the floor.',
+      'Press back up to straight arms without shrugging.',
+      'When the reps get easy, take help off the stack.',
+    ],
+    faults: ['Bouncing off the pad', 'Dropping deeper than your shoulders like', 'Shoulders creeping up to your ears'],
+  },
+  'negative-pull-ups': {
+    setup: 'Stand on a box under the bar and grip it with palms facing away, hands a little wider than your shoulders.',
+    cues: [
+      'Step or hop up so you start with your chin over the bar.',
+      'Take your feet off the box and hold the top for a second.',
+      'Lower yourself as slowly as you can, aiming for 3–5 seconds.',
+      'Put your feet back on the box before you climb up for the next one.',
+    ],
+    faults: ['Dropping through the bottom half', 'Shoulders up by your ears', 'Pulling yourself up instead of using the box'],
+  },
+  'bodyweight-squat': {
+    setup: 'Stand with your feet about shoulder width apart, toes turned out slightly, arms out in front for balance.',
+    cues: [
+      'Sit down between your hips as if there were a low chair behind you.',
+      'Keep your whole foot on the floor and your knees in line with your toes.',
+      'Go as low as you can while your back stays flat.',
+      'Stand all the way up. When this gets easy, slow the way down to three seconds.',
+    ],
+    faults: ['Heels lifting', 'Knees caving in', 'Stopping well above parallel'],
+  },
+  'bodyweight-split-squat': {
+    setup: 'Stand in a long stride, one foot forward and one back, up on the toes of the back foot. Hands on your hips, or on a wall for balance.',
+    cues: [
+      'Drop straight down until your back knee almost touches the floor.',
+      'Keep most of your weight on the front foot, heel down.',
+      'Push through the front foot to stand up.',
+      'Do all your reps on one leg, then switch. When it gets easy, put the back foot up on a chair or a step.',
+    ],
+    faults: ['Standing on a tightrope, one foot straight in front of the other', 'Pushing off the back foot', 'Cutting the bottom short'],
+  },
   'chin-ups': {
     setup: 'Hang from the bar with palms facing you, hands about shoulder width apart.',
     cues: [
@@ -1041,7 +1091,7 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     faults: ['Lifting the chest off the pad to heave the weight', 'Shrugging the shoulders up'],
   },
   'inverted-row': {
-    setup: 'Set a bar in a rack (or a Smith machine) at about waist height. Lie under it, grip just wider than your shoulders, heels on the floor and body straight.',
+    setup: 'Use any steady bar at about waist height: in a rack, a Smith machine, a low playground bar, or rings. Lie under it, grip just wider than your shoulders, heels on the floor and body straight.',
     cues: [
       'Pull your chest up to the bar, leading with the chest.',
       'Squeeze your shoulder blades together at the top.',

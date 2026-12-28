@@ -22,6 +22,9 @@ public struct ExercisePoint: Codable, Hashable, Sendable {
     public var prLabels: [String]
     public var easy: Bool
     public var style: String
+    /// the workout it was logged in, and whether to a plan's exact targets — see Analytics.lighterDays
+    public var dayId: Int
+    public var exact: Bool
 }
 
 public struct DatedLabel: Codable, Hashable, Sendable { public var ts: Double; public var label: String }
@@ -90,12 +93,12 @@ public enum Progress {
                 let sets = byExercise[exerciseId]!
                 let style = dominantStyle(sets)
                 let prKey = "\(exerciseId)|\(style)"
-                var bestE1rm = 0.0, validE1rm = 0.0, tonnage = 0.0, totalReps = 0.0, maxWeight = 0.0
+                var bestE1rm = 0.0, validE1rm = 0.0, tonnage = 0.0, totalReps = 0.0, maxWeight = -Double.infinity
                 var weightCounts: [Double: Int] = [:]
                 for s in sets {
                     bestE1rm = Swift.max(bestE1rm, Analytics.epley1RM(s.weight, s.reps))
                     if s.reps <= e1rmValidReps { validE1rm = Swift.max(validE1rm, Analytics.epley1RM(s.weight, s.reps)) }
-                    tonnage += s.weight * s.reps
+                    tonnage += Analytics.setTonnage(s)
                     totalReps += s.reps
                     maxWeight = Swift.max(maxWeight, s.weight)
                     weightCounts[s.weight, default: 0] += 1
@@ -107,8 +110,11 @@ public enum Progress {
                 var prLabels: [String] = []
                 let prevBest = bestWeight[prKey]
                 let weightPR = !easy && prevBest != nil && maxWeight > prevBest!
-                if weightPR { prLabels.append("Weight PR — \(Units.fmtWeight(maxWeight))") }
-                bestWeight[prKey] = Swift.max(prevBest ?? 0, maxWeight)
+                if weightPR {
+                    prLabels.append(maxWeight > 0 ? "Weight PR — \(Units.fmtWeight(maxWeight))"
+                        : maxWeight == 0 ? "First unassisted set" : "Least help yet — \(Units.fmtWeight(maxWeight))")
+                }
+                bestWeight[prKey] = Swift.max(prevBest ?? -Double.infinity, maxWeight)
                 var repPR = false
                 var repMap = bestRepsAtWeight[prKey] ?? [:]
                 var wOrder: [Double] = [], sessionBest: [Double: Double] = [:]
@@ -121,7 +127,7 @@ public enum Progress {
                     let prev = repMap[weight]
                     if !easy, let prev, reps > prev {
                         repPR = true
-                        prLabels.append(weight > 0 ? "Rep PR — \(JS.string(reps)) × \(Units.fmtWeight(weight))" : "Rep PR — \(JS.string(reps)) bodyweight reps")
+                        prLabels.append(weight != 0 ? "Rep PR — \(JS.string(reps)) × \(Units.fmtWeight(weight))" : "Rep PR — \(JS.string(reps)) bodyweight reps")
                     }
                     repMap[weight] = Swift.max(prev ?? 0, reps)
                 }
@@ -132,7 +138,8 @@ public enum Progress {
                     ts: ts, sessionId: session.id ?? 0, bestE1rm: bestE1rm, validE1rm: validE1rm, tonnage: tonnage,
                     totalReps: totalReps, maxWeight: maxWeight, workingWeight: workingWeight,
                     sets: sets.map { WeightReps(weight: $0.weight, reps: $0.reps) }, position: posMap?[exerciseId],
-                    weightPR: weightPR, repPR: repPR, prLabels: labels, easy: easy, style: style))
+                    weightPR: weightPR, repPR: repPR, prLabels: labels, easy: easy, style: style,
+                    dayId: session.dayId, exact: Analytics.hasExactTarget(sets)))
             }
         }
         return series
@@ -155,7 +162,10 @@ public enum Progress {
     }
 
     static func normalizedReps(_ p: ExercisePoint, _ ref: Double) -> Double {
-        if ref <= 0 { return p.totalReps }
+        if ref < 0 {
+            return p.sets.reduce(0) { $0 + Swift.max(0, $1.reps + ($1.weight - ref) / Progression.assistLbPerRep) }
+        }
+        if ref == 0 { return p.totalReps }
         return p.sets.reduce(0) { $0 + Swift.max(0, $1.reps + ((($1.weight - ref) / ref) * 100) / pctLoadPerRep) }
     }
 
@@ -172,10 +182,12 @@ public enum Progress {
         return Variations.variationLabel(v) ?? "straight sets"
     }
 
-    public static func assessExercise(_ exerciseId: String, _ points: [ExercisePoint], _ goal: Goal,
+    public static func assessExercise(_ exerciseId: String, _ allPoints: [ExercisePoint], _ goal: Goal,
                                       name: String? = nil, windowSize: Int? = trendWindowSessions) -> ExerciseProgress {
+        // A plan that trains the lift heavy one day and light another is judged on the heavy day
+        let light = Analytics.lighterDays(allPoints.map { .init(ts: $0.ts, dayId: $0.dayId, e1rm: $0.validE1rm, exact: $0.exact) })
+        let points = light.isEmpty ? allPoints : allPoints.filter { !light.contains($0.dayId) }
         let window = windowSize.map { Array(points.suffix($0)) } ?? points
-        let last = window.last
         let hardWindow = window.filter { !$0.easy }
         let hardOrAll = hardWindow.isEmpty ? window : hardWindow
         let latestStyle = hardOrAll.last?.style ?? ""
@@ -214,7 +226,7 @@ public enum Progress {
         func fmt(_ v: Double) -> String { "\(v > 0 ? "+" : "")\(JS.toFixed(v, 1))%" }
         if prs > 0 { evidence.append(recentPRs[0].label + (prs > 1 ? " (+\(prs - 1) more PR\(prs > 2 ? "s" : ""))" : "")) }
         if let e = e1rmChangePct { evidence.append("est. 1RM \(fmt(e)) over \(trendWindow.count) sessions") }
-        if let v = volumeChangePct { evidence.append("\(bodyweight ? "total reps" : "volume load") \(fmt(v))") }
+        if let v = volumeChangePct { evidence.append("\(bodyweight ? "total reps" : (first?.workingWeight ?? 0) < 0 ? "work done" : "volume load") \(fmt(v))") }
         if goal == .fatLoss, let e = e1rmChangePct, abs(e) <= 2, e > -2 { evidence.append("holding strength in a deficit — that's a win") }
         if positionShifted { evidence.append("trained later in the workout than usual last time — that session isn't counted against you") }
         if !hardWindow.isEmpty && hardWindow.count < window.count { evidence.append("planned easy-week sessions are left out of the trend") }
@@ -227,7 +239,7 @@ public enum Progress {
         else if judged.count < minTrendSessions && !styleChanged { evidence.append("only a couple of hard sessions since the easy week — no verdict yet") }
         return ExerciseProgress(
             exerciseId: exerciseId, name: name ?? ProgramStore.getExerciseName(exerciseId), status: status,
-            score: JS.round(score * 100) / 100, sessions: window.count, totalSessions: points.count, lastTs: last?.ts ?? 0,
+            score: JS.round(score * 100) / 100, sessions: window.count, totalSessions: allPoints.count, lastTs: allPoints.last?.ts ?? 0,
             e1rmChangePct: e1rmChangePct.map { JS.round($0 * 10) / 10 }, volumeChangePct: volumeChangePct.map { JS.round($0 * 10) / 10 },
             weightPRs: weightPRs, repPRs: repPRs, positionShifted: positionShifted, evidence: evidence, recentPRs: recentPRs)
     }

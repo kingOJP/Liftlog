@@ -22,11 +22,20 @@ import {
 import { getExerciseName } from './programStore';
 import { primaryMuscleFor } from './analytics';
 import { assessExercise, exercisePointSeries, MIN_TREND_SESSIONS } from './progress';
+import type { ExercisePoint } from './progress';
 import type { BlockRetrospective, ExerciseOutcome, MuscleOutcome, TrainingBlock } from './plan';
 import { blockAnchor, blockEndTs, blockPhaseResolver } from './plan';
 
 const WEEK_MS = 7 * 86_400_000;
 const MIN_SESSIONS_FOR_TREND = MIN_TREND_SESSIONS;
+
+/** The way most of these sessions were done; the latest of two that tie. */
+function mostTrainedStyle(points: ExercisePoint[]): string {
+  const counts = new Map<string, number>();
+  for (const p of points) counts.set(p.style ?? '', (counts.get(p.style ?? '') ?? 0) + 1);
+  const most = Math.max(...counts.values());
+  return [...points].reverse().map(p => p.style ?? '').find(s => counts.get(s) === most)!;
+}
 
 export function computeBlockRetrospective(
   block: TrainingBlock,
@@ -90,9 +99,14 @@ export function computeBlockRetrospective(
   let blockPRs = 0;
   for (const [exerciseId, points] of exercisePointSeries(snapshot, include, phaseOf)) {
     if (points.length < 2) continue;
-    const assessment = assessExercise(exerciseId, points, block.focus, undefined, Infinity);
     const hard = points.filter(p => !p.easy);
-    const judged = hard.length > 0 ? hard : points;
+    // One way of doing the lift at a time: the one the block trained most. A
+    // plan can move a lift to one arm halfway, and 80 lbs with both next to 45
+    // with one says nothing about strength.
+    const style = mostTrainedStyle(hard.length > 0 ? hard : points);
+    const sameStyle = points.filter(p => (p.style ?? '') === style);
+    const assessment = assessExercise(exerciseId, sameStyle, block.focus, undefined, Infinity);
+    const judged = (hard.length > 0 ? hard : points).filter(p => (p.style ?? '') === style);
     const first = judged[0];
     const end = judged[judged.length - 1];
     const prCount = points.reduce((n, p) => n + (p.weightPR ? 1 : 0) + (p.repPR ? 1 : 0), 0);

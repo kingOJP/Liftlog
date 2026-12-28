@@ -10,7 +10,8 @@ import {
   computeMuscleHeat, dateInputValue, defaultHeatRange, HEAT_PRESETS, presetCopy, previousWindow, rangeWindow,
 } from '../data/heatmap';
 import type { HeatPreset, HeatRange } from '../data/heatmap';
-import { getActivePhase, getTrainingGoal, getPhaseResolver, getProfileOrDefault, getCoachDecisions, getOneRepMax } from '../data/planStore';
+import { getActivePhase, getGear, getTrainingGoal, getPhaseResolver, getProfileOrDefault, getCoachDecisions, getOneRepMax, getActiveWeek } from '../data/planStore';
+import { rulesInForce } from '../data/loading';
 import { STATUS_INFO } from '../data/progress';
 import { goalLabel } from '../data/plan';
 import { BarChart, LineChart } from './charts';
@@ -88,7 +89,7 @@ export default function MetricsView({ program, onBack, onViewStrength }: Props) 
       setMetrics(m);
       setSnapshot(snap);
       if (m.exercises.length > 0) setSelectedExercise(m.exercises[0].exerciseId);
-      setCoaching(computeCoaching(program, snap, Date.now(), getActivePhase(), getTrainingGoal(), getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions()));
+      setCoaching(computeCoaching(program, snap, Date.now(), getActivePhase(), getTrainingGoal(), getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear()));
     });
     return () => { cancelled = true; };
   }, [program]);

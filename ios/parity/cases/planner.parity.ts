@@ -5,6 +5,7 @@ import {
   parseGuidance, applyInjuryArea, introWeeksFor, stimulusChange, buildPhases, sessionBudgetFor, buildPlanProposal, defaultBlockWeeks,
 } from '../../../src/data/planner';
 import type { PlannerInput, StimulusChange } from '../../../src/data/planner';
+import { PLAN_TEMPLATES, templateLayout } from '../../../src/data/planTemplates';
 import { buildSnapshot } from '../../../src/data/analytics';
 import { EXERCISES } from '../../../src/data/exercises';
 import type {
@@ -107,5 +108,40 @@ it('planner fixture', () => {
   for (const sport of [SPORT_TRI, SPORT_RUN, { ...SPORT_TRI, event: 'tri-sprint', load: 'low', proximity: 'far', niggles: ['achilles', 'shoulder'], weakLink: 'bike' } as SportContext])
     for (const days of [2, 3, 4]) for (const x of EXP) for (const weeks of [4, 8, 12])
       prop(`sport ${sport.event} ${days} ${x} ${weeks}`, input('sport-support', days, x, { sport, weeks }), weeks === 8 ? PROGRAM : [], weeks === 8);
+  for (const t of PLAN_TEMPLATES) for (const days of [2, 3, 4, 5, 6]) for (const x of EXP) {
+    if (!t.levels[x] || !templateLayout(t, days, x)) continue;
+    const goal = Object.keys(t.goals)[0] as Goal;
+    const pm = t.focusMuscle ? { priorityMuscles: [t.focusMuscle] } : {};
+    for (const access of t.equipment) prop(`template ${t.id} ${days} ${x} ${access}`, input(goal, days, x, { templateId: t.id, equipmentAccess: access, ...pm }), [], false);
+  }
+  for (const t of PLAN_TEMPLATES) prop(`template history ${t.id}`, input('hypertrophy', Number(Object.keys(t.layouts)[0]), 'intermediate',
+    { templateId: t.id, injuryAreas: ['knee'], priorityMuscles: ['Chest', 'Glutes'], previousGoal: 'hypertrophy' }), PROGRAM, true, r1);
+  // Plans that bring their own loading: for a beginner who knows the lifts, run again, and with sets asked for on top
+  for (const t of PLAN_TEMPLATES) {
+    if (!t.progression) continue;
+    const goal = Object.keys(t.goals)[0] as Goal;
+    for (const days of Object.keys(t.layouts).map(Number)) for (const x of EXP) {
+      if (!t.levels[x]) continue;
+      const base = { templateId: t.id, barbell: true, weeks: 8 };
+      prop(`loading ${t.id} ${days} ${x}`, input(goal, days, x, { ...base, openWithRecovery: true, priorityMuscles: ['Chest'] }), PROGRAM, true, r1);
+      prop(`loading again ${t.id} ${days} ${x}`, input(goal, days, x, { ...base, previousTemplateId: t.id, priorityMuscles: ['Chest', 'Lats'] }), [], false);
+      prop(`loading swapped ${t.id} ${days} ${x}`, input(goal, days, x, { ...base, injuryAreas: ['lower-back', 'shoulder', 'knee'] }), [], false);
+    }
+  }
+  // The plan is the bounds: a history full of other lifts, on every plan and level
+  for (const t of PLAN_TEMPLATES) for (const days of Object.keys(t.layouts).map(Number)) for (const x of EXP) if (t.levels[x])
+    prop(`template bounds ${t.id} ${days} ${x}`, input(Object.keys(t.goals)[0] as Goal, days, x, { templateId: t.id, equipmentAccess: t.equipment[0] }), PROGRAM, true);
+  prop('dumbbells in a gym', input('hypertrophy', 3, 'beginner', { templateId: 'dumbbell-full-body', equipmentAccess: 'full-gym' }), PROGRAM, true);
+  // Cut to the time the athlete has
+  for (const sessionMinutes of [30, 45, 60, 75, 120]) for (const x of EXP) for (const days of [2, 3, 4, 5, 6]) {
+    prop(`time ${sessionMinutes} ${x} ${days}`, input('hypertrophy', days, x, { sessionMinutes, priorityMuscles: ['Biceps'] }), [], false);
+    const t = PLAN_TEMPLATES.find(p => p.levels[x] && !p.asWritten && p.goals.hypertrophy && templateLayout(p, days, x));
+    if (t) prop(`time ${sessionMinutes} ${t.id} ${x} ${days}`, input('hypertrophy', days, x, { sessionMinutes, templateId: t.id, equipmentAccess: t.equipment[0] }), PROGRAM, true);
+  }
+  prop('time as written', input('strength', 4, 'intermediate', { templateId: 'powerlifting-base', sessionMinutes: 45 }), [], false);
+  prop('time sport', input('sport-support', 3, 'intermediate', { sport: SPORT_RUN, sessionMinutes: 30 }), [], false);
+  prop('template focus lift', input('strength', 4, 'intermediate', { templateId: 'power-size', focusExerciseIds: ['barbell-overhead-press'] }), PROGRAM, true);
+  prop('template wrong days', input('hypertrophy', 6, 'advanced', { templateId: 'power-size' }), [], false);
+  prop('template sport ignored', input('sport-support', 3, 'intermediate', { templateId: 'lean-strong' }), [], false);
   f.write();
 });

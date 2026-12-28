@@ -17,6 +17,7 @@ import { addWeeks, startOfWeek, weekStartLabel, dayInPhase } from './program';
 import type { WorkoutDay } from './program';
 import type { TrainingSnapshot } from './analytics';
 import {
+  setTonnage,
   SETS_TARGET_LOW,
   SETS_TARGET_HIGH,
   muscleSetTotals,
@@ -28,6 +29,7 @@ import {
 import type { VolumeTarget } from './analytics';
 import { assessSnapshot, MIN_TREND_SESSIONS } from './progress';
 import type { ExerciseProgress } from './progress';
+import type { Gear } from './gear';
 import { computeProgramPlan } from './coach';
 import type { ProgramPlan } from './coach';
 
@@ -106,9 +108,13 @@ export function computeCoaching(
   experience: ExperienceLevel | null = null,
   /** the user's answers to this block's coach adjustments */
   decisions: CoachDecision[] = [],
+  /** a published plan's own rules are running this week (loading.rulesInForce) */
+  rulesRun = false,
+  /** what they can train with (planStore.getGear) */
+  gear: Gear | null = null,
 ): Coaching {
   const { sessions, setsBySession } = snapshot;
-  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions);
+  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun, gear);
   const currentWeekStart = startOfWeek(now);
   // The weekly set band is a property of the goal and the athlete, not a
   // constant: a sport-support athlete measured against a hypertrophy dose
@@ -199,7 +205,7 @@ export function computeCoaching(
   const weekVolume = new Map<number, number>();
   for (const session of sessions) {
     let v = 0;
-    for (const s of setsBySession.get(session.id!) ?? []) v += s.weight * s.reps;
+    for (const s of setsBySession.get(session.id!) ?? []) v += setTonnage(s);
     const w = sessionWeekStart(session);
     weekVolume.set(w, (weekVolume.get(w) ?? 0) + v);
   }

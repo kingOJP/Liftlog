@@ -32,10 +32,12 @@ import {
   volumeTargetFor,
   resolveExerciseIdentity,
 } from './analytics';
-import type { Goal } from './plan';
+import type { ExperienceLevel, Goal } from './plan';
 import { assessSnapshot, progressDirections } from './progress';
 import { isRetiredExercise } from './legacyIds';
-import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, unitFor } from './exercises';
+import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, unitFor, withinLevel } from './exercises';
+import type { Gear } from './gear';
+import { fitsGear } from './gear';
 import type { ExerciseDifficulty } from './exercises';
 import { getExerciseLibrary, getDeletedExerciseIds } from './programStore';
 
@@ -170,6 +172,17 @@ export interface SuggestOptions {
    * bodyweight; a chin-up cannot).
    */
   regression?: boolean;
+  /**
+   * The athlete's level: suggestions above it are left out unless they have
+   * already trained the lift or one of its prerequisites. Absent = no gate.
+   * "Search all exercises" is always there for anything this hides.
+   */
+  experience?: ExperienceLevel;
+  /**
+   * What they can train with (planStore.getGear, or the wizard's own answers):
+   * nothing outside it is suggested, and a bodyweight plan stays bodyweight.
+   */
+  gear?: Gear;
 }
 
 export function suggestReplacements(
@@ -193,9 +206,12 @@ export function suggestReplacements(
   for (const cand of candidateProfiles()) {
     if (cand.id === target.id || dayIds.has(cand.id)) continue;
     if (sameLift(cand.name, target.name)) continue; // same movement under another name
+    if (!fitsGear(cand, opts.gear)) continue;
     const candMuscles = [cand.primaryMuscle!, ...cand.secondaryMuscles];
     if (!candMuscles.includes(targetProfile.primaryMuscle)) continue;
     if (opts.regression && DIFFICULTY_RANK[cand.difficulty] > DIFFICULTY_RANK[targetProfile.difficulty]) continue;
+    if (opts.experience && !withinLevel(cand.id, opts.experience)
+      && ![cand.id, ...cand.prerequisites].some(id => ctx.loggedIds.has(id))) continue;
 
     const factors = scoreCandidate(cand, ctx);
     if (opts.regression) {

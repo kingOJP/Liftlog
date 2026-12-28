@@ -92,7 +92,7 @@ const GROUPS: Group[] = [
       },
       {
         term: 'Set volume (weekly target band)',
-        def: 'How many hard sets a muscle gets per week. Roughly 10–20 sets per muscle weekly is the commonly cited sweet spot for building muscle, and the coach aims your training at that band. If your plan supports another sport, the band drops to 4–10 — there, extra sets cost recovery your sport has first claim on.',
+        def: 'How many hard sets a muscle gets per week. The coach aims for 6–12 sets a week when you are starting out, 8–16 once you are intermediate and 10–20 when you are advanced: the first sets do the most, and each one after adds a little less. If your plan supports another sport, the band drops to 4–10 — there, extra sets cost recovery your sport has first claim on.',
       },
       {
         term: 'Primary vs secondary muscle',

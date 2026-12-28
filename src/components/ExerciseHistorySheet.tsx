@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { loadTrainingSnapshot, e1rmSeries, sessionTimestamp, epley1RM } from '../data/analytics';
+import { loadTrainingSnapshot, e1rmSeries, sessionTimestamp, setTonnage, epley1RM } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import { assessSnapshot, STATUS_INFO } from '../data/progress';
 import { getPhaseResolver, getTrainingGoal } from '../data/planStore';
 import { shortDateLabel } from '../data/program';
 import { unitFor } from '../data/exercises';
-import { fmtWeight, toDisplay, unitLabelFor } from '../data/units';
+import { fmtWeight, shortWeight, toDisplay, unitLabelFor } from '../data/units';
 import { countsForStrength, isExtension, styleOf, variationLabel } from '../data/variations';
 import type { SetLog } from '../db/database';
 import { LineChart } from './charts';
@@ -64,10 +64,10 @@ export default function ExerciseHistorySheet({ exerciseId, exerciseName, onClose
       .map(p => ({ label: shortDateLabel(p.ts), value: Math.round(toDisplay(p.value)) }));
     const volume = [...rows].reverse().map(r => ({
       label: shortDateLabel(r.ts),
-      value: Math.round(toDisplay(r.sets.filter(s => !s.warmup).reduce((n, s) => n + s.weight * s.reps, 0))),
+      value: Math.round(toDisplay(r.sets.filter(s => !s.warmup).reduce((n, s) => n + setTonnage(s), 0))),
     }));
 
-    let heaviest = 0; let bestE1rm = 0; let mostReps = 0;
+    let heaviest = -Infinity; let bestE1rm = 0; let mostReps = 0;
     for (const r of rows) for (const s of r.sets) {
       if (s.warmup || isExtension(s.technique)) continue; // drops and partials aren't bests
       heaviest = Math.max(heaviest, s.weight);
@@ -85,7 +85,7 @@ export default function ExerciseHistorySheet({ exerciseId, exerciseName, onClose
     if (timed) return work.map(s => `${s.reps}s`).join(', ');
     const weights = new Set(work.map(s => s.weight));
     if (weights.size === 1) return `${fmtWeight(work[0].weight)} × ${work.map(s => s.reps).join(', ')}`;
-    return work.map(s => `${toDisplay(s.weight)}×${s.reps}`).join(', ');
+    return work.map(s => `${shortWeight(s.weight)}×${s.reps}`).join(', ');
   };
   // "paused · close grip" when every working set shared it; the extras line
   // names what was tacked on ("+ warm-up", "+ drop set").
@@ -137,8 +137,8 @@ export default function ExerciseHistorySheet({ exerciseId, exerciseName, onClose
           {view && view.rows.length > 0 && (
             <>
               <div className="xh-bests">
-                {!timed && view.heaviest > 0 && (
-                  <div className="xh-best"><span className="xh-best-value">{fmtWeight(view.heaviest)}</span><span className="xh-best-label">Heaviest set</span></div>
+                {!timed && Number.isFinite(view.heaviest) && view.heaviest !== 0 && (
+                  <div className="xh-best"><span className="xh-best-value">{fmtWeight(view.heaviest)}</span><span className="xh-best-label">{view.heaviest < 0 ? 'Least help' : 'Heaviest set'}</span></div>
                 )}
                 {!timed && view.bestE1rm > 0 && (
                   <div className="xh-best"><span className="xh-best-value">{fmtWeight(Math.round(view.bestE1rm))}</span><span className="xh-best-label">Best est. 1RM</span></div>

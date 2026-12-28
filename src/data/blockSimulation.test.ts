@@ -20,10 +20,15 @@ import type { PhaseKind, SportContext } from './plan';
 import { isEasyPhase } from './plan';
 import { buildPlanProposal } from './planner';
 import type { PlannerInput } from './planner';
+import { PLAN_TEMPLATES, planTemplate } from './planTemplates';
+import { dayForWeek, heavySets, loadingPlan, otherDose, targetRange } from './loading';
+import type { LoadingContext } from './loading';
 import { buildSetPlan } from './recommendations';
-import type { ExerciseSession } from './recommendations';
+import { expectedVariation, exerciseHistory } from './sessionHistory';
+import { snapshotPositions } from './progress';
+import { variationKey } from './variations';
 import { buildSnapshot, muscleSetTotals, volumeTargetFor } from './analytics';
-import { computeProgramPlan } from './coach';
+import { computeProgramPlan, HIGH_VOLUME_BUFFER } from './coach';
 import { computeCoaching } from './insights';
 import { getExerciseMeta, unitFor } from './exercises';
 
@@ -50,7 +55,7 @@ interface WeekRecord {
   phase: PhaseKind | null;
   daysTrained: number;
   workingSets: number;
-  /** exerciseId → the load prescribed for set 1 this week */
+  /** exercise, and how it was done → the load prescribed for set 1 this week */
   loads: Map<string, number>;
   /** exerciseId → total prescribed reps/seconds this week */
   volume: Map<string, number>;
@@ -66,9 +71,9 @@ interface SimResult {
   warnings: string[];
 }
 
-function simulate(input: PlannerInput, weeks = WEEKS): SimResult {
+function simulate(input: PlannerInput): SimResult {
   const proposal = buildPlanProposal(input, [], null, null);
-  const perExercise = new Map<string, ExerciseSession[]>();
+  const weeks = proposal.phases.length;
   const sessions: Session[] = [];
   const setLogs: SetLog[] = [];
   const records: WeekRecord[] = [];
@@ -78,7 +83,7 @@ function simulate(input: PlannerInput, weeks = WEEKS): SimResult {
   for (let w = 0; w < weeks; w++) {
     const phase = proposal.phases[w] ?? null;
     const now = START + w * WEEK;
-    const scheduled = proposal.days.filter(d => dayInPhase(d, phase));
+    const scheduled = proposal.days.filter(d => dayInPhase(d, phase)).map(d => dayForWeek(d, w));
     const loads = new Map<string, number>();
     const volume = new Map<string, number>();
     let workingSets = 0;
@@ -93,26 +98,40 @@ function simulate(input: PlannerInput, weeks = WEEKS): SimResult {
       });
 
       day.exercises.forEach((ex, order) => {
-        const history = perExercise.get(ex.id) ?? [];
-        const plan = buildSetPlan(history, ex, {
+        const ctx: LoadingContext = {
+          snapshot: buildSnapshot(sessions, setLogs),
+          blocks: [{ startDate: '2026-01-05', phases: proposal.phases, program: proposal.days }],
+          program: proposal.days, dayId: day.id, now: startedAt, maxOf: () => null,
+        };
+        const ruled = loadingPlan(ex, ctx);
+        const skip = otherDose(ctx, ex);
+        // Read the way the workout screen reads it: only sessions done this way
+        const variation = expectedVariation(ex, ctx.snapshot, [proposal.days]);
+        const { weightType } = getExerciseMeta(ex.id);
+        const history = exerciseHistory(ctx.snapshot, ex.id, 4, snapshotPositions(ctx.snapshot), variation, weightType, skip).history
+          .map(h => ({ ...h, sets: heavySets(h.sets) }));
+        const plan = ruled && 'plan' in ruled ? ruled.plan : buildSetPlan(history, ex, {
           phase,
           goal: input.goal,
           experience: input.experience,
-          weightType: getExerciseMeta(ex.id).weightType,
+          weightType,
           unit: unitFor(ex.id),
           now: startedAt,
         });
 
         // Never trained → the plan leaves the weight blank and the athlete
         // picks one. Everything after that follows the prescription.
-        const weight = plan.sets[0].weight ?? seedWeight(ex.id);
-        const logged = plan.sets.map(s => ({
+        const weight = Math.max(...plan.sets.map(s => s.weight ?? seedWeight(ex.id)));
+        const logged = plan.sets.map((s, i) => ({
+          ...(plan.byRule ? targetRange(plan, i) : { repLow: ex.repLow, repHigh: ex.repHigh }),
           weight: s.weight ?? weight,
           reps: s.targetReps ?? (unitFor(ex.id) === 'seconds' ? 30 : 8),
         }));
 
-        loads.set(ex.id, weight);
-        volume.set(ex.id, logged.reduce((sum, s) => sum + s.reps, 0));
+        // One arm and both arms are different loads of the same exercise
+        const key = [ex.id, variationKey(variation)].filter(Boolean).join(' ');
+        loads.set(key, weight);
+        volume.set(key, logged.reduce((sum, s) => sum + s.reps, 0));
         workingSets += logged.length;
         // Bodyweight and timed work has no load, so count its reps/seconds —
         // otherwise a plank-heavy week reads as zero work.
@@ -122,13 +141,9 @@ function simulate(input: PlannerInput, weeks = WEEKS): SimResult {
           setLogId += 1;
           setLogs.push({
             id: setLogId, sessionId, exerciseId: ex.id,
-            setNumber: i + 1, weight: s.weight, reps: s.reps, order,
+            setNumber: i + 1, weight: s.weight, reps: s.reps, order, repLow: s.repLow, repHigh: s.repHigh, ...variation,
           });
         }
-        perExercise.set(ex.id, [
-          { completedAt, position: order, sets: logged },
-          ...history,
-        ].slice(0, 4));
       });
     });
 
@@ -142,6 +157,15 @@ function simulate(input: PlannerInput, weeks = WEEKS): SimResult {
     snapshot: buildSnapshot(sessions, setLogs),
     warnings: proposal.warnings,
   };
+}
+
+/** Each loaded lift, from its first hard week to its last. */
+function loadSpans(sim: SimResult): { key: string; start: number; end: number }[] {
+  const hard = sim.weeks.filter(w => !isEasyPhase(w.phase));
+  return [...new Set(hard.flatMap(w => [...w.loads.keys()]))].flatMap(key => {
+    const loads = hard.flatMap(w => w.loads.get(key) ?? []);
+    return loads[0] > 0 ? [{ key, start: loads[0], end: loads[loads.length - 1] }] : [];
+  });
 }
 
 // ── The profiles ─────────────────────────────────────────────────────────────
@@ -177,7 +201,23 @@ interface Profile {
   builds: boolean;
 }
 
+// The published plans, each trained by the first level and equipment it suits.
+const TEMPLATE_PROFILES: Profile[] = PLAN_TEMPLATES.map(t => {
+  const goal = Object.keys(t.goals)[0] as PlannerInput['goal'];
+  const experience = Object.keys(t.levels)[0] as PlannerInput['experience'];
+  return {
+    name: `published plan · ${t.name} · ${experience}`,
+    input: base({
+      goal, experience, templateId: t.id, equipmentAccess: t.equipment[0],
+      daysPerWeek: Number(Object.keys(t.layouts)[0]),
+      ...(t.focusMuscle ? { priorityMuscles: [t.focusMuscle] } : {}),
+    }),
+    builds: goal !== 'fat-loss',
+  };
+});
+
 const PROFILES: Profile[] = [
+  ...TEMPLATE_PROFILES,
   { name: 'beginner · muscle growth · 3 days',
     input: base({ experience: 'beginner', goal: 'hypertrophy' }), builds: true },
   { name: 'intermediate · muscle growth · 4 days',
@@ -215,8 +255,8 @@ describe('a 10-week block, simulated end to end', () => {
       const sim = simulate(profile.input);
 
       it('runs for the requested number of weeks', () => {
-        expect(sim.phases).toHaveLength(WEEKS);
-        expect(sim.weeks).toHaveLength(WEEKS);
+        // A published cycle sets its own length
+        expect(sim.phases).toHaveLength(planTemplate(profile.input.templateId ?? null)?.phases?.length ?? WEEKS);
       });
 
       it('schedules at least one workout every single week', () => {
@@ -261,35 +301,39 @@ describe('a 10-week block, simulated end to end', () => {
         expect(avg(easy)).toBeLessThan(avg(hard));
       });
 
-      it('keeps weekly volume inside the band its goal asks for', () => {
-        const band = volumeTargetFor(profile.input.goal);
+      // Plans kept at their author's own set counts say so in the review instead
+      if (!planTemplate(profile.input.templateId ?? null)?.asWritten) it('keeps weekly volume inside the band its goal asks for', () => {
+        // A published plan keeps its author's sets up to where the coach would trim
+        const over = profile.input.templateId ? HIGH_VOLUME_BUFFER : 1;
+        const band = volumeTargetFor(profile.input.goal, profile.input.experience);
         const { totals } = muscleSetTotals(sim.snapshot);
         for (const [muscle, sets] of totals) {
           const weekly = sets / WEEKS;
           // The floor is not asserted: a 10-week block includes easy weeks, and
           // small muscles legitimately sit under the band. The ceiling is the
           // one that matters — going over it is how a plan hurts someone.
-          expect(weekly, `${muscle}`).toBeLessThanOrEqual(band.high + 1);
+          expect(weekly, `${muscle}`).toBeLessThanOrEqual(band.high + over);
         }
       });
 
       if (profile.builds) {
         it('finishes stronger than it started on its main work', () => {
-          const first = sim.weeks.find(w => !isEasyPhase(w.phase))!;
-          const last = [...sim.weeks].reverse().find(w => !isEasyPhase(w.phase))!;
-          const loaded = [...first.loads].filter(([id, w]) => w > 0 && last.loads.has(id));
+          const loaded = loadSpans(sim);
+          if (planTemplate(profile.input.templateId ?? null)?.only === 'bodyweight') {
+            // Nothing in it has a load to climb, so the reps have to
+            expect(loaded).toEqual([]);
+            const hard = sim.weeks.filter(w => !isEasyPhase(w.phase));
+            expect([...hard[0].volume].filter(([id, reps]) => (hard[hard.length - 1].volume.get(id) ?? 0) > reps).length).toBeGreaterThan(0);
+            return;
+          }
           expect(loaded.length).toBeGreaterThan(0);
-          const climbed = loaded.filter(([id, start]) => last.loads.get(id)! > start);
+          const climbed = loaded.filter(l => l.end > l.start);
           expect(climbed.length, 'no lift gained load across the block').toBeGreaterThan(0);
         });
       } else {
         it('holds its loads rather than bleeding them away', () => {
-          const first = sim.weeks.find(w => !isEasyPhase(w.phase))!;
-          const last = [...sim.weeks].reverse().find(w => !isEasyPhase(w.phase))!;
-          for (const [id, start] of first.loads) {
-            const end = last.loads.get(id);
-            if (end == null || start === 0) continue;
-            expect(end, `${id} lost load across the block`).toBeGreaterThanOrEqual(start);
+          for (const { key, start, end } of loadSpans(sim)) {
+            expect(end, `${key} lost load across the block`).toBeGreaterThanOrEqual(start);
           }
         });
       }

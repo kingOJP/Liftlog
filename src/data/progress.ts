@@ -22,7 +22,7 @@
 import type { Session, SetLog } from '../db/database';
 import { fmtWeight } from './units';
 import type { TrainingSnapshot } from './analytics';
-import { epley1RM, sessionTimestamp, movementPatternFor } from './analytics';
+import { epley1RM, hasExactTarget, lighterDays, sessionTimestamp, setTonnage, movementPatternFor } from './analytics';
 import { isExtension, styleOf, variationKey, variationLabel } from './variations';
 import { getExerciseName } from './programStore';
 import type { Goal, PhaseResolver } from './plan';
@@ -30,6 +30,7 @@ import { isEasyPhase } from './plan';
 import type { MovementCategory } from './taxonomy';
 import { patternCategoryFor } from './taxonomy';
 import {
+  ASSIST_LB_PER_REP,
   compositeScore, pctChange, deadband, PROGRESS_SCORE, DECLINE_SCORE, STALL_SCORE,
 } from './progression';
 
@@ -102,6 +103,9 @@ export interface ExercisePoint {
    * otherwise swing the volume signal for reasons that are not progress.
    */
   style: string;
+  /** the workout it was logged in, and whether to a plan's exact targets — see lighterDays */
+  dayId: number;
+  exact: boolean;
 }
 
 // Position of each exercise within a session: explicit `order` when the logs
@@ -166,12 +170,12 @@ export function exercisePointSeries(
       // PR bests are tracked per (exercise, style): a paused 225 is not the
       // same record as a touch-and-go 225, in either direction.
       const prKey = `${exerciseId}|${style}`;
-      let bestE1rm = 0, validE1rm = 0, tonnage = 0, totalReps = 0, maxWeight = 0;
+      let bestE1rm = 0, validE1rm = 0, tonnage = 0, totalReps = 0, maxWeight = -Infinity;
       const weightCounts = new Map<number, number>();
       for (const s of sets) {
         bestE1rm = Math.max(bestE1rm, epley1RM(s.weight, s.reps));
         if (s.reps <= E1RM_VALID_REPS) validE1rm = Math.max(validE1rm, epley1RM(s.weight, s.reps));
-        tonnage += s.weight * s.reps;
+        tonnage += setTonnage(s);
         totalReps += s.reps;
         maxWeight = Math.max(maxWeight, s.weight);
         weightCounts.set(s.weight, (weightCounts.get(s.weight) ?? 0) + 1);
@@ -187,8 +191,12 @@ export function exercisePointSeries(
       // A planned easy week can't set a PR — the load is lighter by design,
       // and "PR" there would only ever mean the lifter ignored the plan.
       const weightPR = !easy && prevBestWeight != null && maxWeight > prevBestWeight;
-      if (weightPR) prLabels.push(`Weight PR — ${fmtWeight(maxWeight)}`);
-      bestWeight.set(prKey, Math.max(prevBestWeight ?? 0, maxWeight));
+      if (weightPR) {
+        prLabels.push(maxWeight > 0 ? `Weight PR — ${fmtWeight(maxWeight)}`
+          : maxWeight === 0 ? 'First unassisted set'
+          : `Least help yet — ${fmtWeight(maxWeight)}`);
+      }
+      bestWeight.set(prKey, Math.max(prevBestWeight ?? -Infinity, maxWeight));
 
       // Rep PR: more reps than ever before at a weight you've lifted BEFORE
       // THIS SESSION. The session's bests are computed first and compared to
@@ -203,7 +211,7 @@ export function exercisePointSeries(
         const prev = repMap.get(weight);
         if (!easy && prev != null && reps > prev) {
           repPR = true;
-          prLabels.push(weight > 0
+          prLabels.push(weight !== 0
             ? `Rep PR — ${reps} × ${fmtWeight(weight)}`
             : `Rep PR — ${reps} bodyweight reps`);
         }
@@ -227,6 +235,8 @@ export function exercisePointSeries(
         prLabels: [...new Set(prLabels)].slice(0, 2),
         easy,
         style,
+        dayId: session.dayId,
+        exact: hasExactTarget(sets),
       };
       const arr = series.get(exerciseId);
       if (arr) arr.push(point);
@@ -266,7 +276,12 @@ export interface ExerciseProgress {
  * what makes volume comparable across a load increase.
  */
 function normalizedReps(point: ExercisePoint, ref: number): number {
-  if (ref <= 0) return point.totalReps;
+  // Assisted work: each step of help removed is worth reps, by the pound
+  // rather than by a percentage (a percentage of assistance means nothing).
+  if (ref < 0) {
+    return point.sets.reduce((sum, s) => sum + Math.max(0, s.reps + (s.weight - ref) / ASSIST_LB_PER_REP), 0);
+  }
+  if (ref === 0) return point.totalReps;
   return point.sets.reduce((sum, s) => {
     const pct = ((s.weight - ref) / ref) * 100;
     return sum + Math.max(0, s.reps + pct / PCT_LOAD_PER_REP);
@@ -301,13 +316,16 @@ function styleLabel(style: string): string {
 
 export function assessExercise(
   exerciseId: string,
-  points: ExercisePoint[],
+  allPoints: ExercisePoint[],
   goal: Goal,
   name = getExerciseName(exerciseId),
   windowSize = TREND_WINDOW_SESSIONS, // Infinity → judge the whole series (block retros)
 ): ExerciseProgress {
+  // A plan that trains the lift heavy one day and light another is judged on the
+  // heavy day; next to each other they read as a lift falling and recovering.
+  const light = lighterDays(allPoints.map(p => ({ ts: p.ts, dayId: p.dayId, e1rm: p.validE1rm, exact: p.exact })));
+  const points = light.size > 0 ? allPoints.filter(p => !light.has(p.dayId)) : allPoints;
   const window = Number.isFinite(windowSize) ? points.slice(-windowSize) : [...points];
-  const last = window[window.length - 1];
 
   // Planned easy weeks are never trend endpoints: a deload at 90% is the plan
   // working, not strength leaving. When every session in the window was easy
@@ -393,7 +411,7 @@ export function assessExercise(
     evidence.push(`est. 1RM ${fmt(e1rmChangePct)} over ${trendWindow.length} sessions`);
   }
   if (volumeChangePct != null) {
-    evidence.push(`${bodyweight ? 'total reps' : 'volume load'} ${fmt(volumeChangePct)}`);
+    evidence.push(`${bodyweight ? 'total reps' : (first?.workingWeight ?? 0) < 0 ? 'work done' : 'volume load'} ${fmt(volumeChangePct)}`);
   }
   if (goal === 'fat-loss' && e1rmChangePct != null && Math.abs(e1rmChangePct) <= 2 && e1rmChangePct > -2) {
     evidence.push('holding strength in a deficit — that\'s a win');
@@ -421,8 +439,8 @@ export function assessExercise(
     status,
     score: Math.round(score * 100) / 100,
     sessions: window.length,
-    totalSessions: points.length,
-    lastTs: last?.ts ?? 0,
+    totalSessions: allPoints.length,
+    lastTs: allPoints[allPoints.length - 1]?.ts ?? 0,
     e1rmChangePct: e1rmChangePct == null ? null : Math.round(e1rmChangePct * 10) / 10,
     volumeChangePct: volumeChangePct == null ? null : Math.round(volumeChangePct * 10) / 10,
     weightPRs,

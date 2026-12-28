@@ -187,7 +187,7 @@ Long-term milestones (roughly):
     `swift test` runs in a container without a Mac.
 
 29. ✅ Exercise library audit (December 2026, `docs/exercise-library-audit-2026-12.md`) — an
-    external 227-entry catalogue audited against the catalog: 76 exercises added (165 total; 174 with the 9 added after review),
+    external 227-entry catalogue audited against the catalog: 76 exercises added (165 total; 174 with the 9 added after review, 176 with the assisted machines),
     each with instructions, difficulty and prerequisites; a new `Adduction` movement pattern.
     A grip or one-limb version of an existing movement is a set variation, not a new exercise.
     Assisted machines (inverted load), cardio, mobility, most conditioning drills and
@@ -228,7 +228,57 @@ Long-term milestones (roughly):
     Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
     `RENAMED_EXERCISES`).
 
+32. ✅ Published plans (`docs/plan-templates.md`) — nineteen plans, most of them known programs (PHUL, Lyle McDonald's
+    upper/lower, PPLUL, Strong Curves, …) as pure data in `planTemplates.ts`. The wizard picks
+    the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
+    planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
+    injuries and the weekly ceiling (+ the coach's own buffer). No match, or no `templateId` →
+    the generated split, unchanged. `planChoices()` adds two alternatives (three
+    for a beginner with more than dumbbells, who can always pick Dumbbell Full Body), shown behind a
+    button on the plan review, each with a note on what it compromises. A beginner in a full
+    gym gets machine and dumbbell plans on 3–4 days, with the coach's own layout always one of the
+    three choices for muscle, general or strength without barbells. `docs/plan-template-table.md`
+    is the one-page table of every plan: update it when a plan or `matchTemplates` changes. The Swift copy is generated
+    (`Generated/PlanTemplatesData.swift`), so edit plans in TypeScript only.
+
+33. ✅ Published plans that bring their own loading (`loading.ts`, `docs/plan-templates.md`) —
+    StrongLifts, GZCLP, Fighter, 5/3/1 BBB, PHAT, Reddit PPL, nSuns, Candito. A slot carries a
+    rule id (`Exercise.loading`) and optionally the block weeks it trains (`Exercise.weeks`).
+    `loadingPlan()` replays the log into the day's sets and returns either a `SetPlan` with
+    `byRule: true` or a handover to the coach (after four weeks, or two missed sessions running;
+    whole-block waves never hand over). WorkoutView asks it **before** `buildSetPlan`. No state is
+    stored: each set logs its own target as `repLow`/`repHigh`. While `rulesInForce()` (plus two
+    settling weeks) the coach planner returns the empty plan. A manual slot or a typed dose turns
+    the rule off. Beginners reach the barbell plans only through the wizard's "Are you comfortable
+    with barbell lifts?" (`TrainingProfile.barbell`). Never rename or reuse a rule id: stored
+    programs refer to them, and an unknown id falls back to the coach.
+
+34. ✅ Variations in the plans (`planVariations.ts`, `docs/plan-templates.md`) — a block keeps its
+    exercises and changes how some are done: the author's own variations first, then another grip on
+    a lift's second day of the week (not for beginners), then from halfway one or two accessories per
+    workout switch grip, side or rep style. The switch is stored on the slot as
+    `Exercise.later = { week, …variation }` and applied by `dayForWeek` (so read this week's day
+    through it, never `later` directly). Main lifts, lifts on a loading rule, sport blocks and
+    blocks under four hard weeks don't change. `expectedVariation` takes the followed programs
+    (`getFollowedPrograms`) so a scheduled style isn't read as the lifter's habit, and the
+    retrospective judges each lift on its most-trained style.
+
+35. ✅ The plan is the bounds, and workouts are sized to the athlete (`docs/plan-templates.md`, "How big
+    a workout is") — `pickForSlot` chooses only from the plan's own list for a slot while anything on
+    it fits; the current program and the log are worth about one place on that list, never an exercise
+    from outside it. `gear.ts` (`Gear = { access, only }`, `fitsGear`) is THE equipment test, shared by
+    the planner, substitution, the coach's gap suggestions and the mid-workout regression through
+    `planStore.getGear()`; a plan's own limit (`PlanTemplate.only`) holds for the whole block, so
+    nothing suggests a dumbbell on Bodyweight Full Body, which is itself only offered on `minimal`
+    equipment. Slots carry `from` (`fromMid`/`fromAdv`): beginners get at most 5 exercises, intermediates
+    6, advanced the author's full version, and the review names what was left out. New wizard question
+    "How much time do you want to spend in the gym?" (`TrainingProfile.sessionMinutes`) →
+    `fitToTime` cuts the smaller lifts; a plan on its author's own set counts (`asWritten`) can't be cut,
+    so it is only offered when it fits. Intermediate weekly band 8–16. `minutesFor(sets)` = 10 + 3 × sets
+    is THE session-length estimate (day cards included).
+
 **Future milestones:**
+- "Shake it up" — a deliberate change of plan, main lifts included.
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
   rules toward an estimator: record the prescription and per-set timestamps (Stage 0), a
   capacity filter with real uncertainty replacing the dead band / stall window / e1RM cliff
@@ -240,6 +290,11 @@ Long-term milestones (roughly):
   enforces the constraints), LLM-backed proposal source (`PlanProposal` is the
   seam: any generator that emits one plugs into the same review-and-activate
   flow), block-over-block comparison charts, rehab/peaking block presets.
+- Injuries, properly — the question is switched off (see Athlete profile). Body areas already
+  shape the plan when it is built. Before it comes back: typed movements ("avoid lunges") have to
+  ban something, "Find replacement", the coach's suggestions and the mid-workout easier version
+  have to respect it (today a knee answer still gets lunges offered as a swap), a slot whose list
+  is all banned should be refilled rather than dropped, and it needs editing outside the wizard.
 - Body-weight log — so bodyweight-exercise e1RM and "total lifted" include the lifter
   (the kg/lb preference landed in Phase 8; see `data/units.ts`).
 - Delta push — pull is conditional (ETag/304) but every push still re-upserts every session
@@ -313,8 +368,9 @@ npm run parity:fixtures                       # TS engines → ios/parity/fixtur
   and Apple-only imports (CryptoKit, AuthenticationServices) are guarded. In a container:
   `docker run --rm -v "$PWD":/w -w /w/ios/LiftLogCore swift:6.0-jammy swift test` (after
   installing `libsqlite3-dev` in the image). Only the SwiftUI app target needs Xcode.
-- Two generated Swift files come out of `npm run parity:fixtures` and must be committed with
-  it: `Generated/CatalogData.swift` and `Generated/InstructionsData.swift`.
+- Four generated Swift files come out of `npm run parity:fixtures` and must be committed with
+  it: `Generated/CatalogData.swift`, `Generated/InstructionsData.swift`,
+  `Generated/PlanTemplatesData.swift` and `Generated/LoadingRulesData.swift`.
 - Swift-only, no TS counterpart (so no parity fixture, unit tests instead): `RestTimer` /
   `RestTimerStore` (the rest countdown as a persisted deadline — use it, not a ticking
   counter, for anything that must survive suspension).
@@ -558,7 +614,7 @@ src/
     settings.ts                — device-local settings (localStorage): the week-numbering
                                   anchor (managed automatically — first-use stamp, then the
                                   journey via planStore.ensureWeekAnchor) + rest-timer default
-    exercises.ts               — Single source of truth for the ~174 built-in exercises
+    exercises.ts               — Single source of truth for the ~179 built-in exercises
                                   (ExerciseDef), EXERCISES array, EXERCISE_MAP, getExerciseMeta(),
                                   saveExerciseMeta() — metadata overrides in localStorage.
                                   Includes the curated catalog expansion that feeds the
@@ -572,7 +628,8 @@ src/
                                   old -d1/-d2/-d4 → canonical exercise-ID remap (used by set-log
                                   migration in database.ts and program canonicalization here)
     analytics.ts               — shared analytics core + volumeTargetFor(goal) (THE weekly
-                                  set band; 4–10 for sport-support, 10–20 otherwise):
+                                  set band; 4–10 for sport-support, 6–12 beginner,
+                                  8–16 intermediate, 10–20 otherwise):
                                   loadTrainingSnapshot() (ONE dumpIDB read
                                   powering every consumer), buildSnapshot() (pure, for tests),
                                   epley1RM, e1rmSeries(), musclesForExercise()/primaryMuscleFor()
@@ -621,6 +678,9 @@ src/
                                   ExperienceLevel/EquipmentAccess and their option arrays, plus
                                   SportContext (SportId/SportEvent/RaceProximity/EnduranceLoad/
                                   Discipline) for sport-support
+    gear.ts                    — what the athlete can be asked to train with: fitsGear(profile,
+                                  { access, only }) — their equipment narrowed by the plan's own
+                                  limit. Pure; planStore.getGear() reads it for the active block
     dosage.ts                  — THE prescription resolver (pure): dosage(goal, slot, profile,
                                   experience) → sets × rep range for every goal INCLUDING
                                   sport-support (so the day editor/quick workouts dose it right)
@@ -647,6 +707,15 @@ src/
                                   Also introWeeksFor()/stimulusChange() — novelty-driven
                                   intro weeks (phases are computed AFTER the days, so
                                   selection novelty can be measured)
+    loading.ts                 — published plans' own loading rules as data (LOADING_RULES) +
+                                  loadingPlan() (the day's sets, or a handover to the coach),
+                                  dayForWeek(), rulesInForce(), otherDose(), targetRange(). Pure
+    planTemplates.ts           — published training plans as data + matchTemplates(query) (best
+                                  first) and templateLayout(); planner.ts builds a block from
+                                  one via PlannerInput.templateId. See docs/plan-templates.md
+    planVariations.ts          — where a block changes HOW an exercise is done (second-day grips,
+                                  mid-block `later` switches) + the timeline sentence. Pure; run by
+                                  planner.ts once the phases are known
     strength.ts                — one-rep maxes + strength goals (pure): OneRepMax/StrengthGoal
                                   types, %1RM math (pctOfMaxForReps, percentBandFor,
                                   loadBandFor, programLoadsFor — the per-plan % table),
@@ -727,7 +796,7 @@ src/
     Dashboard.tsx/css          — Coach card (next day + top insight + "coach adjusted" note)
                                   + 4 day cards + icon nav row
     DayCard.tsx/css            — single day card (exercise count + ~duration from the coach's
-                                  3-min-per-set estimate) as two real buttons: start, Edit
+                                  estimate: 10 min + 3 per set) as two real buttons: start, Edit
     WorkoutView.tsx/css        — workout logging + edit-session mode + recommendations + rest
                                   timer + coach-plan overlay/banner + duration capture. Owns
                                   `activeId` — the ONE open exercise card (accordion); logging
@@ -1445,7 +1514,7 @@ How it decides:
 - **Guardrails** — no adaptation until 6 completed sessions; ≤2 sets added and ≤2 trimmed per
   plan; ±1 set per exercise; exercises stay within 2–5 sets; a day is only touched once it has
   2+ recent sessions; added sets must keep the day within **+15% of its average duration**
-  (`avgDurationByDay` — 3 min/set estimate).
+  (`avgDurationByDay`, else `minutesFor`: 10 min + 3 per set).
 - **Structural gaps** — if a muscle is ≥3 sets under target with no eligible slot, the plan emits
   a suggestion (add exercise X to day Y) surfaced as a `program-gap` opportunity.
 
@@ -1685,6 +1754,10 @@ holds two tiers, collected by the onboarding wizard:
   "years ago"), lift names stripped first ("back squat" is not a back) and the complaint
   vocabulary people use ("sore", "tight", "niggle"); `EquipmentAccess` (full-gym / home-rack /
   dumbbells-only / minimal → banned weight/equipment sets), days per week.
+  **The injuries question is switched off** by owner decision (`ASK_INJURIES` in
+  PlanSetupView.tsx, `asksInjuries` in PlanSetupView.swift). The screen, the stored answers and
+  the planner's rules all stay; while it is off, saved answers are kept but not passed to the
+  planner. The niggles question in the sport-support flow is separate and still asked.
 - **Tier 2 — calibration:** `ExperienceLevel` (+ training age), `priorityMuscles`
   (weak points).
 
@@ -1700,11 +1773,24 @@ level):
   yields a 4-day layout + a warning that recovery, not gym time, is the early limiter.
 - **Selection** — every catalog exercise has an intrinsic `difficulty` tier + `prerequisites`
   (`exercises.ts`, `difficultyFor()`/`prerequisitesFor()`, surfaced on `ExerciseProfile`).
-  Beginners are scored toward beginner-tagged movements; **advanced lifts are skill-gated** —
-  hidden unless the athlete has logged the lift itself or a prerequisite (train the RDL
-  before the pull deadlift). Advanced profiles get a nudge toward the barbell compounds.
+  **The level is a gate** (`withinLevel(id, experience)` in `exercises.ts`, `Catalog.withinLevel`
+  in Swift — shared by the planner, the coach's gap suggestions and "Find replacement"):
+  beginners get beginner-rated exercises **and no barbells**, intermediates nothing rated
+  advanced, advanced everything. Exceptions are the athlete's own doing — a goal lift, one
+  already in the program or log, a trained prerequisite (never a barbell for a beginner) — plus
+  a strength block's anchors for an intermediate. The gate runs *before* the
+  established-catalog rule. It limits what the app suggests, never what the pickers allow.
+  The level shows on the exercise screen (read-only: it is app-owned, not metadata) and on
+  every picker row.
+- **Beginners start on machines and dumbbells** (`BEGINNER_STARTERS`, by owner decision): each
+  main slot leads with a machine, dumbbells next, and stands aside when the program already
+  trains the slot. The research supports it — machines and free weights build similar muscle
+  (Haugen 2023) and strength is specific to the mode trained — but does **not** support the
+  idea that machines are for experienced lifters, so nothing in the app says that. Past
+  beginner, loadable compound machines score level with free weights unless the goal is strength.
 - **Priority muscles** get +1 set each (same guardrails as the retro under-muscle bump).
-- **A strength block anchors on the barbell lifts** (audit F9, `anchorStrengthMains`): the
+- **A strength block anchors on the barbell lifts** (audit F9, `anchorStrengthMains`; not for a
+  beginner, whose gate removes them unless already trained): the
   main chest / squat / hinge slots carry `preferIds` (bench, back squat, conventional
   deadlift → RDL), the vertical-press slot becomes a `main` preferring the barbell overhead
   press, a slot's preferred lifts join its candidate pool even when filed under a
@@ -1742,7 +1828,7 @@ serves first-run onboarding and every replan; it saves the profile on activate.
 
 ## Exercise data architecture
 
-`src/data/exercises.ts` is the single source of truth for the ~174 built-in exercises
+`src/data/exercises.ts` is the single source of truth for the ~179 built-in exercises
 (the original 28 plus a curated catalog expansion that feeds the substitution engine's
 candidate pool — catalog-only exercises join the user's library when swapped into the
 program, not before):
@@ -2055,7 +2141,8 @@ PROGRAM references) that are otherwise only checked by hand.
   `SETS_TARGET_LOW/HIGH`: 4–10 on sport-support, **6–12 for a beginner**
   (`BEGINNER_VOLUME_TARGET` — the beginner templates prescribe ~5–8 sets a muscle by
   design; judging that against 10–20 made the coach add a set at every workout and the
-  retrospective report "0 of 12 muscles in band"), 10–20 otherwise. The planner also caps
+  retrospective report "0 of 12 muscles in band"), **8–16 for an intermediate**
+  (`INTERMEDIATE_VOLUME_TARGET`, a coaching judgement, not a finding), 10–20 otherwise. The planner also caps
   block-over-block growth (`MAX_BLOCK_GROWTH`, +25% weekly sets; retro bumps come back off
   first) and limits retro +1s to three muscles, holds each split to the session length its
   own copy promises (`sessionBudgetFor`), lets full-body day C **reuse** day A's big
@@ -2074,6 +2161,16 @@ PROGRAM references) that are otherwise only checked by hand.
   deleted by `purgeEmptySessions()` (startup + around every sync). This also cleaned up the
   legacy duplicate-workout problem for good.
 - **Weight 0 is valid** — bodyweight exercises log with 0 lbs; only reps must be positive.
+- **Assisted machines store help as a NEGATIVE load** — weight type `Assisted Machine`
+  (`assisted-pull-ups`, `assisted-dips`): 60 lbs of help is −60, unassisted is 0, so "more is
+  stronger" holds in every comparison. The screens show and take the number on the stack
+  ("60 lbs assist", box labelled "help"; `fmtWeight`/`shortWeight` own the wording) and only
+  convert the sign at the edge. `assistedProgression` (recommendations.ts) takes 10 lbs of help
+  off when the range is topped, adds 10 after a confirmed miss or a stall, 20 in an easy week,
+  and stops at 0, where the bodyweight engine takes over. About 5 lbs of help is worth a rep
+  (`ASSIST_LB_PER_REP`, progression.ts). Help never subtracts from tonnage (`setTonnage`), feeds
+  e1RM or takes a 1RM. The planner starts a beginner on assisted pull-ups for strength, offers
+  it behind the pull-down for muscle growth, and doesn't suggest it for other goals.
 - **A drop set is more set, not a new set** (`docs/set-variations.md`). Extension rows are
   unnumbered on the card (the plan's next row is still Set 3 after a drop on Set 2), count
   `EXTENSION_SET_CREDIT` (0.5) toward weekly muscle volume, and never reach e1RM, strength

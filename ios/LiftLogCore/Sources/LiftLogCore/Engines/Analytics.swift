@@ -47,10 +47,12 @@ public enum Analytics {
     public static let setsTargetHigh = 20.0
     public static let defaultVolumeTarget = VolumeTarget(low: setsTargetLow, high: setsTargetHigh)
     public static let beginnerVolumeTarget = VolumeTarget(low: 6, high: 12)
+    public static let intermediateVolumeTarget = VolumeTarget(low: 8, high: 16)
 
     public static func volumeTargetFor(_ goal: Goal?, _ experience: ExperienceLevel? = nil) -> VolumeTarget {
         if goal == .sportSupport { return VolumeTarget(low: 4, high: 10) }
         if experience == .beginner { return beginnerVolumeTarget }
+        if experience == .intermediate { return intermediateVolumeTarget }
         return defaultVolumeTarget
     }
 
@@ -89,6 +91,8 @@ public enum Analytics {
         return byDay.mapValues { ds in ds.reduce(0, +) / Double(ds.count) }
     }
 
+    /// A set's tonnage. Assistance (a negative load) never subtracts from it.
+    public static func setTonnage(_ s: SetLog) -> Double { Swift.max(0, s.weight) * s.reps }
     public static func epley1RM(_ weight: Double, _ reps: Double) -> Double { weight * (1 + reps / 30) }
 
     public static func e1rmSeries(_ snap: TrainingSnapshot) -> [String: [E1rmPoint]] {
@@ -209,4 +213,32 @@ public enum Analytics {
         }
         return MuscleHeadTotals(byHead: byHead, unspecified: unspecified)
     }
+
+    // MARK: A lift with a heavy day and a light day
+
+    static let sameWeekMs = 10 * 86_400_000.0
+    /// a day whose strength estimate is under this share of the best day's is a lighter dose
+    static let sameDoseShare = 0.95
+
+    public struct DoseSession: Codable, Hashable, Sendable {
+        public var ts: Double
+        public var dayId: Int
+        public var e1rm: Double
+        public var exact: Bool
+    }
+
+    /// The workout days that train a lift at a published plan's lighter dose, so
+    /// a trend can follow the heavy one — see lighterDays in analytics.ts.
+    public static func lighterDays(_ sessions: [DoseSession]) -> Set<Int> {
+        let latest = JS.max(sessions.map(\.ts))
+        let recent = sessions.filter { latest - $0.ts < sameWeekMs }.jsSorted { $0.ts - $1.ts }
+        if !recent.contains(where: \.exact) { return [] }
+        var byDay: [Int: Double] = [:] // the day's latest session wins
+        for s in recent { byDay[s.dayId] = s.e1rm }
+        let best = JS.max(Array(byDay.values))
+        return Set(byDay.filter { $0.value < best * sameDoseShare }.keys)
+    }
+
+    /// Was any set done to an exact target, the way a published plan's rules log it?
+    public static func hasExactTarget(_ sets: [SetLog]) -> Bool { sets.contains { $0.repLow != nil && $0.repLow == $0.repHigh } }
 }

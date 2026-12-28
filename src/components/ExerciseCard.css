@@ -340,6 +340,12 @@
 }
 
 /* The sets still to come, in one line under the active row. */
+.ex-open-set {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--purple-bright);
+}
+
 .ex-upcoming {
   margin: -2px 0 0;
   padding: 0 4px;

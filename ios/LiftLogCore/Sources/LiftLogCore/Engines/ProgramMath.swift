@@ -26,12 +26,26 @@ public enum ProgramMath {
         let sets = "\(ex.sets) set\(ex.sets == 1 ? "" : "s")"
         var base = sets
         if let lo = ex.repLow, let hi = ex.repHigh { base = "\(sets) · \(rangeLabel(lo, hi)) reps" }
+        if let weeks = ex.weeks { base = "\(base) · \(weeksLabel(weeks))" }
         return ex.progression == .manual ? "\(base) · your own progression" : base
+    }
+
+    /// "From week 4: Wide Grip Seated Cable Row" — a slot's planned change; nil when it has none.
+    public static func laterLabel(_ ex: Exercise) -> String? {
+        ex.later.map { "From week \($0.week): \(Variations.variationName(ex.name, $0.variation))" }
     }
 
     /// The name a slot is shown under, its pinned variation included (program.ts `slotDisplayName`).
     public static func slotDisplayName(_ ex: Exercise) -> String {
         Variations.variationName(ex.name, SetVariation(technique: ex.technique, grip: ex.grip, limb: ex.limb))
+    }
+
+    /// "odd weeks", "even weeks" or "weeks 2, 4" — when a slot isn't trained every week.
+    public static func weeksLabel(_ weeks: [Int]) -> String {
+        if weeks.count > 2, weeks[0] <= 2, weeks.enumerated().allSatisfy({ $1 == weeks[0] + 2 * $0 }) {
+            return weeks[0] == 1 ? "odd weeks" : "even weeks"
+        }
+        return "week\(weeks.count == 1 ? "" : "s") \(weeks.map(String.init).joined(separator: ", "))"
     }
 
     public static func startOfWeek(_ ts: Double) -> Double {

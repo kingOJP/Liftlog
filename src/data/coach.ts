@@ -29,7 +29,9 @@ import {
   sessionTimestamp,
   volumeTargetFor,
 } from './analytics';
-import { EXERCISES, difficultyFor } from './exercises';
+import { EXERCISES, withinLevel } from './exercises';
+import type { Gear } from './gear';
+import { fitsGear } from './gear';
 import { isRetiredExercise } from './legacyIds';
 import { assessSnapshot, progressDirections } from './progress';
 
@@ -42,14 +44,17 @@ const MAX_SETS_REMOVED = 2;
 const MIN_EXERCISE_SETS = 2;         // never trim below
 const MAX_EXERCISE_SETS = 5;         // never stack beyond
 const MIN_DAY_SESSIONS = 2;          // recent sessions required before touching a day
-const HIGH_VOLUME_BUFFER = 2;        // sets past the ceiling before we trim
+export const HIGH_VOLUME_BUFFER = 2;        // sets past the ceiling before we trim
 const SUGGEST_GAP = 3;               // weekly-set gap that earns an add-exercise suggestion
 export const MINUTES_PER_SET = 3;    // set + rest, for duration projections
+export const SESSION_OVERHEAD_MIN = 10;     // getting started and warming up
+/** About how long a workout runs, from its working sets. */
+export const minutesFor = (sets: number) => SESSION_OVERHEAD_MIN + sets * MINUTES_PER_SET;
 
-/** "~45 min" for a day card — the same 3-minutes-a-set estimate the coach budgets with, to the nearest 5. */
+/** "~45 min" for a day card — the same estimate the planner fits a workout to, to the nearest 5. */
 export function estimatedMinutesFor(day: { exercises: Array<{ sets: number }> }): number {
   const sets = day.exercises.reduce((n, e) => n + Math.max(1, e.sets), 0);
-  return Math.round((sets * MINUTES_PER_SET) / 5) * 5;
+  return Math.round(minutesFor(sets) / 5) * 5;
 }
 const DURATION_TOLERANCE = 0.15;     // keep days within ±15% of their average
 
@@ -109,12 +114,18 @@ export function computeProgramPlan(
   experience: ExperienceLevel | null = null,
   /** the user's earlier answers to this block's adjustments (planStore.getCoachDecisions) */
   decisions: CoachDecision[] = [],
+  /** a published plan's own rules are running this week (loading.rulesInForce) */
+  rulesRun = false,
+  /** what they can train with (planStore.getGear) — a gap is never filled with anything else */
+  gear: Gear | null = null,
 ): ProgramPlan {
   const declined = new Set(decisions.filter(d => !d.accepted).map(d => d.key));
   const { sessions } = snapshot;
   // A planned deload/recovery/race week is deliberately lighter — adding or
   // trimming sets there would fight the block's design.
   if (isEasyPhase(phase)) return EMPTY_PLAN;
+  // And a published plan is followed as written until its rules hand over.
+  if (rulesRun) return EMPTY_PLAN;
   if (sessions.length < MIN_SESSIONS_TO_ADAPT || program.length === 0) return EMPTY_PLAN;
 
   const band = volumeTargetFor(goal, experience);
@@ -264,12 +275,11 @@ export function computeProgramPlan(
       // exercise instead of silently ignoring it (or nagging the user).
       if (band.low - rate >= SUGGEST_GAP) {
         const inProgram = new Set(program.flatMap(d => d.exercises.map(e => e.id)));
-        // Same skill gate as the planner: a beginner is never pointed at an
-        // advanced lift (the gap suggestion once offered a hanging leg raise
-        // to a newcomer), and a beginner-tagged option wins when there is one.
-        const pool = EXERCISES.filter(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
-          && (experience !== 'beginner' || difficultyFor(e.id) !== 'advanced'));
-        const pick = (experience === 'beginner' ? pool.find(e => difficultyFor(e.id) === 'beginner') : undefined) ?? pool[0];
+        // Same level gate as the planner: nobody is pointed at a lift above
+        // their level (the gap suggestion once offered a hanging leg raise to
+        // a newcomer). A muscle with nothing at their level gets no suggestion.
+        const pick = EXERCISES.find(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
+          && (experience == null || withinLevel(e.id, experience)) && fitsGear(e, gear));
         if (pick) {
           const shortestDay = [...program].sort(
             (a, b) => a.exercises.reduce((s, e) => s + e.sets, 0) - b.exercises.reduce((s, e) => s + e.sets, 0),

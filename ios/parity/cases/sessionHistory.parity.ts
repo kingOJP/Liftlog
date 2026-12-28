@@ -6,7 +6,7 @@ import { buildSnapshot } from '../../../src/data/analytics';
 import { snapshotPositions, sessionExercisePositions } from '../../../src/data/progress';
 import type { Session, SetLog } from '../../../src/db/database';
 import type { SetVariation } from '../../../src/data/variations';
-import type { Exercise } from '../../../src/data/program';
+import type { Exercise, WorkoutDay } from '../../../src/data/program';
 import type { WeightType } from '../../../src/data/taxonomy';
 
 const DAY = 86_400_000;
@@ -25,6 +25,15 @@ const LOGS: SetLog[] = [
   L(2, 'cable', 1, 120, 10), L(2, 'cable', 2, 125, 8), L(3, 'cable', 1, 95, 10), L(4, 'cable', 1, 60, 10, { limb: 'single-arm' }),
   L(1, 'db', 1, 50, 10), L(1, 'db', 2, 12, 10), L(1, 'db', 3, 0, 15), L(3, 'db', 1, 2.5, 12),
 ];
+// A published plan's heavy day and light day for one lift, logged to exact targets (lighterDays)
+const DUAL: Session[] = [];
+const DUAL_LOGS: SetLog[] = [];
+for (let i = 0; i < 8; i++) {
+  const start = DEFAULT_NOW - (30 - i * 4) * DAY, heavy = i % 2 === 0;
+  DUAL.push({ id: i + 1, guid: `d${i}`, dayId: heavy ? 1 : 2, weekNumber: 1, startedAt: start, completedAt: start + 3_600_000 });
+  for (let k = 0; k < 3; k++) DUAL_LOGS.push({ id: DUAL_LOGS.length + 1, sessionId: i + 1, exerciseId: 'barbell-back-squat', setNumber: k + 1,
+    weight: (heavy ? 250 : 135) + i * 5, reps: heavy ? 3 : 10, repLow: heavy ? 3 : 10, repHigh: heavy ? 3 : 10 });
+}
 const VARS: SetVariation[] = [{}, { grip: 'close' }, { technique: 'paused' }, { technique: 'tempo', grip: 'close' }, { technique: 'deficit' }, { technique: 'drop' }];
 const LIMB_VARS: SetVariation[] = [{ limb: 'single-arm' }, { technique: 'paused', limb: 'single-arm' }, { limb: 'single-leg' }, { technique: 'paused' }];
 
@@ -42,6 +51,16 @@ it('sessionHistory fixture', () => {
     f.record(`expected ${i}`, 'expectedVariation', [ex, SESSIONS, LOGS], (e: Exercise, s: Session[], l: SetLog[]) => expectedVariation(e, buildSnapshot(s, l)));
     f.record(`expected ${i} nosnap`, 'expectedVariation', [ex, null, null], (...a: [Exercise, null, null]) => expectedVariation(a[0], null));
   });
+  // A plan's own change on another day, or in an earlier block, is not a habit
+  const day = (...exercises: Exercise[]): WorkoutDay[] => [{ id: 1, label: 'Day 1', muscleGroups: '', exercises }];
+  const PROGRAMS: WorkoutDay[][][] = [
+    [day(slots[0])],
+    [day(slots[0], { ...slots[0], technique: 'tempo', grip: 'close' })],
+    [day(slots[0]), day({ ...slots[0], grip: 'close', later: { week: 4, technique: 'tempo', grip: 'close' } }, { ...slots[6], later: { week: 3, limb: 'single-arm' } })],
+  ];
+  PROGRAMS.forEach((programs, i) => [slots[0], slots[1], slots[6]].forEach(ex =>
+    f.record(`expected followed ${i} ${ex.id} ${ex.technique ?? ''}`, 'expectedVariationFollowed', [ex, SESSIONS, LOGS, programs],
+      (e: Exercise, s: Session[], l: SetLog[], p: WorkoutDay[][]) => expectedVariation(e, buildSnapshot(s, l), p))));
   for (const id of ['bench', 'squat', 'row', 'nope']) {
     for (const v of VARS) {
       for (const depth of [1, 3, 10]) {
@@ -63,5 +82,9 @@ it('sessionHistory fixture', () => {
       }
     }
   }
+  for (const depth of [2, 5]) f.record(`history dual ${depth}`, 'exerciseHistory', [DUAL, DUAL_LOGS, 'barbell-back-squat', depth, {}], (s: Session[], l: SetLog[], e: string, d: number, v: SetVariation) => {
+    const snap = buildSnapshot(s, l);
+    return exerciseHistory(snap, e, d, snapshotPositions(snap), v);
+  });
   f.write();
 });

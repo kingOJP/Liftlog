@@ -344,3 +344,50 @@ describe('set variations in the progress read', () => {
     expect(points[1].maxWeight).toBe(200);
   });
 });
+
+describe('assisted machines', () => {
+  const run = (loads: number[], reps = 8) =>
+    build(loads.map(w => ({ day: 1, sets: s('assisted-pull-ups', w, reps) })));
+
+  it('reads less help at the same reps as progress', () => {
+    const p = assessSnapshot(run([-60, -50, -40, -30]), 'hypertrophy').get('assisted-pull-ups')!;
+    expect(p.status).toBe('progressing');
+    expect(p.recentPRs[0].label).toBe('Least help yet — 30 lbs assist');
+  });
+
+  it('reads more help at the same reps as going backwards', () => {
+    const p = assessSnapshot(run([-30, -40, -50, -60]), 'hypertrophy').get('assisted-pull-ups')!;
+    expect(p.status).toBe('declining');
+  });
+
+  it('celebrates the first unassisted set', () => {
+    const p = assessSnapshot(run([-20, -10, 0], 6), 'strength').get('assisted-pull-ups')!;
+    expect(p.recentPRs.map(r => r.label)).toContain('First unassisted set');
+  });
+
+  it('never subtracts from the tonnage', () => {
+    expect(exercisePointSeries(run([-60])).get('assisted-pull-ups')![0].tonnage).toBe(0);
+  });
+});
+
+describe('a lift with a heavy day and a light day in the same published plan', () => {
+  // 5 lbs up on the heavy day each time, with speed work in between
+  const entries: Entry[] = [0, 1, 2, 3].flatMap(w => [
+    { day: 1, sets: s('bench', 200 + w * 5, 5) },
+    { day: 2, sets: s('bench', 130, 3) },
+  ]);
+  const read = (exact: boolean) => {
+    const snapshot = build(entries);
+    if (exact) for (const l of snapshot.setsBySession.values()) for (const x of l) if (x.weight === 130) { x.repLow = 3; x.repHigh = 3; }
+    return assessSnapshot(snapshot, 'strength').get('bench')!;
+  };
+
+  it('judges the lift on its heavy day', () => {
+    expect(read(true).status).toBe('progressing');
+    expect(read(true).totalSessions).toBe(8);
+  });
+
+  it('leaves logs without a plan\'s exact targets as they were', () => {
+    expect(read(false).status).not.toBe('progressing');
+  });
+});

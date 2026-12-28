@@ -30,6 +30,13 @@ public enum Units {
 
     public static func fmtWeight(_ lbs: Double, _ unit: WeightUnit? = nil) -> String {
         let u = unit ?? getWeightUnit()
+        // Below zero is help from an assisted machine, never a "negative weight"
+        if lbs < 0 { return "\(JS.string(toDisplay(-lbs, u))) \(unitLabelFor(u)) assist" }
         return "\(JS.string(toDisplay(lbs, u))) \(unitLabelFor(u))"
+    }
+
+    /// The bare number for a compact "60×8" list, still saying when it is assistance.
+    public static func shortWeight(_ lbs: Double) -> String {
+        lbs < 0 ? "\(JS.string(toDisplay(-lbs))) assist " : JS.string(toDisplay(lbs))
     }
 }

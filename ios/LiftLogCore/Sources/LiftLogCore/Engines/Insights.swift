@@ -57,9 +57,11 @@ public enum Insights {
 
     public static func computeCoaching(_ program: [WorkoutDay], _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now(),
                                        phase: PhaseKind? = nil, goal: Goal = .general, phaseOf: PlanMath.PhaseResolver? = nil,
-                                       experience: ExperienceLevel? = nil, decisions: [CoachDecision] = []) -> Coaching {
+                                       experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
+                                       rulesRun: Bool = false, gear: Gear? = nil) -> Coaching {
         let sessions = snap.sessions
-        let plan = Coach.computeProgramPlan(program, snap, now: now, phase: phase, goal: goal, phaseOf: phaseOf, experience: experience, decisions: decisions)
+        let plan = Coach.computeProgramPlan(program, snap, now: now, phase: phase, goal: goal, phaseOf: phaseOf, experience: experience,
+                                             decisions: decisions, rulesRun: rulesRun, gear: gear)
         let currentWeekStart = ProgramMath.startOfWeek(now)
         let band = Analytics.volumeTargetFor(goal, experience)
         let scheduled = program.filter { ProgramMath.dayInPhase($0, phase) }
@@ -101,7 +103,7 @@ public enum Insights {
         }
         var weekVolume: [Double: Double] = [:]
         for s in sessions {
-            let v = (snap.setsBySession[s.id ?? -1] ?? []).reduce(0) { $0 + $1.weight * $1.reps }
+            let v = (snap.setsBySession[s.id ?? -1] ?? []).reduce(0) { $0 + Analytics.setTonnage($1) }
             weekVolume[Analytics.sessionWeekStart(s), default: 0] += v
         }
         let thisWeekVol = weekVolume[coachWeek] ?? 0

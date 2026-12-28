@@ -1322,3 +1322,56 @@ describe('needsRegression (audit F11)', () => {
     expect(plan.sets.every(s => (s.targetReps ?? 0) < 8)).toBe(true);
   });
 });
+
+describe('assisted machines (help stored as a negative load)', () => {
+  const ctx: PrescriptionContext = { weightType: 'Assisted Machine' };
+  const at = (w: number, reps: number[], weeksAgo = 1) => session(reps.map(r => [w, r]), weeksAgo);
+
+  it('takes help off once the range is topped with the best work done there', () => {
+    const rec = advise([at(-60, [12, 11, 10]), at(-60, [10, 10, 9], 2)], exercise, ctx)!;
+    expect(rec).toMatchObject({ weight: -50, direction: 'up', kind: 'increase' });
+    expect(rec.reason).toContain('50 lbs assist');
+  });
+
+  it('never prescribes more than zero: the last step off is an unassisted set', () => {
+    expect(advise([at(-10, [12, 12, 12])], exercise, ctx)).toMatchObject({ weight: 0, targetReps: 8, kind: 'increase' });
+    expect(advise([at(-5, [15, 15, 15])], exercise, ctx)!.weight).toBe(0);
+  });
+
+  it('adds help after a confirmed miss, not after one off day', () => {
+    expect(advise([at(-40, [7, 7, 7]), at(-40, [10, 9, 9], 2)], exercise, ctx)).toMatchObject({ weight: -40, kind: 'hold' });
+    expect(advise([at(-40, [7, 7, 7]), at(-40, [7, 7, 6], 2)], exercise, ctx)).toMatchObject({ weight: -50, kind: 'decrease' });
+  });
+
+  it('gives more help, not less, in an easy week', () => {
+    expect(advise([at(-40, [10, 9, 9])], exercise, { ...ctx, phase: 'deload' })).toMatchObject({ weight: -60, kind: 'deload' });
+  });
+
+  it('is never anchored to a one-rep max', () => {
+    expect(advise([], exercise, { ...ctx, oneRepMax: { weight: 200, updatedAt: NOW } })).toBeNull();
+  });
+
+  it('explains the stack on the first session and prefills the help afterwards', () => {
+    expect(plan([], exercise, ctx).goal).toContain('makes it easier');
+    const p = plan([at(-60, [10, 9, 9])], exercise, ctx);
+    expect(p.sets.map(s => s.weight)).toEqual([-60, -60, -60]);
+    expect(p.goal).toContain('earns less help');
+  });
+
+  it('works off the machine over a run of good sessions without backsliding', () => {
+    // Each 10 lbs of help removed costs two reps; the lifter regains one a week.
+    let history: ExerciseSession[] = [at(-60, [10, 10, 10], 40)];
+    const loads: number[] = [-60];
+    for (let week = 39; week > 0; week--) {
+      const now = NOW - week * WEEK;
+      const rec = calculateRecommendation(history.slice(0, 5), exercise, { ...ctx, now })!;
+      const last = history[0].sets[0];
+      const reps = Math.min(12, last.reps + 1 - (rec.weight - last.weight) / 5);
+      history = [at(rec.weight, [reps, reps, reps], week), ...history];
+      loads.push(rec.weight);
+      if (rec.weight === 0) break;
+    }
+    expect(loads.at(-1)).toBe(0);
+    for (let i = 1; i < loads.length; i++) expect(loads[i]).toBeGreaterThanOrEqual(loads[i - 1]);
+  });
+});

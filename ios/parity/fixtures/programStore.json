@@ -320,6 +320,14 @@
      "name": "Arnold Press"
     },
     {
+     "id": "assisted-dips",
+     "name": "Assisted Dips"
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups"
+    },
+    {
      "id": "back-extensions",
      "name": "Back Extensions"
     },
@@ -374,6 +382,14 @@
     {
      "id": "bird-dog",
      "name": "Bird Dog"
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat"
+    },
+    {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat"
     },
     {
      "id": "box-jump",
@@ -778,6 +794,10 @@
     {
      "id": "machine-tricep-extension",
      "name": "Machine Tricep Extension"
+    },
+    {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups"
     },
     {
      "id": "nordic-hamstring-curl",
@@ -1709,6 +1729,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "deleted": [],
@@ -2411,6 +2451,26 @@
       {
        "id": "sled-pull",
        "name": "Sled Pull (Backward)"
+      },
+      {
+       "id": "assisted-pull-ups",
+       "name": "Assisted Pull Ups"
+      },
+      {
+       "id": "assisted-dips",
+       "name": "Assisted Dips"
+      },
+      {
+       "id": "negative-pull-ups",
+       "name": "Negative Pull Ups"
+      },
+      {
+       "id": "bodyweight-squat",
+       "name": "Bodyweight Squat"
+      },
+      {
+       "id": "bodyweight-split-squat",
+       "name": "Bodyweight Split Squat"
       }
      ],
      "liftlog_deleted_exercises": null,
@@ -3121,6 +3181,26 @@
      {
       "id": "sled-pull",
       "name": "Sled Pull (Backward)"
+     },
+     {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups"
+     },
+     {
+      "id": "assisted-dips",
+      "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      },
      {
       "id": "my-thing-1782325116469",
@@ -3838,6 +3918,26 @@
        "name": "Sled Pull (Backward)"
       },
       {
+       "id": "assisted-pull-ups",
+       "name": "Assisted Pull Ups"
+      },
+      {
+       "id": "assisted-dips",
+       "name": "Assisted Dips"
+      },
+      {
+       "id": "negative-pull-ups",
+       "name": "Negative Pull Ups"
+      },
+      {
+       "id": "bodyweight-squat",
+       "name": "Bodyweight Squat"
+      },
+      {
+       "id": "bodyweight-split-squat",
+       "name": "Bodyweight Split Squat"
+      },
+      {
        "id": "bench-press",
        "name": "Bench Press",
        "updatedAt": 10
@@ -4056,6 +4156,14 @@
      "name": "Arnold Press"
     },
     {
+     "id": "assisted-dips",
+     "name": "Assisted Dips"
+    },
+    {
+     "id": "assisted-pull-ups",
+     "name": "Assisted Pull Ups"
+    },
+    {
      "id": "back-extensions",
      "name": "Back Extensions"
     },
@@ -4118,6 +4226,14 @@
     {
      "id": "bird-dog",
      "name": "Bird Dog"
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat"
+    },
+    {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat"
     },
     {
      "id": "box-jump",
@@ -4530,6 +4646,10 @@
     {
      "id": "my-thing-1782325116469",
      "name": "My Thing"
+    },
+    {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups"
     },
     {
      "id": "nordic-hamstring-curl",

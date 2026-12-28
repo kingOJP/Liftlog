@@ -72,7 +72,8 @@ struct TodayView: View {
         completedDayIds = Set(snap.sessions.filter { Analytics.sessionTimestamp($0) >= weekStart }.map(\.dayId))
         coaching = Insights.computeCoaching(model.program, snap, phase: PlanStore.getActivePhase(), goal: PlanStore.getTrainingGoal(),
                                             phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getProfileOrDefault().experience,
-                                            decisions: PlanStore.getCoachDecisions())
+                                            decisions: PlanStore.getCoachDecisions(),
+                                            rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
     }
 
     // MARK: pieces
@@ -242,8 +243,10 @@ struct TodayView: View {
                 let gated = model.program.count - scheduled.count
                 if gated > 0 { Text("\(gated) not scheduled this phase").font(.caption).foregroundStyle(Theme.faint) }
             }
+            // A slot can sit out a week too (a plan that alternates lifts)
+            let week = PlanStore.getActiveWeek()
             ForEach(scheduled, id: \.id) { day in
-                DayCardView(day: day, done: completedDayIds.contains(day.id)) {
+                DayCardView(day: Loading.sizedDayForWeek(day, week), done: completedDayIds.contains(day.id)) {
                     path.append(WorkoutRoute(day: day, origin: .program))
                 }
             }

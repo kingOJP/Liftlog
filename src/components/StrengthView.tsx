@@ -41,7 +41,7 @@ function nameFor(id: string): string {
 /** Exercises with a load to have a max on — timed holds and bodyweight-only work are excluded. */
 function loadableExercises(): { id: string; name: string }[] {
   return getExerciseLibrary()
-    .filter(e => !e.archived && unitFor(e.id) !== 'seconds' && getExerciseMeta(e.id).weightType !== 'Bodyweight')
+    .filter(e => !e.archived && unitFor(e.id) !== 'seconds' && !['Bodyweight', 'Assisted Machine'].includes(getExerciseMeta(e.id).weightType ?? ''))
     .map(e => ({ id: e.id, name: e.name }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

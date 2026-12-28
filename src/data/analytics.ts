@@ -44,7 +44,7 @@ export const DEFAULT_VOLUME_TARGET: VolumeTarget = { low: SETS_TARGET_LOW, high:
  * three multi-joint lifts at 3–4 sets is the dose the concurrent-training
  * literature supports (Rønnestad & Mujika 2014), and pushing past it buys
  * fatigue that lands on the next endurance session rather than adaptation.
- * Every other goal keeps the 10–20 band unchanged.
+ * Every other goal takes its band from the athlete's level.
  */
 export function volumeTargetFor(
   goal: Goal | null | undefined,
@@ -57,10 +57,18 @@ export function volumeTargetFor(
   // workout, the metrics call every muscle "low", and the retrospective carry
   // "0 of 12 muscles in band" into a block-2 that jumped 60–70% in volume.
   if (experience === 'beginner') return BEGINNER_VOLUME_TARGET;
+  if (experience === 'intermediate') return INTERMEDIATE_VOLUME_TARGET;
   return DEFAULT_VOLUME_TARGET;
 }
 
 export const BEGINNER_VOLUME_TARGET: VolumeTarget = { low: 6, high: 12 };
+/**
+ * A step between the two. Growth per set falls steadily past ~10 weekly sets
+ * (Pelland et al. 2025) and the ACSM's 2026 target is about 10 for everyone, so
+ * an intermediate isn't asked for an advanced lifter's 20. The studies don't
+ * separate the levels; where the steps sit is this app's call.
+ */
+export const INTERMEDIATE_VOLUME_TARGET: VolumeTarget = { low: 8, high: 16 };
 
 // ── Training snapshot ─────────────────────────────────────────────────────────
 
@@ -162,6 +170,14 @@ export function avgDurationByDay(snapshot: TrainingSnapshot): Map<number, number
 // Epley one-rep-max estimate — the formula Strong/Hevy and most lifting apps use
 export function epley1RM(weight: number, reps: number): number {
   return weight * (1 + reps / 30);
+}
+
+/**
+ * A set's tonnage. Assistance (a negative load) lifts nothing for the "total
+ * lifted" numbers — it must never subtract from them.
+ */
+export function setTonnage(s: { weight: number; reps: number }): number {
+  return Math.max(0, s.weight) * s.reps;
 }
 
 export interface E1rmPoint {
@@ -408,3 +424,30 @@ export function headSetTotals(
   }
   return { byHead, unspecified };
 }
+
+// ── A lift with a heavy day and a light day ───────────────────────────────────
+
+const SAME_WEEK_MS = 10 * 86_400_000;
+/** a day whose strength estimate is under this share of the best day's is a lighter dose */
+const SAME_DOSE_SHARE = 0.95;
+
+/**
+ * Published plans train one lift at two very different doses in a week: heavy
+ * triples on Monday, speed work or sets of ten on Thursday. Compared with each
+ * other they read as strength lost and found again every few days. These are
+ * the workout days carrying the lighter dose, so a trend can follow the heavy
+ * one. Only applies when recent sets were done to a plan's exact targets
+ * (`exact`); every other log is read as it always was.
+ */
+export function lighterDays(sessions: Array<{ ts: number; dayId: number; e1rm: number; exact: boolean }>): Set<number> {
+  const latest = Math.max(...sessions.map(s => s.ts));
+  const recent = sessions.filter(s => latest - s.ts < SAME_WEEK_MS).sort((a, b) => a.ts - b.ts);
+  if (!recent.some(s => s.exact)) return new Set();
+  const byDay = new Map(recent.map(s => [s.dayId, s.e1rm] as const)); // the day's latest session wins
+  const best = Math.max(...byDay.values());
+  return new Set([...byDay].filter(([, e]) => e < best * SAME_DOSE_SHARE).map(([d]) => d));
+}
+
+/** Was any set done to an exact target, the way a published plan's rules log it? */
+export const hasExactTarget = (sets: Array<{ repLow?: number; repHigh?: number }>) =>
+  sets.some(s => s.repLow != null && s.repLow === s.repHigh);

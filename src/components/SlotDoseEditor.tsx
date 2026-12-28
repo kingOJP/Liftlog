@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Exercise } from '../data/program';
+import { laterLabel } from '../data/program';
 import { parseDose } from '../data/dosage';
 import { GRIP_INFO, LIMB_INFO, TECHNIQUE_INFO } from '../data/variations';
 import { variationOptionsFor } from '../data/variationOptions';
@@ -34,6 +35,9 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
   const techniques = options.techniques;
   const grips = options.grips;
   const limbs = options.limbs;
+  // Choosing how to do it also calls off the plan's own mid-block change.
+  const vary = (v: Pick<Exercise, 'technique' | 'grip' | 'limb'>) => onChange({ ...v, later: undefined });
+  const later = laterLabel(exercise);
 
   function commit(nextSets = sets, nextLow = low, nextHigh = high) {
     const fallback = suggested ? { sets: suggested.sets, repLow: suggested.repLow, repHigh: suggested.repHigh } : null;
@@ -109,7 +113,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                 <button
                   type="button" role="radio" aria-checked={exercise.technique == null}
                   className={`var-chip${exercise.technique == null ? ' var-chip--on' : ''}`}
-                  onClick={() => onChange({ technique: undefined })}
+                  onClick={() => vary({ technique: undefined })}
                 >
                   Straight
                 </button>
@@ -118,7 +122,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                     key={t} type="button" role="radio" aria-checked={exercise.technique === t}
                     className={`var-chip${exercise.technique === t ? ' var-chip--on' : ''}`}
                     title={TECHNIQUE_INFO[t].blurb}
-                    onClick={() => onChange({ technique: t })}
+                    onClick={() => vary({ technique: t })}
                   >
                     {TECHNIQUE_INFO[t].label}
                   </button>
@@ -133,7 +137,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                 <button
                   type="button" role="radio" aria-checked={exercise.grip == null}
                   className={`var-chip${exercise.grip == null ? ' var-chip--on' : ''}`}
-                  onClick={() => onChange({ grip: undefined })}
+                  onClick={() => vary({ grip: undefined })}
                 >
                   Standard
                 </button>
@@ -141,7 +145,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                   <button
                     key={g} type="button" role="radio" aria-checked={exercise.grip === g}
                     className={`var-chip${exercise.grip === g ? ' var-chip--on' : ''}`}
-                    onClick={() => onChange({ grip: g })}
+                    onClick={() => vary({ grip: g })}
                   >
                     {GRIP_INFO[g].label}
                   </button>
@@ -156,7 +160,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                 <button
                   type="button" role="radio" aria-checked={exercise.limb == null}
                   className={`var-chip${exercise.limb == null ? ' var-chip--on' : ''}`}
-                  onClick={() => onChange({ limb: undefined })}
+                  onClick={() => vary({ limb: undefined })}
                 >
                   {options.defaultLimb ? LIMB_INFO[options.defaultLimb].label : 'Both'}
                 </button>
@@ -164,7 +168,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                   <button
                     key={l} type="button" role="radio" aria-checked={exercise.limb === l}
                     className={`var-chip${exercise.limb === l ? ' var-chip--on' : ''}`}
-                    onClick={() => onChange({ limb: l })}
+                    onClick={() => vary({ limb: l })}
                   >
                     {LIMB_INFO[l].label}
                   </button>
@@ -172,6 +176,14 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
               </div>
             </div>
           )}
+        </div>
+      )}
+      {later && (
+        <div className="slot-later">
+          <span>{later}</span>
+          <button type="button" className="var-chip" onClick={() => onChange({ later: undefined })}>
+            Don't change it
+          </button>
         </div>
       )}
       <p className="slot-dose-hint">

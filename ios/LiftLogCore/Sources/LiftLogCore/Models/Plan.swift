@@ -59,6 +59,10 @@ public struct TrainingProfile: Codable, Hashable, Sendable {
     public var trainingAgeMonths: Double?
     public var priorityMuscles: [MuscleGroup]
     public var injuryAreas: [InjuryArea]?
+    /// a beginner who already knows the barbell lifts; opens up the barbell plans
+    public var barbell: Bool?
+    /// how long a workout may take, in minutes; nil = never asked
+    public var sessionMinutes: Int?
     public var sport: SportContext?
     public var updatedAt: Double
 }
@@ -89,6 +93,8 @@ public struct TrainingBlock: Codable, Hashable, Sendable {
     public var replacedBlockId: String?
     public var replacedProgram: [WorkoutDay]?
     public var experience: ExperienceLevel?
+    /// the published plan it was built from (PlanTemplates)
+    public var templateId: String?
     public var retrospective: BlockRetrospective?
     public var coachDecisions: [CoachDecision]?
 }

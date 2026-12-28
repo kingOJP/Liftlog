@@ -30,6 +30,31 @@ public enum PlanStore {
     public static func getActivePhase(_ now: Double = LiftLogEnv.now()) -> PhaseKind? {
         getActiveBlockInfo().flatMap { PlanMath.currentPhase($0.block, now) }
     }
+    /// What a published plan's loading rules replay (Loading): every block that
+    /// has started, the running one last. Nil when no scheduled block runs.
+    public static func getLoadingContext(_ snapshot: TrainingSnapshot, _ program: [WorkoutDay], dayId: Int,
+                                         now: Double = LiftLogEnv.now()) -> LoadingContext? {
+        guard let active = getActiveBlockInfo()?.block, active.openEnded != true else { return nil }
+        let start = PlanMath.blockAnchor(active)
+        let earlier = getPlanState().plans.flatMap(\.blocks)
+            .filter { $0.status == .completed && PlanMath.blockAnchor($0) < start }
+            .jsSorted { PlanMath.blockAnchor($0) - PlanMath.blockAnchor($1) }
+        return LoadingContext(snapshot: snapshot, blocks: earlier + [active], program: program, dayId: dayId, now: now, maxOf: getOneRepMax)
+    }
+    /// The live program and every program the journey has run, for telling a plan's way of doing a lift from a habit.
+    public static func getFollowedPrograms(_ program: [WorkoutDay]) -> [[WorkoutDay]] {
+        [program] + getPlanState().plans.flatMap(\.blocks).filter { $0.status != .pending }.map(\.program)
+    }
+    /// The running block's 0-based week, or nil when no scheduled block is running.
+    public static func getActiveWeek(_ now: Double = LiftLogEnv.now()) -> Int? { Loading.loadingWeek(getActiveBlockInfo()?.block, now) }
+    /// The published plan behind the running block, or the last one finished.
+    public static func getLatestTemplateId() -> String? { (getActiveBlockInfo()?.block ?? getLatestCompletedBlock())?.templateId }
+
+    /// What the coach may suggest training with: their equipment, inside the plan they are running.
+    public static func getGear() -> Gear {
+        Gear(access: getProfileOrDefault().equipment, only: PlanTemplates.template(getActiveBlockInfo()?.block.templateId)?.only)
+    }
+
     public static func getPhaseResolver() -> PlanMath.PhaseResolver { PlanMath.phaseResolverFor(getPlanState().plans) }
 
     public static func planHasChosenGoal(_ plan: TrainingPlan) -> Bool {

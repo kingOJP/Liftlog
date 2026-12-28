@@ -75,6 +75,10 @@ public enum Dosage {
         p.weightType == .barbell && p.workoutType.map(heavyAxialPatterns.contains) == true
     }
 
+    /// Lowering-only reps stay in short sets — see NEGATIVE_REPS in dosage.ts.
+    static let negativeReps = (low: 5, high: 8)
+    static func isNegativeOnly(_ id: String) -> Bool { id == "negative-pull-ups" }
+
     /// The fewest reps a beginner is prescribed (Olympic lifts aside).
     public static let beginnerRepFloor = 5
 
@@ -88,6 +92,7 @@ public enum Dosage {
         if p.workoutType == .olympicLift {
             return experience == .beginner ? rx(3, 3, 5) : rx(4, 3, 5)
         }
+        if isNegativeOnly(p.id) { return rx(main ? 3 : 2, negativeReps.low, negativeReps.high) }
         if let w = p.workoutType, highRepPatterns.contains(w) {
             return experience == .beginner ? rx(2, 12, 20) : rx(3, 12, 20)
         }
@@ -177,6 +182,6 @@ public enum Dosage {
     }
 
     public static func topSetScheme(_ slot: Exercise, _ goal: Goal?, _ experience: ExperienceLevel?, _ weightType: WeightType?) -> Bool {
-        strengthMainSlot(slot, goal) && experience != .beginner && weightType != .bodyweight
+        strengthMainSlot(slot, goal) && experience != .beginner && weightType != .bodyweight && weightType != .assistedMachine
     }
 }
