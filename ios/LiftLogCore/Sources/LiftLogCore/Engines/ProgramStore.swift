@@ -11,6 +11,20 @@ public enum ProgramStore {
     ]
     public static func canonicalizeId(_ id: String) -> String { legacyIdMap[id] ?? id }
 
+    /// legacyIds.ts `VARIATION_MERGES`: exercises folded into another AS a variation of it.
+    public struct VariationMerge: Sendable { public let to: String; public let variation: SetVariation }
+    public static let variationMerges: [String: VariationMerge] = [
+        "close-grip-bench-press": VariationMerge(to: "flat-barbell-bench-press", variation: SetVariation(grip: .close)),
+    ]
+    /// legacyIds.ts `RENAMED_EXERCISES`: id → the catalog name it used to have.
+    public static let renamedExercises: [String: String] = [
+        "bent-over-db-row": "Bent Over One Arm Dumbbell Row",
+        "kettlebell-single-arm-press": "Kettlebell Single-Arm Overhead Press",
+        "kettlebell-single-arm-row": "Kettlebell Single-Arm Row",
+    ]
+    /// Retired: resolvable, never offered in a picker or by the planner.
+    public static func isRetiredExercise(_ id: String) -> Bool { variationMerges[id] != nil }
+
     static var store: KeyValueStore { LiftLogEnv.store }
 
     // MARK: program
@@ -26,15 +40,33 @@ public enum ProgramStore {
         var changed = false
         let next = program.map { day -> WorkoutDay in
             var seen = Set<String>()
+            var present = Set(day.exercises.map { canonicalizeId($0.id) })
             var exercises: [Exercise] = []
             for ex in day.exercises {
-                let id = canonicalizeId(ex.id)
+                var id = canonicalizeId(ex.id)
+                var slot = ex
+                // A retired exercise becomes its survivor with the variation
+                // pinned — unless the day already trains the survivor (a day
+                // holds an exercise once; the slot keeps the retired id).
+                if let merge = variationMerges[id], !present.contains(merge.to) {
+                    if slot.technique == nil { slot.technique = merge.variation.technique }
+                    if slot.grip == nil { slot.grip = merge.variation.grip }
+                    if slot.limb == nil { slot.limb = merge.variation.limb }
+                    id = merge.to
+                    present.insert(id)
+                }
                 if id != ex.id { changed = true }
                 if seen.contains(id) { changed = true; continue }
                 seen.insert(id)
-                if id == ex.id { exercises.append(ex) } else {
-                    var e = ex; e.id = id; e.name = Catalog.exerciseMap[id]?.name ?? ex.name
+                if id != ex.id {
+                    slot.id = id; slot.name = Catalog.exerciseMap[id]?.name ?? ex.name
+                    exercises.append(slot)
+                } else if renamedExercises[id] == ex.name {
+                    changed = true
+                    var e = ex; e.name = Catalog.exerciseMap[id]?.name ?? ex.name
                     exercises.append(e)
+                } else {
+                    exercises.append(ex)
                 }
             }
             var d = day; d.exercises = exercises
@@ -119,8 +151,15 @@ public enum ProgramStore {
     public static func getExerciseLibrary() -> [LibraryExercise] {
         migrateLibraryIfNeeded()
         let deleted = getDeletedExerciseIds()
-        if let lib = store.getJSON([LibraryExercise].self, StorageKey.exercises) { return lib.filter { !deleted.contains($0.id) } }
+        if let lib = store.getJSON([LibraryExercise].self, StorageKey.exercises) { return lib.filter { !deleted.contains($0.id) }.map(renamed) }
         return buildDefaultLibrary().filter { !deleted.contains($0.id) }
+    }
+
+    /// An entry seeded under a catalog name that has since changed reads as the new name.
+    static func renamed(_ e: LibraryExercise) -> LibraryExercise {
+        guard renamedExercises[e.id] == e.name, let name = Catalog.exerciseMap[e.id]?.name else { return e }
+        var out = e; out.name = name
+        return out
     }
 
     public static func saveExerciseLibrary(_ exercises: [LibraryExercise]) { store.setJSON(exercises, StorageKey.exercises) }
@@ -153,11 +192,11 @@ public enum ProgramStore {
     public static func pickableExercises() -> [LibraryExercise] {
         let deleted = getDeletedExerciseIds()
         var out: [LibraryExercise] = [], seenIds = Set<String>(), seenNames = Set<String>()
-        for ex in getExerciseLibrary() where ex.archived != true {
+        for ex in getExerciseLibrary() where ex.archived != true && !isRetiredExercise(ex.id) {
             seenIds.insert(ex.id); seenNames.insert(slugify(ex.name))
             out.append(LibraryExercise(id: ex.id, name: ex.name))
         }
-        for def in Catalog.exercises {
+        for def in Catalog.exercises where !isRetiredExercise(def.id) {
             if deleted.contains(def.id) || seenIds.contains(def.id) || seenNames.contains(slugify(def.name)) { continue }
             out.append(LibraryExercise(id: def.id, name: def.name))
         }

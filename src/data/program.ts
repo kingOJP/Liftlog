@@ -1,7 +1,7 @@
 import { getProgramStart } from './settings';
 import type { PhaseKind } from './plan';
-import type { SetTechnique, Grip } from './variations';
-import { variationLabel } from './variations';
+import type { SetTechnique, Grip, Limb } from './variations';
+import { variationName } from './variations';
 
 /**
  * A programmed exercise — one slot in a workout day. Carries the PRESCRIPTION
@@ -42,7 +42,8 @@ export interface Exercise {
   progression?: 'coach' | 'manual';
   /**
    * The prescribed way to do the sets (data/variations.ts): a rep style such
-   * as paused or deficit, and/or a grip. Optional — most slots are plain. When
+   * as paused or deficit, a grip, and/or one side at a time (`limb` —
+   * "Dumbbell Row · single arm"). Optional — most slots are plain. When
    * set, every set logged on the slot defaults to it, the engine prescribes
    * from sessions done the same way, and the volume accounting reads the
    * shifted muscle emphasis ("paused close-grip bench" is a different slot
@@ -50,6 +51,7 @@ export interface Exercise {
    */
   technique?: SetTechnique;
   grip?: Grip;
+  limb?: Limb;
   archived?: boolean;
 }
 
@@ -139,7 +141,7 @@ export const PROGRAM: WorkoutDay[] = [
       { id: 'face-pulls',               name: 'Face Pulls',                     sets: 3, repLow: 15, repHigh: 20 },
       { id: 'straight-arm-pulldowns',   name: 'Straight Arm Pull Downs',        sets: 3, repLow: 10, repHigh: 14 },
       { id: 'lat-pull-down',            name: 'Lat Pull Down',                  sets: 3, repLow: 10, repHigh: 12 },
-      { id: 'bent-over-db-row',         name: 'Bent Over One Arm Dumbbell Row', sets: 4, repLow: 8,  repHigh: 10 },
+      { id: 'bent-over-db-row',         name: 'Bent Over Dumbbell Rows', sets: 4, repLow: 8,  repHigh: 10 },
       { id: 'incline-db-curls',         name: 'Incline Dumbbell Curls',         sets: 3, repLow: 10, repHigh: 12 },
       { id: 'hammer-curls',             name: 'Hammer Curls',                   sets: 3, repLow: 12, repHigh: 15 },
     ],
@@ -190,18 +192,25 @@ export function rangeLabel(repLow: number, repHigh: number): string {
 }
 
 /**
+ * The name a program slot is shown under: the exercise's own name with the
+ * variation it prescribes — "Single Arm Close Grip Lat Pull Down - Paused".
+ */
+export function slotDisplayName(ex: Pick<Exercise, 'name' | 'technique' | 'grip' | 'limb'>): string {
+  return variationName(ex.name, { technique: ex.technique, grip: ex.grip, limb: ex.limb });
+}
+
+/**
  * "3 sets · 8–12 reps", or "3 sets" when unprescribed — the long form. A slot
- * with a prescribed variation says so: "4 sets · 3–5 reps · paused · close grip".
+ * A prescribed variation is no longer repeated here: it is in the slot's name
+ * (`slotDisplayName`), where it can't be missed.
  */
 export function prescriptionDetail(
-  ex: Pick<Exercise, 'sets' | 'repLow' | 'repHigh' | 'progression' | 'technique' | 'grip'>,
+  ex: Pick<Exercise, 'sets' | 'repLow' | 'repHigh' | 'progression' | 'technique' | 'grip' | 'limb'>,
 ): string {
   const sets = `${ex.sets} set${ex.sets === 1 ? '' : 's'}`;
-  let base = ex.repLow != null && ex.repHigh != null
+  const base = ex.repLow != null && ex.repHigh != null
     ? `${sets} · ${rangeLabel(ex.repLow, ex.repHigh)} reps`
     : sets;
-  const variation = variationLabel({ technique: ex.technique, grip: ex.grip });
-  if (variation) base = `${base} · ${variation}`;
   return ex.progression === 'manual' ? `${base} · your own progression` : base;
 }
 

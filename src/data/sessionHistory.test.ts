@@ -3,14 +3,14 @@ import { buildSnapshot } from './analytics';
 import { snapshotPositions } from './progress';
 import { expectedVariation, exerciseHistory } from './sessionHistory';
 import type { Session, SetLog } from '../db/database';
-import type { SetTechnique, Grip } from './variations';
+import type { SetTechnique, Grip, Limb } from './variations';
 
 beforeEach(() => localStorage.clear());
 
 const DAY = 86_400_000;
 const T0 = new Date('2026-06-01T12:00:00').getTime();
 
-type Spec = Array<[number, number, SetTechnique?, Grip?]>; // weight, reps, technique, grip
+type Spec = Array<[number, number, SetTechnique?, Grip?, Limb?]>; // weight, reps, technique, grip, limb
 
 function build(sessions: Spec[], exerciseId = 'flat-barbell-bench-press') {
   const rows: Session[] = [];
@@ -19,10 +19,10 @@ function build(sessions: Spec[], exerciseId = 'flat-barbell-bench-press') {
   sessions.forEach((sets, i) => {
     const completedAt = T0 + i * 3 * DAY;
     rows.push({ id: i + 1, dayId: 1, weekNumber: 1, startedAt: completedAt - 3_600_000, completedAt });
-    sets.forEach(([weight, reps, technique, grip], j) => {
+    sets.forEach(([weight, reps, technique, grip, limb], j) => {
       logs.push({
         id: id++, sessionId: i + 1, exerciseId, setNumber: j + 1, weight, reps, order: 0,
-        ...(technique ? { technique } : {}), ...(grip ? { grip } : {}),
+        ...(technique ? { technique } : {}), ...(grip ? { grip } : {}), ...(limb ? { limb } : {}),
       });
     });
   });
@@ -87,7 +87,7 @@ describe('exerciseHistory — the sessions the engine compares', () => {
   it('is not "borrowed" when there is nothing to borrow — a first session is just a first session', () => {
     const snap = build([]);
     const out = exerciseHistory(snap, BENCH.id, 4, snapshotPositions(snap), { grip: 'wide' });
-    expect(out).toEqual({ history: [], borrowed: false });
+    expect(out).toEqual({ history: [], borrowed: false, shaded: false });
   });
 
   it('does not borrow when the expectation is plain and nothing matches — an empty history is honest there', () => {
@@ -101,5 +101,58 @@ describe('exerciseHistory — the sessions the engine compares', () => {
     const snap = build([[[100, 8]], [[105, 8]], [[110, 8]], [[115, 8]]]);
     const out = exerciseHistory(snap, BENCH.id, 2, snapshotPositions(snap), {});
     expect(out.history.map(h => h.sets[0].weight)).toEqual([115, 110]);
+  });
+});
+
+describe('one side at a time — single-arm sets are the same exercise, compared like for like', () => {
+  const ROW = 'cable-row';
+  const at = (h: { sets: Array<{ weight: number }> }[]) => h.map(x => x.sets.map(s => s.weight));
+
+  it('keeps single-arm and two-arm sessions apart, so each side of the history has its own load', () => {
+    const snap = build([
+      [[60, 10, undefined, undefined, 'single-arm'], [60, 9, undefined, undefined, 'single-arm']],
+      [[120, 10], [120, 9]],
+    ], ROW);
+    const single = exerciseHistory(snap, ROW, 4, snapshotPositions(snap), { limb: 'single-arm' }, 'Machine');
+    expect(at(single.history)).toEqual([[60, 60]]);
+    expect(single.borrowed).toBe(false);
+    const both = exerciseHistory(snap, ROW, 4, snapshotPositions(snap), {}, 'Machine');
+    expect(at(both.history)).toEqual([[120, 120]]);
+  });
+
+  it('starts a first single-arm cable set at about half the stack — one side moves the whole load alone', () => {
+    const snap = build([[[120, 10], [125, 8]]], ROW);
+    const out = exerciseHistory(snap, ROW, 4, snapshotPositions(snap), { limb: 'single-arm' }, 'Machine');
+    expect(out).toMatchObject({ borrowed: true, shaded: true });
+    expect(at(out.history)).toEqual([[60, 62.5]]);
+  });
+
+  it('starts a first single-arm dumbbell set a little under the same dumbbell, on a weight that exists', () => {
+    const snap = build([[[50, 10], [45, 10]]], 'dumbbell-shoulder-press');
+    const out = exerciseHistory(snap, 'dumbbell-shoulder-press', 4, snapshotPositions(snap), { limb: 'single-arm' }, 'Dumbbell');
+    expect(out.shaded).toBe(true);
+    expect(at(out.history)).toEqual([[45, 40]]); // 50 × 0.9 = 45, 45 × 0.9 = 40.5 → 40
+  });
+
+  it('borrows from single-arm sets done another way before cutting a two-arm load', () => {
+    const snap = build([
+      [[120, 10], [120, 10]],
+      [[65, 10, undefined, undefined, 'single-arm']],
+    ], ROW);
+    const out = exerciseHistory(snap, ROW, 4, snapshotPositions(snap), { technique: 'paused', limb: 'single-arm' }, 'Machine');
+    expect(out).toMatchObject({ borrowed: true, shaded: false });
+    expect(at(out.history)).toEqual([[65]]);
+  });
+
+  it('never cuts unloaded work, and never goes below one step', () => {
+    const snap = build([[[0, 12], [2.5, 12]]], ROW);
+    const out = exerciseHistory(snap, ROW, 4, snapshotPositions(snap), { limb: 'single-arm' }, 'Machine');
+    expect(at(out.history)).toEqual([[0, 2.5]]);
+  });
+
+  it('carries the slot\'s single-arm pin forward, and otherwise the way the last session was done', () => {
+    expect(expectedVariation({ id: ROW, limb: 'single-arm' }, null)).toEqual({ limb: 'single-arm' });
+    const snap = build([[[60, 10, 'paused', undefined, 'single-arm']]], ROW);
+    expect(expectedVariation({ id: ROW }, snap)).toEqual({ technique: 'paused', limb: 'single-arm' });
   });
 });

@@ -224,7 +224,7 @@
    ],
    "output": {
     "id": "bent-over-db-row",
-    "name": "Bent Over One Arm Dumbbell Row",
+    "name": "Bent Over Dumbbell Rows",
     "primaryMuscle": "Upper Back",
     "secondaryMuscles": [
      "Lats",
@@ -2297,7 +2297,7 @@
    ],
    "output": {
     "id": "kettlebell-single-arm-press",
-    "name": "Kettlebell Single-Arm Overhead Press",
+    "name": "Kettlebell Overhead Press",
     "primaryMuscle": "Delts",
     "secondaryMuscles": [
      "Triceps"
@@ -2324,7 +2324,7 @@
    ],
    "output": {
     "id": "kettlebell-single-arm-row",
-    "name": "Kettlebell Single-Arm Row",
+    "name": "Kettlebell Row",
     "primaryMuscle": "Upper Back",
     "secondaryMuscles": [
      "Lats",
@@ -14262,7 +14262,7 @@
    "args": [
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14291,7 +14291,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14325,7 +14325,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14359,7 +14359,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14393,7 +14393,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14427,7 +14427,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14461,7 +14461,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14495,7 +14495,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14529,7 +14529,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14563,7 +14563,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14597,7 +14597,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14631,7 +14631,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14665,7 +14665,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14699,7 +14699,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14733,7 +14733,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14767,7 +14767,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14801,7 +14801,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14835,7 +14835,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14869,7 +14869,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14903,7 +14903,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14937,7 +14937,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -14971,7 +14971,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15005,7 +15005,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15039,7 +15039,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15073,7 +15073,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15107,7 +15107,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15141,7 +15141,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15175,7 +15175,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15209,7 +15209,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15243,7 +15243,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15277,7 +15277,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15311,7 +15311,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15345,7 +15345,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15379,7 +15379,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15413,7 +15413,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15447,7 +15447,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -15481,7 +15481,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -71032,7 +71032,7 @@
    "args": [
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71059,7 +71059,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71091,7 +71091,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71123,7 +71123,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71155,7 +71155,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71187,7 +71187,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71219,7 +71219,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71251,7 +71251,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71283,7 +71283,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71315,7 +71315,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71347,7 +71347,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71379,7 +71379,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71411,7 +71411,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71443,7 +71443,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71475,7 +71475,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71507,7 +71507,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71539,7 +71539,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71571,7 +71571,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71603,7 +71603,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71635,7 +71635,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71667,7 +71667,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71699,7 +71699,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71731,7 +71731,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71763,7 +71763,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71795,7 +71795,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71827,7 +71827,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71859,7 +71859,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71891,7 +71891,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71923,7 +71923,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71955,7 +71955,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -71987,7 +71987,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72019,7 +72019,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72051,7 +72051,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72083,7 +72083,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72115,7 +72115,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72147,7 +72147,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72179,7 +72179,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -72207,7 +72207,7 @@
    "args": [
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72235,7 +72235,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72268,7 +72268,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72301,7 +72301,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72334,7 +72334,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72367,7 +72367,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72400,7 +72400,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72433,7 +72433,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72466,7 +72466,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72499,7 +72499,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72532,7 +72532,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72565,7 +72565,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72598,7 +72598,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72631,7 +72631,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72664,7 +72664,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72697,7 +72697,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72730,7 +72730,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72763,7 +72763,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72796,7 +72796,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72829,7 +72829,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72862,7 +72862,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72895,7 +72895,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72928,7 +72928,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72961,7 +72961,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -72994,7 +72994,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73027,7 +73027,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73060,7 +73060,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73093,7 +73093,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73126,7 +73126,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73159,7 +73159,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73192,7 +73192,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73225,7 +73225,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73258,7 +73258,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73291,7 +73291,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73324,7 +73324,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73357,7 +73357,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -73390,7 +73390,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",

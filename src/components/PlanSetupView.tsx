@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { WorkoutDay, Exercise } from '../data/program';
-import { prescriptionLabel } from '../data/program';
+import { prescriptionLabel, slotDisplayName } from '../data/program';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import type { MuscleGroup } from '../data/taxonomy';
@@ -563,7 +563,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
                     <div className="review-ex" key={ex.id}>
                       <div className="review-ex-head">
                         <div className="review-ex-main">
-                          <span className="review-ex-name">{ex.name}</span>
+                          <span className="review-ex-name">{slotDisplayName(ex)}</span>
                           <span className="review-ex-dose">
                             {prescriptionLabel(ex)}{ex.repLow != null && unitFor(ex.id) === 'seconds' ? 's' : ''}
                           </span>

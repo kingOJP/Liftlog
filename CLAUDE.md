@@ -203,6 +203,31 @@ Long-term milestones (roughly):
     (timed). `onlyPlannedOnRequest()` keeps the planner from choosing any of them unless they
     are already the athlete's.
 
+30. ✅ Single-arm / single-leg sets (`docs/set-variations.md`, "One side at a time") — a third
+    set-variation dimension, `limb` (`single-arm` / `single-leg`), instead of separate
+    exercises: one exercise id keeps the history connected so the app can later learn the
+    lifter's own one-sided-to-two-sided load ratio. Like for like (`variationKey` appends the
+    limb; older keys unchanged), slot pinning (`Exercise.limb`), offered by
+    `limbOptionsFor(pattern, weightType, name)` (dumbbell / kettlebell / cable / machine /
+    band, never barbell or an already one-sided name), a shaded cold start (`oneSidedLoad`:
+    ×0.9 per-hand, ×0.5 shared stack), and Obliques +0.25 on single-arm presses and rows.
+    Weight = what one side moved, reps per side, one row = one set. Swift store schema v3 adds
+    the `limb` column. Next: learned per-lifter variation factors for every variation.
+
+31. ✅ Variation audit (`docs/set-variations.md`) — grip follows the **implement**
+    (`gripOptionsFor(pattern, weightType, equipment, id)`: a bar's width, a machine's handles, a
+    pull-up bar; never a dumbbell or kettlebell; per-id overrides for T-bar row, landmine, trap
+    bar, pushdowns). The card's one sliders panel became three buttons, **Reps · Grip · Side**,
+    via one options helper (`variationOptions.ts`, Swift `Variations.options(for:)`). A pinned
+    variation names the slot: `slotDisplayName` → "[side] [grip] [exercise] - [rep style]".
+    **Close Grip Bench Press retired** into the bench press with `grip: 'close'`
+    (`VARIATION_MERGES` in legacyIds.ts): set logs fold in `migrateExerciseIds` (also after
+    pulls, session bumped), slots move unless the day already has the bench, the catalog entry
+    stays resolvable but `isRetiredExercise` hides it everywhere. **One arm by default**
+    (`DEFAULT_LIMB`, new `Limb` value `two-arm`): Bent Over Dumbbell Rows, Kettlebell Overhead
+    Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
+    `RENAMED_EXERCISES`).
+
 **Future milestones:**
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
   rules toward an estimator: record the prescription and per-set timestamps (Stage 0), a
@@ -840,12 +865,16 @@ src/
   `order` — schemaless, omitted when absent, on the wire and in `sets_json`; the worker
   checks shape only (optional string ≤ 24 chars), the client drops values it doesn't know.
   An extension row (`drop`/`rest-pause`/`partials`) is a continuation of the set before it.
+- `limb?` (`'single-arm'` / `'single-leg'`): the set was done one side at a time. Same footing
+  as `grip` (schemaless, omitted when absent, on the wire and in `sets_json`, shape-checked by
+  the worker). The weight is what that side moved and the reps are per side.
 - `at?`: epoch ms the set was logged (Stage 0 of the adaptive-engine roadmap). Stamped by
   WorkoutView / the Swift `WorkoutSession` when a set is logged, preserved through an edit,
   carried in the draft, the wire and `sets_json`. Absent on older rows and on a set added
   while editing a past session (its time is unknown; none is invented). No engine reads it
   yet — it is recorded now because rest intervals cannot be reconstructed later. The Swift
-  store adds the column with an additive migration (schema v2, `ALTER TABLE … ADD COLUMN`).
+  store adds the column with an additive migration (schema v2, `ALTER TABLE … ADD COLUMN`;
+  v3 adds `limb` the same way).
 
 **`exerciseLogs`** — index: `sessionId` (difficulty ratings — feature removed, store kept for compatibility; no longer synced)
 - `id`, `sessionId`, `exerciseId`, `difficulty`

@@ -156,16 +156,19 @@ function App() {
     async function backgroundPull() {
       try {
         const didPull = await pullSync();
+        // A pulled set still logged under a retired id (an older build) folds
+        // into its survivor now, not at the next cold start.
+        const folded = didPull ? await migrateExerciseIds() > 0 : false;
         // A pending block whose start date arrived while the app was open
         // installs here (the interval doubles as its scheduler) — but never
         // while a workout is being logged against the current program.
         const started = workoutOpenRef.current ? false : await startPendingActivation();
         const healed = reconcileActiveProgram();
         if (didPull) ensureWeekAnchor();
-        if (didPull || started || healed) setProgram(getStoredProgram());
+        if (didPull || started || healed || folded) setProgram(getStoredProgram());
         // Anything this device still owes the server (a push that failed after
         // a workout, offline edits) goes up now rather than at the next cold start.
-        if (started || healed || getSyncStatus().hasUnpushed) pushSync().catch(() => {});
+        if (started || healed || folded || getSyncStatus().hasUnpushed) pushSync().catch(() => {});
       } catch {
         // reported through syncStatus; the UI shows it, the next tick retries
       }

@@ -46,7 +46,8 @@ struct ExerciseCardView: View {
     private var planComplete: Bool { plan != nil && remaining.isEmpty }
     private var done: Bool { plan != nil ? planComplete : !entries.isEmpty }
     private var lastWork: SetEntry? { entries.last { !$0.warmup } }
-    private var pattern: MovementPattern? { Analytics.movementPatternFor(exercise.id) }
+    /// The variations this exercise offers — grips by implement, a side where one arm or leg can work alone.
+    private var options: VariationOptions { Variations.options(for: exercise.id, name: exercise.name, current: sticky) }
     private var targetLabel: String { ProgramMath.prescriptionLabel(exercise) + (timed ? "s" : "") }
     /// Hide the input row when the plan is done until the lifter asks for an extra set.
     private var showInput: Bool { plan == nil || !planComplete || extraSet || rowKind != .work }
@@ -63,7 +64,7 @@ struct ExerciseCardView: View {
         .onChange(of: planSignature) { _, _ in workingWeight = nil; prefill(force: true) }
         .onChange(of: expanded) { _, open in if open { prefill(force: false) } else { focus = nil } }
         .sheet(item: Binding(get: { editing.map { EditTarget(index: $0) } }, set: { editing = $0?.index })) { t in
-            EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), pattern: pattern, unit: unit,
+            EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), exerciseId: exercise.id, exerciseName: exercise.name,
                          onSave: { onEdit(t.index, $0); editing = nil },
                          onDelete: { onDelete(t.index); editing = nil })
             .presentationDetents([.medium])
@@ -102,12 +103,18 @@ struct ExerciseCardView: View {
     private var header: some View {
         Button(action: onToggle) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(exercise.name).font(.headline).foregroundStyle(Theme.text).multilineTextAlignment(.leading)
+                // Titled by what is being done: "Single Arm Close Grip Seated Cable Row".
+                // Wraps over as many lines as it needs (never "…"): the variation is
+                // the part a truncation would cut, and the part that matters.
+                Text(Variations.variationName(exercise.name, sticky)).font(.headline).foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.leading).lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
+                // The numbers stay whole on one line; the name gives way by wrapping.
                 if expanded {
-                    Text(targetLabel).font(.footnote).foregroundStyle(Theme.muted)
+                    Text(targetLabel).font(.footnote).foregroundStyle(Theme.muted).fixedSize()
                 } else {
-                    summary
+                    summary.fixedSize()
                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.faint)
                 }
             }
@@ -234,7 +241,7 @@ struct ExerciseCardView: View {
     }
 
     private func rowTag(_ s: SetEntry) -> String? {
-        Variations.variationLabel(SetVariation(technique: s.isExtension ? nil : s.technique, grip: s.grip))
+        Variations.variationLabel(SetVariation(technique: s.isExtension ? nil : s.technique, grip: s.grip, limb: s.limb))
     }
 
     private var loggedRows: some View {
@@ -298,7 +305,7 @@ struct ExerciseCardView: View {
                     rowKind = rowKind == .warmup ? .work : .warmup
                     if rowKind == .warmup { repsText = "" } else { prefill(force: true) }
                 }
-                variationMenu
+                variationMenus
                 let ext = Variations.extensionOptionsFor(unit: unit)
                 if lastWork != nil, !ext.isEmpty {
                     Menu {
@@ -322,34 +329,45 @@ struct ExerciseCardView: View {
         }
     }
 
-    @ViewBuilder private var variationMenu: some View {
-        let techniques = Variations.techniqueOptionsFor(pattern, unit: unit)
-        let grips = Variations.gripOptionsFor(pattern)
-        if !techniques.isEmpty || !grips.isEmpty {
+    /// How a set is done, one menu per dimension — Reps, Grip, Side — each
+    /// showing its current value. Only the dimensions this exercise offers appear.
+    @ViewBuilder private var variationMenus: some View {
+        let o = options
+        if !o.techniques.isEmpty {
             Menu {
-                if !techniques.isEmpty {
-                    Section("Rep style") {
-                        Button("Standard") { sticky.technique = nil }
-                        ForEach(techniques, id: \.self) { t in
-                            Button { sticky.technique = t } label: {
-                                if sticky.technique == t { Label(Variations.techniqueInfo(t).label, systemImage: "checkmark") } else { Text(Variations.techniqueInfo(t).label) }
-                            }
-                        }
-                    }
-                }
-                if !grips.isEmpty {
-                    Section("Grip") {
-                        Button("Default grip") { sticky.grip = nil }
-                        ForEach(grips, id: \.self) { g in
-                            Button { sticky.grip = g } label: {
-                                if sticky.grip == g { Label(Variations.gripInfo(g).label, systemImage: "checkmark") } else { Text(Variations.gripInfo(g).label) }
-                            }
-                        }
-                    }
+                pickButton("Straight", on: sticky.technique == nil) { sticky.technique = nil }
+                ForEach(o.techniques, id: \.self) { t in
+                    pickButton(Variations.techniqueInfo(t).label, on: sticky.technique == t) { sticky.technique = t }
                 }
             } label: {
-                chipLabel(Variations.variationLabel(sticky) ?? "Variation", active: Variations.hasVariation(sticky))
+                chipLabel(sticky.technique.map { Variations.techniqueInfo($0).label } ?? "Reps", active: sticky.technique != nil)
             }
+        }
+        if !o.grips.isEmpty {
+            Menu {
+                pickButton("Standard", on: sticky.grip == nil) { sticky.grip = nil }
+                ForEach(o.grips, id: \.self) { g in
+                    pickButton(Variations.gripInfo(g).label, on: sticky.grip == g) { sticky.grip = g }
+                }
+            } label: {
+                chipLabel(sticky.grip.map { Variations.gripInfo($0).short.capitalizedFirst } ?? "Grip", active: sticky.grip != nil)
+            }
+        }
+        if !o.limbs.isEmpty {
+            Menu {
+                pickButton(o.defaultLimb.map { Variations.limbInfo($0).label } ?? "Both", on: sticky.limb == nil) { sticky.limb = nil }
+                ForEach(o.limbs, id: \.self) { l in
+                    pickButton(Variations.limbInfo(l).label, on: sticky.limb == l) { sticky.limb = l }
+                }
+            } label: {
+                chipLabel(sticky.limb.map { Variations.limbInfo($0).label } ?? "Side", active: sticky.limb != nil)
+            }
+        }
+    }
+
+    private func pickButton(_ title: String, on: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            if on { Label(title, systemImage: "checkmark") } else { Text(title) }
         }
     }
 
@@ -410,9 +428,9 @@ struct ExerciseCardView: View {
         var entry: SetEntry
         switch rowKind {
         case .warmup: entry = SetEntry(weight: weight, reps: reps, warmup: true, technique: nil, grip: sticky.grip)
-        case .extended(let t): entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: t, grip: sticky.grip)
+        case .extended(let t): entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: t, grip: sticky.grip, limb: sticky.limb)
         case .work:
-            entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: sticky.technique, grip: sticky.grip)
+            entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: sticky.technique, grip: sticky.grip, limb: sticky.limb)
             // A load of the lifter's own becomes today's working weight for the rows that follow.
             if !timed, let p = activePrescription, p.weight.map({ JS.string(Units.toDisplay($0)) }) != weightText { workingWeight = weightText }
         }
@@ -429,8 +447,8 @@ struct EditSetSheet: View {
     @State var entry: SetEntry
     let timed: Bool
     let label: String
-    let pattern: MovementPattern?
-    let unit: MeasureUnit
+    let exerciseId: String
+    let exerciseName: String
     let onSave: (SetEntry) -> Void
     let onDelete: () -> Void
     @State private var weightText = ""
@@ -446,18 +464,25 @@ struct EditSetSheet: View {
                     HStack { Text(timed ? "Seconds" : "Reps"); Spacer(); TextField("0", text: $repsText).keyboardType(.numberPad).multilineTextAlignment(.trailing) }
                     Toggle("Warm-up", isOn: $entry.warmup)
                 }
-                let techniques = Variations.techniqueOptionsFor(pattern, unit: unit) + Variations.extensionOptionsFor(unit: unit)
+                let o = Variations.options(for: exerciseId, name: exerciseName,
+                                           current: SetVariation(technique: entry.technique, grip: entry.grip, limb: entry.limb))
+                let techniques = o.techniques + o.extensions
                 if !techniques.isEmpty {
                     Picker("Technique", selection: $entry.technique) {
                         Text("Standard").tag(SetTechnique?.none)
                         ForEach(techniques, id: \.self) { Text(Variations.techniqueInfo($0).label).tag(SetTechnique?.some($0)) }
                     }
                 }
-                let grips = Variations.gripOptionsFor(pattern)
-                if !grips.isEmpty {
+                if !o.grips.isEmpty {
                     Picker("Grip", selection: $entry.grip) {
-                        Text("Default").tag(Grip?.none)
-                        ForEach(grips, id: \.self) { Text(Variations.gripInfo($0).label).tag(Grip?.some($0)) }
+                        Text("Standard").tag(Grip?.none)
+                        ForEach(o.grips, id: \.self) { Text(Variations.gripInfo($0).label).tag(Grip?.some($0)) }
+                    }
+                }
+                if !o.limbs.isEmpty {
+                    Picker("Side", selection: $entry.limb) {
+                        Text(o.defaultLimb.map { Variations.limbInfo($0).label } ?? "Both").tag(Limb?.none)
+                        ForEach(o.limbs, id: \.self) { Text(Variations.limbInfo($0).label).tag(Limb?.some($0)) }
                     }
                 }
                 Section { Button("Delete this set", role: .destructive, action: onDelete) }
@@ -483,4 +508,8 @@ struct EditSetSheet: View {
             }
         }
     }
+}
+
+private extension String {
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

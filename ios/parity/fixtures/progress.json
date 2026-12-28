@@ -813,6 +813,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -821,7 +848,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -830,7 +857,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -839,7 +866,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -848,7 +875,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -857,7 +884,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -866,7 +893,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -875,7 +902,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -884,7 +911,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -893,7 +920,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -902,7 +929,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -911,7 +965,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -920,7 +974,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -929,7 +983,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -938,7 +992,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -947,7 +1001,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -956,7 +1010,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -965,7 +1019,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -974,7 +1028,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -983,7 +1037,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -992,7 +1046,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -1000,7 +1054,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -1008,7 +1062,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -1016,7 +1070,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -1025,7 +1079,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -1034,7 +1088,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -1043,7 +1124,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -1052,7 +1133,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -1061,7 +1142,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -1070,7 +1151,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -1079,7 +1160,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -1088,7 +1169,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -1097,7 +1178,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -1106,7 +1187,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -1115,7 +1196,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -1124,7 +1205,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -1133,13 +1214,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     null
@@ -2391,8 +2499,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -2407,6 +2515,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -2417,12 +2537,42 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -2437,6 +2587,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -2445,6 +2607,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "leg-press": [
@@ -3316,6 +3508,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -3324,7 +3543,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -3333,7 +3552,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -3342,7 +3561,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -3351,7 +3570,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -3360,7 +3579,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -3369,7 +3588,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -3378,7 +3597,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -3387,7 +3606,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -3396,7 +3615,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -3405,7 +3624,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -3414,7 +3660,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -3423,7 +3669,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -3432,7 +3678,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -3441,7 +3687,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -3450,7 +3696,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -3459,7 +3705,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -3468,7 +3714,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -3477,7 +3723,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -3486,7 +3732,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -3495,7 +3741,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -3503,7 +3749,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -3511,7 +3757,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -3519,7 +3765,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -3528,7 +3774,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -3537,7 +3783,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -3546,7 +3819,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -3555,7 +3828,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -3564,7 +3837,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -3573,7 +3846,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -3582,7 +3855,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -3591,7 +3864,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -3600,7 +3873,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -3609,7 +3882,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -3618,7 +3891,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -3627,7 +3900,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -3636,13 +3909,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     [
@@ -4925,8 +5225,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -4941,6 +5241,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -4951,12 +5263,42 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -4971,6 +5313,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -4979,6 +5333,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "leg-press": [
@@ -39433,7 +39817,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises hypertrophy 4 5",
+   "name": "assess cable-lateral-raises hypertrophy 4 7",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -39533,8 +39917,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -39549,6 +39933,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -39559,12 +39955,42 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -39579,6 +40005,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -39587,6 +40025,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "hypertrophy",
@@ -39595,19 +40063,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.7,
+    "status": "steady",
+    "score": 0,
     "sessions": 4,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -33.3,
-    "volumeChangePct": -79.4,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -33.3% over 4 sessions",
-     "volume load -79.4%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -39827,7 +40296,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises hypertrophy null 5",
+   "name": "assess cable-lateral-raises hypertrophy 4 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -39927,8 +40396,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -39943,6 +40412,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -39953,12 +40434,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "hypertrophy",
+    4
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.7,
+    "sessions": 4,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -22.2,
+    "volumeChangePct": -51.6,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -22.2% over 3 sessions",
+     "volume load -51.6%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises hypertrophy null 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -39973,6 +40678,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -39981,6 +40698,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "hypertrophy",
@@ -39989,19 +40736,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.7,
-    "sessions": 5,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -40,
-    "volumeChangePct": -92.1,
+    "status": "steady",
+    "score": 0,
+    "sessions": 7,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -40.0% over 5 sessions",
-     "volume load -92.1%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -40221,7 +40969,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises hypertrophy 2 5",
+   "name": "assess cable-lateral-raises hypertrophy null 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -40321,8 +41069,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -40337,6 +41085,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -40347,12 +41107,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "hypertrophy",
+    null
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.7,
+    "sessions": 5,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -30,
+    "volumeChangePct": -71.4,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -30.0% over 4 sessions",
+     "volume load -71.4%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises hypertrophy 2 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -40367,6 +41351,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -40375,6 +41371,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "hypertrophy",
@@ -40384,19 +41410,18 @@
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
     "status": "steady",
-    "score": -0.7,
+    "score": 0,
     "sessions": 2,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -14.3,
-    "volumeChangePct": -34,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -14.3% over 2 sessions",
-     "volume load -34.0%",
-     "only a couple of hard sessions since the easy week — no verdict yet"
+     "volume load 0.0%",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -40617,7 +41642,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises strength 4 5",
+   "name": "assess cable-lateral-raises hypertrophy 2 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -40717,8 +41742,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -40733,6 +41758,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -40743,12 +41780,237 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "hypertrophy",
+    2
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "steady",
+    "score": 0,
+    "sessions": 2,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": 0,
+    "volumeChangePct": 0,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM 0.0% over 1 sessions",
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "only a couple of hard sessions since the easy week — no verdict yet"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises strength 4 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -40763,6 +42025,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -40771,6 +42045,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "strength",
@@ -40779,19 +42083,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.75,
+    "status": "steady",
+    "score": 0,
     "sessions": 4,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -33.3,
-    "volumeChangePct": -79.4,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -33.3% over 4 sessions",
-     "volume load -79.4%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -41011,7 +42316,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises strength null 5",
+   "name": "assess cable-lateral-raises strength 4 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -41111,8 +42416,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -41127,6 +42432,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -41137,12 +42454,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "strength",
+    4
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.75,
+    "sessions": 4,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -22.2,
+    "volumeChangePct": -51.6,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -22.2% over 3 sessions",
+     "volume load -51.6%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises strength null 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -41157,6 +42698,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -41165,6 +42718,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "strength",
@@ -41173,19 +42756,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.75,
-    "sessions": 5,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -40,
-    "volumeChangePct": -92.1,
+    "status": "steady",
+    "score": 0,
+    "sessions": 7,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -40.0% over 5 sessions",
-     "volume load -92.1%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -41405,7 +42989,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises strength 2 5",
+   "name": "assess cable-lateral-raises strength null 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -41505,8 +43089,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -41521,6 +43105,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -41531,12 +43127,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "strength",
+    null
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.75,
+    "sessions": 5,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -30,
+    "volumeChangePct": -71.4,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -30.0% over 4 sessions",
+     "volume load -71.4%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises strength 2 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -41551,6 +43371,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -41559,6 +43391,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "strength",
@@ -41568,19 +43430,18 @@
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
     "status": "steady",
-    "score": -0.75,
+    "score": 0,
     "sessions": 2,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -14.3,
-    "volumeChangePct": -34,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -14.3% over 2 sessions",
-     "volume load -34.0%",
-     "only a couple of hard sessions since the easy week — no verdict yet"
+     "volume load 0.0%",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -41801,7 +43662,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises fat-loss 4 5",
+   "name": "assess cable-lateral-raises strength 2 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -41901,8 +43762,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -41917,6 +43778,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -41927,12 +43800,237 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "strength",
+    2
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "steady",
+    "score": 0,
+    "sessions": 2,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": 0,
+    "volumeChangePct": 0,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM 0.0% over 1 sessions",
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "only a couple of hard sessions since the easy week — no verdict yet"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises fat-loss 4 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -41947,6 +44045,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -41955,6 +44065,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "fat-loss",
@@ -41963,19 +44103,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.8,
+    "status": "steady",
+    "score": 0,
     "sessions": 4,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -33.3,
-    "volumeChangePct": -79.4,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -33.3% over 4 sessions",
-     "volume load -79.4%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -42195,7 +44336,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises fat-loss null 5",
+   "name": "assess cable-lateral-raises fat-loss 4 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -42295,8 +44436,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -42311,6 +44452,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -42321,12 +44474,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "fat-loss",
+    4
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.8,
+    "sessions": 4,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -22.2,
+    "volumeChangePct": -51.6,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -22.2% over 3 sessions",
+     "volume load -51.6%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises fat-loss null 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -42341,6 +44718,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -42349,6 +44738,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "fat-loss",
@@ -42357,19 +44776,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.8,
-    "sessions": 5,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -40,
-    "volumeChangePct": -92.1,
+    "status": "steady",
+    "score": 0,
+    "sessions": 7,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -40.0% over 5 sessions",
-     "volume load -92.1%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -42589,7 +45009,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises fat-loss 2 5",
+   "name": "assess cable-lateral-raises fat-loss null 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -42689,8 +45109,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -42705,6 +45125,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -42715,12 +45147,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "fat-loss",
+    null
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.8,
+    "sessions": 5,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -30,
+    "volumeChangePct": -71.4,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -30.0% over 4 sessions",
+     "volume load -71.4%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises fat-loss 2 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -42735,6 +45391,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -42743,6 +45411,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "fat-loss",
@@ -42752,19 +45450,18 @@
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
     "status": "steady",
-    "score": -0.8,
+    "score": 0,
     "sessions": 2,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -14.3,
-    "volumeChangePct": -34,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -14.3% over 2 sessions",
-     "volume load -34.0%",
-     "only a couple of hard sessions since the easy week — no verdict yet"
+     "volume load 0.0%",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -42985,7 +45682,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises sport-support 4 5",
+   "name": "assess cable-lateral-raises fat-loss 2 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -43085,8 +45782,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -43101,6 +45798,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -43111,12 +45820,238 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "fat-loss",
+    2
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "steady",
+    "score": 0.11,
+    "sessions": 2,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": 0,
+    "volumeChangePct": 0,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM 0.0% over 1 sessions",
+     "volume load 0.0%",
+     "holding strength in a deficit — that's a win",
+     "planned easy-week sessions are left out of the trend",
+     "only a couple of hard sessions since the easy week — no verdict yet"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises sport-support 4 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -43131,6 +46066,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -43139,6 +46086,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "sport-support",
@@ -43147,19 +46124,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.65,
+    "status": "steady",
+    "score": 0,
     "sessions": 4,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -33.3,
-    "volumeChangePct": -79.4,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -33.3% over 4 sessions",
-     "volume load -79.4%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -43379,7 +46357,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises sport-support null 5",
+   "name": "assess cable-lateral-raises sport-support 4 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -43479,8 +46457,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -43495,6 +46473,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -43505,12 +46495,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "sport-support",
+    4
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.65,
+    "sessions": 4,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -22.2,
+    "volumeChangePct": -51.6,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -22.2% over 3 sessions",
+     "volume load -51.6%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises sport-support null 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -43525,6 +46739,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -43533,6 +46759,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "sport-support",
@@ -43541,19 +46797,20 @@
    "output": {
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
-    "status": "declining",
-    "score": -0.65,
-    "sessions": 5,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -40,
-    "volumeChangePct": -92.1,
+    "status": "steady",
+    "score": 0,
+    "sessions": 7,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -40.0% over 5 sessions",
-     "volume load -92.1%"
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -43773,7 +47030,7 @@
    "now": 1773846000000
   },
   {
-   "name": "assess cable-lateral-raises sport-support 2 5",
+   "name": "assess cable-lateral-raises sport-support null 5",
    "fn": "assessExercise",
    "args": [
     "cable-lateral-raises",
@@ -43873,8 +47130,8 @@
       "sessionId": 7,
       "bestE1rm": 21,
       "validE1rm": 19.599999999999998,
-      "tonnage": 588,
-      "totalReps": 42,
+      "tonnage": 1038,
+      "totalReps": 87,
       "maxWeight": 14,
       "workingWeight": 14,
       "sets": [
@@ -43889,6 +47146,18 @@
        {
         "weight": 14,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -43899,12 +47168,236 @@
       "style": ""
      },
      {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "sport-support",
+    null
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "declining",
+    "score": -0.65,
+    "sessions": 5,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": -30,
+    "volumeChangePct": -71.4,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM -30.0% over 4 sessions",
+     "volume load -71.4%",
+     "planned easy-week sessions are left out of the trend"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises sport-support 2 7",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     },
+     {
       "ts": 1772640000000,
       "sessionId": 9,
       "bestE1rm": 18,
       "validE1rm": 16.799999999999997,
-      "tonnage": 504,
-      "totalReps": 42,
+      "tonnage": 954,
+      "totalReps": 87,
       "maxWeight": 12,
       "workingWeight": 12,
       "sets": [
@@ -43919,6 +47412,18 @@
        {
         "weight": 12,
         "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
        }
       ],
       "position": 4,
@@ -43927,6 +47432,36 @@
       "prLabels": [],
       "easy": false,
       "style": ""
+     },
+     {
+      "ts": 1773244800000,
+      "sessionId": 10,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 5,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": "||single-arm"
      }
     ],
     "sport-support",
@@ -43936,19 +47471,18 @@
     "exerciseId": "cable-lateral-raises",
     "name": "Name",
     "status": "steady",
-    "score": -0.65,
+    "score": 0,
     "sessions": 2,
-    "totalSessions": 5,
-    "lastTs": 1772640000000,
-    "e1rmChangePct": -14.3,
-    "volumeChangePct": -34,
+    "totalSessions": 7,
+    "lastTs": 1773244800000,
+    "e1rmChangePct": null,
+    "volumeChangePct": 0,
     "weightPRs": 0,
     "repPRs": 0,
     "positionShifted": false,
     "evidence": [
-     "est. 1RM -14.3% over 2 sessions",
-     "volume load -34.0%",
-     "only a couple of hard sessions since the easy week — no verdict yet"
+     "volume load 0.0%",
+     "switched to single arm — the trend restarts from there, no verdict yet"
     ],
     "recentPRs": []
    },
@@ -44162,6 +47696,201 @@
     "evidence": [
      "est. 1RM -11.1% over 2 sessions",
      "volume load -26.5%",
+     "only a couple of hard sessions since the easy week — no verdict yet"
+    ],
+    "recentPRs": []
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "assess cable-lateral-raises sport-support 2 5",
+   "fn": "assessExercise",
+   "args": [
+    "cable-lateral-raises",
+    [
+     {
+      "ts": 1767801600000,
+      "sessionId": 1,
+      "bestE1rm": 30,
+      "validE1rm": 28,
+      "tonnage": 840,
+      "totalReps": 42,
+      "maxWeight": 20,
+      "workingWeight": 20,
+      "sets": [
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 15
+       },
+       {
+        "weight": 20,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1769011200000,
+      "sessionId": 3,
+      "bestE1rm": 27,
+      "validE1rm": 25.2,
+      "tonnage": 756,
+      "totalReps": 42,
+      "maxWeight": 18,
+      "workingWeight": 18,
+      "sets": [
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 15
+       },
+       {
+        "weight": 18,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1770220800000,
+      "sessionId": 5,
+      "bestE1rm": 24,
+      "validE1rm": 22.4,
+      "tonnage": 672,
+      "totalReps": 42,
+      "maxWeight": 16,
+      "workingWeight": 16,
+      "sets": [
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 15
+       },
+       {
+        "weight": 16,
+        "reps": 12
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1771430400000,
+      "sessionId": 7,
+      "bestE1rm": 21,
+      "validE1rm": 19.599999999999998,
+      "tonnage": 1038,
+      "totalReps": 87,
+      "maxWeight": 14,
+      "workingWeight": 14,
+      "sets": [
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 15
+       },
+       {
+        "weight": 14,
+        "reps": 12
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": false,
+      "style": ""
+     },
+     {
+      "ts": 1772035200000,
+      "sessionId": 8,
+      "bestE1rm": 15,
+      "validE1rm": 0,
+      "tonnage": 450,
+      "totalReps": 45,
+      "maxWeight": 10,
+      "workingWeight": 10,
+      "sets": [
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       },
+       {
+        "weight": 10,
+        "reps": 15
+       }
+      ],
+      "position": 4,
+      "weightPR": false,
+      "repPR": false,
+      "prLabels": [],
+      "easy": true,
+      "style": "||single-arm"
+     }
+    ],
+    "sport-support",
+    2
+   ],
+   "output": {
+    "exerciseId": "cable-lateral-raises",
+    "name": "Name",
+    "status": "steady",
+    "score": 0.18,
+    "sessions": 2,
+    "totalSessions": 5,
+    "lastTs": 1772035200000,
+    "e1rmChangePct": 0,
+    "volumeChangePct": 0,
+    "weightPRs": 0,
+    "repPRs": 0,
+    "positionShifted": false,
+    "evidence": [
+     "est. 1RM 0.0% over 1 sessions",
+     "volume load 0.0%",
+     "planned easy-week sessions are left out of the trend",
      "only a couple of hard sessions since the easy week — no verdict yet"
     ],
     "recentPRs": []
@@ -47968,6 +51697,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -47976,7 +51732,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -47985,7 +51741,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -47994,7 +51750,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -48003,7 +51759,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -48012,7 +51768,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -48021,7 +51777,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -48030,7 +51786,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -48039,7 +51795,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -48048,7 +51804,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -48057,7 +51813,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -48066,7 +51849,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -48075,7 +51858,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -48084,7 +51867,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -48093,7 +51876,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -48102,7 +51885,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -48111,7 +51894,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -48120,7 +51903,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -48129,7 +51912,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -48138,7 +51921,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -48147,7 +51930,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -48155,7 +51938,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -48163,7 +51946,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -48171,7 +51954,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -48180,7 +51963,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -48189,7 +51972,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -48198,7 +52008,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -48207,7 +52017,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -48216,7 +52026,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -48225,7 +52035,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -48234,7 +52044,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -48243,7 +52053,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -48252,7 +52062,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -48261,7 +52071,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -48270,7 +52080,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -48279,7 +52089,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -48288,13 +52098,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "hypertrophy",
@@ -48431,19 +52268,20 @@
      "cable-lateral-raises": {
       "exerciseId": "cable-lateral-raises",
       "name": "Cable Lateral Raises",
-      "status": "declining",
-      "score": -0.7,
+      "status": "steady",
+      "score": 0,
       "sessions": 4,
-      "totalSessions": 5,
-      "lastTs": 1772640000000,
-      "e1rmChangePct": -33.3,
-      "volumeChangePct": -79.4,
+      "totalSessions": 7,
+      "lastTs": 1773244800000,
+      "e1rmChangePct": null,
+      "volumeChangePct": 0,
       "weightPRs": 0,
       "repPRs": 0,
       "positionShifted": false,
       "evidence": [
-       "est. 1RM -33.3% over 4 sessions",
-       "volume load -79.4%"
+       "volume load 0.0%",
+       "planned easy-week sessions are left out of the trend",
+       "switched to single arm — the trend restarts from there, no verdict yet"
       ],
       "recentPRs": []
      },
@@ -48470,9 +52308,7 @@
     "up": [
      "barbell-bench-press"
     ],
-    "down": [
-     "cable-lateral-raises"
-    ],
+    "down": [],
     "stalled": [
      "barbell-squat",
      "pull-ups",
@@ -49294,6 +53130,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -49302,7 +53165,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -49311,7 +53174,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -49320,7 +53183,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -49329,7 +53192,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -49338,7 +53201,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -49347,7 +53210,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -49356,7 +53219,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -49365,7 +53228,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -49374,7 +53237,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -49383,7 +53246,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -49392,7 +53282,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -49401,7 +53291,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -49410,7 +53300,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -49419,7 +53309,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -49428,7 +53318,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -49437,7 +53327,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -49446,7 +53336,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -49455,7 +53345,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -49464,7 +53354,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -49473,7 +53363,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -49481,7 +53371,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -49489,7 +53379,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -49497,7 +53387,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -49506,7 +53396,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -49515,7 +53405,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -49524,7 +53441,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -49533,7 +53450,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -49542,7 +53459,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -49551,7 +53468,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -49560,7 +53477,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -49569,7 +53486,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -49578,7 +53495,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -49587,7 +53504,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -49596,7 +53513,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -49605,7 +53522,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -49614,13 +53531,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "hypertrophy"
@@ -49638,9 +53582,9 @@
      "category": "Isolation",
      "exerciseCount": 1,
      "progressing": 0,
-     "steady": 0,
+     "steady": 1,
      "stalled": 0,
-     "declining": 1
+     "declining": 0
     },
     {
      "category": "Squat",
@@ -50465,6 +54409,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -50473,7 +54444,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -50482,7 +54453,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -50491,7 +54462,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -50500,7 +54471,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -50509,7 +54480,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -50518,7 +54489,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -50527,7 +54498,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -50536,7 +54507,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -50545,7 +54516,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -50554,7 +54525,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -50563,7 +54561,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -50572,7 +54570,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -50581,7 +54579,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -50590,7 +54588,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -50599,7 +54597,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -50608,7 +54606,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -50617,7 +54615,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -50626,7 +54624,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -50635,7 +54633,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -50644,7 +54642,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -50652,7 +54650,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -50660,7 +54658,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -50668,7 +54666,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -50677,7 +54675,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -50686,7 +54684,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -50695,7 +54720,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -50704,7 +54729,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -50713,7 +54738,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -50722,7 +54747,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -50731,7 +54756,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -50740,7 +54765,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -50749,7 +54774,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -50758,7 +54783,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -50767,7 +54792,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -50776,7 +54801,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -50785,13 +54810,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "strength",
@@ -50928,19 +54980,20 @@
      "cable-lateral-raises": {
       "exerciseId": "cable-lateral-raises",
       "name": "Cable Lateral Raises",
-      "status": "declining",
-      "score": -0.75,
+      "status": "steady",
+      "score": 0,
       "sessions": 4,
-      "totalSessions": 5,
-      "lastTs": 1772640000000,
-      "e1rmChangePct": -33.3,
-      "volumeChangePct": -79.4,
+      "totalSessions": 7,
+      "lastTs": 1773244800000,
+      "e1rmChangePct": null,
+      "volumeChangePct": 0,
       "weightPRs": 0,
       "repPRs": 0,
       "positionShifted": false,
       "evidence": [
-       "est. 1RM -33.3% over 4 sessions",
-       "volume load -79.4%"
+       "volume load 0.0%",
+       "planned easy-week sessions are left out of the trend",
+       "switched to single arm — the trend restarts from there, no verdict yet"
       ],
       "recentPRs": []
      },
@@ -50967,9 +55020,7 @@
     "up": [
      "barbell-bench-press"
     ],
-    "down": [
-     "cable-lateral-raises"
-    ],
+    "down": [],
     "stalled": [
      "barbell-squat",
      "pull-ups",
@@ -51791,6 +55842,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -51799,7 +55877,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -51808,7 +55886,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -51817,7 +55895,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -51826,7 +55904,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -51835,7 +55913,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -51844,7 +55922,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -51853,7 +55931,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -51862,7 +55940,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -51871,7 +55949,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -51880,7 +55958,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -51889,7 +55994,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -51898,7 +56003,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -51907,7 +56012,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -51916,7 +56021,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -51925,7 +56030,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -51934,7 +56039,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -51943,7 +56048,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -51952,7 +56057,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -51961,7 +56066,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -51970,7 +56075,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -51978,7 +56083,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -51986,7 +56091,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -51994,7 +56099,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -52003,7 +56108,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -52012,7 +56117,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -52021,7 +56153,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -52030,7 +56162,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -52039,7 +56171,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -52048,7 +56180,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -52057,7 +56189,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -52066,7 +56198,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -52075,7 +56207,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -52084,7 +56216,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -52093,7 +56225,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -52102,7 +56234,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -52111,13 +56243,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "strength"
@@ -52135,9 +56294,9 @@
      "category": "Isolation",
      "exerciseCount": 1,
      "progressing": 0,
-     "steady": 0,
+     "steady": 1,
      "stalled": 0,
-     "declining": 1
+     "declining": 0
     },
     {
      "category": "Squat",
@@ -52962,6 +57121,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -52970,7 +57156,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -52979,7 +57165,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -52988,7 +57174,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -52997,7 +57183,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -53006,7 +57192,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -53015,7 +57201,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -53024,7 +57210,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -53033,7 +57219,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -53042,7 +57228,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -53051,7 +57237,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -53060,7 +57273,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -53069,7 +57282,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -53078,7 +57291,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -53087,7 +57300,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -53096,7 +57309,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -53105,7 +57318,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -53114,7 +57327,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -53123,7 +57336,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -53132,7 +57345,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -53141,7 +57354,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -53149,7 +57362,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -53157,7 +57370,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -53165,7 +57378,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -53174,7 +57387,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -53183,7 +57396,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -53192,7 +57432,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -53201,7 +57441,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -53210,7 +57450,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -53219,7 +57459,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -53228,7 +57468,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -53237,7 +57477,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -53246,7 +57486,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -53255,7 +57495,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -53264,7 +57504,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -53273,7 +57513,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -53282,13 +57522,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "fat-loss",
@@ -53427,19 +57694,20 @@
      "cable-lateral-raises": {
       "exerciseId": "cable-lateral-raises",
       "name": "Cable Lateral Raises",
-      "status": "declining",
-      "score": -0.8,
+      "status": "steady",
+      "score": 0,
       "sessions": 4,
-      "totalSessions": 5,
-      "lastTs": 1772640000000,
-      "e1rmChangePct": -33.3,
-      "volumeChangePct": -79.4,
+      "totalSessions": 7,
+      "lastTs": 1773244800000,
+      "e1rmChangePct": null,
+      "volumeChangePct": 0,
       "weightPRs": 0,
       "repPRs": 0,
       "positionShifted": false,
       "evidence": [
-       "est. 1RM -33.3% over 4 sessions",
-       "volume load -79.4%"
+       "volume load 0.0%",
+       "planned easy-week sessions are left out of the trend",
+       "switched to single arm — the trend restarts from there, no verdict yet"
       ],
       "recentPRs": []
      },
@@ -53466,9 +57734,7 @@
     "up": [
      "barbell-bench-press"
     ],
-    "down": [
-     "cable-lateral-raises"
-    ],
+    "down": [],
     "stalled": [
      "pull-ups"
     ]
@@ -54288,6 +58554,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -54296,7 +58589,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -54305,7 +58598,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -54314,7 +58607,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -54323,7 +58616,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -54332,7 +58625,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -54341,7 +58634,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -54350,7 +58643,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -54359,7 +58652,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -54368,7 +58661,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -54377,7 +58670,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -54386,7 +58706,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -54395,7 +58715,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -54404,7 +58724,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -54413,7 +58733,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -54422,7 +58742,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -54431,7 +58751,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -54440,7 +58760,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -54449,7 +58769,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -54458,7 +58778,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -54467,7 +58787,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -54475,7 +58795,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -54483,7 +58803,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -54491,7 +58811,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -54500,7 +58820,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -54509,7 +58829,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -54518,7 +58865,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -54527,7 +58874,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -54536,7 +58883,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -54545,7 +58892,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -54554,7 +58901,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -54563,7 +58910,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -54572,7 +58919,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -54581,7 +58928,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -54590,7 +58937,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -54599,7 +58946,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -54608,13 +58955,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "fat-loss"
@@ -54632,9 +59006,9 @@
      "category": "Isolation",
      "exerciseCount": 1,
      "progressing": 0,
-     "steady": 0,
+     "steady": 1,
      "stalled": 0,
-     "declining": 1
+     "declining": 0
     },
     {
      "category": "Squat",
@@ -55459,6 +59833,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -55467,7 +59868,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -55476,7 +59877,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -55485,7 +59886,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -55494,7 +59895,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -55503,7 +59904,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -55512,7 +59913,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -55521,7 +59922,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -55530,7 +59931,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -55539,7 +59940,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -55548,7 +59949,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -55557,7 +59985,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -55566,7 +59994,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -55575,7 +60003,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -55584,7 +60012,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -55593,7 +60021,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -55602,7 +60030,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -55611,7 +60039,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -55620,7 +60048,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -55629,7 +60057,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -55638,7 +60066,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -55646,7 +60074,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -55654,7 +60082,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -55662,7 +60090,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -55671,7 +60099,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -55680,7 +60108,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -55689,7 +60144,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -55698,7 +60153,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -55707,7 +60162,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -55716,7 +60171,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -55725,7 +60180,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -55734,7 +60189,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -55743,7 +60198,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -55752,7 +60207,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -55761,7 +60216,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -55770,7 +60225,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -55779,13 +60234,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "sport-support",
@@ -55922,19 +60404,20 @@
      "cable-lateral-raises": {
       "exerciseId": "cable-lateral-raises",
       "name": "Cable Lateral Raises",
-      "status": "declining",
-      "score": -0.65,
+      "status": "steady",
+      "score": 0,
       "sessions": 4,
-      "totalSessions": 5,
-      "lastTs": 1772640000000,
-      "e1rmChangePct": -33.3,
-      "volumeChangePct": -79.4,
+      "totalSessions": 7,
+      "lastTs": 1773244800000,
+      "e1rmChangePct": null,
+      "volumeChangePct": 0,
       "weightPRs": 0,
       "repPRs": 0,
       "positionShifted": false,
       "evidence": [
-       "est. 1RM -33.3% over 4 sessions",
-       "volume load -79.4%"
+       "volume load 0.0%",
+       "planned easy-week sessions are left out of the trend",
+       "switched to single arm — the trend restarts from there, no verdict yet"
       ],
       "recentPRs": []
      },
@@ -55961,9 +60444,7 @@
     "up": [
      "barbell-bench-press"
     ],
-    "down": [
-     "cable-lateral-raises"
-    ],
+    "down": [],
     "stalled": [
      "pull-ups"
     ]
@@ -56783,6 +61264,33 @@
      },
      {
       "id": 84,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -56791,7 +61299,7 @@
       "order": 0
      },
      {
-      "id": 85,
+      "id": 88,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -56800,7 +61308,7 @@
       "order": 0
      },
      {
-      "id": 86,
+      "id": 89,
       "sessionId": 8,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -56809,7 +61317,7 @@
       "order": 0
      },
      {
-      "id": 87,
+      "id": 90,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -56818,7 +61326,7 @@
       "order": 1
      },
      {
-      "id": 88,
+      "id": 91,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -56827,7 +61335,7 @@
       "order": 1
      },
      {
-      "id": 89,
+      "id": 92,
       "sessionId": 8,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -56836,7 +61344,7 @@
       "order": 1
      },
      {
-      "id": 90,
+      "id": 93,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -56845,7 +61353,7 @@
       "order": 2
      },
      {
-      "id": 91,
+      "id": 94,
       "sessionId": 8,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -56854,7 +61362,7 @@
       "order": 2
      },
      {
-      "id": 92,
+      "id": 95,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -56863,7 +61371,7 @@
       "technique": "paused"
      },
      {
-      "id": 93,
+      "id": 96,
       "sessionId": 8,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -56872,7 +61380,34 @@
       "technique": "paused"
      },
      {
-      "id": 94,
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -56881,7 +61416,7 @@
       "order": 5
      },
      {
-      "id": 95,
+      "id": 101,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -56890,7 +61425,7 @@
       "order": 5
      },
      {
-      "id": 96,
+      "id": 102,
       "sessionId": 9,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -56899,7 +61434,7 @@
       "order": 5
      },
      {
-      "id": 97,
+      "id": 103,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -56908,7 +61443,7 @@
       "order": 1
      },
      {
-      "id": 98,
+      "id": 104,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -56917,7 +61452,7 @@
       "order": 1
      },
      {
-      "id": 99,
+      "id": 105,
       "sessionId": 9,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -56926,7 +61461,7 @@
       "order": 1
      },
      {
-      "id": 100,
+      "id": 106,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -56935,7 +61470,7 @@
       "order": 2
      },
      {
-      "id": 101,
+      "id": 107,
       "sessionId": 9,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -56944,7 +61479,7 @@
       "order": 2
      },
      {
-      "id": 102,
+      "id": 108,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -56953,7 +61488,7 @@
       "technique": "paused"
      },
      {
-      "id": 103,
+      "id": 109,
       "sessionId": 9,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -56962,7 +61497,7 @@
       "technique": "paused"
      },
      {
-      "id": 104,
+      "id": 110,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 1,
@@ -56970,7 +61505,7 @@
       "reps": 15
      },
      {
-      "id": 105,
+      "id": 111,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 2,
@@ -56978,7 +61513,7 @@
       "reps": 15
      },
      {
-      "id": 106,
+      "id": 112,
       "sessionId": 9,
       "exerciseId": "cable-lateral-raises",
       "setNumber": 3,
@@ -56986,7 +61521,7 @@
       "reps": 12
      },
      {
-      "id": 107,
+      "id": 113,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -56995,7 +61530,7 @@
       "grip": "wide"
      },
      {
-      "id": 108,
+      "id": 114,
       "sessionId": 9,
       "exerciseId": "leg-press",
       "setNumber": 2,
@@ -57004,7 +61539,34 @@
       "grip": "wide"
      },
      {
-      "id": 109,
+      "id": 115,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 1,
@@ -57013,7 +61575,7 @@
       "order": 0
      },
      {
-      "id": 110,
+      "id": 119,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 2,
@@ -57022,7 +61584,7 @@
       "order": 0
      },
      {
-      "id": 111,
+      "id": 120,
       "sessionId": 10,
       "exerciseId": "barbell-bench-press",
       "setNumber": 3,
@@ -57031,7 +61593,7 @@
       "order": 0
      },
      {
-      "id": 112,
+      "id": 121,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 1,
@@ -57040,7 +61602,7 @@
       "order": 1
      },
      {
-      "id": 113,
+      "id": 122,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 2,
@@ -57049,7 +61611,7 @@
       "order": 1
      },
      {
-      "id": 114,
+      "id": 123,
       "sessionId": 10,
       "exerciseId": "barbell-squat",
       "setNumber": 3,
@@ -57058,7 +61620,7 @@
       "order": 1
      },
      {
-      "id": 115,
+      "id": 124,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 1,
@@ -57067,7 +61629,7 @@
       "order": 2
      },
      {
-      "id": 116,
+      "id": 125,
       "sessionId": 10,
       "exerciseId": "pull-ups",
       "setNumber": 2,
@@ -57076,7 +61638,7 @@
       "order": 2
      },
      {
-      "id": 117,
+      "id": 126,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 1,
@@ -57085,7 +61647,7 @@
       "technique": "paused"
      },
      {
-      "id": 118,
+      "id": 127,
       "sessionId": 10,
       "exerciseId": "romanian-deadlifts",
       "setNumber": 2,
@@ -57094,7 +61656,7 @@
       "technique": "paused"
      },
      {
-      "id": 119,
+      "id": 128,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 1,
@@ -57103,13 +61665,40 @@
       "grip": "wide"
      },
      {
-      "id": 120,
+      "id": 129,
       "sessionId": 10,
       "exerciseId": "leg-press",
       "setNumber": 2,
       "weight": 300,
       "reps": 15,
       "grip": "wide"
+     },
+     {
+      "id": 130,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 10,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 3,
+      "weight": 10,
+      "reps": 15,
+      "limb": "single-arm"
      }
     ],
     "sport-support"
@@ -57127,9 +61716,9 @@
      "category": "Isolation",
      "exerciseCount": 1,
      "progressing": 0,
-     "steady": 0,
+     "steady": 1,
      "stalled": 0,
-     "declining": 1
+     "declining": 0
     },
     {
      "category": "Squat",

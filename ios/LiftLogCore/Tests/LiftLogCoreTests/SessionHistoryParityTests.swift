@@ -17,7 +17,13 @@ final class SessionHistoryParityTests: XCTestCase {
             "exerciseHistory": { c in
                 let snap = Analytics.buildSnapshot(try c.arg(0), try c.arg(1))
                 let h = SessionHistory.exerciseHistory(snap, try c.arg(2), try c.arg(3), Progress.snapshotPositions(snap), try c.arg(4))
-                return obj(["history": h.history, "borrowed": h.borrowed])
+                return obj(["history": h.history, "borrowed": h.borrowed, "shaded": h.shaded])
+            },
+            "exerciseHistoryWeighted": { c in
+                let snap = Analytics.buildSnapshot(try c.arg(0), try c.arg(1))
+                let h = SessionHistory.exerciseHistory(snap, try c.arg(2), try c.arg(3), Progress.snapshotPositions(snap), try c.arg(4),
+                                                       weightType: try c.arg(5))
+                return obj(["history": h.history, "borrowed": h.borrowed, "shaded": h.shaded])
             },
         ])
     }

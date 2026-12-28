@@ -192,7 +192,69 @@ final class SetTimestampTests: XCTestCase {
             let logs = try store.allSetLogs()
             XCTAssertEqual(logs.count, 1)
             XCTAssertEqual(logs[0].weight, 200); XCTAssertEqual(logs[0].technique, .paused); XCTAssertNil(logs[0].at)
+            XCTAssertNil(logs[0].limb, "a set from before the limb column reads as two-sided")
             XCTAssertEqual(try store.allSessions().first?.guid, "old")
         }
+    }
+}
+
+/// One side at a time: an additive column, carried through every layer, absent stays absent.
+final class SingleArmSetTests: XCTestCase {
+    func testALimbSurvivesSaveRewriteTheDocumentAndAPull() throws {
+        let store = try LiftLogStore()
+        LiftLogEnv.store = store
+        let id = try store.saveWorkout(dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 400_000, sets: [
+            SetInput(exerciseId: "seated-cable-row", setNumber: 1, weight: 60, reps: 10, limb: .singleArm),
+            SetInput(exerciseId: "seated-cable-row", setNumber: 2, weight: 60, reps: 9, technique: .paused, limb: .singleArm),
+            SetInput(exerciseId: "seated-cable-row", setNumber: 3, weight: 120, reps: 10),
+        ])
+        XCTAssertEqual(try store.sets(forSession: id).map(\.limb), [.singleArm, .singleArm, nil])
+        let docs = SyncMerge.groupWireSessions(try store.allSessions(), try store.allSetLogs())
+        XCTAssertEqual(docs[0].sets.map(\.limb), [.singleArm, .singleArm, nil])
+        // A two-sided set encodes with no `limb` key, so older documents stay byte-identical.
+        let json = String(decoding: try JSONEncoder().encode(docs[0].sets[2]), as: UTF8.self)
+        XCTAssertFalse(json.contains("\"limb\""))
+        let decoded = try JSONDecoder().decode(SessionDoc.self, from: try JSONEncoder().encode(docs[0]))
+        XCTAssertEqual(decoded.sets.map(\.limb), [.singleArm, .singleArm, nil])
+        // A limb from a newer vocabulary is dropped, never fatal to the session.
+        XCTAssertNil(try JSONDecoder().decode(SetLog.self, from: Data(#"{"sessionId":1,"exerciseId":"x","setNumber":1,"weight":0,"reps":5,"limb":"tail"}"#.utf8)).limb)
+    }
+}
+
+final class RetiredExerciseFoldTests: XCTestCase {
+    func testCloseGripBenchFoldsIntoTheBenchPressAsCloseGripAndBumpsTheSession() throws {
+        let store = try LiftLogStore()
+        LiftLogEnv.store = store
+        let id = try store.saveWorkout(dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 400_000, sets: [
+            SetInput(exerciseId: "flat-barbell-bench-press", setNumber: 1, weight: 225, reps: 5),
+            SetInput(exerciseId: "flat-barbell-bench-press", setNumber: 2, weight: 225, reps: 5),
+            SetInput(exerciseId: "close-grip-bench-press", setNumber: 1, weight: 185, reps: 8),
+            SetInput(exerciseId: "close-grip-bench-press", setNumber: 2, weight: 185, reps: 7, technique: .paused),
+        ])
+        XCTAssertEqual(try store.migrateExerciseIds(now: 9_999_999), 2)
+        let sets = try store.sets(forSession: id).sorted { $0.setNumber < $1.setNumber }
+        XCTAssertEqual(sets.map(\.exerciseId), Array(repeating: "flat-barbell-bench-press", count: 4))
+        // Numbered after the bench sets, close grip added, the pause kept.
+        XCTAssertEqual(sets.map(\.setNumber), [1, 2, 3, 4])
+        XCTAssertEqual(sets.map(\.grip), [nil, nil, .close, .close])
+        XCTAssertEqual(sets.map(\.technique), [nil, nil, nil, .paused])
+        XCTAssertEqual(try store.allSessions().first { $0.id == id }?.updatedAt, 9_999_999)
+        XCTAssertEqual(try store.migrateExerciseIds(), 0)
+    }
+
+    func testAProgramSlotMovesUnlessTheDayAlreadyHasTheBenchPress() {
+        let moved = ProgramStore.canonicalizeProgram([WorkoutDay(id: 1, label: "Push", muscleGroups: "Chest", exercises: [
+            Exercise(id: "close-grip-bench-press", name: "Close Grip Bench Press", sets: 3),
+        ])])
+        XCTAssertTrue(moved.1)
+        XCTAssertEqual(moved.0[0].exercises[0].id, "flat-barbell-bench-press")
+        XCTAssertEqual(moved.0[0].exercises[0].grip, .close)
+        XCTAssertEqual(ProgramMath.slotDisplayName(moved.0[0].exercises[0]), "Close Grip Flat Barbell Bench Press")
+        let kept = ProgramStore.canonicalizeProgram([WorkoutDay(id: 1, label: "Push", muscleGroups: "Chest", exercises: [
+            Exercise(id: "flat-barbell-bench-press", name: "Flat Barbell Bench Press", sets: 3),
+            Exercise(id: "close-grip-bench-press", name: "Close Grip Bench Press", sets: 3),
+        ])])
+        XCTAssertFalse(kept.1)
+        XCTAssertEqual(kept.0[0].exercises.map(\.id), ["flat-barbell-bench-press", "close-grip-bench-press"])
     }
 }

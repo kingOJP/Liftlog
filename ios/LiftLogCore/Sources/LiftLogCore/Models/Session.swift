@@ -32,6 +32,8 @@ public struct SetLog: Codable, Hashable, Sendable {
     public var repHigh: Int?
     public var technique: SetTechnique?
     public var grip: Grip?
+    /// One side at a time — weight is what that side moved, reps are per side.
+    public var limb: Limb?
     /// When the set was logged (epoch ms). Stage 0 of the adaptive-engine
     /// roadmap: rest intervals and pacing can only be captured at the moment
     /// of logging. Absent on older rows and on sets added to a past session.
@@ -39,14 +41,14 @@ public struct SetLog: Codable, Hashable, Sendable {
 
     public init(id: Int? = nil, sessionId: Int, exerciseId: String, setNumber: Int, weight: Double, reps: Double,
                 order: Int? = nil, warmup: Bool? = nil, repLow: Int? = nil, repHigh: Int? = nil,
-                technique: SetTechnique? = nil, grip: Grip? = nil, at: Double? = nil) {
+                technique: SetTechnique? = nil, grip: Grip? = nil, limb: Limb? = nil, at: Double? = nil) {
         self.at = at
         self.id = id; self.sessionId = sessionId; self.exerciseId = exerciseId; self.setNumber = setNumber
         self.weight = weight; self.reps = reps; self.order = order; self.warmup = warmup; self.repLow = repLow
-        self.repHigh = repHigh; self.technique = technique; self.grip = grip
+        self.repHigh = repHigh; self.technique = technique; self.grip = grip; self.limb = limb
     }
 
-    enum CodingKeys: String, CodingKey { case id, sessionId, exerciseId, setNumber, weight, reps, order, warmup, repLow, repHigh, technique, grip, at }
+    enum CodingKeys: String, CodingKey { case id, sessionId, exerciseId, setNumber, weight, reps, order, warmup, repLow, repHigh, technique, grip, limb, at }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -62,6 +64,7 @@ public struct SetLog: Codable, Hashable, Sendable {
         repHigh = try c.decodeWholeIfPresent(forKey: .repHigh)
         technique = c.decodeLenient(SetTechnique.self, forKey: .technique)
         grip = c.decodeLenient(Grip.self, forKey: .grip)
+        limb = c.decodeLenient(Limb.self, forKey: .limb)
         at = (try? c.decodeIfPresent(Double.self, forKey: .at)).flatMap { $0 > 0 ? $0 : nil }
     }
 }
@@ -78,9 +81,10 @@ public struct SessionDocSet: Codable, Hashable, Sendable {
     public var repHigh: Int?
     public var technique: SetTechnique?
     public var grip: Grip?
+    public var limb: Limb?
     public var at: Double?
 
-    enum CodingKeys: String, CodingKey { case exerciseId, setNumber, weight, reps, order, warmup, repLow, repHigh, technique, grip, at }
+    enum CodingKeys: String, CodingKey { case exerciseId, setNumber, weight, reps, order, warmup, repLow, repHigh, technique, grip, limb, at }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -94,6 +98,7 @@ public struct SessionDocSet: Codable, Hashable, Sendable {
         repHigh = try c.decodeWholeIfPresent(forKey: .repHigh)
         technique = c.decodeLenient(SetTechnique.self, forKey: .technique)
         grip = c.decodeLenient(Grip.self, forKey: .grip)
+        limb = c.decodeLenient(Limb.self, forKey: .limb)
         at = (try? c.decodeIfPresent(Double.self, forKey: .at)).flatMap { $0 > 0 ? $0 : nil }
     }
 }
@@ -118,12 +123,15 @@ public struct DraftSet: Codable, Hashable, Sendable {
     public var warmup: Bool?
     public var technique: SetTechnique?
     public var grip: Grip?
+    public var limb: Limb?
     /// When the set was logged (epoch ms); survives an app kill with the rest of the draft.
     public var at: Double?
 
-    public init(weight: Double, reps: Double, warmup: Bool? = nil, technique: SetTechnique? = nil, grip: Grip? = nil, at: Double? = nil) {
+    public init(weight: Double, reps: Double, warmup: Bool? = nil, technique: SetTechnique? = nil, grip: Grip? = nil,
+                limb: Limb? = nil, at: Double? = nil) {
         self.at = at
         self.weight = weight; self.reps = reps; self.warmup = warmup == true ? true : nil; self.technique = technique; self.grip = grip
+        self.limb = limb
     }
 }
 

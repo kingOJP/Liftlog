@@ -50,12 +50,25 @@ final class CatalogParityTests: XCTestCase {
             },
             "styleOfRaw": { c in
                 let raw: [String: String] = try c.arg(0)
-                return Variations.styleOf(technique: raw["technique"], grip: raw["grip"])
+                return Variations.styleOf(technique: raw["technique"], grip: raw["grip"], limb: raw["limb"])
             },
+            "limbInfo": { _ in Dictionary(uniqueKeysWithValues: Limb.allCases.map { ($0.rawValue, Variations.limbInfo($0)) }) },
+            "limbOptions": { c in
+                let p: MovementPattern? = try c.arg(0), w: WeightType? = try c.arg(1), name: String? = try c.arg(2), id: String? = try c.arg(3)
+                return Variations.limbOptionsFor(p, w, name: name, id: id)
+            },
+            "defaultLimb": { c in Variations.defaultLimbFor(try c.arg(0)).json },
+            "effectiveLimb": { c in Variations.effectiveLimb(try c.arg(0), try c.arg(1)).json },
+            "variationName": { c in Variations.variationName(try c.arg(0), try c.arg(1)) },
+            "gripOptions": { c in
+                let p: MovementPattern? = try c.arg(0), w: WeightType? = try c.arg(1), e: Equipment? = try c.arg(2), id: String? = try c.arg(3)
+                return Variations.gripOptionsFor(p, w, e, id: id)
+            },
+            "oneSidedLoad": { c in Variations.oneSidedLoad(try c.arg(0), try c.arg(1)) },
             "sameVariation": { c in Variations.sameVariation(try c.arg(0), try c.arg(1)) },
             "options": { c in
                 let p: MovementPattern? = try c.arg(0)
-                return obj(["grips": Variations.gripOptionsFor(p), "techniques": Variations.techniqueOptionsFor(p),
+                return obj(["techniques": Variations.techniqueOptionsFor(p),
                             "timedTechniques": Variations.techniqueOptionsFor(p, unit: .seconds)])
             },
             "extensionOptions": { _ in [Variations.extensionOptionsFor(), Variations.extensionOptionsFor(unit: .seconds)] },

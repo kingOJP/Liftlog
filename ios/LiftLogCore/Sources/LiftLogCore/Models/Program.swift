@@ -1,4 +1,4 @@
-// Mirrors src/data/program.ts. The prescription (sets × reps, technique, grip)
+// Mirrors src/data/program.ts. The prescription (sets × reps, technique, grip, limb)
 // lives on the program slot; library exercises carry identity only.
 
 public enum RangeSource: String, Codable, Hashable, Sendable { case plan, user, history }
@@ -16,17 +16,19 @@ public struct Exercise: Codable, Hashable, Sendable {
     public var progression: ProgressionMode?
     public var technique: SetTechnique?
     public var grip: Grip?
+    /// One side at a time ("Dumbbell Row · single arm") — the slot's pinned limb.
+    public var limb: Limb?
     public var archived: Bool?
 
     public init(id: String, name: String, sets: Int, repLow: Int? = nil, repHigh: Int? = nil, main: Bool? = nil,
                 rangeSource: RangeSource? = nil, progression: ProgressionMode? = nil, technique: SetTechnique? = nil,
-                grip: Grip? = nil, archived: Bool? = nil) {
+                grip: Grip? = nil, limb: Limb? = nil, archived: Bool? = nil) {
         self.id = id; self.name = name; self.sets = sets; self.repLow = repLow; self.repHigh = repHigh; self.main = main
         self.rangeSource = rangeSource; self.progression = progression; self.technique = technique; self.grip = grip
-        self.archived = archived
+        self.limb = limb; self.archived = archived
     }
 
-    enum CodingKeys: String, CodingKey { case id, name, sets, repLow, repHigh, main, rangeSource, progression, technique, grip, archived }
+    enum CodingKeys: String, CodingKey { case id, name, sets, repLow, repHigh, main, rangeSource, progression, technique, grip, limb, archived }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -40,6 +42,7 @@ public struct Exercise: Codable, Hashable, Sendable {
         progression = c.decodeLenient(ProgressionMode.self, forKey: .progression)
         technique = c.decodeLenient(SetTechnique.self, forKey: .technique)
         grip = c.decodeLenient(Grip.self, forKey: .grip)
+        limb = c.decodeLenient(Limb.self, forKey: .limb)
         archived = try c.decodeIfPresent(Bool.self, forKey: .archived)
     }
 }

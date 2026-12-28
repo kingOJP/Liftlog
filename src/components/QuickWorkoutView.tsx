@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import type { Exercise, WorkoutDay } from '../data/program';
-import { prescriptionDetail } from '../data/program';
+import { prescriptionDetail, slotDisplayName } from '../data/program';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import { prescribeFor } from '../data/prescribe';
@@ -84,7 +84,7 @@ export default function QuickWorkoutView({ onBack, onStart }: Props) {
                       aria-expanded={editingId === ex.id}
                       aria-label={`Edit sets and reps for ${ex.name}`}
                     >
-                      <span className="exercise-edit-name">{ex.name}</span>
+                      <span className="exercise-edit-name">{slotDisplayName(ex)}</span>
                       <span className="exercise-edit-meta">{prescriptionDetail(ex)} ✎</span>
                     </button>
                     <InfoButton name={ex.name} onClick={() => info.open(ex.id, ex.name)} />

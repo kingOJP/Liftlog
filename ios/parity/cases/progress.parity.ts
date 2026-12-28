@@ -25,6 +25,7 @@ for (let w = 0; w < 10; w++) {
   if (w % 2 === 0) add(id, 'cable-lateral-raises', 20 - w, [15, 15, 12]);
   if (w === 4) add(id, 'barbell-bench-press', 135, [12], { technique: 'drop' });
   if (w >= 8) add(id, 'leg-press', 300, [20, 15], { grip: 'wide' });
+  if (w >= 6) add(id, 'cable-lateral-raises', 10, [15, 15, 15], { limb: 'single-arm' });
 }
 const plans: TrainingPlan[] = [{ id: 'p', goal: 'hypertrophy', origin: 'planned', status: 'active', createdAt: 1, blocks: [{
   id: 'b', name: 'B', focus: 'hypertrophy', startDate: '2026-01-05', program: [], intent: '', progression: '', status: 'active', activatedAt: 1,

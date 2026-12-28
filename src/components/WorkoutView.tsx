@@ -69,6 +69,7 @@ function compactEntry(e: SetEntry): SetEntry {
     ...(e.warmup ? { warmup: true } : {}),
     ...(e.technique ? { technique: e.technique } : {}),
     ...(e.grip ? { grip: e.grip } : {}),
+    ...(e.limb ? { limb: e.limb } : {}),
     ...(e.at ? { at: e.at } : {}),
   };
 }
@@ -115,8 +116,8 @@ function contextForExercise(
   // last time's), and the sessions done that way — the engine compares like
   // with like, and extension rows (drops, partials) never reach it.
   const variation = expectedVariation(ex, snapshot);
-  const { history, borrowed } = exerciseHistory(snapshot, ex.id, depth, positions, variation);
   const weightType = getExerciseMeta(ex.id).weightType;
+  const { history, borrowed, shaded } = exerciseHistory(snapshot, ex.id, depth, positions, variation, weightType);
   // A known 1RM anchors the load where the log can't: a first session, or a
   // max entered since the last one.
   const max = getOneRepMax(ex.id);
@@ -129,12 +130,18 @@ function contextForExercise(
     scheme: topSetScheme(ex, ctx.goal, ctx.experience, weightType) ? 'top-set' : 'straight',
     oneRepMax: max ? { weight: max.weight, updatedAt: max.updatedAt } : null,
   });
-  if (borrowed) {
+  if (shaded) {
+    // A side switch for the first time: the load is a deliberately light cut of
+    // the usual one, and the lifter's own sets take over next time.
+    plan.goal = `First time logging this ${variationLabel(variation)} — the load is a light starting point from your usual sets. Pick the weight that fits; next time is built on what you do today. ${plan.goal}`;
+  } else if (borrowed) {
     // Prescribed from sets done a different way — say so instead of letting the
     // number pose as earned under this style.
     plan.goal = `First time logging this ${variationLabel(variation)} — the load comes from your other sets, so expect fewer reps. ${plan.goal}`;
   }
-  return { plan, last: history[0], rec: plan.rec ?? undefined, history, oneRepMax: max?.weight, variation };
+  // A shaded history is a computed starting point, not something the lifter
+  // did, so it never poses as the "Last time" line.
+  return { plan, last: shaded ? undefined : history[0], rec: plan.rec ?? undefined, history, oneRepMax: max?.weight, variation };
 }
 
 export default function WorkoutView({
@@ -345,7 +352,7 @@ export default function WorkoutView({
       const groupedSets: Record<string, SetEntry[]> = {};
       for (const sl of setLogs) {
         (groupedSets[sl.exerciseId] ??= []).push(compactEntry({
-          weight: sl.weight, reps: sl.reps, warmup: sl.warmup, technique: sl.technique, grip: sl.grip, at: sl.at,
+          weight: sl.weight, reps: sl.reps, warmup: sl.warmup, technique: sl.technique, grip: sl.grip, limb: sl.limb, at: sl.at,
         }));
       }
       setSets(groupedSets);
@@ -470,6 +477,7 @@ export default function WorkoutView({
           ...(set.warmup ? { warmup: true } : {}),
           ...(set.technique ? { technique: set.technique } : {}),
           ...(set.grip ? { grip: set.grip } : {}),
+          ...(set.limb ? { limb: set.limb } : {}),
           ...(set.at ? { at: set.at } : {}),
           ...range,
         });

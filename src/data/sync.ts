@@ -448,6 +448,7 @@ function groupWireSessions(sessions: WireSession[], setLogs: SetLog[]): SessionD
       repHigh:    l.repHigh,
       technique:  l.technique,
       grip:       l.grip,
+      limb:       l.limb,
       at:         l.at,
     })),
   }));

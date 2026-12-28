@@ -127,7 +127,7 @@
     },
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -954,22 +954,6 @@
      "unit": "reps"
     },
     {
-     "id": "close-grip-bench-press",
-     "name": "Close Grip Bench Press",
-     "primaryMuscle": "Triceps",
-     "secondaryMuscles": [
-      "Chest",
-      "Delts"
-     ],
-     "workoutType": "Horizontal Press",
-     "equipment": "Bench",
-     "weightType": "Barbell",
-     "mechanics": "compound",
-     "difficulty": "intermediate",
-     "prerequisites": [],
-     "unit": "reps"
-    },
-    {
      "id": "cable-crunch",
      "name": "Cable Crunch",
      "primaryMuscle": "Abs",
@@ -1288,7 +1272,7 @@
     },
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps"
@@ -1303,7 +1287,7 @@
     },
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -54385,7 +54369,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -54513,7 +54497,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -54563,7 +54547,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -54638,7 +54622,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -54766,7 +54750,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -54816,7 +54800,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -54891,7 +54875,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -55019,7 +55003,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -55069,7 +55053,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -57126,7 +57110,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -59128,7 +59112,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -59178,7 +59162,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -61235,7 +61219,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -63237,7 +63221,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -63287,7 +63271,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -65344,7 +65328,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -67346,7 +67330,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -67396,7 +67380,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -182455,7 +182439,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "primaryMuscle": "Delts",
       "secondaryMuscles": [
        "Triceps"
@@ -182638,7 +182622,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "primaryMuscle": "Delts",
       "secondaryMuscles": [
        "Triceps"
@@ -183265,7 +183249,7 @@
    "args": [
     {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "sets": 3,
      "repLow": 8,
      "repHigh": 12
@@ -183332,7 +183316,7 @@
      },
      "score": 79,
      "reasons": [
-      "Trains Upper Back directly, like Bent Over One Arm Dumbbell Row",
+      "Trains Upper Back directly, like Bent Over Dumbbell Rows",
       "Covers nearly the same muscles",
       "Same movement pattern (Row)"
      ],
@@ -183357,7 +183341,7 @@
      },
      "score": 73,
      "reasons": [
-      "Trains Upper Back directly, like Bent Over One Arm Dumbbell Row",
+      "Trains Upper Back directly, like Bent Over Dumbbell Rows",
       "Same movement pattern (Row)",
       "Covers nearly the same muscles"
      ],
@@ -183382,7 +183366,7 @@
      },
      "score": 59,
      "reasons": [
-      "Trains Upper Back directly, like Bent Over One Arm Dumbbell Row",
+      "Trains Upper Back directly, like Bent Over Dumbbell Rows",
       "Same movement pattern (Row)",
       "Covers nearly the same muscles"
      ],
@@ -183409,7 +183393,7 @@
      },
      "score": 59,
      "reasons": [
-      "Trains Upper Back directly, like Bent Over One Arm Dumbbell Row",
+      "Trains Upper Back directly, like Bent Over Dumbbell Rows",
       "Same movement pattern (Row)",
       "Covers nearly the same muscles"
      ],
@@ -183420,7 +183404,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -183436,7 +183420,7 @@
      },
      "score": 59,
      "reasons": [
-      "Trains Upper Back directly, like Bent Over One Arm Dumbbell Row",
+      "Trains Upper Back directly, like Bent Over Dumbbell Rows",
       "Same movement pattern (Row)",
       "Covers nearly the same muscles"
      ],
@@ -183608,7 +183592,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -188110,7 +188094,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "primaryMuscle": "Delts",
       "secondaryMuscles": [
        "Triceps"
@@ -189215,7 +189199,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -189404,7 +189388,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -189619,7 +189603,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -197071,7 +197055,7 @@
    "args": [
     {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "sets": 3,
      "repLow": 8,
      "repHigh": 12
@@ -197136,7 +197120,7 @@
      },
      "score": 76,
      "reasons": [
-      "Trains Delts directly, like Kettlebell Single-Arm Overhead Press",
+      "Trains Delts directly, like Kettlebell Overhead Press",
       "Covers nearly the same muscles",
       "Same movement pattern (Vertical Press)"
      ],
@@ -197160,7 +197144,7 @@
      },
      "score": 76,
      "reasons": [
-      "Trains Delts directly, like Kettlebell Single-Arm Overhead Press",
+      "Trains Delts directly, like Kettlebell Overhead Press",
       "Covers nearly the same muscles",
       "Same movement pattern (Vertical Press)"
      ],
@@ -197184,7 +197168,7 @@
      },
      "score": 62,
      "reasons": [
-      "Trains Delts directly, like Kettlebell Single-Arm Overhead Press",
+      "Trains Delts directly, like Kettlebell Overhead Press",
       "Covers nearly the same muscles",
       "Same movement pattern (Vertical Press)"
      ],
@@ -197210,7 +197194,7 @@
      },
      "score": 62,
      "reasons": [
-      "Trains Delts directly, like Kettlebell Single-Arm Overhead Press",
+      "Trains Delts directly, like Kettlebell Overhead Press",
       "Covers nearly the same muscles",
       "Same movement pattern (Vertical Press)"
      ],
@@ -197237,7 +197221,7 @@
      },
      "score": 56,
      "reasons": [
-      "Trains Delts directly, like Kettlebell Single-Arm Overhead Press",
+      "Trains Delts directly, like Kettlebell Overhead Press",
       "Same movement pattern (Vertical Press)",
       "Covers nearly the same muscles"
      ],
@@ -197254,7 +197238,7 @@
    "args": [
     {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "sets": 3,
      "repLow": 8,
      "repHigh": 12
@@ -197320,7 +197304,7 @@
      },
      "score": 76,
      "reasons": [
-      "Trains Upper Back directly, like Kettlebell Single-Arm Row",
+      "Trains Upper Back directly, like Kettlebell Row",
       "Covers nearly the same muscles",
       "Same movement pattern (Row)"
      ],
@@ -197346,7 +197330,7 @@
      },
      "score": 71,
      "reasons": [
-      "Trains Upper Back directly, like Kettlebell Single-Arm Row",
+      "Trains Upper Back directly, like Kettlebell Row",
       "Same movement pattern (Row)",
       "Covers nearly the same muscles"
      ],
@@ -197371,7 +197355,7 @@
      },
      "score": 62,
      "reasons": [
-      "Trains Upper Back directly, like Kettlebell Single-Arm Row",
+      "Trains Upper Back directly, like Kettlebell Row",
       "Covers nearly the same muscles",
       "Same movement pattern (Row)"
      ],
@@ -197398,7 +197382,7 @@
      },
      "score": 62,
      "reasons": [
-      "Trains Upper Back directly, like Kettlebell Single-Arm Row",
+      "Trains Upper Back directly, like Kettlebell Row",
       "Covers nearly the same muscles",
       "Same movement pattern (Row)"
      ],
@@ -197425,7 +197409,7 @@
      },
      "score": 62,
      "reasons": [
-      "Trains Upper Back directly, like Kettlebell Single-Arm Row",
+      "Trains Upper Back directly, like Kettlebell Row",
       "Covers nearly the same muscles",
       "Same movement pattern (Row)"
      ],
@@ -200471,7 +200455,7 @@
     {
      "exercise": {
       "id": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -200553,7 +200537,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -200714,7 +200698,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "primaryMuscle": "Upper Back",
       "secondaryMuscles": [
        "Lats",
@@ -201244,7 +201228,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "primaryMuscle": "Delts",
       "secondaryMuscles": [
        "Triceps"
@@ -201484,7 +201468,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "primaryMuscle": "Delts",
       "secondaryMuscles": [
        "Triceps"
@@ -201668,7 +201652,7 @@
     {
      "exercise": {
       "id": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "primaryMuscle": "Delts",
       "secondaryMuscles": [
        "Triceps"

@@ -117,7 +117,7 @@ struct SetRow: View {
                 Text("\(JS.string(set.reps)) reps").monospacedDigit()
             }
             if set.warmup == true { Text("warm-up").font(.caption2).foregroundStyle(Theme.faint) }
-            if let tag = Variations.variationLabel(SetVariation(technique: ext ? nil : set.technique, grip: set.grip)) {
+            if let tag = Variations.variationLabel(SetVariation(technique: ext ? nil : set.technique, grip: set.grip, limb: set.limb)) {
                 Text(tag).font(.caption2).foregroundStyle(Theme.accentBright)
             }
             Spacer()

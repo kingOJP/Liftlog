@@ -867,7 +867,7 @@
    "output": {
     "def": {
      "id": "bent-over-db-row",
-     "name": "Bent Over One Arm Dumbbell Row",
+     "name": "Bent Over Dumbbell Rows",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",
@@ -3710,7 +3710,7 @@
    "output": {
     "def": {
      "id": "kettlebell-single-arm-press",
-     "name": "Kettlebell Single-Arm Overhead Press",
+     "name": "Kettlebell Overhead Press",
      "primaryMuscle": "Delts",
      "secondaryMuscles": [
       "Triceps",
@@ -3750,7 +3750,7 @@
    "output": {
     "def": {
      "id": "kettlebell-single-arm-row",
-     "name": "Kettlebell Single-Arm Row",
+     "name": "Kettlebell Row",
      "primaryMuscle": "Upper Back",
      "secondaryMuscles": [
       "Lats",

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { WorkoutDay, Exercise } from '../data/program';
-import { prescriptionDetail } from '../data/program';
+import { prescriptionDetail, slotDisplayName } from '../data/program';
 import { addToExerciseLibrary } from '../data/programStore';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
@@ -172,7 +172,7 @@ export default function DayEditView({
                       aria-expanded={editingId === ex.id}
                       aria-label={`Edit sets and reps for ${ex.name}`}
                     >
-                      <span className="exercise-edit-name">{ex.name}{ex.main ? <span className="exercise-main-tag">main</span> : null}</span>
+                      <span className="exercise-edit-name">{slotDisplayName(ex)}{ex.main ? <span className="exercise-main-tag">main</span> : null}</span>
                       <span className="exercise-edit-meta">{prescriptionDetail(ex)} ✎</span>
                     </button>
                     <InfoButton name={ex.name} onClick={() => info.open(ex.id, ex.name)} />

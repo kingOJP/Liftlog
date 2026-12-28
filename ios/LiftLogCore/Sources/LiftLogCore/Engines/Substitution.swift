@@ -37,12 +37,12 @@ public enum Substitution {
     public static func candidateProfiles() -> [ExerciseProfile] {
         let deleted = ProgramStore.getDeletedExerciseIds()
         var seenIds = Set<String>(), seenNames = Set<String>(), out: [ExerciseProfile] = []
-        for ex in ProgramStore.getExerciseLibrary() where ex.archived != true {
+        for ex in ProgramStore.getExerciseLibrary() where ex.archived != true && !ProgramStore.isRetiredExercise(ex.id) {
             seenIds.insert(ex.id); seenNames.insert(Analytics.normalizeName(ex.name))
             let p = profileFor(ex.id, ex.name)
             if p.primaryMuscle != nil { out.append(p) }
         }
-        for def in Catalog.exercises where !deleted.contains(def.id) && !seenIds.contains(def.id) && !seenNames.contains(Analytics.normalizeName(def.name)) {
+        for def in Catalog.exercises where !ProgramStore.isRetiredExercise(def.id) && !deleted.contains(def.id) && !seenIds.contains(def.id) && !seenNames.contains(Analytics.normalizeName(def.name)) {
             let p = profileFor(def.id)
             if p.primaryMuscle != nil { out.append(p) }
         }

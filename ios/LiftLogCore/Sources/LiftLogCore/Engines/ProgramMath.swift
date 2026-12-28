@@ -26,8 +26,12 @@ public enum ProgramMath {
         let sets = "\(ex.sets) set\(ex.sets == 1 ? "" : "s")"
         var base = sets
         if let lo = ex.repLow, let hi = ex.repHigh { base = "\(sets) · \(rangeLabel(lo, hi)) reps" }
-        if let v = Variations.variationLabel(SetVariation(technique: ex.technique, grip: ex.grip)) { base = "\(base) · \(v)" }
         return ex.progression == .manual ? "\(base) · your own progression" : base
+    }
+
+    /// The name a slot is shown under, its pinned variation included (program.ts `slotDisplayName`).
+    public static func slotDisplayName(_ ex: Exercise) -> String {
+        Variations.variationName(ex.name, SetVariation(technique: ex.technique, grip: ex.grip, limb: ex.limb))
     }
 
     public static func startOfWeek(_ ts: Double) -> Double {

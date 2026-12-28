@@ -11,7 +11,7 @@ import { describe, it, expect } from 'vitest';
 import {
   prescriptionLabel, prescriptionDetail,
   startOfWeek, addWeeks, weeksBetween, weekStartLabel, getWeekDateRange,
-  dayInPhase,
+  dayInPhase, slotDisplayName,
 } from './program';
 import type { WorkoutDay } from './program';
 
@@ -33,9 +33,11 @@ describe('prescription labels', () => {
     expect(prescriptionLabel({ sets: 3, repHigh: 12 })).toBe('3 sets');
   });
 
-  it('names a prescribed variation on the long form only', () => {
+  it('leaves a prescribed variation to the slot name instead of repeating it on the dose line', () => {
     expect(prescriptionDetail({ sets: 4, repLow: 3, repHigh: 5, technique: 'paused', grip: 'close' }))
-      .toBe('4 sets · 3–5 reps · paused · close grip');
+      .toBe('4 sets · 3–5 reps');
+    expect(slotDisplayName({ name: 'Flat Barbell Bench Press', technique: 'paused', grip: 'close' }))
+      .toBe('Close Grip Flat Barbell Bench Press - Paused');
     expect(prescriptionLabel({ sets: 4, repLow: 3, repHigh: 5 })).toBe('4 × 3–5');
   });
 

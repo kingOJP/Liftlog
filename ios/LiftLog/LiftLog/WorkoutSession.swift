@@ -9,20 +9,28 @@ struct SetEntry: Hashable {
     var warmup = false
     var technique: SetTechnique?
     var grip: Grip?
+    /// One side at a time (single arm / single leg); nil = both sides.
+    var limb: Limb?
     /// When the set was logged (epoch ms) — stamped by `WorkoutSession.logSet`, never by the card.
     var at: Double?
 
-    var variation: SetVariation { SetVariation(technique: technique, grip: grip) }
+    var variation: SetVariation { SetVariation(technique: technique, grip: grip, limb: limb) }
     var isExtension: Bool { Variations.isExtension(technique) }
     /// A numbered working set — warm-ups and extension rows never count toward the plan.
     var isWorking: Bool { !warmup && !isExtension }
 
-    var draft: DraftSet { DraftSet(weight: weight, reps: reps, warmup: warmup, technique: technique, grip: grip, at: at) }
-    init(weight: Double, reps: Double, warmup: Bool = false, technique: SetTechnique? = nil, grip: Grip? = nil, at: Double? = nil) {
-        self.weight = weight; self.reps = reps; self.warmup = warmup; self.technique = technique; self.grip = grip; self.at = at
+    var draft: DraftSet { DraftSet(weight: weight, reps: reps, warmup: warmup, technique: technique, grip: grip, limb: limb, at: at) }
+    init(weight: Double, reps: Double, warmup: Bool = false, technique: SetTechnique? = nil, grip: Grip? = nil,
+         limb: Limb? = nil, at: Double? = nil) {
+        self.weight = weight; self.reps = reps; self.warmup = warmup; self.technique = technique; self.grip = grip
+        self.limb = limb; self.at = at
     }
-    init(_ d: DraftSet) { self.init(weight: d.weight, reps: d.reps, warmup: d.warmup == true, technique: d.technique, grip: d.grip, at: d.at) }
-    init(_ s: SetLog) { self.init(weight: s.weight, reps: s.reps, warmup: s.warmup == true, technique: s.technique, grip: s.grip, at: s.at) }
+    init(_ d: DraftSet) {
+        self.init(weight: d.weight, reps: d.reps, warmup: d.warmup == true, technique: d.technique, grip: d.grip, limb: d.limb, at: d.at)
+    }
+    init(_ s: SetLog) {
+        self.init(weight: s.weight, reps: s.reps, warmup: s.warmup == true, technique: s.technique, grip: s.grip, limb: s.limb, at: s.at)
+    }
 }
 
 /// Per-exercise coaching context (WorkoutView.tsx `contextForExercise`).
@@ -165,15 +173,17 @@ final class WorkoutSession {
         for ex in allExercises {
             let depth = Recommendations.historyDepthFor(experience)
             let variation = SessionHistory.expectedVariation(ex, snap)
-            let h = SessionHistory.exerciseHistory(snap, ex.id, depth, positions, variation)
             let weightType = Catalog.getExerciseMeta(ex.id).weightType
+            let h = SessionHistory.exerciseHistory(snap, ex.id, depth, positions, variation, weightType: weightType)
             let max = PlanStore.getOneRepMax(ex.id)
             let ctx = PrescriptionContext(
                 weightType: weightType, phase: phase, goal: goal, experience: experience, unit: Catalog.unitFor(ex.id),
                 oneRepMax: max.map { OneRepMaxInput(weight: $0.weight, updatedAt: $0.updatedAt) }, phaseOf: resolver,
                 scheme: Dosage.topSetScheme(ex, goal, experience, weightType) ? .topSet : .straight)
             var plan = Recommendations.buildSetPlan(h.history, ex, ctx)
-            if h.borrowed {
+            if h.shaded {
+                plan.goal = "First time logging this \(Variations.variationLabel(variation) ?? "variation") — the load is a light starting point from your two-sided sets. Pick the weight that fits; next time is built on what you do today. \(plan.goal)"
+            } else if h.borrowed {
                 plan.goal = "First time logging this \(Variations.variationLabel(variation) ?? "variation") — the load comes from your other sets, so expect fewer reps. \(plan.goal)"
             }
             var regression: ReplacementSuggestion?
@@ -182,7 +192,8 @@ final class WorkoutSession {
                !present.contains(best.exercise.id) {
                 regression = best
             }
-            out[ex.id] = ExerciseContext(plan: plan, last: h.history.first, history: h.history, oneRepMax: max?.weight,
+            // A shaded history is a computed starting point, never the "Last time" line.
+            out[ex.id] = ExerciseContext(plan: plan, last: h.shaded ? nil : h.history.first, history: h.history, oneRepMax: max?.weight,
                                          variation: variation, regression: regression)
         }
         contexts = out
@@ -311,7 +322,7 @@ final class WorkoutSession {
             for (i, s) in list.enumerated() {
                 inputs.append(SetInput(exerciseId: id, setNumber: i + 1, weight: s.weight, reps: s.reps, order: orderIdx,
                                        warmup: s.warmup ? true : nil, repLow: range?.0, repHigh: range?.1,
-                                       technique: s.technique, grip: s.grip, at: s.at))
+                                       technique: s.technique, grip: s.grip, limb: s.limb, at: s.at))
             }
         }
         do {

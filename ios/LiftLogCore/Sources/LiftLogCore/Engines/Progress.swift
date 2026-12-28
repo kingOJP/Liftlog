@@ -167,7 +167,8 @@ public enum Progress {
 
     static func styleLabel(_ style: String) -> String {
         let parts = style.components(separatedBy: "|")
-        let v = Variations.styleOf(technique: parts[0], grip: parts.count > 1 ? parts[1] : nil)
+        let v = Variations.styleOf(technique: parts[0], grip: parts.count > 1 ? parts[1] : nil,
+                                   limb: parts.count > 2 ? parts[2] : nil)
         return Variations.variationLabel(v) ?? "straight sets"
     }
 

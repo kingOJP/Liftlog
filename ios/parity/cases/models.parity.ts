@@ -15,7 +15,7 @@ const program: WorkoutDay[] = [
     id: 1, label: 'Day 1', muscleGroups: 'Chest · Triceps',
     exercises: [
       { id: 'bench-press', name: 'Bench Press', sets: 4, repLow: 5, repHigh: 8, main: true, rangeSource: 'plan' },
-      { id: 'incline-db-press', name: 'Incline DB Press', sets: 3, repLow: 8, repHigh: 12, technique: 'paused', grip: 'neutral', progression: 'manual' },
+      { id: 'incline-db-press', name: 'Incline DB Press', sets: 3, repLow: 8, repHigh: 12, technique: 'paused', grip: 'neutral', limb: 'single-arm', progression: 'manual' },
       { id: 'tricep-pushdown', name: 'Tricep Pushdown', sets: 3, archived: true },
     ],
   },
@@ -30,6 +30,7 @@ const library: LibraryExercise[] = [
 
 const session: Session = { id: 7, guid: 'g-7', dayId: 1, weekNumber: 3, startedAt: 1773846000000, completedAt: 1773849600000, updatedAt: 1773849600000, note: 'felt strong' };
 const setLog: SetLog = { id: 70, sessionId: 7, exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 8, order: 0, repLow: 5, repHigh: 8, technique: 'paused', grip: 'close', at: 1773846300000 };
+const oneArm: SetLog = { id: 72, sessionId: 7, exerciseId: 'seated-cable-row', setNumber: 1, weight: 60, reps: 10, limb: 'single-arm' };
 const warmup: SetLog = { id: 71, sessionId: 7, exerciseId: 'bench-press', setNumber: 0, weight: 95, reps: 10, warmup: true };
 
 const sessionDoc: SessionDoc = {
@@ -37,12 +38,13 @@ const sessionDoc: SessionDoc = {
   sets: [
     { exerciseId: 'bench-press', setNumber: 1, weight: 185, reps: 8, order: 0, repLow: 5, repHigh: 8, at: 1773846300000 },
     { exerciseId: 'bench-press', setNumber: 2, weight: 165, reps: 6.5, technique: 'drop' },
+    { exerciseId: 'seated-cable-row', setNumber: 1, weight: 60, reps: 10, limb: 'single-arm' },
   ],
 };
 
 const draft: DraftSession = {
   dayId: 1, startedAt: 1773846000000, savedAt: 1773846600000,
-  sets: { 'bench-press': [{ weight: 185, reps: 8, at: 1773846300000 }, { weight: 185, reps: 7, technique: 'rest-pause', grip: 'wide' }] },
+  sets: { 'bench-press': [{ weight: 185, reps: 8, at: 1773846300000 }, { weight: 185, reps: 7, technique: 'rest-pause', grip: 'wide' }], 'seated-cable-row': [{ weight: 60, reps: 10, limb: 'single-arm' }] },
   order: ['bench-press'], origin: 'quick', note: 'n',
   day: program[0],
   added: [{ id: 'dips', name: 'Dips', sets: 2 }],
@@ -109,7 +111,7 @@ it('models fixture', () => {
   f.record('program', 'WorkoutDay[]', [program], id);
   f.record('library', 'LibraryExercise[]', [library], id);
   f.record('session', 'Session', [session], id);
-  f.record('setLogs', 'SetLog[]', [[setLog, warmup]], id);
+  f.record('setLogs', 'SetLog[]', [[setLog, warmup, oneArm]], id);
   f.record('sessionDoc', 'SessionDoc', [sessionDoc], id);
   f.record('draft', 'DraftSession', [draft], id);
   f.record('planState', 'PlanState', [planState], id);

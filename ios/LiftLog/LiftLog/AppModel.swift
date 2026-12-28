@@ -151,6 +151,10 @@ final class AppModel {
         } catch { sync.markSyncFailed(error) }
         refreshFromStore()
 
+        // A pulled set still logged under a retired id (an older build) folds
+        // into its survivor before anything reads the history.
+        if pulled { do { _ = try store.migrateExerciseIds() } catch { storeError = "\(error)" } }
+
         do {
             // Wrap pre-journey training in a Foundation block — after the pull, so
             // a plan synced from another device wins over creating a fresh wrapper.
@@ -178,10 +182,11 @@ final class AppModel {
             if r == .unauthorized { return }
         } catch { sync.markSyncFailed(error); return }
         do {
+            let folded = changed ? try store.migrateExerciseIds() > 0 : false
             let started = workoutOpen ? false : try PlanStore.startPendingActivation(snapshot: { try store.loadSnapshot() })
             let healed = PlanStore.reconcileActiveProgram()
             if changed { PlanStore.ensureWeekAnchor() }
-            if started || healed || sync.currentStatus.hasUnpushed {
+            if started || healed || folded || sync.currentStatus.hasUnpushed {
                 do { _ = try await sync.push() } catch { sync.markSyncFailed(error) }
             }
         } catch { storeError = "\(error)" }

@@ -121,7 +121,8 @@ struct QuickWorkoutBuilder: View {
                         ForEach(picked) { ex in
                             HStack {
                                 VStack(alignment: .leading) {
-                                    Text(ex.name).foregroundStyle(Theme.text)
+                                    Text(ProgramMath.slotDisplayName(ex)).foregroundStyle(Theme.text)
+                                        .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
                                     Text(ProgramMath.prescriptionLabel(ex)).font(.caption).foregroundStyle(Theme.muted)
                                 }
                                 Spacer()

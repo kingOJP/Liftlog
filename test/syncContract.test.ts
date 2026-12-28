@@ -162,6 +162,25 @@ describe('the payload contract between this client and this worker', () => {
     expect('grip' in sets[2]).toBe(false);
   });
 
+  it('carries a single-arm set through the server, and leaves two-sided sets untagged', async () => {
+    await saveWorkout({
+      dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 61_000,
+      sets: [
+        { exerciseId: 'cable-row', setNumber: 1, weight: 60, reps: 10, limb: 'single-arm' },
+        { exerciseId: 'cable-row', setNumber: 2, weight: 60, reps: 9, technique: 'paused', limb: 'single-arm' },
+        { exerciseId: 'cable-row', setNumber: 3, weight: 120, reps: 10 },
+      ],
+    });
+    await pushSync();
+
+    await clearIDB();
+    await pullSync();
+    const sets = (await dumpIDB()).setLogs.sort((a, b) => a.setNumber - b.setNumber);
+    expect(sets[0]).toMatchObject({ limb: 'single-arm' });
+    expect(sets[1]).toMatchObject({ technique: 'paused', limb: 'single-arm' });
+    expect('limb' in sets[2]).toBe(false);
+  });
+
   it('carries each set\'s logged-at time through the server, and leaves unstamped sets unstamped', async () => {
     await saveWorkout({
       dayId: 1, weekNumber: 1, startedAt: 1_000, completedAt: 400_000,

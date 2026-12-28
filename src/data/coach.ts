@@ -30,6 +30,7 @@ import {
   volumeTargetFor,
 } from './analytics';
 import { EXERCISES, difficultyFor } from './exercises';
+import { isRetiredExercise } from './legacyIds';
 import { assessSnapshot, progressDirections } from './progress';
 
 // ── Tunables ──────────────────────────────────────────────────────────────────
@@ -266,7 +267,7 @@ export function computeProgramPlan(
         // Same skill gate as the planner: a beginner is never pointed at an
         // advanced lift (the gap suggestion once offered a hanging leg raise
         // to a newcomer), and a beginner-tagged option wins when there is one.
-        const pool = EXERCISES.filter(e => e.primaryMuscle === muscle && !inProgram.has(e.id)
+        const pool = EXERCISES.filter(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
           && (experience !== 'beginner' || difficultyFor(e.id) !== 'advanced'));
         const pick = (experience === 'beginner' ? pool.find(e => difficultyFor(e.id) === 'beginner') : undefined) ?? pool[0];
         if (pick) {
