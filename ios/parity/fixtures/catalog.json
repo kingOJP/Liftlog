@@ -181,7 +181,9 @@
     "sled-push",
     "sled-pull",
     "assisted-pull-ups",
-    "assisted-dips"
+    "assisted-dips",
+    "negative-pull-ups",
+    "bodyweight-squat"
    ],
    "now": 1773846000000
   },
@@ -2224,6 +2226,7 @@
     "timed": false,
     "prereqs": [
      "assisted-pull-ups",
+     "negative-pull-ups",
      "lat-pull-down",
      "straight-arm-pulldowns"
     ],
@@ -7348,6 +7351,82 @@
    "now": 1773846000000
   },
   {
+   "name": "lookup negative-pull-ups",
+   "fn": "lookup",
+   "args": [
+    "negative-pull-ups"
+   ],
+   "output": {
+    "def": {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps",
+      null
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Pull Up Bar",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Lats",
+     "secondaryMuscle1": "Upper Back",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Pull Up",
+     "equipment": "Pull Up Bar",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup bodyweight-squat",
+   "fn": "lookup",
+   "args": [
+    "bodyweight-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      null,
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": null,
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "within level beginner",
    "fn": "withinLevel",
    "args": [
@@ -7451,6 +7530,8 @@
     "sled-pull",
     "assisted-pull-ups",
     "assisted-dips",
+    "negative-pull-ups",
+    "bodyweight-squat",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7610,6 +7691,8 @@
     "sled-pull",
     "assisted-pull-ups",
     "assisted-dips",
+    "negative-pull-ups",
+    "bodyweight-squat",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7797,6 +7880,8 @@
     "sled-pull",
     "assisted-pull-ups",
     "assisted-dips",
+    "negative-pull-ups",
+    "bodyweight-squat",
     "my-own-lift"
    ],
    "now": 1773846000000

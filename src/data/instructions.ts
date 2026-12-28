@@ -381,6 +381,26 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     ],
     faults: ['Bouncing off the pad', 'Dropping deeper than your shoulders like', 'Shoulders creeping up to your ears'],
   },
+  'negative-pull-ups': {
+    setup: 'Stand on a box under the bar and grip it with palms facing away, hands a little wider than your shoulders.',
+    cues: [
+      'Step or hop up so you start with your chin over the bar.',
+      'Take your feet off the box and hold the top for a second.',
+      'Lower yourself as slowly as you can, aiming for 3–5 seconds.',
+      'Put your feet back on the box before you climb up for the next one.',
+    ],
+    faults: ['Dropping through the bottom half', 'Shoulders up by your ears', 'Pulling yourself up instead of using the box'],
+  },
+  'bodyweight-squat': {
+    setup: 'Stand with your feet about shoulder width apart, toes turned out slightly, arms out in front for balance.',
+    cues: [
+      'Sit down between your hips as if there were a low chair behind you.',
+      'Keep your whole foot on the floor and your knees in line with your toes.',
+      'Go as low as you can while your back stays flat.',
+      'Stand all the way up. When this gets easy, slow the way down to three seconds.',
+    ],
+    faults: ['Heels lifting', 'Knees caving in', 'Stopping well above parallel'],
+  },
   'chin-ups': {
     setup: 'Hang from the bar with palms facing you, hands about shoulder width apart.',
     cues: [

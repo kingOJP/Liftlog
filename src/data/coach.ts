@@ -42,7 +42,7 @@ const MAX_SETS_REMOVED = 2;
 const MIN_EXERCISE_SETS = 2;         // never trim below
 const MAX_EXERCISE_SETS = 5;         // never stack beyond
 const MIN_DAY_SESSIONS = 2;          // recent sessions required before touching a day
-const HIGH_VOLUME_BUFFER = 2;        // sets past the ceiling before we trim
+export const HIGH_VOLUME_BUFFER = 2;        // sets past the ceiling before we trim
 const SUGGEST_GAP = 3;               // weekly-set gap that earns an add-exercise suggestion
 export const MINUTES_PER_SET = 3;    // set + rest, for duration projections
 

@@ -20,10 +20,11 @@ import type { PhaseKind, SportContext } from './plan';
 import { isEasyPhase } from './plan';
 import { buildPlanProposal } from './planner';
 import type { PlannerInput } from './planner';
+import { PLAN_TEMPLATES } from './planTemplates';
 import { buildSetPlan } from './recommendations';
 import type { ExerciseSession } from './recommendations';
 import { buildSnapshot, muscleSetTotals, volumeTargetFor } from './analytics';
-import { computeProgramPlan } from './coach';
+import { computeProgramPlan, HIGH_VOLUME_BUFFER } from './coach';
 import { computeCoaching } from './insights';
 import { getExerciseMeta, unitFor } from './exercises';
 
@@ -177,7 +178,23 @@ interface Profile {
   builds: boolean;
 }
 
+// The published plans, each trained by the first level and equipment it suits.
+const TEMPLATE_PROFILES: Profile[] = PLAN_TEMPLATES.map(t => {
+  const goal = Object.keys(t.goals)[0] as PlannerInput['goal'];
+  const experience = Object.keys(t.levels)[0] as PlannerInput['experience'];
+  return {
+    name: `published plan · ${t.name} · ${experience}`,
+    input: base({
+      goal, experience, templateId: t.id, equipmentAccess: t.equipment[0],
+      daysPerWeek: Number(Object.keys(t.layouts)[0]),
+      ...(t.focusMuscle ? { priorityMuscles: [t.focusMuscle] } : {}),
+    }),
+    builds: goal !== 'fat-loss',
+  };
+});
+
 const PROFILES: Profile[] = [
+  ...TEMPLATE_PROFILES,
   { name: 'beginner · muscle growth · 3 days',
     input: base({ experience: 'beginner', goal: 'hypertrophy' }), builds: true },
   { name: 'intermediate · muscle growth · 4 days',
@@ -262,14 +279,16 @@ describe('a 10-week block, simulated end to end', () => {
       });
 
       it('keeps weekly volume inside the band its goal asks for', () => {
-        const band = volumeTargetFor(profile.input.goal);
+        // A published plan keeps its author's sets up to where the coach would trim
+        const over = profile.input.templateId ? HIGH_VOLUME_BUFFER : 1;
+        const band = volumeTargetFor(profile.input.goal, profile.input.experience);
         const { totals } = muscleSetTotals(sim.snapshot);
         for (const [muscle, sets] of totals) {
           const weekly = sets / WEEKS;
           // The floor is not asserted: a 10-week block includes easy weeks, and
           // small muscles legitimately sit under the band. The ceiling is the
           // one that matters — going over it is how a plan hurts someone.
-          expect(weekly, `${muscle}`).toBeLessThanOrEqual(band.high + 1);
+          expect(weekly, `${muscle}`).toBeLessThanOrEqual(band.high + over);
         }
       });
 

@@ -181,12 +181,16 @@ struct PlanSetupView: View {
     private func generate() {
         let profile = buildProfile()
         let effExp = Experience.effectiveExperience(profile, snapshot)
+        // The published plan that suits these answers best; none means the coach
+        // lays out its own split.
+        let template = PlanTemplates.match(TemplateQuery(
+            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles)).first
         let input = PlannerInput(
             goal: goal, daysPerWeek: daysPerWeek, weeks: Double(weeks),
             includeDeload: includeDeload, openWithRecovery: openWithRecovery, startDate: startDateValue,
             experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
             injuries: injuries.trimmingCharacters(in: .whitespacesAndNewlines), injuryAreas: injuryAreas,
-            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal)
+            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal, templateId: template?.id)
         let p = Planner.buildPlanProposal(input, model.program, snapshot, plannerRetro, phaseOf: PlanStore.getPhaseResolver())
         planExperience = effExp
         proposal = p
@@ -420,7 +424,7 @@ struct PlanSetupView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .card(highlighted: true)
 
-                    section("Training split") {
+                    section(p.input.templateId != nil ? "Your training plan" : "Training split") {
                         Text(p.splitName).font(.headline).foregroundStyle(Theme.text)
                         hint(p.splitReason)
                     }

@@ -19,15 +19,18 @@ public struct PlannerInput: Codable, Hashable, Sendable {
     public var sport: SportContext?
     public var previousGoal: Goal?
     public var focusExerciseIds: [String]?
+    /// build the block from this published plan (PlanTemplates) instead of a generated split
+    public var templateId: String?
 
     public init(goal: Goal, daysPerWeek: Int, weeks: Double, includeDeload: Bool, openWithRecovery: Bool, startDate: String,
                 notes: String = "", experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
                 priorityMuscles: [MuscleGroup]? = nil, injuries: String? = nil, injuryAreas: [InjuryArea]? = nil,
-                sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil) {
+                sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil, templateId: String? = nil) {
         self.goal = goal; self.daysPerWeek = daysPerWeek; self.weeks = weeks; self.includeDeload = includeDeload
         self.openWithRecovery = openWithRecovery; self.startDate = startDate; self.notes = notes; self.experience = experience
         self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.injuries = injuries
         self.injuryAreas = injuryAreas; self.sport = sport; self.previousGoal = previousGoal; self.focusExerciseIds = focusExerciseIds
+        self.templateId = templateId
     }
 }
 
@@ -298,9 +301,7 @@ public enum Planner {
             return SplitChoice(name: "Upper / Lower ×2",
                 reason: "Four days split upper/lower keeps each session short while training everything twice a week — plenty of frequency without the volume of a body-part split.",
                 days: [upperA, lowerA, upperB, lowerB],
-                warning: days >= 5
-                    ? "You picked \(days) days, but as a beginner you'll build faster on 3–4 — recovery, not gym time, is the limiter early on. This plan uses 4 focused days; add the extra day as a walk or mobility session."
-                    : nil)
+                warning: beginnerDaysWarning(daysPerWeek))
         }
         switch days {
         case 2: return SplitChoice(name: "Full Body ×2",
@@ -321,8 +322,35 @@ public enum Planner {
         }
     }
 
+    static func beginnerDaysWarning(_ daysPerWeek: Int) -> String? {
+        let days = min(6, daysPerWeek)
+        return days >= 5
+            ? "You picked \(days) days, but as a beginner you'll build faster on 3–4 — recovery, not gym time, is the limiter early on. This plan uses 4 focused days; add the extra day as a walk or mobility session."
+            : nil
+    }
+
+    /// A published plan as a split — see templateSplit in planner.ts.
+    static func templateSplit(_ t: PlanTemplate, _ input: PlannerInput) -> SplitChoice {
+        let days = (PlanTemplates.layout(t, input.daysPerWeek, input.experience) ?? []).map { day -> DayTemplate in
+            var day = day
+            day.slots = day.slots.map { slot in
+                if slot.heavy == true { return slot }
+                var s = slot
+                s.preferIds = slot.preferIds?.filter { Catalog.withinLevel($0, input.experience) }
+                return s
+            }
+            return day
+        }
+        return SplitChoice(name: t.name, reason: t.source.map { "\(t.blurb) Based on \($0)." } ?? t.blurb, days: days,
+                           warning: input.experience == .beginner ? beginnerDaysWarning(input.daysPerWeek) : nil)
+    }
+
     static func doseFor(_ goal: Goal, _ slot: Slot, _ p: ExerciseProfile, _ experience: ExperienceLevel) -> RepPrescription {
-        if let d = slot.dose { return RepPrescription(sets: d.sets, repLow: d.repLow, repHigh: d.repHigh) }
+        // A slot written in seconds is no prescription for an exercise counted in
+        // reps, or the other way round; and slow negatives keep their own range.
+        var written = p.unit
+        if slot.original != nil, let first = slot.preferIds?.first { written = Catalog.unitFor(first) }
+        if let d = slot.dose, written == p.unit, !(Dosage.isNegativeOnly(p.id) && d.repHigh > Dosage.negativeReps.high) { return RepPrescription(sets: d.sets, repLow: d.repLow, repHigh: d.repHigh) }
         return Dosage.dosage(goal, DosageSlot(main: slot.main), p, experience)
     }
 
@@ -426,6 +454,8 @@ public enum Planner {
         var keep = Set<String>()
         var review = Set<String>()
         var focus = Set<String>()
+        /// the ready-made plan this block follows
+        var template: PlanTemplate?
         init(goal: Goal, experience: ExperienceLevel) { self.goal = goal; self.experience = experience }
     }
 
@@ -449,7 +479,8 @@ public enum Planner {
     ]
 
     static func startersFor(_ slot: Slot, _ ctx: SelectCtx) -> [String] {
-        guard ctx.experience == .beginner else { return [] }
+        // A ready-made plan already says where a beginner starts
+        guard ctx.experience == .beginner, ctx.template == nil else { return [] }
         if slot.muscle == .lats && slot.has(.pullUp) {
             if ctx.goal == .strength || ctx.goal == .athletic { return ["assisted-pull-ups", "lat-pull-down"] }
             if ctx.goal == .hypertrophy { return ["lat-pull-down", "assisted-pull-ups"] }
@@ -495,7 +526,7 @@ public enum Planner {
         if let patterns = slot.patterns, let t = p.workoutType, let idx = patterns.firstIndex(of: t) { score += 12 - idx * 2 }
         if let mech = slot.mechanics { score += p.mechanics == mech ? 6 : -6 }
         if ctx.currentIds.contains(p.id) { score += ctx.review.contains(p.id) ? -10 : 12 }
-        if slot.reuse == true && ctx.used.contains(p.id) { score += 30 }
+        if slot.reuse == true && ctx.template == nil && ctx.used.contains(p.id) { score += 30 }
         if ctx.keep.contains(p.id) { score += 8 }
         if ctx.trendUp.contains(p.id) { score += 10 }
         if ctx.trendDown.contains(p.id) { score -= 12 }
@@ -526,6 +557,11 @@ public enum Planner {
         if ctx.loggedIds.contains(p.id) {
             if ctx.trendUp.contains(p.id) { return "Brought back — it was producing progress when you last trained it." }
             return "You've trained it before, so its progression history carries straight over."
+        }
+        if let source = ctx.template?.sourceShort, let original = slot.original {
+            return original == p.name
+                ? "Straight from \(source)."
+                : "Takes the place of \(original) in \(source) — a closer fit for your level, equipment or goal."
         }
         if ctx.experience == .beginner && p.difficulty == .beginner {
             return "Beginner-friendly \(slot.muscle.rawValue) work — easy to learn and load safely while you build a base."
@@ -627,9 +663,13 @@ public enum Planner {
 
         let sportPlan = input.goal == .sportSupport && input.sport != nil
             ? Sports.buildSportPlan(input.sport!, input.daysPerWeek, input.experience) : nil
+        let requested = sportPlan == nil ? PlanTemplates.template(input.templateId) : nil
+        let template = requested.flatMap { PlanTemplates.layout($0, input.daysPerWeek, input.experience) != nil ? $0 : nil }
         var split: SplitChoice
         if let sp = sportPlan {
             split = SplitChoice(name: sp.splitName, reason: sp.splitReason, days: sp.days, warning: nil)
+        } else if let template {
+            split = templateSplit(template, input)
         } else {
             split = splitFor(input.daysPerWeek, input.experience)
             if input.goal == .strength { split.days = anchorStrengthMains(split.days) }
@@ -643,6 +683,7 @@ public enum Planner {
         let confidence = confidenceFor(snapshot, input.experience)
 
         let ctx = SelectCtx(goal: input.goal, experience: input.experience)
+        ctx.template = template
         if let snapshot {
             for logs in snapshot.setsBySession.values { for l in logs { ctx.loggedIds.insert(l.exerciseId) } }
             let directions = Progress.progressDirections(Progress.assessSnapshot(snapshot, input.goal, include: { _ in true }, phaseOf: phaseOf))
@@ -735,7 +776,8 @@ public enum Planner {
             }
         }
         if sportPlan == nil {
-            for muscle in input.priorityMuscles ?? [] {
+            // A plan built around a muscle is that bias already
+            for muscle in input.priorityMuscles ?? [] where template == nil || muscle != template?.focusMuscle {
                 if let p = bumpSets(&days, &decisions, muscle, +1, "+1 set — you flagged \(muscle.rawValue) as a priority, so it gets extra volume.") { bumped.append(p) }
             }
         }
@@ -760,7 +802,10 @@ public enum Planner {
         let phasePlan = buildPhases(input, previousRetro, change)
         warnings += phasePlan.warnings
 
-        let band = Analytics.volumeTargetFor(input.goal, input.experience)
+        // A ready-made plan is held to its author's sets as far as the in-block
+        // coach would let them stand, so the two never disagree about the same week.
+        var band = Analytics.volumeTargetFor(input.goal, input.experience)
+        if template != nil { band.high += Coach.highVolumeBuffer }
         capWeeklyVolume(&days, &decisions, band)
 
         let weekly = projectWeeklySets(days)
@@ -772,7 +817,7 @@ public enum Planner {
             .map { MuscleWeeklySets(muscle: $0.key, sets: JS.round($0.value * 2) / 2) }
             .jsSorted { $1.sets - $0.sets }
 
-        let sessionCap = sessionBudgetFor(split.name, input.goal, sportPlan != nil)
+        let sessionCap = template?.sessionMinutes ?? sessionBudgetFor(split.name, input.goal, sportPlan != nil)
         for day in days {
             let setCount = day.exercises.reduce(0) { $0 + $1.sets }
             let est = sessionOverheadMin + setCount * minutesPerSet

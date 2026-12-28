@@ -74,6 +74,8 @@ export interface Slot {
   dose?: SlotDose;
   /** why this slot exists, in coach voice; shown on the exercise in review */
   why?: string;
+  /** the exercise a published plan uses here (planTemplates.ts), by name */
+  original?: string;
 }
 
 export interface DayTemplate {

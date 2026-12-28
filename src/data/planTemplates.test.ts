@@ -1,0 +1,132 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { BEGINNER_MAX_DAYS, PLAN_TEMPLATES, matchTemplates, planTemplate, templateLayout } from './planTemplates';
+import type { PlanTemplate, TemplateQuery } from './planTemplates';
+import { buildPlanProposal, projectWeeklySets } from './planner';
+import type { PlannerInput } from './planner';
+import { HIGH_VOLUME_BUFFER } from './coach';
+import { volumeTargetFor } from './analytics';
+import { EXERCISE_MAP, difficultyFor, unitFor } from './exercises';
+import type { EquipmentAccess, ExperienceLevel, Goal } from './plan';
+
+beforeEach(() => localStorage.clear());
+
+const LEVELS: ExperienceLevel[] = ['beginner', 'intermediate', 'advanced'];
+
+const inputFor = (t: PlanTemplate, days: number, experience: ExperienceLevel, equipmentAccess: EquipmentAccess): PlannerInput => ({
+  goal: Object.keys(t.goals)[0] as Goal,
+  daysPerWeek: days, weeks: 8, includeDeload: true, openWithRecovery: false, startDate: '2026-03-02', notes: '',
+  experience, equipmentAccess, templateId: t.id,
+  ...(t.focusMuscle ? { priorityMuscles: [t.focusMuscle] } : {}),
+});
+
+/** Every combination of answers a plan can be matched to. */
+const COMBOS = PLAN_TEMPLATES.flatMap(t => LEVELS.filter(x => t.levels[x]).flatMap(x =>
+  [2, 3, 4, 5].filter(d => templateLayout(t, d, x)).flatMap(d => t.equipment.map(e => ({ t, x, d, e })))));
+const label = (c: (typeof COMBOS)[number]) => `${c.t.id} ${c.d}d ${c.x} ${c.e}`;
+const slotsOf = (t: PlanTemplate) =>
+  [...Object.values(t.layouts), ...Object.values(t.beginnerLayouts ?? {})].flat().flatMap(d => d.slots);
+
+describe('plan data', () => {
+  it('names only catalog exercises that train the slot', () => {
+    for (const t of PLAN_TEMPLATES) for (const s of slotsOf(t)) for (const id of s.preferIds!) {
+      expect(EXERCISE_MAP.get(id), `${t.id}: ${id}`).toBeDefined();
+    }
+  });
+
+  it('lists its days in the order of its own layout key', () => {
+    for (const t of PLAN_TEMPLATES) for (const [days, layout] of Object.entries({ ...t.layouts, ...t.beginnerLayouts })) {
+      expect(layout.length, `${t.id} ${days}`).toBe(Number(days));
+    }
+  });
+});
+
+describe('a block built from each plan', () => {
+  it.each(COMBOS.map(c => [label(c), c] as const))('%s holds together', (_, { t, x, d, e }) => {
+    const p = buildPlanProposal(inputFor(t, d, x, e), [], null, null);
+    expect(p.splitName).toBe(t.name);
+    expect(p.days).toHaveLength(Math.min(d, x === 'beginner' ? BEGINNER_MAX_DAYS : 6));
+
+    // Nothing the athlete would have to fix by hand: no empty slot, no muscle
+    // over the ceiling, no session longer than promised.
+    expect(p.warnings.filter(w => !w.startsWith('You picked'))).toEqual([]);
+
+    const ceiling = volumeTargetFor(p.input.goal, x).high + HIGH_VOLUME_BUFFER;
+    for (const [muscle, sets] of projectWeeklySets(p.days)) expect(sets, muscle).toBeLessThanOrEqual(ceiling);
+
+    for (const day of p.days) {
+      const ids = day.exercises.map(ex => ex.id);
+      expect(new Set(ids).size, `${day.label} repeats an exercise`).toBe(ids.length);
+      for (const ex of day.exercises) {
+        const def = EXERCISE_MAP.get(ex.id)!;
+        if (x === 'beginner') {
+          expect(difficultyFor(ex.id), ex.id).toBe('beginner');
+          expect(def.weightType, ex.id).not.toBe('Barbell');
+          expect(ex.repLow!, ex.id).toBeGreaterThanOrEqual(5);
+        }
+        // A plank's 60 is seconds; nobody is asked for 60 reps of a fallback
+        if (unitFor(ex.id) !== 'seconds') expect(ex.repHigh!, ex.id).toBeLessThanOrEqual(30);
+      }
+    }
+  });
+
+  it('says when a lift is the original and what it stands in for when it is not', () => {
+    const p = buildPlanProposal(inputFor(planTemplate('power-size')!, 4, 'intermediate', 'full-gym'), [], null, null);
+    const reasons = new Map(p.decisions.map(x => [x.exerciseId, x.reason]));
+    expect(reasons.get('flat-barbell-bench-press')).toBe('Straight from PHUL.');
+    expect(reasons.get('hack-squat')).toMatch(/^Takes the place of Front Squat in PHUL/);
+  });
+
+  it('keeps slow negatives in short sets even where the plan asks for fifteens', () => {
+    const p = buildPlanProposal(inputFor(planTemplate('lean-strong')!, 2, 'beginner', 'minimal'), [], null, null);
+    const negatives = p.days.flatMap(d => d.exercises).find(e => e.id === 'negative-pull-ups')!;
+    expect(negatives).toMatchObject({ repLow: 5, repHigh: 8 });
+  });
+
+  it('falls back to its own split when the plan is not written for those days', () => {
+    const p = buildPlanProposal(inputFor(planTemplate('power-size')!, 6, 'advanced', 'full-gym'), [], null, null);
+    expect(p.splitName).toBe('Push / Pull / Legs ×2');
+  });
+
+  it('still guarantees the lift the block is designed around', () => {
+    const p = buildPlanProposal(
+      { ...inputFor(planTemplate('classic-upper-lower')!, 4, 'intermediate', 'full-gym'), focusExerciseIds: ['conventional-deadlift'] }, [], null, null);
+    expect(p.days.flatMap(d => d.exercises).find(e => e.id === 'conventional-deadlift')?.main).toBe(true);
+  });
+});
+
+describe('matchTemplates', () => {
+  const best = (q: Partial<TemplateQuery>) =>
+    matchTemplates({ goal: 'hypertrophy', daysPerWeek: 4, experience: 'intermediate', ...q })[0]?.id;
+
+  it('gives a two-day beginner a plan made for them', () => {
+    expect(best({ daysPerWeek: 2, experience: 'beginner' })).toBe('first-steps');
+  });
+
+  it('separates the two four-day plans by level and goal', () => {
+    expect(best({})).toBe('classic-upper-lower');
+    expect(best({ experience: 'advanced' })).toBe('power-size');
+    expect(best({ goal: 'strength' })).toBe('power-size');
+  });
+
+  it('uses one fat-loss plan for every schedule and every kit', () => {
+    for (const daysPerWeek of [2, 3, 4, 5]) for (const equipmentAccess of ['full-gym', 'minimal'] as EquipmentAccess[]) {
+      expect(best({ goal: 'fat-loss', daysPerWeek, equipmentAccess })).toBe('lean-strong');
+    }
+  });
+
+  it('follows the equipment', () => {
+    expect(best({ daysPerWeek: 3, equipmentAccess: 'minimal' })).toBe('bodyweight-full-body');
+    expect(best({ daysPerWeek: 3, equipmentAccess: 'dumbbells-only' })).toBe('dumbbell-full-body');
+  });
+
+  it('offers the glute plan only when glutes are the priority, not one of many', () => {
+    expect(best({ priorityMuscles: ['Glutes'] })).toBe('glute-focus');
+    expect(best({})).not.toBe('glute-focus');
+    expect(best({ priorityMuscles: ['Glutes', 'Delts', 'Chest'] })).not.toBe('glute-focus');
+  });
+
+  it('leaves the coach its own split where no plan fits yet', () => {
+    expect(best({ daysPerWeek: 6 })).toBeUndefined();
+    expect(best({ goal: 'sport-support' })).toBeUndefined();
+  });
+});

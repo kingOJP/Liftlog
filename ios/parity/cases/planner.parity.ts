@@ -5,6 +5,7 @@ import {
   parseGuidance, applyInjuryArea, introWeeksFor, stimulusChange, buildPhases, sessionBudgetFor, buildPlanProposal, defaultBlockWeeks,
 } from '../../../src/data/planner';
 import type { PlannerInput, StimulusChange } from '../../../src/data/planner';
+import { PLAN_TEMPLATES, templateLayout } from '../../../src/data/planTemplates';
 import { buildSnapshot } from '../../../src/data/analytics';
 import { EXERCISES } from '../../../src/data/exercises';
 import type {
@@ -107,5 +108,16 @@ it('planner fixture', () => {
   for (const sport of [SPORT_TRI, SPORT_RUN, { ...SPORT_TRI, event: 'tri-sprint', load: 'low', proximity: 'far', niggles: ['achilles', 'shoulder'], weakLink: 'bike' } as SportContext])
     for (const days of [2, 3, 4]) for (const x of EXP) for (const weeks of [4, 8, 12])
       prop(`sport ${sport.event} ${days} ${x} ${weeks}`, input('sport-support', days, x, { sport, weeks }), weeks === 8 ? PROGRAM : [], weeks === 8);
+  for (const t of PLAN_TEMPLATES) for (const days of [2, 3, 4, 5]) for (const x of EXP) {
+    if (!t.levels[x] || !templateLayout(t, days, x)) continue;
+    const goal = Object.keys(t.goals)[0] as Goal;
+    const pm = t.focusMuscle ? { priorityMuscles: [t.focusMuscle] } : {};
+    for (const access of t.equipment) prop(`template ${t.id} ${days} ${x} ${access}`, input(goal, days, x, { templateId: t.id, equipmentAccess: access, ...pm }), [], false);
+  }
+  for (const t of PLAN_TEMPLATES) prop(`template history ${t.id}`, input('hypertrophy', Number(Object.keys(t.layouts)[0]), 'intermediate',
+    { templateId: t.id, injuryAreas: ['knee'], priorityMuscles: ['Chest', 'Glutes'], previousGoal: 'hypertrophy' }), PROGRAM, true, r1);
+  prop('template focus lift', input('strength', 4, 'intermediate', { templateId: 'power-size', focusExerciseIds: ['barbell-overhead-press'] }), PROGRAM, true);
+  prop('template wrong days', input('hypertrophy', 6, 'advanced', { templateId: 'power-size' }), [], false);
+  prop('template sport ignored', input('sport-support', 3, 'intermediate', { templateId: 'lean-strong' }), [], false);
   f.write();
 });

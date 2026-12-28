@@ -350,6 +350,9 @@ export const EXERCISES: ExerciseDef[] = [
   // negative (see WeightType in taxonomy.ts)
   { id: 'assisted-pull-ups',        name: 'Assisted Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Machine',           weightType: 'Assisted Machine' },
   { id: 'assisted-dips',            name: 'Assisted Dips',                    primaryMuscle: 'Chest',       secondaryMuscles: ['Triceps', 'Delts', null],       workoutType: 'Dip',              equipment: 'Machine',           weightType: 'Assisted Machine' },
+  // First rungs of the bodyweight plan's ladders (planTemplates.ts)
+  { id: 'negative-pull-ups',        name: 'Negative Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
+  { id: 'bodyweight-squat',         name: 'Bodyweight Squat',                 primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', null, null],           workoutType: 'Squat',            equipment: 'None',              weightType: 'Bodyweight' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
@@ -429,6 +432,7 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   // The hinge a new lifter can learn on: light, and nothing on the back.
   'dumbbell-rdl': 'beginner',
   'assisted-pull-ups': 'beginner', 'assisted-dips': 'beginner',
+  'negative-pull-ups': 'beginner', 'bodyweight-squat': 'beginner',
   'overhead-tricep-ext': 'beginner', 'tricep-cable-pushdown': 'beginner',
   'cable-pushdown': 'beginner', 'cable-kick-backs': 'beginner',
   'incline-db-curls': 'beginner', 'hammer-curls': 'beginner', 'reverse-curls': 'beginner',
@@ -507,7 +511,7 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
 // Advanced lifts a novice should earn: at least one prerequisite trained (or
 // an intermediate+ profile) before the planner will program them.
 export const PREREQUISITES: Record<string, string[]> = {
-  'chin-ups':              ['assisted-pull-ups', 'lat-pull-down', 'straight-arm-pulldowns'],
+  'chin-ups':              ['assisted-pull-ups', 'negative-pull-ups', 'lat-pull-down', 'straight-arm-pulldowns'],
   'conventional-deadlift': ['romanian-deadlifts', 'dumbbell-rdl', 'kettlebell-deadlift', 'trap-bar-deadlift'],
   'barbell-back-squat':    ['goblet-squat', 'leg-press', 'hack-squat'],
   'weighted-pull-ups':     ['chin-ups', 'lat-pull-down'],

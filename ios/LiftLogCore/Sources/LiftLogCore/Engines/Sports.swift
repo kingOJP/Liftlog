@@ -21,11 +21,13 @@ public struct Slot: Codable, Hashable, Sendable {
     public var preferIds: [String]?
     public var dose: SlotDose?
     public var why: String?
+    /// the exercise a published plan uses here (PlanTemplates), by name
+    public var original: String?
 
     public init(muscle: MuscleGroup, patterns: [MovementPattern]? = nil, mechanics: Mechanics? = nil, main: Bool? = nil,
-                heavy: Bool? = nil, reuse: Bool? = nil, preferIds: [String]? = nil, dose: SlotDose? = nil, why: String? = nil) {
+                heavy: Bool? = nil, reuse: Bool? = nil, preferIds: [String]? = nil, dose: SlotDose? = nil, why: String? = nil, original: String? = nil) {
         self.muscle = muscle; self.patterns = patterns; self.mechanics = mechanics; self.main = main; self.heavy = heavy
-        self.reuse = reuse; self.preferIds = preferIds; self.dose = dose; self.why = why
+        self.reuse = reuse; self.preferIds = preferIds; self.dose = dose; self.why = why; self.original = original
     }
 
     var isMain: Bool { main == true }

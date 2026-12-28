@@ -667,6 +667,7 @@
      "difficulty": "intermediate",
      "prerequisites": [
       "assisted-pull-ups",
+      "negative-pull-ups",
       "lat-pull-down",
       "straight-arm-pulldowns"
      ],
@@ -2743,6 +2744,37 @@
      "workoutType": "Dip",
      "equipment": "Machine",
      "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups",
+     "primaryMuscle": "Lats",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Biceps"
+     ],
+     "workoutType": "Pull Up",
+     "equipment": "Pull Up Bar",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes"
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
      "prerequisites": [],
@@ -67552,6 +67584,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -67669,29 +67702,30 @@
     },
     {
      "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Lats",
+       "Upper Back",
        "Biceps"
       ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 41,
+     "score": 48,
      "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Duplicates the Row pattern already in this workout"
+      "Needs a pull up bar — not seen in your training yet",
+      "Still bodyweight — no way to start lighter"
      ]
     }
    ],
@@ -67810,6 +67844,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -67927,29 +67962,30 @@
     },
     {
      "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Lats",
+       "Upper Back",
        "Biceps"
       ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 41,
+     "score": 48,
      "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Duplicates the Row pattern already in this workout"
+      "Needs a pull up bar — not seen in your training yet",
+      "Still bodyweight — no way to start lighter"
      ]
     }
    ],
@@ -68068,6 +68104,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -68185,29 +68222,30 @@
     },
     {
      "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Lats",
+       "Upper Back",
        "Biceps"
       ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 41,
+     "score": 48,
      "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Duplicates the Row pattern already in this workout"
+      "Needs a pull up bar — not seen in your training yet",
+      "Still bodyweight — no way to start lighter"
      ]
     }
    ],
@@ -72292,29 +72330,30 @@
     },
     {
      "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Lats",
+       "Upper Back",
        "Biceps"
       ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 41,
+     "score": 48,
      "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Duplicates the Row pattern already in this workout"
+      "Needs a pull up bar — not seen in your training yet",
+      "Still bodyweight — no way to start lighter"
      ]
     }
    ],
@@ -76399,29 +76438,30 @@
     },
     {
      "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Lats",
+       "Upper Back",
        "Biceps"
       ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 41,
+     "score": 48,
      "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Duplicates the Row pattern already in this workout"
+      "Needs a pull up bar — not seen in your training yet",
+      "Still bodyweight — no way to start lighter"
      ]
     }
    ],
@@ -78468,6 +78508,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -80513,29 +80554,30 @@
     },
     {
      "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
       "secondaryMuscles": [
-       "Lats",
+       "Upper Back",
        "Biceps"
       ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 41,
+     "score": 48,
      "reasons": [
-      "Loadable, so you can start below bodyweight and build up to the real thing",
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles"
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
      ],
      "cautions": [
-      "Duplicates the Row pattern already in this workout"
+      "Needs a pull up bar — not seen in your training yet",
+      "Still bodyweight — no way to start lighter"
      ]
     }
    ],
@@ -183753,9 +183795,37 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -183797,29 +183867,6 @@
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
      ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-pullover",
-      "name": "Dumbbell Pullover",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Chest"
-      ],
-      "workoutType": "Pull Over",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "isolation",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Lats directly, like Lat Pull Down",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
     }
    ],
    "now": 1773846000000
@@ -183969,6 +184016,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -183986,8 +184034,8 @@
     },
     {
      "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
       "primaryMuscle": "Lats",
       "secondaryMuscles": [
        "Upper Back",
@@ -183997,11 +184045,8 @@
       "equipment": "Pull Up Bar",
       "weightType": "Bodyweight",
       "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
-      ],
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 42,
@@ -184111,9 +184156,37 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Lats directly, like Weighted Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 65,
@@ -184173,29 +184246,6 @@
      "reasons": [
       "Trains Lats directly, like Weighted Pull Ups",
       "Covers nearly the same muscles",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-pullover",
-      "name": "Dumbbell Pullover",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Chest"
-      ],
-      "workoutType": "Pull Over",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "isolation",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Lats directly, like Weighted Pull Ups",
       "Brings a movement pattern the day doesn't have yet"
      ],
      "cautions": []
@@ -189737,6 +189787,33 @@
     },
     {
      "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Lats directly, like Chin Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "weighted-pull-ups",
       "name": "Weighted Pull Ups",
       "primaryMuscle": "Lats",
@@ -189812,29 +189889,6 @@
      "reasons": [
       "Trains Lats directly, like Chin Ups",
       "Covers nearly the same muscles",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-pullover",
-      "name": "Dumbbell Pullover",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Chest"
-      ],
-      "workoutType": "Pull Over",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "isolation",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Lats directly, like Chin Ups",
       "Brings a movement pattern the day doesn't have yet"
      ],
      "cautions": []
@@ -189985,6 +190039,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -190001,8 +190056,8 @@
     },
     {
      "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
       "primaryMuscle": "Lats",
       "secondaryMuscles": [
        "Upper Back",
@@ -190012,11 +190067,8 @@
       "equipment": "Pull Up Bar",
       "weightType": "Bodyweight",
       "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
-      ],
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 37,
@@ -191434,6 +191486,32 @@
    "output": [
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Hack Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "bulgarian-split-squat",
       "name": "Bulgarian Split Squat",
       "primaryMuscle": "Quads",
@@ -191532,33 +191610,6 @@
      ],
      "cautions": [
       "Needs a none — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "belt-squat",
-      "name": "Belt Squat",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Adductors"
-      ],
-      "workoutType": "Squat",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 59,
-     "reasons": [
-      "Trains Quads directly, like Hack Squat",
-      "Same movement pattern (Squat)",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -191884,6 +191935,32 @@
     },
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Goblet Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "hack-squat",
       "name": "Hack Squat",
       "primaryMuscle": "Quads",
@@ -191903,33 +191980,6 @@
       "Trains Quads directly, like Goblet Squat",
       "Covers nearly the same muscles",
       "Same movement pattern (Squat)"
-     ],
-     "cautions": [
-      "Needs a machine — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "belt-squat",
-      "name": "Belt Squat",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Adductors"
-      ],
-      "workoutType": "Squat",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 56,
-     "reasons": [
-      "Trains Quads directly, like Goblet Squat",
-      "Same movement pattern (Squat)",
-      "Covers nearly the same muscles"
      ],
      "cautions": [
       "Needs a machine — not seen in your training yet"
@@ -196950,6 +197000,32 @@
    "output": [
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Kettlebell Goblet Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "bulgarian-split-squat",
       "name": "Bulgarian Split Squat",
       "primaryMuscle": "Quads",
@@ -197045,33 +197121,6 @@
       "Trains Quads directly, like Kettlebell Goblet Squat",
       "Covers nearly the same muscles",
       "Same movement pattern (Squat)"
-     ],
-     "cautions": [
-      "Needs a machine — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "belt-squat",
-      "name": "Belt Squat",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Adductors"
-      ],
-      "workoutType": "Squat",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 56,
-     "reasons": [
-      "Trains Quads directly, like Kettlebell Goblet Squat",
-      "Same movement pattern (Squat)",
-      "Covers nearly the same muscles"
      ],
      "cautions": [
       "Needs a machine — not seen in your training yet"
@@ -204255,15 +204304,15 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
       ],
       "workoutType": "Squat",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
@@ -204281,8 +204330,8 @@
     },
     {
      "exercise": {
-      "id": "goblet-squat",
-      "name": "Goblet Squat",
+      "id": "dumbbell-squat",
+      "name": "Dumbbell Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
@@ -204834,6 +204883,32 @@
     },
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Dumbbell Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "hack-squat",
       "name": "Hack Squat",
       "primaryMuscle": "Quads",
@@ -204853,33 +204928,6 @@
       "Trains Quads directly, like Dumbbell Squat",
       "Covers nearly the same muscles",
       "Same movement pattern (Squat)"
-     ],
-     "cautions": [
-      "Needs a machine — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "belt-squat",
-      "name": "Belt Squat",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Adductors"
-      ],
-      "workoutType": "Squat",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 56,
-     "reasons": [
-      "Trains Quads directly, like Dumbbell Squat",
-      "Same movement pattern (Squat)",
-      "Covers nearly the same muscles"
      ],
      "cautions": [
       "Needs a machine — not seen in your training yet"
@@ -205046,15 +205094,15 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
       ],
       "workoutType": "Squat",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
@@ -205126,6 +205174,32 @@
     5
    ],
    "output": [
+    {
+     "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 57,
+     "reasons": [
+      "Trains Quads directly, like Sissy Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
     {
      "exercise": {
       "id": "bulgarian-split-squat",
@@ -205226,32 +205300,6 @@
      ],
      "cautions": [
       "Needs a none — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "hack-squat",
-      "name": "Hack Squat",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes"
-      ],
-      "workoutType": "Squat",
-      "equipment": "Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 54,
-     "reasons": [
-      "Trains Quads directly, like Sissy Squat",
-      "Same movement pattern (Squat)",
-      "Covers nearly the same muscles"
-     ],
-     "cautions": [
-      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -205389,21 +205437,21 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
       ],
       "workoutType": "Squat",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 58,
+     "score": 61,
      "reasons": [
       "Trains Quads directly, like Pistol Squat",
       "Same movement pattern (Squat)",
@@ -205415,8 +205463,8 @@
     },
     {
      "exercise": {
-      "id": "goblet-squat",
-      "name": "Goblet Squat",
+      "id": "dumbbell-squat",
+      "name": "Dumbbell Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
@@ -205596,21 +205644,21 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
       ],
       "workoutType": "Squat",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
       "unit": "reps"
      },
-     "score": 40,
+     "score": 43,
      "reasons": [
       "Trains Quads directly, like Reverse Nordic Curl",
       "Covers nearly the same muscles",
@@ -213501,9 +213549,37 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Lats directly, like Assisted Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 62,
@@ -213566,29 +213642,6 @@
      "reasons": [
       "Trains Lats directly, like Assisted Pull Ups",
       "Covers nearly the same muscles",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-pullover",
-      "name": "Dumbbell Pullover",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Chest"
-      ],
-      "workoutType": "Pull Over",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "isolation",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 53,
-     "reasons": [
-      "Trains Lats directly, like Assisted Pull Ups",
       "Brings a movement pattern the day doesn't have yet"
      ],
      "cautions": []
@@ -213776,6 +213829,384 @@
      ],
      "cautions": [
       "Duplicates the Horizontal Press pattern already in this workout"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any negative-pull-ups",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "lat-pull-down",
+      "name": "Lat Pull Down",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Down",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 68,
+     "reasons": [
+      "Trains Lats directly, like Negative Pull Ups",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "chin-ups",
+      "name": "Chin Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Biceps",
+       "Upper Back"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [
+       "assisted-pull-ups",
+       "negative-pull-ups",
+       "lat-pull-down",
+       "straight-arm-pulldowns"
+      ],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Lats directly, like Negative Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "chin-ups",
+       "lat-pull-down"
+      ],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Lats directly, like Negative Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Lats directly, like Negative Pull Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Pull Up)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back"
+      ],
+      "workoutType": "Pull Over",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Lats directly, like Negative Pull Ups",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "any bodyweight-squat",
+   "fn": "suggestReplacements",
+   "args": [
+    {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    false,
+    5
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Bodyweight Squat",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-squat",
+      "name": "Dumbbell Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Bodyweight Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-step-up",
+      "name": "Dumbbell Step Up",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings"
+      ],
+      "workoutType": "Lunge",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Bodyweight Squat",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Bodyweight Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "hack-squat",
+      "name": "Hack Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Quads directly, like Bodyweight Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
      ]
     }
    ],
@@ -214651,6 +215082,33 @@
     },
     {
      "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
       "id": "seated-cable-row",
       "name": "Seated Cable Row",
       "primaryMuscle": "Upper Back",
@@ -214702,34 +215160,6 @@
      "cautions": [
       "Duplicates the Row pattern already in this workout",
       "Needs a machine — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "inverted-row",
-      "name": "Inverted Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Squat Rack",
-      "weightType": "Bodyweight",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 8,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout",
-      "Needs a squat rack — not seen in your training yet"
      ]
     }
    ],
@@ -214834,6 +215264,30 @@
    "output": [
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 70,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
       "id": "dumbbell-squat",
       "name": "Dumbbell Squat",
       "primaryMuscle": "Quads",
@@ -214927,31 +215381,6 @@
       "Trains Quads directly, like Barbell Back Squat",
       "Covers nearly the same muscles",
       "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "sled-pull",
-      "name": "Sled Pull (Backward)",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Calves"
-      ],
-      "workoutType": "Carry",
-      "equipment": "None",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "seconds"
-     },
-     "score": 61,
-     "reasons": [
-      "Trains Quads directly, like Barbell Back Squat",
-      "Compound movement, matching the slot it replaces",
-      "Brings a movement pattern the day doesn't have yet"
      ],
      "cautions": []
     }
@@ -228075,9 +228504,37 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -228118,33 +228575,6 @@
      ],
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 25,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
      ]
     }
    ],
@@ -232105,6 +232535,30 @@
    "output": [
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 70,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
       "id": "dumbbell-squat",
       "name": "Dumbbell Squat",
       "primaryMuscle": "Quads",
@@ -232180,31 +232634,6 @@
      "exercise": {
       "id": "forward-lunges",
       "name": "Forward Lunges",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Hamstrings"
-      ],
-      "workoutType": "Lunge",
-      "equipment": "None",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 65,
-     "reasons": [
-      "Trains Quads directly, like Barbell Back Squat",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "reverse-lunges",
-      "name": "Reverse Lunges",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes",
@@ -245365,9 +245794,37 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -245403,33 +245860,6 @@
      ],
      "cautions": [
       "Needs a bench — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "seated-cable-row",
-      "name": "Seated Cable Row",
-      "primaryMuscle": "Upper Back",
-      "secondaryMuscles": [
-       "Lats",
-       "Biceps"
-      ],
-      "workoutType": "Row",
-      "equipment": "Cable Machine",
-      "weightType": "Machine",
-      "mechanics": "compound",
-      "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 25,
-     "reasons": [
-      "Works Lats as a secondary mover — a lighter stimulus than Lat Pull Down",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": [
-      "Duplicates the Row pattern already in this workout"
      ]
     }
    ],
@@ -245560,6 +245990,30 @@
     },
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 70,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
       "id": "dumbbell-squat",
       "name": "Dumbbell Squat",
       "primaryMuscle": "Quads",
@@ -245620,31 +246074,6 @@
       "weightType": "Dumbbell",
       "mechanics": "compound",
       "difficulty": "beginner",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 65,
-     "reasons": [
-      "Trains Quads directly, like Barbell Back Squat",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "kettlebell-front-rack-lunge",
-      "name": "Kettlebell Front-Rack Reverse Lunge",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Hamstrings"
-      ],
-      "workoutType": "Lunge",
-      "equipment": "None",
-      "weightType": "Kettlebell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
       "prerequisites": [],
       "unit": "reps"
      },
@@ -258804,6 +259233,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -258821,8 +259251,8 @@
     },
     {
      "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
       "primaryMuscle": "Lats",
       "secondaryMuscles": [
        "Upper Back",
@@ -258832,11 +259262,8 @@
       "equipment": "Pull Up Bar",
       "weightType": "Bodyweight",
       "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
-      ],
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -262833,6 +263260,30 @@
     },
     {
      "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 70,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
       "id": "dumbbell-squat",
       "name": "Dumbbell Squat",
       "primaryMuscle": "Quads",
@@ -262902,31 +263353,6 @@
       "Trains Quads directly, like Barbell Back Squat",
       "Compound movement, matching the slot it replaces",
       "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": []
-    },
-    {
-     "exercise": {
-      "id": "bulgarian-split-squat",
-      "name": "Bulgarian Split Squat",
-      "primaryMuscle": "Quads",
-      "secondaryMuscles": [
-       "Glutes",
-       "Hamstrings"
-      ],
-      "workoutType": "Lunge",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "compound",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 65,
-     "reasons": [
-      "Trains Quads directly, like Barbell Back Squat",
-      "Covers nearly the same muscles",
-      "Compound movement, matching the slot it replaces"
      ],
      "cautions": []
     }
@@ -276058,9 +276484,37 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -276101,31 +276555,6 @@
      ],
      "cautions": [
       "Needs a pull up bar — not seen in your training yet"
-     ]
-    },
-    {
-     "exercise": {
-      "id": "dumbbell-pullover",
-      "name": "Dumbbell Pullover",
-      "primaryMuscle": "Lats",
-      "secondaryMuscles": [
-       "Chest"
-      ],
-      "workoutType": "Pull Over",
-      "equipment": "Bench",
-      "weightType": "Dumbbell",
-      "mechanics": "isolation",
-      "difficulty": "intermediate",
-      "prerequisites": [],
-      "unit": "reps"
-     },
-     "score": 39,
-     "reasons": [
-      "Trains Lats directly, like Lat Pull Down",
-      "Brings a movement pattern the day doesn't have yet"
-     ],
-     "cautions": [
-      "Needs a bench — not seen in your training yet"
      ]
     }
    ],
@@ -276341,15 +276770,15 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
       ],
       "workoutType": "Squat",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],
@@ -289516,6 +289945,7 @@
       "difficulty": "intermediate",
       "prerequisites": [
        "assisted-pull-ups",
+       "negative-pull-ups",
        "lat-pull-down",
        "straight-arm-pulldowns"
       ],
@@ -289533,8 +289963,8 @@
     },
     {
      "exercise": {
-      "id": "weighted-pull-ups",
-      "name": "Weighted Pull Ups",
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
       "primaryMuscle": "Lats",
       "secondaryMuscles": [
        "Upper Back",
@@ -289544,11 +289974,8 @@
       "equipment": "Pull Up Bar",
       "weightType": "Bodyweight",
       "mechanics": "compound",
-      "difficulty": "advanced",
-      "prerequisites": [
-       "chin-ups",
-       "lat-pull-down"
-      ],
+      "difficulty": "beginner",
+      "prerequisites": [],
       "unit": "reps"
      },
      "score": 54,
@@ -293630,15 +294057,15 @@
     },
     {
      "exercise": {
-      "id": "dumbbell-squat",
-      "name": "Dumbbell Squat",
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
       "primaryMuscle": "Quads",
       "secondaryMuscles": [
        "Glutes"
       ],
       "workoutType": "Squat",
       "equipment": "None",
-      "weightType": "Dumbbell",
+      "weightType": "Bodyweight",
       "mechanics": "compound",
       "difficulty": "beginner",
       "prerequisites": [],

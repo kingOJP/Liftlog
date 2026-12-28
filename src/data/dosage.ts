@@ -91,6 +91,15 @@ export function isHeavyAxial(profile: ExerciseProfile): boolean {
     HEAVY_AXIAL_PATTERNS.has(profile.workoutType);
 }
 
+/**
+ * Lowering-only reps: each one is slow and takes more out of the muscle than a
+ * normal rep, so they stay in short sets whatever the goal or the slot asks for.
+ */
+export const NEGATIVE_REPS = { repLow: 5, repHigh: 8 };
+export function isNegativeOnly(id: string): boolean {
+  return id === 'negative-pull-ups';
+}
+
 /** The fewest reps a beginner is prescribed (Olympic lifts aside). */
 export const BEGINNER_REP_FLOOR = 5;
 
@@ -125,6 +134,7 @@ export function dosage(
       ? { sets: 3, repLow: 3, repHigh: 5 }
       : { sets: 4, repLow: 3, repHigh: 5 };
   }
+  if (isNegativeOnly(profile.id)) return { sets: slot.main ? 3 : 2, ...NEGATIVE_REPS };
   if (profile.workoutType && HIGH_REP_PATTERNS.has(profile.workoutType)) {
     return experience === 'beginner'
       ? { sets: 2, repLow: 12, repHigh: 20 }

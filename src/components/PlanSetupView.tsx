@@ -16,6 +16,7 @@ import type {
 import { SPORTS, sportLabel, eventsFor, defaultEventFor, nigglesFor } from '../data/sports';
 import { buildPlanProposal, defaultBlockWeeks } from '../data/planner';
 import type { PlannerInput, PlanProposal, ExerciseDecision } from '../data/planner';
+import { matchTemplates } from '../data/planTemplates';
 import {
   activateProposal, getActiveBlockInfo, getLatestRetrospective,
   getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
@@ -286,6 +287,9 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
     // Plan with the *effective* experience — self-report maxed with inference —
     // so a beginner whose data says otherwise still gets the better plan.
     const effExp = effectiveExperience(profile, snapshot);
+    // The published plan that suits these answers best; none means the coach
+    // lays out its own split.
+    const [template] = matchTemplates({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles });
     const input: PlannerInput = {
       goal, daysPerWeek, weeks, includeDeload, startDate,
       openWithRecovery: opensWithRecovery(
@@ -301,6 +305,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       previousGoal: activeGoal ?? null,
       ...(goal === 'sport-support' ? { sport: sportContext() } : {}),
       ...(focusExerciseIds.length > 0 ? { focusExerciseIds } : {}),
+      ...(template ? { templateId: template.id } : {}),
     };
     const p = buildPlanProposal(input, program, snapshot, plannerRetro, getPhaseResolver());
     setPlanExperience(effExp);
@@ -485,7 +490,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
           </div>
 
           <section className="setup-section">
-            <span className="setup-label">Training split</span>
+            <span className="setup-label">{proposal.input.templateId ? 'Your training plan' : 'Training split'}</span>
             <div className="structure-split">{proposal.splitName}</div>
             <p className="setup-hint">{proposal.splitReason}</p>
           </section>

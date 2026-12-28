@@ -228,7 +228,18 @@ Long-term milestones (roughly):
     Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
     `RENAMED_EXERCISES`).
 
+32. ✅ Published plans (`docs/plan-templates.md`) — eight known programs (PHUL, Lyle McDonald's
+    upper/lower, PPLUL, Strong Curves, …) as pure data in `planTemplates.ts`. The wizard picks
+    the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
+    planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
+    injuries and the weekly ceiling (+ the coach's own buffer). No match, or no `templateId` →
+    the generated split, unchanged. The Swift copy is generated
+    (`Generated/PlanTemplatesData.swift`), so edit plans in TypeScript only.
+
 **Future milestones:**
+- Published plans v2 — show two alternatives beside the recommended plan; plans that bring
+  their own loading rules (GZCLP, 5/3/1, …), followed closely for the first weeks before the
+  coach takes over; "Shake it up" (a deliberate change of plan, main lifts included).
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
   rules toward an estimator: record the prescription and per-set timestamps (Stage 0), a
   capacity filter with real uncertainty replacing the dead band / stall window / e1RM cliff
@@ -313,8 +324,9 @@ npm run parity:fixtures                       # TS engines → ios/parity/fixtur
   and Apple-only imports (CryptoKit, AuthenticationServices) are guarded. In a container:
   `docker run --rm -v "$PWD":/w -w /w/ios/LiftLogCore swift:6.0-jammy swift test` (after
   installing `libsqlite3-dev` in the image). Only the SwiftUI app target needs Xcode.
-- Two generated Swift files come out of `npm run parity:fixtures` and must be committed with
-  it: `Generated/CatalogData.swift` and `Generated/InstructionsData.swift`.
+- Three generated Swift files come out of `npm run parity:fixtures` and must be committed with
+  it: `Generated/CatalogData.swift`, `Generated/InstructionsData.swift` and
+  `Generated/PlanTemplatesData.swift`.
 - Swift-only, no TS counterpart (so no parity fixture, unit tests instead): `RestTimer` /
   `RestTimerStore` (the rest countdown as a persisted deadline — use it, not a ticking
   counter, for anything that must survive suspension).
@@ -558,7 +570,7 @@ src/
     settings.ts                — device-local settings (localStorage): the week-numbering
                                   anchor (managed automatically — first-use stamp, then the
                                   journey via planStore.ensureWeekAnchor) + rest-timer default
-    exercises.ts               — Single source of truth for the ~176 built-in exercises
+    exercises.ts               — Single source of truth for the ~178 built-in exercises
                                   (ExerciseDef), EXERCISES array, EXERCISE_MAP, getExerciseMeta(),
                                   saveExerciseMeta() — metadata overrides in localStorage.
                                   Includes the curated catalog expansion that feeds the
@@ -647,6 +659,9 @@ src/
                                   Also introWeeksFor()/stimulusChange() — novelty-driven
                                   intro weeks (phases are computed AFTER the days, so
                                   selection novelty can be measured)
+    planTemplates.ts           — published training plans as data + matchTemplates(query) (best
+                                  first) and templateLayout(); planner.ts builds a block from
+                                  one via PlannerInput.templateId. See docs/plan-templates.md
     strength.ts                — one-rep maxes + strength goals (pure): OneRepMax/StrengthGoal
                                   types, %1RM math (pctOfMaxForReps, percentBandFor,
                                   loadBandFor, programLoadsFor — the per-plan % table),
@@ -1755,7 +1770,7 @@ serves first-run onboarding and every replan; it saves the profile on activate.
 
 ## Exercise data architecture
 
-`src/data/exercises.ts` is the single source of truth for the ~176 built-in exercises
+`src/data/exercises.ts` is the single source of truth for the ~178 built-in exercises
 (the original 28 plus a curated catalog expansion that feeds the substitution engine's
 candidate pool — catalog-only exercises join the user's library when swapped into the
 program, not before):

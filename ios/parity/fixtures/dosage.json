@@ -1184,6 +1184,7 @@
     "difficulty": "intermediate",
     "prerequisites": [
      "assisted-pull-ups",
+     "negative-pull-ups",
      "lat-pull-down",
      "straight-arm-pulldowns"
     ],
@@ -4860,6 +4861,61 @@
     "workoutType": "Dip",
     "equipment": "Machine",
     "weightType": "Assisted Machine",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile negative-pull-ups",
+   "fn": "profileFor",
+   "args": [
+    "negative-pull-ups"
+   ],
+   "output": {
+    "id": "negative-pull-ups",
+    "name": "Negative Pull Ups",
+    "primaryMuscle": "Lats",
+    "secondaryMuscles": [
+     "Upper Back",
+     "Biceps"
+    ],
+    "workoutType": "Pull Up",
+    "equipment": "Pull Up Bar",
+    "weightType": "Bodyweight",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile bodyweight-squat",
+   "fn": "profileFor",
+   "args": [
+    "bodyweight-squat"
+   ],
+   "output": {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [
+     "Glutes"
+    ],
+    "workoutType": "Squat",
+    "equipment": "None",
+    "weightType": "Bodyweight",
     "mechanics": "compound",
     "difficulty": "beginner",
     "prerequisites": [],

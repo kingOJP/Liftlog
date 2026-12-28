@@ -23,17 +23,20 @@ import type { MuscleGroup, MovementPattern, Equipment, WeightType } from './taxo
 import type { Exercise, WorkoutDay } from './program';
 import type { TrainingSnapshot, VolumeTarget } from './analytics';
 import { volumeTargetFor } from './analytics';
+import { HIGH_VOLUME_BUFFER } from './coach';
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
 import { candidateProfiles, profileFor } from './substitution';
-import { DIFFICULTY_RANK, onlyPlannedOnRequest, selectionTier, withinLevel } from './exercises';
+import { DIFFICULTY_RANK, onlyPlannedOnRequest, selectionTier, unitFor, withinLevel } from './exercises';
 import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
 import { goalLabel, experienceLabel, validatePhases, MIN_PRODUCTIVE_WEEKS_BEFORE_DELOAD, MAX_OPENER_WEEKS, isEasyPhase } from './plan';
-import { dosage, isHeavyAxial } from './dosage';
+import { dosage, isHeavyAxial, isNegativeOnly, NEGATIVE_REPS } from './dosage';
 import { fmtWeight } from './units';
 import type { Slot, DayTemplate } from './sports';
+import { planTemplate, templateLayout } from './planTemplates';
+import type { PlanTemplate, PlanTemplateId } from './planTemplates';
 import { buildSportPlan, buildSportPhases, sportLabel, sportMeta } from './sports';
 
 // ── Input / output ────────────────────────────────────────────────────────────
@@ -70,6 +73,12 @@ export interface PlannerInput {
    * planner's job is to program it well, not to second-guess it.
    */
   focusExerciseIds?: string[];
+  /**
+   * Build the block from this published plan instead of a generated split. One
+   * that has no layout for these training days, or that sits beside a sport
+   * plan, is ignored. The wizard passes the best match (matchTemplates).
+   */
+  templateId?: PlanTemplateId;
 }
 
 export interface PlannerConfidence {
@@ -388,9 +397,7 @@ function splitFor(
       name: 'Upper / Lower ×2',
       reason: 'Four days split upper/lower keeps each session short while training everything twice a week — plenty of frequency without the volume of a body-part split.',
       days: [upperA, lowerA, upperB, lowerB],
-      warning: days >= 5
-        ? `You picked ${days} days, but as a beginner you'll build faster on 3–4 — recovery, not gym time, is the limiter early on. This plan uses 4 focused days; add the extra day as a walk or mobility session.`
-        : undefined,
+      warning: beginnerDaysWarning(daysPerWeek),
     };
   }
 
@@ -423,6 +430,30 @@ function splitFor(
   }
 }
 
+function beginnerDaysWarning(daysPerWeek: number): string | undefined {
+  const days = Math.min(6, daysPerWeek);
+  return days >= 5
+    ? `You picked ${days} days, but as a beginner you'll build faster on 3–4 — recovery, not gym time, is the limiter early on. This plan uses 4 focused days; add the extra day as a walk or mobility session.`
+    : undefined;
+}
+
+// A published plan as a split. Its main slots may use an advanced barbell lift
+// for an intermediate (the squat is the plan); its accessory slots may not, so
+// those lifts are dropped there and the slot falls to the next on its list.
+function templateSplit(t: PlanTemplate, input: PlannerInput): { name: string; reason: string; days: DayTemplate[]; warning?: string } {
+  return {
+    name: t.name,
+    reason: t.source ? `${t.blurb} Based on ${t.source}.` : t.blurb,
+    days: templateLayout(t, input.daysPerWeek, input.experience)!.map(day => ({
+      ...day,
+      slots: day.slots.map(s => (s.heavy
+        ? s
+        : { ...s, preferIds: s.preferIds?.filter(id => withinLevel(id, input.experience)) })),
+    })),
+    warning: input.experience === 'beginner' ? beginnerDaysWarning(input.daysPerWeek) : undefined,
+  };
+}
+
 // ── Dosage (sets × rep range) by goal ─────────────────────────────────────────
 
 // Dosage (sets × rep range) is resolved by data/dosage.ts — the single source
@@ -437,7 +468,13 @@ function doseFor(
   profile: ExerciseProfile,
   experience: ExperienceLevel,
 ): Pick<Exercise, 'sets' | 'repLow' | 'repHigh'> {
-  return slot.dose ? { ...slot.dose } : dosage(goal, slot, profile, experience);
+  // A slot written in seconds is no prescription for an exercise counted in
+  // reps, or the other way round: a plank slot that fell back to crunches would
+  // ask for 60 of them.
+  const written = slot.original != null && slot.preferIds?.length ? unitFor(slot.preferIds[0]) : profile.unit;
+  const fits = slot.dose && written === profile.unit &&
+    !(isNegativeOnly(profile.id) && slot.dose.repHigh > NEGATIVE_REPS.repHigh);
+  return fits ? { ...slot.dose! } : dosage(goal, slot, profile, experience);
 }
 
 // ── Phase layout ──────────────────────────────────────────────────────────────
@@ -625,6 +662,8 @@ interface SelectCtx {
   review: Set<string>;
   /** lifts the block is designed around — see PlannerInput.focusExerciseIds */
   focus: Set<string>;
+  /** the ready-made plan this block follows */
+  template: PlanTemplate | null;
 }
 
 // Can this athlete be programmed this exercise right now? The exercise's level
@@ -662,7 +701,8 @@ const BEGINNER_STARTERS: Array<{ muscle: MuscleGroup; patterns: MovementPattern[
 ];
 
 function startersFor(slot: Slot, ctx: SelectCtx): string[] {
-  if (ctx.experience !== 'beginner') return [];
+  // A ready-made plan already says where a beginner starts
+  if (ctx.experience !== 'beginner' || ctx.template) return [];
   // The assisted pull-up machine is the road to a first pull-up, so it leads
   // where pulling your own bodyweight is part of the goal, follows the
   // pull-down where the goal is muscle, and isn't suggested otherwise.
@@ -725,8 +765,9 @@ function scoreCandidate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): number 
   }
   if (slot.mechanics) score += p.mechanics === slot.mechanics ? 6 : -6;
   if (ctx.currentIds.has(p.id)) score += ctx.review.has(p.id) ? -10 : 12;
-  // A reuse slot exists to repeat the movement already programmed this block
-  if (slot.reuse && ctx.used.has(p.id)) score += 30;
+  // A reuse slot exists to repeat the movement already programmed this block.
+  // A ready-made plan names the lift it wants repeated, so there it only allows it.
+  if (slot.reuse && !ctx.template && ctx.used.has(p.id)) score += 30;
   if (ctx.keep.has(p.id)) score += 8;
   if (ctx.trendUp.has(p.id)) score += 10;
   if (ctx.trendDown.has(p.id)) score -= 12;
@@ -771,6 +812,11 @@ function reasonFor(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): string {
   if (ctx.loggedIds.has(p.id)) {
     if (ctx.trendUp.has(p.id)) return 'Brought back — it was producing progress when you last trained it.';
     return 'You\'ve trained it before, so its progression history carries straight over.';
+  }
+  if (ctx.template?.sourceShort && slot.original) {
+    return slot.original === p.name
+      ? `Straight from ${ctx.template.sourceShort}.`
+      : `Takes the place of ${slot.original} in ${ctx.template.sourceShort} — a closer fit for your level, equipment or goal.`;
   }
   if (ctx.experience === 'beginner' && p.difficulty === 'beginner') {
     return `Beginner-friendly ${slot.muscle} work — easy to learn and load safely while you build a base.`;
@@ -926,10 +972,12 @@ export function buildPlanProposal(
   const sportPlan = input.goal === 'sport-support' && input.sport
     ? buildSportPlan(input.sport, input.daysPerWeek, input.experience)
     : null;
-  const generic = sportPlan ? null : splitFor(input.daysPerWeek, input.experience);
+  const requested = sportPlan ? null : planTemplate(input.templateId);
+  const template = requested && templateLayout(requested, input.daysPerWeek, input.experience) ? requested : null;
+  const generic = sportPlan ? null : template ? templateSplit(template, input) : splitFor(input.daysPerWeek, input.experience);
   const split = sportPlan
     ? { name: sportPlan.splitName, reason: sportPlan.splitReason, days: sportPlan.days, warning: undefined }
-    : input.goal === 'strength'
+    : input.goal === 'strength' && !template
       ? { ...generic!, days: anchorStrengthMains(generic!.days) }
       : generic!;
   // Phases are resolved *after* the workouts, further down: whether the block
@@ -996,6 +1044,7 @@ export function buildPlanProposal(
 
   const ctx: SelectCtx = {
     focus,
+    template,
     goal: input.goal,
     experience: input.experience,
     byMuscle,
@@ -1103,6 +1152,7 @@ export function buildPlanProposal(
   // within the same guardrails — a targeted bias toward what they care about.
   if (!sportPlan) {
     for (const muscle of input.priorityMuscles ?? []) {
+      if (muscle === template?.focusMuscle) continue; // the whole plan is that bias
       const ex = bumpSets(days, decisions, muscle, +1, `+1 set — you flagged ${muscle} as a priority, so it gets extra volume.`);
       if (ex) bumped.push(ex);
     }
@@ -1138,7 +1188,10 @@ export function buildPlanProposal(
   // Ceiling pass — last, so it sees every bump the retro and priority passes
   // made. A plan that starts over the ceiling is a plan the in-block coach will
   // spend the block undoing.
-  const band = volumeTargetFor(input.goal, input.experience);
+  // A ready-made plan is held to its author's sets as far as the in-block coach
+  // would let them stand, so the two never disagree about the same week.
+  const target = volumeTargetFor(input.goal, input.experience);
+  const band = template ? { ...target, high: target.high + HIGH_VOLUME_BUFFER } : target;
   capWeeklyVolume(days, decisions, band);
 
   const weekly = projectWeeklySets(days);
@@ -1158,7 +1211,7 @@ export function buildPlanProposal(
   // general fitness, and a sport-support session has to fit around training
   // that matters more. A flat 95-minute line let an 82-minute "under an hour"
   // day through without a word.
-  const sessionCap = sessionBudgetFor(split.name, input.goal, sportPlan != null);
+  const sessionCap = template?.sessionMinutes ?? sessionBudgetFor(split.name, input.goal, sportPlan != null);
   for (const day of days) {
     const setCount = day.exercises.reduce((s, e) => s + e.sets, 0);
     const est = SESSION_OVERHEAD_MIN + setCount * MINUTES_PER_SET;
@@ -1260,7 +1313,7 @@ function bumpSets(
 }
 
 /** Weekly hard sets per muscle for a program (primary 1, secondary 0.5). */
-function projectWeeklySets(days: WorkoutDay[]): Map<MuscleGroup, number> {
+export function projectWeeklySets(days: WorkoutDay[]): Map<MuscleGroup, number> {
   const weekly = new Map<MuscleGroup, number>();
   for (const day of days) {
     for (const ex of day.exercises) {

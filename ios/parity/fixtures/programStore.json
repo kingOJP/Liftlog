@@ -384,6 +384,10 @@
      "name": "Bird Dog"
     },
     {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat"
+    },
+    {
      "id": "box-jump",
      "name": "Box Jump"
     },
@@ -786,6 +790,10 @@
     {
      "id": "machine-tricep-extension",
      "name": "Machine Tricep Extension"
+    },
+    {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups"
     },
     {
      "id": "nordic-hamstring-curl",
@@ -1725,6 +1733,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "deleted": [],
@@ -2435,6 +2451,14 @@
       {
        "id": "assisted-dips",
        "name": "Assisted Dips"
+      },
+      {
+       "id": "negative-pull-ups",
+       "name": "Negative Pull Ups"
+      },
+      {
+       "id": "bodyweight-squat",
+       "name": "Bodyweight Squat"
       }
      ],
      "liftlog_deleted_exercises": null,
@@ -3153,6 +3177,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      },
      {
       "id": "my-thing-1782325116469",
@@ -3878,6 +3910,14 @@
        "name": "Assisted Dips"
       },
       {
+       "id": "negative-pull-ups",
+       "name": "Negative Pull Ups"
+      },
+      {
+       "id": "bodyweight-squat",
+       "name": "Bodyweight Squat"
+      },
+      {
        "id": "bench-press",
        "name": "Bench Press",
        "updatedAt": 10
@@ -4166,6 +4206,10 @@
     {
      "id": "bird-dog",
      "name": "Bird Dog"
+    },
+    {
+     "id": "bodyweight-squat",
+     "name": "Bodyweight Squat"
     },
     {
      "id": "box-jump",
@@ -4578,6 +4622,10 @@
     {
      "id": "my-thing-1782325116469",
      "name": "My Thing"
+    },
+    {
+     "id": "negative-pull-ups",
+     "name": "Negative Pull Ups"
     },
     {
      "id": "nordic-hamstring-curl",

@@ -1429,6 +1429,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "bench"
@@ -2151,6 +2159,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "press dumbbell"
@@ -2873,6 +2889,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "curl"
@@ -3608,6 +3632,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "plank side"
@@ -4325,6 +4357,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "zzz"
@@ -5040,6 +5080,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "kettlebell"
@@ -5766,6 +5814,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "leg"
@@ -6493,6 +6549,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     "row"
@@ -7218,6 +7282,14 @@
      {
       "id": "assisted-dips",
       "name": "Assisted Dips"
+     },
+     {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups"
+     },
+     {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat"
      }
     ],
     ""
@@ -7398,7 +7470,9 @@
     "sled-push",
     "sled-pull",
     "assisted-pull-ups",
-    "assisted-dips"
+    "assisted-dips",
+    "negative-pull-ups",
+    "bodyweight-squat"
    ],
    "now": 1773846000000
   },

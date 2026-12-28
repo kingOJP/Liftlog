@@ -29,6 +29,19 @@ final class SportsPlannerParityTests: XCTestCase {
         ])
     }
 
+    func testPlanTemplatesParity() throws {
+        try Parity.run("planTemplates", [
+            "all": { _ in PlanTemplates.all },
+            "planTemplate": { c in PlanTemplates.template(try c.arg(0, String.self)) },
+            "planDays": { c in PlanTemplates.planDays(try c.arg(0), try c.arg(1)) },
+            "layout": { c in
+                let t = try XCTUnwrap(PlanTemplates.template(try c.arg(0, String.self)))
+                return PlanTemplates.layout(t, try c.arg(1), try c.arg(2))
+            },
+            "match": { c in PlanTemplates.match(try c.arg(0)).map(\.id) },
+        ])
+    }
+
     func testPlannerParity() throws {
         try Parity.run("planner", [
             "defaultBlockWeeks": { _ in Planner.defaultBlockWeeks() },
