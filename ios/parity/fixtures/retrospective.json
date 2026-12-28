@@ -108489,6 +108489,5566 @@
     }
    },
    "now": 1773846000000
+  },
+  {
+   "name": "retro changed 4",
+   "fn": "computeBlockRetrospective",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [
+      {
+       "id": 1,
+       "label": "A",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "flat-barbell-bench-press",
+         "name": "flat-barbell-bench-press",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "barbell-rows",
+         "name": "barbell-rows",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "cable-lateral-raises",
+         "name": "cable-lateral-raises",
+         "sets": 2,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      },
+      {
+       "id": 2,
+       "label": "B",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "barbell-back-squat",
+         "name": "barbell-back-squat",
+         "sets": 4,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "romanian-deadlifts",
+         "name": "romanian-deadlifts",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "standing-calf-raises",
+         "name": "standing-calf-raises",
+         "sets": 2,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ],
+       "phases": [
+        "accumulation"
+       ]
+      }
+     ],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    [
+     {
+      "id": 13,
+      "guid": "g13",
+      "dayId": 1,
+      "weekNumber": 7,
+      "startedAt": 1773684000000,
+      "completedAt": 1773686700000
+     },
+     {
+      "id": 12,
+      "guid": "g12",
+      "dayId": 2,
+      "weekNumber": 6,
+      "startedAt": 1773252000000,
+      "completedAt": 1773255300000
+     },
+     {
+      "id": 11,
+      "guid": "g11",
+      "dayId": 1,
+      "weekNumber": 6,
+      "startedAt": 1773079200000,
+      "completedAt": 1773081900000
+     },
+     {
+      "id": 10,
+      "guid": "g10",
+      "dayId": 2,
+      "weekNumber": 5,
+      "startedAt": 1772647200000,
+      "completedAt": 1772650500000
+     },
+     {
+      "id": 9,
+      "guid": "g9",
+      "dayId": 1,
+      "weekNumber": 5,
+      "startedAt": 1772474400000,
+      "completedAt": 1772477100000
+     },
+     {
+      "id": 8,
+      "guid": "g8",
+      "dayId": 2,
+      "weekNumber": 4,
+      "startedAt": 1772042400000,
+      "completedAt": 1772045700000
+     },
+     {
+      "id": 7,
+      "guid": "g7",
+      "dayId": 1,
+      "weekNumber": 4,
+      "startedAt": 1771869600000,
+      "completedAt": 1771872300000
+     },
+     {
+      "id": 6,
+      "guid": "g6",
+      "dayId": 2,
+      "weekNumber": 3,
+      "startedAt": 1771437600000,
+      "completedAt": 1771440900000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 3,
+      "startedAt": 1771264800000,
+      "completedAt": 1771267500000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 2,
+      "weekNumber": 2,
+      "startedAt": 1770832800000,
+      "completedAt": 1770836100000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 2,
+      "startedAt": 1770660000000,
+      "completedAt": 1770662700000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 2,
+      "weekNumber": 1,
+      "startedAt": 1770228000000,
+      "completedAt": 1770231300000
+     },
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1770055200000,
+      "completedAt": 1770057900000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 4,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 5,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 6,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 7,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 137,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 9,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 137,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 10,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 137,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 11,
+      "sessionId": 1,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 174,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 12,
+      "sessionId": 1,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 174,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 13,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 14,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 15,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 16,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 17,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 18,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 21,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 137,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 22,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 137,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 23,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 137,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 24,
+      "sessionId": 2,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 174,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 25,
+      "sessionId": 2,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 174,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 27,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 105,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 28,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 105,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 29,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 30,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 105,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 31,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 105,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 32,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 33,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 140.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 34,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 140.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 35,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 140.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 36,
+      "sessionId": 3,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 175.2,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 37,
+      "sessionId": 3,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 175.2,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 38,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 55,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 39,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 55,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 40,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 55,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 41,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 55,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 42,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 55,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 43,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 55,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 44,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 55,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 45,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 55,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 46,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 72,
+      "reps": 10,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 47,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 72,
+      "reps": 9,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 48,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 72,
+      "reps": 8,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 49,
+      "sessionId": 4,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 88.2,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 50,
+      "sessionId": 4,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 88.2,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 51,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 55,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 52,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 55,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 53,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 55,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 54,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 55,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 55,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 55,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 56,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 55,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 57,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 55,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 58,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 144,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 59,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 144,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 60,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 144,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 61,
+      "sessionId": 5,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 88.2,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 62,
+      "sessionId": 5,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 88.2,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 63,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 64,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 60,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 65,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 60,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 66,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 60,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 67,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 60,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 68,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 60,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 69,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 60,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 70,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 60,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 71,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 75.5,
+      "reps": 10,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 72,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 75.5,
+      "reps": 9,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 73,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 75.5,
+      "reps": 8,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 74,
+      "sessionId": 6,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 89.4,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 75,
+      "sessionId": 6,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 89.4,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 76,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 57.5,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 77,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 57.5,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 78,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 57.5,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 79,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 57.5,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 80,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 57.5,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 81,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 57.5,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 82,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 57.5,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 83,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 147.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 84,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 147.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 147.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 88.8,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 87,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 88.8,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 88,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 89,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 90,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 65,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 91,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 92,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 93,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 65,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 94,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 95,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 96,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 79,
+      "reps": 10,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 79,
+      "reps": 9,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 79,
+      "reps": 8,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 90.6,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 100,
+      "sessionId": 8,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 90.6,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 101,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 102,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 60,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 103,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 60,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 104,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 60,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 105,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 60,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 106,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 60,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 107,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 60,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 108,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 151,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 109,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 151,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 110,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 151,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 111,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 89.4,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 112,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 89.4,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 113,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 70,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 114,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 70,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 115,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 70,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 116,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 70,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 117,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 70,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 118,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 70,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 119,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 70,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 120,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 70,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 121,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 82.5,
+      "reps": 10,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 122,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 82.5,
+      "reps": 9,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 123,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 82.5,
+      "reps": 8,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 124,
+      "sessionId": 10,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 91.8,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 125,
+      "sessionId": 10,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 91.8,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 126,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 62.5,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 127,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 62.5,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 128,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 62.5,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 129,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 62.5,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 130,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 62.5,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 131,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 62.5,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 132,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 62.5,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 133,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 154.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 134,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 154.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 135,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 154.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 136,
+      "sessionId": 11,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 90,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 137,
+      "sessionId": 11,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 90,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 138,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 75,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 139,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 75,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 140,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 75,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 141,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 75,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 142,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 75,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 143,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 75,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 144,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 75,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 145,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 75,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 146,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 86,
+      "reps": 10,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 147,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 86,
+      "reps": 9,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 148,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 86,
+      "reps": 8,
+      "order": 1,
+      "limb": "single-arm"
+     },
+     {
+      "id": 149,
+      "sessionId": 12,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 93,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 150,
+      "sessionId": 12,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 93,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 151,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 152,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 153,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 65,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 154,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 155,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 156,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 65,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 157,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 158,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 158,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 159,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 158,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 160,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 158,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 161,
+      "sessionId": 13,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 90.6,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 162,
+      "sessionId": 13,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 90.6,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     }
+    ],
+    1773846000000
+   ],
+   "output": {
+    "blockId": "b",
+    "from": 1770012000000,
+    "to": 1773637200000,
+    "sessionsCompleted": 12,
+    "sessionsPlanned": 11,
+    "adherencePct": 100,
+    "avgSessionMinutes": 50,
+    "strength": [
+     {
+      "exerciseId": "barbell-back-squat",
+      "name": "Barbell Back Squat",
+      "startE1rm": 73,
+      "endE1rm": 93,
+      "changePct": 27.3,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 99.6,
+      "prCount": 3
+     },
+     {
+      "exerciseId": "romanian-deadlifts",
+      "name": "Romanian Deadlifts",
+      "startE1rm": 96,
+      "endE1rm": 110,
+      "changePct": 14.6,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 54,
+      "prCount": 3
+     },
+     {
+      "exerciseId": "barbell-rows",
+      "name": "Barbell Rows",
+      "startE1rm": 183,
+      "endE1rm": 201,
+      "changePct": 10.2,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 37.8,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press",
+      "startE1rm": 73,
+      "endE1rm": 80,
+      "changePct": 9.1,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 33.1,
+      "prCount": 3
+     },
+     {
+      "exerciseId": "standing-calf-raises",
+      "name": "Standing Calf Raises",
+      "startE1rm": 118,
+      "endE1rm": 122,
+      "changePct": 4.1,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 14.3,
+      "prCount": 3
+     },
+     {
+      "exerciseId": "cable-lateral-raises",
+      "name": "Cable Lateral Raises",
+      "startE1rm": 118,
+      "endE1rm": 119,
+      "changePct": 0,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 4.8,
+      "prCount": 3
+     }
+    ],
+    "muscles": [
+     {
+      "muscle": "Quads",
+      "weeklySets": 8,
+      "status": "low"
+     },
+     {
+      "muscle": "Hamstrings",
+      "weeklySets": 7,
+      "status": "low"
+     },
+     {
+      "muscle": "Chest",
+      "weeklySets": 7,
+      "status": "low"
+     },
+     {
+      "muscle": "Glutes",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Lower Back",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Delts",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Triceps",
+      "weeklySets": 3.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Upper Back",
+      "weeklySets": 3,
+      "status": "low"
+     },
+     {
+      "muscle": "Calves",
+      "weeklySets": 2,
+      "status": "low"
+     },
+     {
+      "muscle": "Lats",
+      "weeklySets": 1.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Biceps",
+      "weeklySets": 1.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Obliques",
+      "weeklySets": 1,
+      "status": "low"
+     }
+    ],
+    "summary": [
+     "Adherence was excellent — 12 of 11 planned sessions. Consistency like this is doing more for you than any programming tweak could.",
+     "Strength moved the right way: estimated 1RMs averaged +10.9% across 6 tracked lifts, led by Barbell Back Squat at +27.3%. You set 19 PRs (weight and rep records) along the way.",
+     "0 of 12 trained muscles landed in the 10–20 weekly-set band. Quads, Hamstrings, Chest came in under target — the next block adds a set there."
+    ],
+    "carryover": {
+     "keepExerciseIds": [
+      "barbell-back-squat",
+      "romanian-deadlifts",
+      "barbell-rows",
+      "flat-barbell-bench-press",
+      "standing-calf-raises",
+      "cable-lateral-raises"
+     ],
+     "reviewExerciseIds": [],
+     "underMuscles": [
+      "Quads",
+      "Hamstrings",
+      "Chest",
+      "Delts",
+      "Upper Back",
+      "Calves"
+     ],
+     "overMuscles": []
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "retro changed 13",
+   "fn": "computeBlockRetrospective",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [
+      {
+       "id": 1,
+       "label": "A",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "flat-barbell-bench-press",
+         "name": "flat-barbell-bench-press",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "barbell-rows",
+         "name": "barbell-rows",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "cable-lateral-raises",
+         "name": "cable-lateral-raises",
+         "sets": 2,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      },
+      {
+       "id": 2,
+       "label": "B",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "barbell-back-squat",
+         "name": "barbell-back-squat",
+         "sets": 4,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "romanian-deadlifts",
+         "name": "romanian-deadlifts",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "standing-calf-raises",
+         "name": "standing-calf-raises",
+         "sets": 2,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ],
+       "phases": [
+        "accumulation"
+       ]
+      }
+     ],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    [
+     {
+      "id": 13,
+      "guid": "g13",
+      "dayId": 1,
+      "weekNumber": 7,
+      "startedAt": 1773684000000,
+      "completedAt": 1773686700000
+     },
+     {
+      "id": 12,
+      "guid": "g12",
+      "dayId": 2,
+      "weekNumber": 6,
+      "startedAt": 1773252000000,
+      "completedAt": 1773255300000
+     },
+     {
+      "id": 11,
+      "guid": "g11",
+      "dayId": 1,
+      "weekNumber": 6,
+      "startedAt": 1773079200000,
+      "completedAt": 1773081900000
+     },
+     {
+      "id": 10,
+      "guid": "g10",
+      "dayId": 2,
+      "weekNumber": 5,
+      "startedAt": 1772647200000,
+      "completedAt": 1772650500000
+     },
+     {
+      "id": 9,
+      "guid": "g9",
+      "dayId": 1,
+      "weekNumber": 5,
+      "startedAt": 1772474400000,
+      "completedAt": 1772477100000
+     },
+     {
+      "id": 8,
+      "guid": "g8",
+      "dayId": 2,
+      "weekNumber": 4,
+      "startedAt": 1772042400000,
+      "completedAt": 1772045700000
+     },
+     {
+      "id": 7,
+      "guid": "g7",
+      "dayId": 1,
+      "weekNumber": 4,
+      "startedAt": 1771869600000,
+      "completedAt": 1771872300000
+     },
+     {
+      "id": 6,
+      "guid": "g6",
+      "dayId": 2,
+      "weekNumber": 3,
+      "startedAt": 1771437600000,
+      "completedAt": 1771440900000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 3,
+      "startedAt": 1771264800000,
+      "completedAt": 1771267500000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 2,
+      "weekNumber": 2,
+      "startedAt": 1770832800000,
+      "completedAt": 1770836100000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 2,
+      "startedAt": 1770660000000,
+      "completedAt": 1770662700000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 2,
+      "weekNumber": 1,
+      "startedAt": 1770228000000,
+      "completedAt": 1770231300000
+     },
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1770055200000,
+      "completedAt": 1770057900000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 4,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 5,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 6,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 7,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 137,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 9,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 137,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 10,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 137,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 11,
+      "sessionId": 1,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 174,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 12,
+      "sessionId": 1,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 174,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 13,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 14,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 15,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 16,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 17,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 18,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 21,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 137,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 22,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 137,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 23,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 137,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 24,
+      "sessionId": 2,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 174,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 25,
+      "sessionId": 2,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 174,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 27,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 105,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 28,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 105,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 29,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 30,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 105,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 31,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 105,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 32,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 33,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 140.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 34,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 140.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 35,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 140.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 36,
+      "sessionId": 3,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 175.2,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 37,
+      "sessionId": 3,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 175.2,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 38,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 39,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 40,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 41,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 42,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 43,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 44,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 45,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 46,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 144,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 47,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 144,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 48,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 144,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 49,
+      "sessionId": 4,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 176.4,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 50,
+      "sessionId": 4,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 176.4,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 51,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 52,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 53,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 54,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 55,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 56,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 57,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 58,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 144,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 59,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 144,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 60,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 144,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 61,
+      "sessionId": 5,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 176.4,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 62,
+      "sessionId": 5,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 176.4,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 63,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 64,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 65,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 66,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 67,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 68,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 69,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 70,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 71,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 151,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 72,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 151,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 73,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 151,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 74,
+      "sessionId": 6,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 178.8,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 75,
+      "sessionId": 6,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 178.8,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 76,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 115,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 77,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 115,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 78,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 115,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 79,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 115,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 80,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 115,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 81,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 115,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 82,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 115,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 83,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 147.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 84,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 147.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 147.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 177.6,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 87,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 177.6,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 88,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 89,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 90,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 130,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 91,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 92,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 93,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 130,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 94,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 95,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 96,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 158,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 158,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 158,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 181.2,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 100,
+      "sessionId": 8,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 181.2,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 101,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 102,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 103,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 104,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 105,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 106,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 107,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 108,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 151,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 109,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 151,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 110,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 151,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 111,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 178.8,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 112,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 178.8,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 113,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 140,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 114,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 140,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 115,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 140,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 116,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 140,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 117,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 140,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 118,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 140,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 119,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 140,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 120,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 140,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 121,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 165,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 122,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 165,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 123,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 165,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 124,
+      "sessionId": 10,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 183.6,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 125,
+      "sessionId": 10,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 183.6,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 126,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 125,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 127,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 128,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 125,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 129,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 125,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 130,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 125,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 131,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 125,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 132,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 125,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 133,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 154.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 134,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 154.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 135,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 154.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 136,
+      "sessionId": 11,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 137,
+      "sessionId": 11,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 180,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 138,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 150,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 139,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 150,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 140,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 150,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 141,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 150,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 142,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 150,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 143,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 150,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 144,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 150,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 145,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 150,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 146,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 172,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 147,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 172,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 148,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 172,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 149,
+      "sessionId": 12,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 186,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 150,
+      "sessionId": 12,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 186,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 151,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 152,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 153,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 65,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 154,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 155,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 65,
+      "reps": 9,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 156,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 65,
+      "reps": 8,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 157,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 65,
+      "reps": 10,
+      "order": 0,
+      "limb": "single-arm"
+     },
+     {
+      "id": 158,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 158,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 159,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 158,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 160,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 158,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 161,
+      "sessionId": 13,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 90.6,
+      "reps": 10,
+      "order": 2,
+      "limb": "single-arm"
+     },
+     {
+      "id": 162,
+      "sessionId": 13,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 90.6,
+      "reps": 9,
+      "order": 2,
+      "limb": "single-arm"
+     }
+    ],
+    1773846000000
+   ],
+   "output": {
+    "blockId": "b",
+    "from": 1770012000000,
+    "to": 1773637200000,
+    "sessionsCompleted": 12,
+    "sessionsPlanned": 11,
+    "adherencePct": 100,
+    "avgSessionMinutes": 50,
+    "strength": [
+     {
+      "exerciseId": "barbell-back-squat",
+      "name": "Barbell Back Squat",
+      "startE1rm": 133,
+      "endE1rm": 187,
+      "changePct": 40,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 146.1,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "romanian-deadlifts",
+      "name": "Romanian Deadlifts",
+      "startE1rm": 183,
+      "endE1rm": 220,
+      "changePct": 20.4,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 75.7,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press",
+      "startE1rm": 133,
+      "endE1rm": 160,
+      "changePct": 20,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 72.9,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "barbell-rows",
+      "name": "Barbell Rows",
+      "startE1rm": 183,
+      "endE1rm": 201,
+      "changePct": 10.2,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 37.8,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "standing-calf-raises",
+      "name": "Standing Calf Raises",
+      "startE1rm": 232,
+      "endE1rm": 245,
+      "changePct": 5.5,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 19.4,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "cable-lateral-raises",
+      "name": "Cable Lateral Raises",
+      "startE1rm": 232,
+      "endE1rm": 238,
+      "changePct": 0,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 9.7,
+      "prCount": 4
+     }
+    ],
+    "muscles": [
+     {
+      "muscle": "Quads",
+      "weeklySets": 8,
+      "status": "low"
+     },
+     {
+      "muscle": "Hamstrings",
+      "weeklySets": 7,
+      "status": "low"
+     },
+     {
+      "muscle": "Chest",
+      "weeklySets": 7,
+      "status": "low"
+     },
+     {
+      "muscle": "Glutes",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Lower Back",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Delts",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Triceps",
+      "weeklySets": 3.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Upper Back",
+      "weeklySets": 3,
+      "status": "low"
+     },
+     {
+      "muscle": "Calves",
+      "weeklySets": 2,
+      "status": "low"
+     },
+     {
+      "muscle": "Lats",
+      "weeklySets": 1.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Biceps",
+      "weeklySets": 1.5,
+      "status": "low"
+     }
+    ],
+    "summary": [
+     "Adherence was excellent — 12 of 11 planned sessions. Consistency like this is doing more for you than any programming tweak could.",
+     "Strength moved the right way: estimated 1RMs averaged +16.0% across 6 tracked lifts, led by Barbell Back Squat at +40.0%. You set 24 PRs (weight and rep records) along the way.",
+     "0 of 11 trained muscles landed in the 10–20 weekly-set band. Quads, Hamstrings, Chest came in under target — the next block adds a set there."
+    ],
+    "carryover": {
+     "keepExerciseIds": [
+      "barbell-back-squat",
+      "romanian-deadlifts",
+      "flat-barbell-bench-press",
+      "barbell-rows",
+      "standing-calf-raises",
+      "cable-lateral-raises"
+     ],
+     "reviewExerciseIds": [],
+     "underMuscles": [
+      "Quads",
+      "Hamstrings",
+      "Chest",
+      "Delts",
+      "Upper Back",
+      "Calves"
+     ],
+     "overMuscles": []
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "retro changed 20",
+   "fn": "computeBlockRetrospective",
+   "args": [
+    {
+     "id": "b",
+     "name": "B",
+     "focus": "hypertrophy",
+     "startDate": "2026-02-02",
+     "phases": [
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "accumulation",
+      "deload"
+     ],
+     "program": [
+      {
+       "id": 1,
+       "label": "A",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "flat-barbell-bench-press",
+         "name": "flat-barbell-bench-press",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "barbell-rows",
+         "name": "barbell-rows",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "cable-lateral-raises",
+         "name": "cable-lateral-raises",
+         "sets": 2,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      },
+      {
+       "id": 2,
+       "label": "B",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "barbell-back-squat",
+         "name": "barbell-back-squat",
+         "sets": 4,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "romanian-deadlifts",
+         "name": "romanian-deadlifts",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "standing-calf-raises",
+         "name": "standing-calf-raises",
+         "sets": 2,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ],
+       "phases": [
+        "accumulation"
+       ]
+      }
+     ],
+     "intent": "",
+     "progression": "",
+     "status": "active",
+     "activatedAt": 1
+    },
+    [
+     {
+      "id": 13,
+      "guid": "g13",
+      "dayId": 1,
+      "weekNumber": 7,
+      "startedAt": 1773684000000,
+      "completedAt": 1773686700000
+     },
+     {
+      "id": 12,
+      "guid": "g12",
+      "dayId": 2,
+      "weekNumber": 6,
+      "startedAt": 1773252000000,
+      "completedAt": 1773255300000
+     },
+     {
+      "id": 11,
+      "guid": "g11",
+      "dayId": 1,
+      "weekNumber": 6,
+      "startedAt": 1773079200000,
+      "completedAt": 1773081900000
+     },
+     {
+      "id": 10,
+      "guid": "g10",
+      "dayId": 2,
+      "weekNumber": 5,
+      "startedAt": 1772647200000,
+      "completedAt": 1772650500000
+     },
+     {
+      "id": 9,
+      "guid": "g9",
+      "dayId": 1,
+      "weekNumber": 5,
+      "startedAt": 1772474400000,
+      "completedAt": 1772477100000
+     },
+     {
+      "id": 8,
+      "guid": "g8",
+      "dayId": 2,
+      "weekNumber": 4,
+      "startedAt": 1772042400000,
+      "completedAt": 1772045700000
+     },
+     {
+      "id": 7,
+      "guid": "g7",
+      "dayId": 1,
+      "weekNumber": 4,
+      "startedAt": 1771869600000,
+      "completedAt": 1771872300000
+     },
+     {
+      "id": 6,
+      "guid": "g6",
+      "dayId": 2,
+      "weekNumber": 3,
+      "startedAt": 1771437600000,
+      "completedAt": 1771440900000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 3,
+      "startedAt": 1771264800000,
+      "completedAt": 1771267500000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 2,
+      "weekNumber": 2,
+      "startedAt": 1770832800000,
+      "completedAt": 1770836100000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 2,
+      "startedAt": 1770660000000,
+      "completedAt": 1770662700000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 2,
+      "weekNumber": 1,
+      "startedAt": 1770228000000,
+      "completedAt": 1770231300000
+     },
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1770055200000,
+      "completedAt": 1770057900000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 4,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 5,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 6,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 7,
+      "sessionId": 1,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 137,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 9,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 137,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 10,
+      "sessionId": 1,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 137,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 11,
+      "sessionId": 1,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 174,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 12,
+      "sessionId": 1,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 174,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 13,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 14,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 15,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 16,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 17,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 18,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 100,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 100,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 100,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 21,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 137,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 22,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 137,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 23,
+      "sessionId": 2,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 137,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 24,
+      "sessionId": 2,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 174,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 25,
+      "sessionId": 2,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 174,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 27,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 105,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 28,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 105,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 29,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 30,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 105,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 31,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 105,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 32,
+      "sessionId": 3,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 105,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 33,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 140.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 34,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 140.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 35,
+      "sessionId": 3,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 140.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 36,
+      "sessionId": 3,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 175.2,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 37,
+      "sessionId": 3,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 175.2,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 38,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 39,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 40,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 41,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 42,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 43,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 44,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 45,
+      "sessionId": 4,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 46,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 144,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 47,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 144,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 48,
+      "sessionId": 4,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 144,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 49,
+      "sessionId": 4,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 176.4,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 50,
+      "sessionId": 4,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 176.4,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 51,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 52,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 53,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 54,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 55,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 110,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 56,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 110,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 57,
+      "sessionId": 5,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 110,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 58,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 144,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 59,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 144,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 60,
+      "sessionId": 5,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 144,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 61,
+      "sessionId": 5,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 176.4,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 62,
+      "sessionId": 5,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 176.4,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 63,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 64,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 65,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 66,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 67,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 68,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 69,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 70,
+      "sessionId": 6,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 71,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 151,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 72,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 151,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 73,
+      "sessionId": 6,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 151,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 74,
+      "sessionId": 6,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 178.8,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 75,
+      "sessionId": 6,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 178.8,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 76,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 115,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 77,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 115,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 78,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 115,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 79,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 115,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 80,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 115,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 81,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 115,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 82,
+      "sessionId": 7,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 115,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 83,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 147.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 84,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 147.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 85,
+      "sessionId": 7,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 147.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 86,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 177.6,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 87,
+      "sessionId": 7,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 177.6,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 88,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 89,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 90,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 130,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 91,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 92,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 93,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 130,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 94,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 95,
+      "sessionId": 8,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 96,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 158,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 97,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 158,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 98,
+      "sessionId": 8,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 158,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 99,
+      "sessionId": 8,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 181.2,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 100,
+      "sessionId": 8,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 181.2,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 101,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 102,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 103,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 104,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 105,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 120,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 106,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 120,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 107,
+      "sessionId": 9,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 120,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 108,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 151,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 109,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 151,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 110,
+      "sessionId": 9,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 151,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 111,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 178.8,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 112,
+      "sessionId": 9,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 178.8,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 113,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 140,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 114,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 140,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 115,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 140,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 116,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 140,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 117,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 140,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 118,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 140,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 119,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 140,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 120,
+      "sessionId": 10,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 140,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 121,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 165,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 122,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 165,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 123,
+      "sessionId": 10,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 165,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 124,
+      "sessionId": 10,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 183.6,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 125,
+      "sessionId": 10,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 183.6,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 126,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 125,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 127,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 128,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 125,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 129,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 125,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 130,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 125,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 131,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 125,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 132,
+      "sessionId": 11,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 125,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 133,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 154.5,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 134,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 154.5,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 135,
+      "sessionId": 11,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 154.5,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 136,
+      "sessionId": 11,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 137,
+      "sessionId": 11,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 180,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 138,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 1,
+      "weight": 150,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 139,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 2,
+      "weight": 150,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 140,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 3,
+      "weight": 150,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 141,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 4,
+      "weight": 150,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 142,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 5,
+      "weight": 150,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 143,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 6,
+      "weight": 150,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 144,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 7,
+      "weight": 150,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 145,
+      "sessionId": 12,
+      "exerciseId": "barbell-back-squat",
+      "setNumber": 8,
+      "weight": 150,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 146,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 1,
+      "weight": 172,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 147,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 2,
+      "weight": 172,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 148,
+      "sessionId": 12,
+      "exerciseId": "romanian-deadlifts",
+      "setNumber": 3,
+      "weight": 172,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 149,
+      "sessionId": 12,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 1,
+      "weight": 186,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 150,
+      "sessionId": 12,
+      "exerciseId": "standing-calf-raises",
+      "setNumber": 2,
+      "weight": 186,
+      "reps": 9,
+      "order": 2
+     },
+     {
+      "id": 151,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 1,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 152,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 2,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 153,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 3,
+      "weight": 130,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 154,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 4,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 155,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 5,
+      "weight": 130,
+      "reps": 9,
+      "order": 0
+     },
+     {
+      "id": 156,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 6,
+      "weight": 130,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 157,
+      "sessionId": 13,
+      "exerciseId": "flat-barbell-bench-press",
+      "setNumber": 7,
+      "weight": 130,
+      "reps": 10,
+      "order": 0
+     },
+     {
+      "id": 158,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 1,
+      "weight": 158,
+      "reps": 10,
+      "order": 1
+     },
+     {
+      "id": 159,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 2,
+      "weight": 158,
+      "reps": 9,
+      "order": 1
+     },
+     {
+      "id": 160,
+      "sessionId": 13,
+      "exerciseId": "barbell-rows",
+      "setNumber": 3,
+      "weight": 158,
+      "reps": 8,
+      "order": 1
+     },
+     {
+      "id": 161,
+      "sessionId": 13,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 1,
+      "weight": 181.2,
+      "reps": 10,
+      "order": 2
+     },
+     {
+      "id": 162,
+      "sessionId": 13,
+      "exerciseId": "cable-lateral-raises",
+      "setNumber": 2,
+      "weight": 181.2,
+      "reps": 9,
+      "order": 2
+     }
+    ],
+    1773846000000
+   ],
+   "output": {
+    "blockId": "b",
+    "from": 1770012000000,
+    "to": 1773637200000,
+    "sessionsCompleted": 12,
+    "sessionsPlanned": 11,
+    "adherencePct": 100,
+    "avgSessionMinutes": 50,
+    "strength": [
+     {
+      "exerciseId": "barbell-back-squat",
+      "name": "Barbell Back Squat",
+      "startE1rm": 133,
+      "endE1rm": 187,
+      "changePct": 40,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 146.1,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "romanian-deadlifts",
+      "name": "Romanian Deadlifts",
+      "startE1rm": 183,
+      "endE1rm": 220,
+      "changePct": 20.4,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 75.7,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press",
+      "startE1rm": 133,
+      "endE1rm": 160,
+      "changePct": 20,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 72.9,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "barbell-rows",
+      "name": "Barbell Rows",
+      "startE1rm": 183,
+      "endE1rm": 201,
+      "changePct": 10.2,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 37.8,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "standing-calf-raises",
+      "name": "Standing Calf Raises",
+      "startE1rm": 232,
+      "endE1rm": 245,
+      "changePct": 5.5,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 19.4,
+      "prCount": 4
+     },
+     {
+      "exerciseId": "cable-lateral-raises",
+      "name": "Cable Lateral Raises",
+      "startE1rm": 232,
+      "endE1rm": 238,
+      "changePct": 0,
+      "sessions": 6,
+      "status": "progressing",
+      "volumeChangePct": 9.7,
+      "prCount": 4
+     }
+    ],
+    "muscles": [
+     {
+      "muscle": "Quads",
+      "weeklySets": 8,
+      "status": "low"
+     },
+     {
+      "muscle": "Hamstrings",
+      "weeklySets": 7,
+      "status": "low"
+     },
+     {
+      "muscle": "Chest",
+      "weeklySets": 7,
+      "status": "low"
+     },
+     {
+      "muscle": "Glutes",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Lower Back",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Delts",
+      "weeklySets": 5.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Triceps",
+      "weeklySets": 3.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Upper Back",
+      "weeklySets": 3,
+      "status": "low"
+     },
+     {
+      "muscle": "Calves",
+      "weeklySets": 2,
+      "status": "low"
+     },
+     {
+      "muscle": "Lats",
+      "weeklySets": 1.5,
+      "status": "low"
+     },
+     {
+      "muscle": "Biceps",
+      "weeklySets": 1.5,
+      "status": "low"
+     }
+    ],
+    "summary": [
+     "Adherence was excellent — 12 of 11 planned sessions. Consistency like this is doing more for you than any programming tweak could.",
+     "Strength moved the right way: estimated 1RMs averaged +16.0% across 6 tracked lifts, led by Barbell Back Squat at +40.0%. You set 24 PRs (weight and rep records) along the way.",
+     "0 of 11 trained muscles landed in the 10–20 weekly-set band. Quads, Hamstrings, Chest came in under target — the next block adds a set there."
+    ],
+    "carryover": {
+     "keepExerciseIds": [
+      "barbell-back-squat",
+      "romanian-deadlifts",
+      "flat-barbell-bench-press",
+      "barbell-rows",
+      "standing-calf-raises",
+      "cable-lateral-raises"
+     ],
+     "reviewExerciseIds": [],
+     "underMuscles": [
+      "Quads",
+      "Hamstrings",
+      "Chest",
+      "Delts",
+      "Upper Back",
+      "Calves"
+     ],
+     "overMuscles": []
+    }
+   },
+   "now": 1773846000000
   }
  ]
 }

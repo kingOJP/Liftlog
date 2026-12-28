@@ -33,6 +33,7 @@
 //     the load, gut the sets.
 
 import type { MuscleGroup, MovementPattern } from './taxonomy';
+import type { Grip, Limb, SetTechnique, SetVariation } from './variations';
 import type {
   PhaseKind, SportContext, SportId, SportEvent, Discipline, ExperienceLevel,
   EnduranceLoad, RaceProximity,
@@ -80,6 +81,12 @@ export interface Slot {
   loading?: string;
   /** the block weeks (1-based) the slot is trained in; absent = every week */
   weeks?: number[];
+  /** how the plan does this lift; a part the picked exercise doesn't offer is dropped */
+  technique?: SetTechnique;
+  grip?: Grip;
+  limb?: Limb;
+  /** how the plan does it in the second half of the block */
+  later?: SetVariation;
 }
 
 export interface DayTemplate {

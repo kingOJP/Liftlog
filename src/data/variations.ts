@@ -82,6 +82,9 @@ export const LIMB_INFO: Record<Limb, { label: string; short: string }> = {
   'two-arm':    { label: 'Two arm',    short: 'two arm' },
 };
 
+/** A change a plan makes partway through a block: the block week (1-based) it starts, and the new way. */
+export interface LaterVariation extends SetVariation { week: number }
+
 export function isExtension(technique: SetTechnique | null | undefined): boolean {
   return technique != null && SET_EXTENSIONS.includes(technique);
 }
@@ -145,6 +148,16 @@ export function variationLabel(v: SetVariation | null | undefined): string | nul
   if (v.limb) parts.push(LIMB_INFO[v.limb].short);
   return parts.length > 0 ? parts.join(' · ') : null;
 }
+
+/** What to actually do, for the first time a plan asks for this; null when the name says it all. */
+export function variationHowTo(v: SetVariation | null | undefined): string | null {
+  const parts: string[] = [];
+  if (v?.technique) parts.push(`${TECHNIQUE_INFO[v.technique].label}: ${lowerFirst(TECHNIQUE_INFO[v.technique].blurb)}`);
+  if (v?.limb && v.limb !== 'two-arm') parts.push('Do one side, then the other: the weight and reps are for each side.');
+  return parts.length > 0 ? parts.join(' ') : null;
+}
+
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 // ── The name of a varied slot ────────────────────────────────────────────────
 // A variation pinned on a program slot is part of what the lifter is asked to

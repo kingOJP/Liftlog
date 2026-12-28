@@ -150,6 +150,19 @@ describe('a block that ends on its planned deload (audit F1)', () => {
 });
 
 
+describe('a lift the plan changed halfway', () => {
+  it('is judged on the way it was done most, never one arm against two', () => {
+    const snapshot = makeSnapshot([
+      [0, 'lat-pull-down', 100], [3, 'lat-pull-down', 105], [7, 'lat-pull-down', 110], [14, 'lat-pull-down', 60],
+    ]);
+    for (const s of snapshot.setsBySession.get(4)!) s.limb = 'single-arm';
+    const outcome = computeBlockRetrospective(makeBlock(), snapshot, NOW).strength.find(s => s.exerciseId === 'lat-pull-down')!;
+    expect(outcome.endE1rm).toBeGreaterThan(outcome.startE1rm);
+    expect(outcome.status).toBe('progressing');
+    expect(outcome.sessions).toBe(4);
+  });
+});
+
 describe('adherence counts the sessions the block actually scheduled (audit H6)', () => {
   it('does not plan phase-gated days into weeks they are gated out of', () => {
     // Three program days, but day 3 runs only in build phases; the block's

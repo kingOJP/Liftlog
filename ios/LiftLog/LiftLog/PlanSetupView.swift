@@ -620,6 +620,9 @@ struct PlanSetupView: View {
                         .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
                     Text((Loading.openingLabel(ex) ?? ProgramMath.prescriptionLabel(ex)) + (ex.weeks.map { " · \(ProgramMath.weeksLabel($0))" } ?? "") + (ex.repLow != nil && Catalog.isTimedExercise(ex.id) ? "s" : ""))
                         .font(.caption).monospacedDigit().foregroundStyle(Theme.muted)
+                    if let later = ProgramMath.laterLabel(ex) {
+                        Text(later).font(.caption).foregroundStyle(Theme.accentBright)
+                    }
                 }
                 Spacer()
                 Menu {

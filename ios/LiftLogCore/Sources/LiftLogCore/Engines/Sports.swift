@@ -27,6 +27,12 @@ public struct Slot: Codable, Hashable, Sendable {
     public var loading: String?
     /// the block weeks (1-based) the slot is trained in; nil = every week
     public var weeks: [Int]?
+    /// how the plan does this lift; a part the picked exercise doesn't offer is dropped
+    public var technique: SetTechnique?
+    public var grip: Grip?
+    public var limb: Limb?
+    /// how the plan does it in the second half of the block
+    public var later: SetVariation?
 
     public init(muscle: MuscleGroup, patterns: [MovementPattern]? = nil, mechanics: Mechanics? = nil, main: Bool? = nil,
                 heavy: Bool? = nil, reuse: Bool? = nil, preferIds: [String]? = nil, dose: SlotDose? = nil, why: String? = nil, original: String? = nil,
@@ -37,6 +43,7 @@ public struct Slot: Codable, Hashable, Sendable {
     }
 
     var isMain: Bool { main == true }
+    var variation: SetVariation { SetVariation(technique: technique, grip: grip, limb: limb) }
     func has(_ p: MovementPattern) -> Bool { patterns?.contains(p) ?? false }
 }
 

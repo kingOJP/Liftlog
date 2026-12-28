@@ -189,7 +189,8 @@
     "key": "",
     "style": {},
     "has": false,
-    "label": null
+    "label": null,
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -203,7 +204,8 @@
     "key": "",
     "style": {},
     "has": false,
-    "label": null
+    "label": null,
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -221,7 +223,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "close grip"
+    "label": "close grip",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -239,7 +242,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "wide grip"
+    "label": "wide grip",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -257,7 +261,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "neutral grip"
+    "label": "neutral grip",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -275,7 +280,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "underhand"
+    "label": "underhand",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -293,7 +299,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "overhand"
+    "label": "overhand",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -311,7 +318,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "mixed grip"
+    "label": "mixed grip",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -329,7 +337,8 @@
      "technique": "paused"
     },
     "has": true,
-    "label": "paused"
+    "label": "paused",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -349,7 +358,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "paused · close grip"
+    "label": "paused · close grip",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -369,7 +379,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "paused · wide grip"
+    "label": "paused · wide grip",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -389,7 +400,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "paused · neutral grip"
+    "label": "paused · neutral grip",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -409,7 +421,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "paused · underhand"
+    "label": "paused · underhand",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -429,7 +442,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "paused · overhand"
+    "label": "paused · overhand",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -449,7 +463,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "paused · mixed grip"
+    "label": "paused · mixed grip",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -467,7 +482,8 @@
      "technique": "tempo"
     },
     "has": true,
-    "label": "tempo"
+    "label": "tempo",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -487,7 +503,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "tempo · close grip"
+    "label": "tempo · close grip",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -507,7 +524,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "tempo · wide grip"
+    "label": "tempo · wide grip",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -527,7 +545,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "tempo · neutral grip"
+    "label": "tempo · neutral grip",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -547,7 +566,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "tempo · underhand"
+    "label": "tempo · underhand",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -567,7 +587,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "tempo · overhand"
+    "label": "tempo · overhand",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -587,7 +608,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "tempo · mixed grip"
+    "label": "tempo · mixed grip",
+    "howTo": "Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep."
    },
    "now": 1773846000000
   },
@@ -605,7 +627,8 @@
      "technique": "deficit"
     },
     "has": true,
-    "label": "deficit"
+    "label": "deficit",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -625,7 +648,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "deficit · close grip"
+    "label": "deficit · close grip",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -645,7 +669,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "deficit · wide grip"
+    "label": "deficit · wide grip",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -665,7 +690,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "deficit · neutral grip"
+    "label": "deficit · neutral grip",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -685,7 +711,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "deficit · underhand"
+    "label": "deficit · underhand",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -705,7 +732,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "deficit · overhand"
+    "label": "deficit · overhand",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -725,7 +753,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "deficit · mixed grip"
+    "label": "deficit · mixed grip",
+    "howTo": "Deficit: from a plate or block — a longer range of motion and a harder start."
    },
    "now": 1773846000000
   },
@@ -741,7 +770,8 @@
     "key": "drop|",
     "style": {},
     "has": true,
-    "label": "drop"
+    "label": "drop",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -760,7 +790,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "drop · close grip"
+    "label": "drop · close grip",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -779,7 +810,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "drop · wide grip"
+    "label": "drop · wide grip",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -798,7 +830,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "drop · neutral grip"
+    "label": "drop · neutral grip",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -817,7 +850,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "drop · underhand"
+    "label": "drop · underhand",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -836,7 +870,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "drop · overhand"
+    "label": "drop · overhand",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -855,7 +890,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "drop · mixed grip"
+    "label": "drop · mixed grip",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -871,7 +907,8 @@
     "key": "rest-pause|",
     "style": {},
     "has": true,
-    "label": "rest-pause"
+    "label": "rest-pause",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -890,7 +927,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "rest-pause · close grip"
+    "label": "rest-pause · close grip",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -909,7 +947,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "rest-pause · wide grip"
+    "label": "rest-pause · wide grip",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -928,7 +967,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "rest-pause · neutral grip"
+    "label": "rest-pause · neutral grip",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -947,7 +987,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "rest-pause · underhand"
+    "label": "rest-pause · underhand",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -966,7 +1007,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "rest-pause · overhand"
+    "label": "rest-pause · overhand",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -985,7 +1027,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "rest-pause · mixed grip"
+    "label": "rest-pause · mixed grip",
+    "howTo": "Rest-pause: a short breath (10–20 s) and more reps at the same weight."
    },
    "now": 1773846000000
   },
@@ -1001,7 +1044,8 @@
     "key": "partials|",
     "style": {},
     "has": true,
-    "label": "partials"
+    "label": "partials",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1020,7 +1064,8 @@
      "grip": "close"
     },
     "has": true,
-    "label": "partials · close grip"
+    "label": "partials · close grip",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1039,7 +1084,8 @@
      "grip": "wide"
     },
     "has": true,
-    "label": "partials · wide grip"
+    "label": "partials · wide grip",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1058,7 +1104,8 @@
      "grip": "neutral"
     },
     "has": true,
-    "label": "partials · neutral grip"
+    "label": "partials · neutral grip",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1077,7 +1124,8 @@
      "grip": "underhand"
     },
     "has": true,
-    "label": "partials · underhand"
+    "label": "partials · underhand",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1096,7 +1144,8 @@
      "grip": "overhand"
     },
     "has": true,
-    "label": "partials · overhand"
+    "label": "partials · overhand",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1115,7 +1164,8 @@
      "grip": "mixed"
     },
     "has": true,
-    "label": "partials · mixed grip"
+    "label": "partials · mixed grip",
+    "howTo": "Partials: reps through part of the range, usually once full reps run out."
    },
    "now": 1773846000000
   },
@@ -1153,7 +1203,8 @@
      "limb": "single-arm"
     },
     "has": true,
-    "label": "single arm"
+    "label": "single arm",
+    "howTo": "Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1173,7 +1224,8 @@
      "limb": "single-arm"
     },
     "has": true,
-    "label": "close grip · single arm"
+    "label": "close grip · single arm",
+    "howTo": "Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1193,7 +1245,8 @@
      "limb": "single-arm"
     },
     "has": true,
-    "label": "paused · single arm"
+    "label": "paused · single arm",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1215,7 +1268,8 @@
      "limb": "single-arm"
     },
     "has": true,
-    "label": "paused · close grip · single arm"
+    "label": "paused · close grip · single arm",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1234,7 +1288,8 @@
      "limb": "single-arm"
     },
     "has": true,
-    "label": "drop · single arm"
+    "label": "drop · single arm",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1255,7 +1310,8 @@
      "limb": "single-arm"
     },
     "has": true,
-    "label": "drop · close grip · single arm"
+    "label": "drop · close grip · single arm",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1273,7 +1329,8 @@
      "limb": "single-leg"
     },
     "has": true,
-    "label": "single leg"
+    "label": "single leg",
+    "howTo": "Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1293,7 +1350,8 @@
      "limb": "single-leg"
     },
     "has": true,
-    "label": "close grip · single leg"
+    "label": "close grip · single leg",
+    "howTo": "Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1313,7 +1371,8 @@
      "limb": "single-leg"
     },
     "has": true,
-    "label": "paused · single leg"
+    "label": "paused · single leg",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1335,7 +1394,8 @@
      "limb": "single-leg"
     },
     "has": true,
-    "label": "paused · close grip · single leg"
+    "label": "paused · close grip · single leg",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1354,7 +1414,8 @@
      "limb": "single-leg"
     },
     "has": true,
-    "label": "drop · single leg"
+    "label": "drop · single leg",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1375,7 +1436,8 @@
      "limb": "single-leg"
     },
     "has": true,
-    "label": "drop · close grip · single leg"
+    "label": "drop · close grip · single leg",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it. Do one side, then the other: the weight and reps are for each side."
    },
    "now": 1773846000000
   },
@@ -1393,7 +1455,8 @@
      "limb": "two-arm"
     },
     "has": true,
-    "label": "two arm"
+    "label": "two arm",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -1413,7 +1476,8 @@
      "limb": "two-arm"
     },
     "has": true,
-    "label": "close grip · two arm"
+    "label": "close grip · two arm",
+    "howTo": null
    },
    "now": 1773846000000
   },
@@ -1433,7 +1497,8 @@
      "limb": "two-arm"
     },
     "has": true,
-    "label": "paused · two arm"
+    "label": "paused · two arm",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -1455,7 +1520,8 @@
      "limb": "two-arm"
     },
     "has": true,
-    "label": "paused · close grip · two arm"
+    "label": "paused · close grip · two arm",
+    "howTo": "Paused: a dead stop at the bottom — no stretch reflex, so the same load buys fewer reps."
    },
    "now": 1773846000000
   },
@@ -1474,7 +1540,8 @@
      "limb": "two-arm"
     },
     "has": true,
-    "label": "drop · two arm"
+    "label": "drop · two arm",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },
@@ -1495,7 +1562,8 @@
      "limb": "two-arm"
     },
     "has": true,
-    "label": "drop · close grip · two arm"
+    "label": "drop · close grip · two arm",
+    "howTo": "Drop set: straight into a lighter weight with no rest — a continuation of the set before it."
    },
    "now": 1773846000000
   },

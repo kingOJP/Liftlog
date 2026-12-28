@@ -29,7 +29,7 @@
 // dumbbell row): its first two-arm session starts from the one-arm sets, cut
 // the same conservative way.
 
-import type { Exercise } from './program';
+import type { Exercise, WorkoutDay } from './program';
 import type { TrainingSnapshot } from './analytics';
 import { epley1RM, hasExactTarget, lighterDays, sessionTimestamp } from './analytics';
 import type { ExerciseSession } from './recommendations';
@@ -39,8 +39,22 @@ import type { WeightType } from './taxonomy';
 import type { SetVariation } from './variations';
 import { hasVariation, isExtension, isLimb, oneSidedLoad, sameVariation, styleOf, variationKey } from './variations';
 
-/** The way the lifter is expected to do this exercise today. */
-export function expectedVariation(ex: Pick<Exercise, 'id' | 'technique' | 'grip' | 'limb'>, snapshot: TrainingSnapshot | null): SetVariation {
+/** Every way these programs prescribe an exercise, on any day or in any week. */
+function plannedStyles(id: string, programs: WorkoutDay[][]): Set<string> {
+  const slots = programs.flat().flatMap(d => d.exercises).filter(e => e.id === id);
+  return new Set(slots.flatMap(e => [e, e.later]).filter(v => hasVariation(v)).map(v => variationKey(styleOf(v!))));
+}
+
+/**
+ * The way the lifter is expected to do this exercise today.
+ *
+ * `programs` are the ones they have been following: the live program and every
+ * block's. A plan that rows with a wide grip on Thursday, or from week 4, has
+ * not taught them a habit, so a plain slot never picks up another slot's way.
+ */
+export function expectedVariation(
+  ex: Pick<Exercise, 'id' | 'technique' | 'grip' | 'limb'>, snapshot: TrainingSnapshot | null, programs: WorkoutDay[][] = [],
+): SetVariation {
   // A prescribed variation on the slot wins outright.
   if (ex.technique != null || ex.grip != null || ex.limb != null) {
     return styleOf({ technique: ex.technique, grip: ex.grip, limb: ex.limb });
@@ -48,11 +62,14 @@ export function expectedVariation(ex: Pick<Exercise, 'id' | 'technique' | 'grip'
   if (!snapshot) return {};
   // Otherwise, the way the last session was done — the dominant style of its
   // numbered sets. A one-off experiment is one tap to clear on the card.
+  const planned = plannedStyles(ex.id, programs);
   for (const session of snapshot.sessions) { // newest first
     const sets = (snapshot.setsBySession.get(session.id!) ?? [])
       .filter(s => s.exerciseId === ex.id && !isExtension(s.technique));
     if (sets.length === 0) continue;
-    return dominantVariation(sets);
+    const way = dominantVariation(sets);
+    if (planned.has(variationKey(way))) continue;
+    return way;
   }
   return {};
 }

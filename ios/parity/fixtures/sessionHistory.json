@@ -3008,6 +3008,2866 @@
    "now": 1773846000000
   },
   {
+   "name": "expected followed 0 bench ",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "bench",
+     "name": "Bench",
+     "sets": 3
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {
+    "technique": "tempo",
+    "grip": "close"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 0 bench deficit",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "bench",
+     "name": "Bench",
+     "sets": 3,
+     "technique": "deficit"
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {
+    "technique": "deficit"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 0 cable ",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "cable",
+     "name": "Cable",
+     "sets": 3
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {
+    "limb": "single-arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 1 bench ",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "bench",
+     "name": "Bench",
+     "sets": 3
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        },
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3,
+         "technique": "tempo",
+         "grip": "close"
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {},
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 1 bench deficit",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "bench",
+     "name": "Bench",
+     "sets": 3,
+     "technique": "deficit"
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        },
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3,
+         "technique": "tempo",
+         "grip": "close"
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {
+    "technique": "deficit"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 1 cable ",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "cable",
+     "name": "Cable",
+     "sets": 3
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        },
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3,
+         "technique": "tempo",
+         "grip": "close"
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {
+    "limb": "single-arm"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 2 bench ",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "bench",
+     "name": "Bench",
+     "sets": 3
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3,
+         "grip": "close",
+         "later": {
+          "week": 4,
+          "technique": "tempo",
+          "grip": "close"
+         }
+        },
+        {
+         "id": "cable",
+         "name": "Cable",
+         "sets": 3,
+         "later": {
+          "week": 3,
+          "limb": "single-arm"
+         }
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {},
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 2 bench deficit",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "bench",
+     "name": "Bench",
+     "sets": 3,
+     "technique": "deficit"
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3,
+         "grip": "close",
+         "later": {
+          "week": 4,
+          "technique": "tempo",
+          "grip": "close"
+         }
+        },
+        {
+         "id": "cable",
+         "name": "Cable",
+         "sets": 3,
+         "later": {
+          "week": 3,
+          "limb": "single-arm"
+         }
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {
+    "technique": "deficit"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "expected followed 2 cable ",
+   "fn": "expectedVariationFollowed",
+   "args": [
+    {
+     "id": "cable",
+     "name": "Cable",
+     "sets": 3
+    },
+    [
+     {
+      "id": 1,
+      "guid": "g1",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772031600000,
+      "completedAt": 1772035200000
+     },
+     {
+      "id": 2,
+      "guid": "g2",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1772636400000,
+      "completedAt": 1772640000000
+     },
+     {
+      "id": 3,
+      "guid": "g3",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773241200000,
+      "completedAt": 1773244800000
+     },
+     {
+      "id": 4,
+      "guid": "g4",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773586800000,
+      "completedAt": 1773590400000
+     },
+     {
+      "id": 5,
+      "guid": "g5",
+      "dayId": 1,
+      "weekNumber": 1,
+      "startedAt": 1773759600000,
+      "completedAt": 1773763200000
+     }
+    ],
+    [
+     {
+      "id": 1,
+      "sessionId": 1,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 225,
+      "reps": 8
+     },
+     {
+      "id": 2,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 185,
+      "reps": 8,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 3,
+      "sessionId": 1,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 185,
+      "reps": 7,
+      "repLow": 6,
+      "repHigh": 10
+     },
+     {
+      "id": 4,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 175,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 5,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 180,
+      "reps": 8,
+      "grip": "close"
+     },
+     {
+      "id": 6,
+      "sessionId": 2,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 135,
+      "reps": 10,
+      "technique": "drop"
+     },
+     {
+      "id": 7,
+      "sessionId": 2,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 230,
+      "reps": 8,
+      "order": 0
+     },
+     {
+      "id": 8,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 190,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 9,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 190,
+      "reps": 5,
+      "technique": "paused",
+      "grip": "wide"
+     },
+     {
+      "id": 10,
+      "sessionId": 3,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 185,
+      "reps": 6,
+      "technique": "paused"
+     },
+     {
+      "id": 11,
+      "sessionId": 4,
+      "exerciseId": "row",
+      "setNumber": 1,
+      "weight": 135,
+      "reps": 10,
+      "order": 3
+     },
+     {
+      "id": 12,
+      "sessionId": 4,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 195,
+      "reps": 5,
+      "order": 5,
+      "repLow": 4
+     },
+     {
+      "id": 13,
+      "sessionId": 4,
+      "exerciseId": "curl",
+      "setNumber": 1,
+      "weight": 30,
+      "reps": 12,
+      "order": 3
+     },
+     {
+      "id": 14,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 100,
+      "reps": 10,
+      "warmup": true
+     },
+     {
+      "id": 15,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 1,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 16,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 2,
+      "weight": 200,
+      "reps": 4,
+      "technique": "tempo",
+      "grip": "close"
+     },
+     {
+      "id": 17,
+      "sessionId": 5,
+      "exerciseId": "bench",
+      "setNumber": 3,
+      "weight": 200,
+      "reps": 3,
+      "grip": "close"
+     },
+     {
+      "id": 18,
+      "sessionId": 5,
+      "exerciseId": "squat",
+      "setNumber": 1,
+      "weight": 240,
+      "reps": 6
+     },
+     {
+      "id": 19,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 120,
+      "reps": 10
+     },
+     {
+      "id": 20,
+      "sessionId": 2,
+      "exerciseId": "cable",
+      "setNumber": 2,
+      "weight": 125,
+      "reps": 8
+     },
+     {
+      "id": 21,
+      "sessionId": 3,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 95,
+      "reps": 10
+     },
+     {
+      "id": 22,
+      "sessionId": 4,
+      "exerciseId": "cable",
+      "setNumber": 1,
+      "weight": 60,
+      "reps": 10,
+      "limb": "single-arm"
+     },
+     {
+      "id": 23,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 50,
+      "reps": 10
+     },
+     {
+      "id": 24,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 2,
+      "weight": 12,
+      "reps": 10
+     },
+     {
+      "id": 25,
+      "sessionId": 1,
+      "exerciseId": "db",
+      "setNumber": 3,
+      "weight": 0,
+      "reps": 15
+     },
+     {
+      "id": 26,
+      "sessionId": 3,
+      "exerciseId": "db",
+      "setNumber": 1,
+      "weight": 2.5,
+      "reps": 12
+     }
+    ],
+    [
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3
+        }
+       ]
+      }
+     ],
+     [
+      {
+       "id": 1,
+       "label": "Day 1",
+       "muscleGroups": "",
+       "exercises": [
+        {
+         "id": "bench",
+         "name": "Bench",
+         "sets": 3,
+         "grip": "close",
+         "later": {
+          "week": 4,
+          "technique": "tempo",
+          "grip": "close"
+         }
+        },
+        {
+         "id": "cable",
+         "name": "Cable",
+         "sets": 3,
+         "later": {
+          "week": 3,
+          "limb": "single-arm"
+         }
+        }
+       ]
+      }
+     ]
+    ]
+   ],
+   "output": {},
+   "now": 1773846000000
+  },
+  {
    "name": "history bench {} 1",
    "fn": "exerciseHistory",
    "args": [

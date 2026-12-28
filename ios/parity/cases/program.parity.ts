@@ -2,7 +2,7 @@
 import { it } from 'vitest';
 import { Fixture } from '../harness';
 import {
-  PROGRAM, dayInPhase, prescriptionLabel, prescriptionDetail, slotDisplayName, rangeLabel, startOfWeek, addWeeks, weeksBetween,
+  PROGRAM, dayInPhase, prescriptionLabel, prescriptionDetail, slotDisplayName, laterLabel, rangeLabel, startOfWeek, addWeeks, weeksBetween,
   toLocalDateValue, shortDateLabel, getWeekNumberForDate, getWeekNumber, getWeekDateRange,
 } from '../../../src/data/program';
 import type { Exercise, WorkoutDay } from '../../../src/data/program';
@@ -35,8 +35,9 @@ it('program fixture', () => {
     { id: 'f', name: 'F', sets: 1, repLow: 10, repHigh: 15, technique: 'drop', progression: 'coach' },
     { id: 'g', name: 'G', sets: 3, repLow: 10, repHigh: 15, limb: 'single-arm' }, { id: 'h', name: 'H', sets: 3, technique: 'tempo', limb: 'single-leg' },
     { id: 'i', name: 'I', sets: 5, repLow: 5, repHigh: 8, weeks: [2, 4, 6] }, { id: 'j', name: 'J', sets: 3, weeks: [3], progression: 'manual' },
+    { id: 'k', name: 'K', sets: 3, grip: 'close', later: { week: 4, technique: 'tempo', limb: 'single-arm' } },
   ];
-  for (const ex of exs) f.record(`labels ${ex.id}`, 'labels', [ex], (e: Exercise) => ({ label: prescriptionLabel(e), detail: prescriptionDetail(e), name: slotDisplayName(e) }));
+  for (const ex of exs) f.record(`labels ${ex.id}`, 'labels', [ex], (e: Exercise) => ({ label: prescriptionLabel(e), detail: prescriptionDetail(e), name: slotDisplayName(e), later: laterLabel(e) }));
   f.record('rangeLabel', 'rangeLabel', [6, 6], rangeLabel);
   const day = (phases?: PhaseKind[]): WorkoutDay => ({ id: 1, label: 'D', muscleGroups: '', exercises: [], ...(phases ? { phases } : {}) });
   for (const [d, p] of [[day(), 'accumulation'], [day([]), 'deload'], [day(['accumulation', 'maintenance']), null], [day(['accumulation']), 'deload'], [day(['accumulation', 'race-week']), 'race-week']] as const) {

@@ -2,7 +2,7 @@ import { it } from 'vitest';
 import { Fixture } from '../harness';
 import {
   TECHNIQUE_INFO, GRIP_INFO, SET_TECHNIQUES, GRIPS, isExtension, isRepStyle, styleOf, variationKey, sameVariation,
-  hasVariation, variationLabel, setCredit, countsForStrength, gripOptionsFor, techniqueOptionsFor,
+  hasVariation, variationHowTo, variationLabel, setCredit, countsForStrength, gripOptionsFor, techniqueOptionsFor,
   extensionOptionsFor, adjustInvolvement, LIMB_INFO, LIMBS, limbOptionsFor, oneSidedLoad,
   variationName, effectiveLimb, defaultLimbFor,
 } from '../../../src/data/variations';
@@ -30,13 +30,13 @@ it('variations fixture', () => {
   }
   for (const v of VARIATIONS) {
     f.record(`variation ${JSON.stringify(v)}`, 'variation', [v], (x: SetVariation | null) => ({
-      key: variationKey(x), style: styleOf(x ?? {}), has: hasVariation(x), label: variationLabel(x),
+      key: variationKey(x), style: styleOf(x ?? {}), has: hasVariation(x), label: variationLabel(x), howTo: variationHowTo(x),
     }));
   }
   f.record('limb info', 'limbInfo', [], () => LIMB_INFO);
   for (const v of LIMB_VARIATIONS) {
     f.record(`variation ${JSON.stringify(v)}`, 'variation', [v], (x: SetVariation | null) => ({
-      key: variationKey(x), style: styleOf(x ?? {}), has: hasVariation(x), label: variationLabel(x),
+      key: variationKey(x), style: styleOf(x ?? {}), has: hasVariation(x), label: variationLabel(x), howTo: variationHowTo(x),
     }));
   }
   f.record('styleOf strips unknown limb', 'styleOfRaw', [{ technique: 'paused', limb: 'one-handed' }], styleOf);

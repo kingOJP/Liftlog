@@ -474,7 +474,8 @@
    "output": {
     "label": "3 × 8–12",
     "detail": "3 sets · 8–12 reps",
-    "name": "A"
+    "name": "A",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -491,7 +492,8 @@
    "output": {
     "label": "1 set",
     "detail": "1 set",
-    "name": "B"
+    "name": "B",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -510,7 +512,8 @@
    "output": {
     "label": "4 × 5",
     "detail": "4 sets · 5 reps",
-    "name": "C"
+    "name": "C",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -531,7 +534,8 @@
    "output": {
     "label": "4 × 3–5",
     "detail": "4 sets · 3–5 reps",
-    "name": "Close Grip D - Paused"
+    "name": "Close Grip D - Paused",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -550,7 +554,8 @@
    "output": {
     "label": "2 sets",
     "detail": "2 sets · your own progression",
-    "name": "Wide Grip E"
+    "name": "Wide Grip E",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -571,7 +576,8 @@
    "output": {
     "label": "1 × 10–15",
     "detail": "1 set · 10–15 reps",
-    "name": "F"
+    "name": "F",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -591,7 +597,8 @@
    "output": {
     "label": "3 × 10–15",
     "detail": "3 sets · 10–15 reps",
-    "name": "Single Arm G"
+    "name": "Single Arm G",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -610,7 +617,8 @@
    "output": {
     "label": "3 sets",
     "detail": "3 sets",
-    "name": "Single Leg H - Tempo"
+    "name": "Single Leg H - Tempo",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -634,7 +642,8 @@
    "output": {
     "label": "5 × 5–8",
     "detail": "5 sets · 5–8 reps · even weeks",
-    "name": "I"
+    "name": "I",
+    "later": null
    },
    "now": 1773846000000
   },
@@ -655,7 +664,32 @@
    "output": {
     "label": "3 sets",
     "detail": "3 sets · week 3 · your own progression",
-    "name": "J"
+    "name": "J",
+    "later": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "labels k",
+   "fn": "labels",
+   "args": [
+    {
+     "id": "k",
+     "name": "K",
+     "sets": 3,
+     "grip": "close",
+     "later": {
+      "week": 4,
+      "technique": "tempo",
+      "limb": "single-arm"
+     }
+    }
+   ],
+   "output": {
+    "label": "3 sets",
+    "detail": "3 sets",
+    "name": "Close Grip K",
+    "later": "From week 4: Single Arm K - Tempo"
    },
    "now": 1773846000000
   },

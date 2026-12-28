@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   adjustInvolvement, setCredit, countsForStrength, isExtension, styleOf, sameVariation,
-  variationLabel, variationKey, gripOptionsFor, techniqueOptionsFor, extensionOptionsFor,
+  variationHowTo, variationLabel, variationKey, gripOptionsFor, techniqueOptionsFor, extensionOptionsFor,
   EXTENSION_SET_CREDIT, SET_TECHNIQUES, GRIPS, TECHNIQUE_INFO, GRIP_INFO,
   limbOptionsFor, oneSidedLoad, hasVariation, variationName, effectiveLimb, defaultLimbFor,
 } from './variations';
@@ -245,5 +245,15 @@ describe('the name of a varied slot', () => {
     expect(variationName('Lat Pull Down', {})).toBe('Lat Pull Down');
     expect(variationName('Lat Pull Down', null)).toBe('Lat Pull Down');
     expect(variationName('Lat Pull Down', { technique: 'drop' })).toBe('Lat Pull Down');
+  });
+});
+
+describe('variationHowTo', () => {
+  it('says what to do for a rep style and for one side, and leaves a grip to its name', () => {
+    expect(variationHowTo({ technique: 'tempo', limb: 'single-arm' }))
+      .toBe('Tempo: a slow, controlled lowering (3–4 s down) — more time under tension per rep. Do one side, then the other: the weight and reps are for each side.');
+    expect(variationHowTo({ grip: 'close' })).toBeNull();
+    expect(variationHowTo({ limb: 'two-arm' })).toBeNull();
+    expect(variationHowTo(null)).toBeNull();
   });
 });

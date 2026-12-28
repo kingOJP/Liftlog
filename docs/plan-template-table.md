@@ -8,6 +8,13 @@ rules behind them are in [`plan-templates.md`](plan-templates.md).
 then the weight goes up and the reps start again. Stalls, missed reps and planned easy weeks are
 handled by the coach on every plan.
 
+**Every plan also changes a few exercises along the way**, except short blocks (fewer than four hard
+weeks) and plans with nothing suitable: from halfway, one or two smaller exercises per workout
+switch to another grip, one side at a time, or slower or paused reps. Beginners get one per workout.
+For everyone else, a pulldown, pull-up, row or curl trained twice a week also gets another grip on
+its second day. Main lifts stay the same, except Jeff Nippard's pulldown and row, which switch grip
+in his own plan.
+
 "Beginner (barbell)" is a beginner who said they are comfortable with barbell lifts. "Gym" is a full
 gym; "rack" is a home rack with a barbell.
 
@@ -27,7 +34,7 @@ gym; "rack" is a home rack with a barbell.
 |---|---|---|---|
 | **Lean & Strong** (Jeff Nippard's minimalist plan) | 2–5 short days, dumbbell and bodyweight first, 10–15 reps | The coach; holding your weights while dieting counts as success | Fat loss, any level, any equipment, 2–5 days |
 | **Glute Focus** (Strong Curves) | 3–4 full-body days, each opening with a hip thrust or bridge | The coach | Glutes picked as one of at most two priority muscles; muscle, general or fat loss; 3–4 days (beginners 3) |
-| **Dumbbell Full Body** (the Dumbbell Stopgap) | 3 full-body days, about four lifts each | The coach | Dumbbells only, 3 days, beginner or intermediate, any goal but fat loss |
+| **Dumbbell Full Body** (the Dumbbell Stopgap) | 3 full-body days, about four lifts each | The coach | Dumbbells only, 3 days, beginner or intermediate, any goal but fat loss. A beginner in a gym or with a rack can always pick it from the other plans |
 | **Bodyweight Full Body** (r/bodyweightfitness Recommended Routine) | 3 full-body days: pull-up, squat, dip, hinge, row, push-up, core | The coach adds reps; you swap to a harder version at the top of the range | Minimal equipment, 3 days, any level, any goal but fat loss |
 
 ## Intermediate and advanced plans
@@ -65,6 +72,6 @@ All need a gym or a rack unless noted.
 | Anyone, fat loss | Lean & Strong | Lean & Strong | Lean & Strong | Lean & Strong | Coach (beginners: as 4 days) |
 
 Beginners are planned at four days at most. Every plan review also has a button for two other
-choices. For a full-gym beginner who doesn't lift with a barbell, on a muscle, general or
+choices, plus Dumbbell Full Body for a beginner in a gym or with a rack when it isn't one of them. For a full-gym beginner who doesn't lift with a barbell, on a muscle, general or
 strength goal, the coach's own layout is always one of the three on 3 and 4 days.
 Running and triathlon support use their own templates ([`sport-support.md`](sport-support.md)).

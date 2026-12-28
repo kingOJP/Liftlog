@@ -6,6 +6,14 @@ import Foundation
 public enum Retrospective {
     static let weekMs = 7 * 86_400_000.0
 
+    /// The way most of these sessions were done; the latest of two that tie.
+    static func mostTrainedStyle(_ points: [ExercisePoint]) -> String {
+        var counts: [String: Int] = [:]
+        for p in points { counts[p.style, default: 0] += 1 }
+        let most = counts.values.max()
+        return points.last { counts[$0.style] == most }?.style ?? ""
+    }
+
     public static func computeBlockRetrospective(_ block: TrainingBlock, _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now()) -> BlockRetrospective {
         let band = Analytics.volumeTargetFor(block.focus, block.experience)
         let from = PlanMath.blockAnchor(block)
@@ -33,9 +41,11 @@ public enum Retrospective {
         for id in seriesOrder(snap, include) where series[id] != nil {
             let points = series[id]!
             if points.count < 2 { continue }
-            let a = Progress.assessExercise(id, points, block.focus, windowSize: nil)
             let hard = points.filter { !$0.easy }
-            let judged = hard.isEmpty ? points : hard
+            // One way of doing the lift at a time: the one the block trained most
+            let style = mostTrainedStyle(hard.isEmpty ? points : hard)
+            let a = Progress.assessExercise(id, points.filter { $0.style == style }, block.focus, windowSize: nil)
+            let judged = (hard.isEmpty ? points : hard).filter { $0.style == style }
             let prCount = points.reduce(0) { $0 + ($1.weightPR ? 1 : 0) + ($1.repPR ? 1 : 0) }
             blockPRs += prCount
             strength.append(ExerciseOutcome(exerciseId: id, name: ProgramStore.getExerciseName(id), startE1rm: JS.round(judged[0].bestE1rm),

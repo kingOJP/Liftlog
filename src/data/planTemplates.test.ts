@@ -156,11 +156,11 @@ describe('matchTemplates', () => {
     for (const goal of ['hypertrophy', 'general'] as const) {
       const ids = (daysPerWeek: number) => planChoices({ goal, daysPerWeek, experience: 'beginner' }).map(c => c.templateId);
       expect(ids(3).slice(0, 2)).toEqual(['starter-push-pull-legs', null]);
-      expect(ids(4)).toEqual(['starter-upper-lower', 'minimalist-upper-lower', null]);
+      expect(ids(4)).toEqual(['starter-upper-lower', 'minimalist-upper-lower', null, 'dumbbell-full-body']);
     }
     const strength = (daysPerWeek: number) => planChoices({ goal: 'strength', daysPerWeek, experience: 'beginner' }).map(c => c.templateId);
     expect(strength(3).slice(0, 2)).toEqual([null, 'starter-push-pull-legs']);
-    expect(strength(4)).toEqual([null, 'starter-upper-lower', 'minimalist-upper-lower']);
+    expect(strength(4)).toEqual([null, 'starter-upper-lower', 'minimalist-upper-lower', 'dumbbell-full-body']);
   });
 
   it('alternates the same two workouts in the A/B plan', () => {
@@ -224,12 +224,28 @@ describe('planChoices', () => {
   const queries: TemplateQuery[] = GOALS.flatMap(goal => LEVELS.flatMap(experience => ACCESS.flatMap(equipmentAccess =>
     [2, 3, 4, 5, 6].map(daysPerWeek => ({ goal, experience, equipmentAccess, daysPerWeek })))));
 
-  it('always offers three different plans, recommended first', () => {
+  it('always shows a beginner with a gym or a rack the dumbbell plan, and never first', () => {
+    for (const goal of GOALS) for (const equipmentAccess of ['full-gym', 'home-rack'] as EquipmentAccess[]) for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+      const q = { goal, daysPerWeek, experience: 'beginner', equipmentAccess } as const;
+      const at = planChoices(q).findIndex(c => c.templateId === 'dumbbell-full-body');
+      expect(at, JSON.stringify(q)).toBeGreaterThan(0);
+      expect(planChoices(q)[at].note).toContain('no waiting for a machine');
+    }
+  });
+
+  it('keeps the dumbbell plan to dumbbells in a full gym', () => {
+    const p = buildPlanProposal(inputFor(planTemplate('dumbbell-full-body')!, 3, 'beginner', 'full-gym'), [], null, null);
+    const kit = p.days.flatMap(d => d.exercises).map(e => EXERCISE_MAP.get(e.id)!.weightType);
+    expect(new Set(kit)).toEqual(new Set(['Dumbbell', 'Bodyweight']));
+  });
+
+  it('always offers three different plans, recommended first, and at most the dumbbell plan besides', () => {
     for (const q of queries) {
       const c = planChoices(q);
       const name = JSON.stringify(q);
-      expect(c, name).toHaveLength(3);
-      expect(new Set(c.map(x => `${x.templateId}@${x.daysPerWeek}`)).size, name).toBe(3);
+      expect(c.length, name).toBeGreaterThanOrEqual(3);
+      expect(c.slice(3).every(x => q.experience === 'beginner' && x.templateId === 'dumbbell-full-body'), name).toBe(true);
+      expect(new Set(c.map(x => `${x.templateId}@${x.daysPerWeek}`)).size, name).toBe(c.length);
       expect(c[0].templateId, name).toBe(matchTemplates(q)[0]?.id ?? null);
       expect(c[0].daysPerWeek, name).toBe(q.daysPerWeek);
       for (const x of c) expect(x.note.length, name).toBeGreaterThan(0);

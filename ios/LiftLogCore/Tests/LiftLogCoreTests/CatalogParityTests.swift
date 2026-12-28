@@ -50,7 +50,7 @@ final class CatalogParityTests: XCTestCase {
             "variation": { c in
                 let v: SetVariation? = try c.arg(0)
                 return obj(["key": Variations.variationKey(v), "style": Variations.styleOf(v ?? SetVariation()),
-                            "has": Variations.hasVariation(v), "label": Variations.variationLabel(v).json])
+                            "has": Variations.hasVariation(v), "label": Variations.variationLabel(v).json, "howTo": Variations.variationHowTo(v).json])
             },
             "styleOfRaw": { c in
                 let raw: [String: String] = try c.arg(0)

@@ -32,7 +32,7 @@ import type { OneRepMax } from './strength';
 import type { PrescribedSet, SetPlan, WeightRec } from './recommendations';
 import { E1RM_VALID_REPS } from './recommendations';
 import { currentMax } from './strength';
-import { countsForStrength, isExtension } from './variations';
+import { countsForStrength, isExtension, styleOf } from './variations';
 import { fmtWeight } from './units';
 import { getExerciseMeta } from './exercises';
 
@@ -216,7 +216,7 @@ export const LOADING_RULES: Record<string, LoadingRule> = {
 export const RELATED_LIFTS: Record<string, { from: string; ratio: number }> = {
   'sumo-deadlift': { from: 'conventional-deadlift', ratio: 0.9 },
   'front-squat': { from: 'barbell-back-squat', ratio: 0.75 },
-  'close-grip-bench-press': { from: 'flat-barbell-bench-press', ratio: 0.85 },
+  'smith-machine-bench-press': { from: 'flat-barbell-bench-press', ratio: 0.85 },
   'incline-barbell-press': { from: 'flat-barbell-bench-press', ratio: 0.75 },
 };
 
@@ -238,10 +238,23 @@ function rowsAt(rule: LoadingRule, week: number): LoadRow[] {
 /** Has the coach got the lift by this week? */
 const handedOver = (rule: LoadingRule, week: number) => rule.weeks != null && week >= rule.weeks;
 
+/** Is a slot's planned change (`later`) in force in this 0-based block week? */
+const changed = (ex: Exercise, week: number) => ex.later != null && week + 1 >= ex.later.week;
+
+/** The slot done the way its planned change says. */
+function withLater(ex: Exercise): Exercise {
+  const out = { ...ex };
+  delete out.technique;
+  delete out.grip;
+  delete out.limb;
+  return Object.assign(out, styleOf(ex.later!));
+}
+
 /**
  * The day as it is trained in one week of the block (0-based): slots that
- * alternate, or whose wave skips the week, step out. A null week (no scheduled
- * block) shows everything.
+ * alternate, or whose wave skips the week, step out, and a slot whose planned
+ * change has come takes its new variation. A null week (no scheduled block)
+ * shows everything as the block opened.
  */
 export function dayForWeek(day: WorkoutDay, week: number | null): WorkoutDay {
   if (week == null || week < 0) return day;
@@ -250,7 +263,8 @@ export function dayForWeek(day: WorkoutDay, week: number | null): WorkoutDay {
     const rule = ruleFor(ex);
     return !rule || rowsAt(rule, week).length > 0;
   });
-  return exercises.length === day.exercises.length ? day : { ...day, exercises };
+  if (exercises.length === day.exercises.length && !exercises.some(ex => changed(ex, week))) return day;
+  return { ...day, exercises: exercises.map(ex => (changed(ex, week) ? withLater(ex) : ex)) };
 }
 
 /** The same, with each slot's set count as its rule has it, for counting sets and minutes. */

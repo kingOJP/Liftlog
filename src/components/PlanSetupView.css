@@ -350,6 +350,10 @@
   color: var(--text-muted);
 }
 
+.review-ex-later {
+  color: var(--purple-bright);
+}
+
 .review-ex-actions {
   display: flex;
   gap: 8px;

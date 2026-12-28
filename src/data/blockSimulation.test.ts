@@ -23,9 +23,10 @@ import type { PlannerInput } from './planner';
 import { PLAN_TEMPLATES, planTemplate } from './planTemplates';
 import { dayForWeek, heavySets, loadingPlan, otherDose, targetRange } from './loading';
 import type { LoadingContext } from './loading';
-import { sessionTimestamp } from './analytics';
 import { buildSetPlan } from './recommendations';
-import type { ExerciseSession } from './recommendations';
+import { expectedVariation, exerciseHistory } from './sessionHistory';
+import { snapshotPositions } from './progress';
+import { variationKey } from './variations';
 import { buildSnapshot, muscleSetTotals, volumeTargetFor } from './analytics';
 import { computeProgramPlan, HIGH_VOLUME_BUFFER } from './coach';
 import { computeCoaching } from './insights';
@@ -54,7 +55,7 @@ interface WeekRecord {
   phase: PhaseKind | null;
   daysTrained: number;
   workingSets: number;
-  /** exerciseId → the load prescribed for set 1 this week */
+  /** exercise, and how it was done → the load prescribed for set 1 this week */
   loads: Map<string, number>;
   /** exerciseId → total prescribed reps/seconds this week */
   volume: Map<string, number>;
@@ -73,7 +74,6 @@ interface SimResult {
 function simulate(input: PlannerInput): SimResult {
   const proposal = buildPlanProposal(input, [], null, null);
   const weeks = proposal.phases.length;
-  const perExercise = new Map<string, ExerciseSession[]>();
   const sessions: Session[] = [];
   const setLogs: SetLog[] = [];
   const records: WeekRecord[] = [];
@@ -105,14 +105,16 @@ function simulate(input: PlannerInput): SimResult {
         };
         const ruled = loadingPlan(ex, ctx);
         const skip = otherDose(ctx, ex);
-        const history = (perExercise.get(ex.id) ?? [])
-          .filter(h => !sessions.some(s => sessionTimestamp(s) === h.completedAt && skip(s)))
-          .slice(0, 4).map(h => ({ ...h, sets: heavySets(h.sets) }));
+        // Read the way the workout screen reads it: only sessions done this way
+        const variation = expectedVariation(ex, ctx.snapshot, [proposal.days]);
+        const { weightType } = getExerciseMeta(ex.id);
+        const history = exerciseHistory(ctx.snapshot, ex.id, 4, snapshotPositions(ctx.snapshot), variation, weightType, skip).history
+          .map(h => ({ ...h, sets: heavySets(h.sets) }));
         const plan = ruled && 'plan' in ruled ? ruled.plan : buildSetPlan(history, ex, {
           phase,
           goal: input.goal,
           experience: input.experience,
-          weightType: getExerciseMeta(ex.id).weightType,
+          weightType,
           unit: unitFor(ex.id),
           now: startedAt,
         });
@@ -126,8 +128,10 @@ function simulate(input: PlannerInput): SimResult {
           reps: s.targetReps ?? (unitFor(ex.id) === 'seconds' ? 30 : 8),
         }));
 
-        loads.set(ex.id, weight);
-        volume.set(ex.id, logged.reduce((sum, s) => sum + s.reps, 0));
+        // One arm and both arms are different loads of the same exercise
+        const key = [ex.id, variationKey(variation)].filter(Boolean).join(' ');
+        loads.set(key, weight);
+        volume.set(key, logged.reduce((sum, s) => sum + s.reps, 0));
         workingSets += logged.length;
         // Bodyweight and timed work has no load, so count its reps/seconds —
         // otherwise a plank-heavy week reads as zero work.
@@ -137,13 +141,9 @@ function simulate(input: PlannerInput): SimResult {
           setLogId += 1;
           setLogs.push({
             id: setLogId, sessionId, exerciseId: ex.id,
-            setNumber: i + 1, weight: s.weight, reps: s.reps, order, repLow: s.repLow, repHigh: s.repHigh,
+            setNumber: i + 1, weight: s.weight, reps: s.reps, order, repLow: s.repLow, repHigh: s.repHigh, ...variation,
           });
         }
-        perExercise.set(ex.id, [
-          { completedAt, position: order, sets: logged },
-          ...(perExercise.get(ex.id) ?? []),
-        ]);
       });
     });
 
@@ -157,6 +157,15 @@ function simulate(input: PlannerInput): SimResult {
     snapshot: buildSnapshot(sessions, setLogs),
     warnings: proposal.warnings,
   };
+}
+
+/** Each loaded lift, from its first hard week to its last. */
+function loadSpans(sim: SimResult): { key: string; start: number; end: number }[] {
+  const hard = sim.weeks.filter(w => !isEasyPhase(w.phase));
+  return [...new Set(hard.flatMap(w => [...w.loads.keys()]))].flatMap(key => {
+    const loads = hard.flatMap(w => w.loads.get(key) ?? []);
+    return loads[0] > 0 ? [{ key, start: loads[0], end: loads[loads.length - 1] }] : [];
+  });
 }
 
 // ── The profiles ─────────────────────────────────────────────────────────────
@@ -309,21 +318,15 @@ describe('a 10-week block, simulated end to end', () => {
 
       if (profile.builds) {
         it('finishes stronger than it started on its main work', () => {
-          const first = sim.weeks.find(w => !isEasyPhase(w.phase))!;
-          const last = [...sim.weeks].reverse().find(w => !isEasyPhase(w.phase))!;
-          const loaded = [...first.loads].filter(([id, w]) => w > 0 && last.loads.has(id));
+          const loaded = loadSpans(sim);
           expect(loaded.length).toBeGreaterThan(0);
-          const climbed = loaded.filter(([id, start]) => last.loads.get(id)! > start);
+          const climbed = loaded.filter(l => l.end > l.start);
           expect(climbed.length, 'no lift gained load across the block').toBeGreaterThan(0);
         });
       } else {
         it('holds its loads rather than bleeding them away', () => {
-          const first = sim.weeks.find(w => !isEasyPhase(w.phase))!;
-          const last = [...sim.weeks].reverse().find(w => !isEasyPhase(w.phase))!;
-          for (const [id, start] of first.loads) {
-            const end = last.loads.get(id);
-            if (end == null || start === 0) continue;
-            expect(end, `${id} lost load across the block`).toBeGreaterThanOrEqual(start);
+          for (const { key, start, end } of loadSpans(sim)) {
+            expect(end, `${key} lost load across the block`).toBeGreaterThanOrEqual(start);
           }
         });
       }

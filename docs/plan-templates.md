@@ -20,7 +20,7 @@ For what each plan is, how it progresses and when it is chosen, see
 | Five-Day Hybrid | [PPLUL, Dr. Swole](https://liftvault.com/programs/bodybuilding/dr-swoles-pplul-push-pull-legs-upper-lower-program-spreadsheet/) | muscle growth or general, intermediate and up | 5 |
 | Glute Focus | [Strong Curves, Bret Contreras](https://www.liftosaur.com/programs/strongcurves) | glutes flagged as one of at most two priority muscles | 3, 4 (beginners 3) |
 | Lean & Strong | [Minimalist plan, Jeff Nippard](https://jeffnippard.com/blogs/news/the-best-science-based-minimalist-workout-plan-under-45-mins) | fat loss, any level and equipment | 2–5 |
-| Dumbbell Full Body | [The Dumbbell Stopgap, r/Fitness](https://www.boostcamp.app/r-fitness/the-dumbbell-stopgap) | dumbbells only | 3 |
+| Dumbbell Full Body | [The Dumbbell Stopgap, r/Fitness](https://www.boostcamp.app/r-fitness/the-dumbbell-stopgap) | dumbbells only; a full-gym beginner can always choose it | 3 |
 | Bodyweight Full Body | [Recommended Routine, r/bodyweightfitness](https://www.liftosaur.com/programs/recommended-routine) | minimal equipment | 3 |
 | First Steps | designed here | beginners on two days | 2 |
 | Starter Push / Pull / Legs | designed here | full-gym beginners, muscle growth or general | 3 |
@@ -89,17 +89,21 @@ three, below the app's usual beginner floor of five, because that is the plan.
 - **Dumbbell Full Body** — the original alternates workouts A and B; the app runs a fixed week,
   so there is a third day (C) made of the same lifts.
 - **Tiered Strength** — on three days the third alternates between the original's days 3 and 4.
-- **Advanced Power + Size** — the catalog has no upright row or close-grip pulldown, so both slots
-  take the nearest lift.
+- **Advanced Power + Size** — the catalog has no upright row, so that slot takes the nearest lift.
+  Rack chins become chin-ups.
+- **Powerlifting Base** — the close-grip bench is done on the Smith machine. The app files a
+  close-grip bench under the bench press, and a day holds each exercise once.
 - **Plans with advanced-rated lifts** (hanging leg raise, ab wheel, weighted pull-ups) give an
   intermediate an easier version, and the review says so.
 - **Bodyweight Full Body** — doesn't move you to a harder variation on its own. Squats, hinges,
   rows and push-ups run to 12 reps, and core work is two sets.
 
-## The two other plans
+## The other plans
 
-The review shows one plan with its reasons and a button for two others. `planChoices(query)`
-returns all three, recommended first. The others are ranked by how much they compromise:
+The review shows one plan with its reasons and a button for two others. A beginner whose
+equipment covers more than dumbbells always has Dumbbell Full Body as well: it joins as a third when
+it isn't already one of the two, and it is never the recommendation there. `planChoices(query)`
+returns them all, recommended first. The others are ranked by how much they compromise:
 
 1. other plans that match every answer
 2. plans written for a nearby goal, or for less equipment than the athlete has (dumbbell plans
@@ -112,6 +116,45 @@ Level is never compromised, a plan never asks for equipment the athlete lacks, a
 is only offered when glutes are a priority. Every option carries a `note` saying what it gives
 up. Choosing one on different days changes this block only: the saved profile keeps the
 athlete's own answer. Sport-support blocks have one plan and no button.
+
+## Changing how an exercise is done
+
+A block keeps its exercises. What changes is how some of them are done: another grip, one side at a
+time, slower or paused reps (`src/data/planVariations.ts`, on top of
+[`set-variations.md`](set-variations.md)). Three sources, in this order:
+
+1. **The author's own.** A template slot can pin a variation (PPLUL's close-grip bench, PHAT's
+   close-grip pulldown, Nippard's paused calf raises) or switch halfway (`later`: his two-grip
+   pulldown and row).
+2. **The second day of the week.** When a pulldown, pull-up, row or curl comes up twice, the
+   second day uses another grip. Not for beginners, who learn faster by repeating.
+3. **From halfway.** In the second half of the hard weeks, one or two smaller exercises per
+   workout change (one for a beginner), written on the slot as `later: { week, …variation }`.
+   `dayForWeek` turns it on; the week shows in the plan review and the day editor, where it can be
+   switched off.
+
+Limits, all on purpose:
+
+- **Main lifts and lifts on a plan's own loading don't change** unless the author changes them.
+  Their weekly weights are how progress is seen.
+- **At most one one-sided exercise per workout**, and only on cables and machines where both sides
+  share the load. It takes about twice as long.
+- **Nothing changes in a block with fewer than four hard weeks**, or when halfway would be the
+  peak week. Running and triathlon plans don't change either.
+- **No planned drop sets.** An extension belongs to a set, not to an exercise, so a slot can't
+  carry one yet.
+
+Why this much and no more: some planned variation helps growth across a muscle and strength, while
+constant or random changes can cost progress
+([Kassiano 2022](https://pubmed.ncbi.nlm.nih.gov/35438660/)). One-sided and two-sided training
+build similar muscle, and strength follows the version trained
+([2025 meta-analysis](https://pubmed.ncbi.nlm.nih.gov/39794667/)), so the switch goes to accessories.
+The exact week and the number of exercises are our choice, not a finding.
+
+What reads it: the first workout done the new way starts from the lifter's other sets and says so;
+after that, sessions are compared like for like. A style the plan scheduled is not taken as the
+lifter's habit on other days (`expectedVariation(…, followedPrograms)`). A block's review judges each
+lift on the way it was mostly trained, so switching to one arm halfway doesn't read as lost strength.
 
 ## Rules the data follows
 

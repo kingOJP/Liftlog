@@ -569,6 +569,12 @@ public enum Planner {
         return score
     }
 
+    /// Is this the lift the plan's author wrote, by its own name or the way the slot has it done?
+    static func isOriginal(_ p: ExerciseProfile, _ slot: Slot) -> Bool {
+        slot.original == p.name
+            || slot.original == Variations.variationName(p.name, PlanVariations.offered(p.id, p.name, slot.variation))
+    }
+
     static func reasonFor(_ p: ExerciseProfile, _ slot: Slot, _ ctx: SelectCtx) -> String {
         if let why = slot.why { return why }
         if ctx.focus.contains(p.id) {
@@ -584,7 +590,7 @@ public enum Planner {
             return "You've trained it before, so its progression history carries straight over."
         }
         if let source = ctx.template?.sourceShort, let original = slot.original {
-            return original == p.name
+            return isOriginal(p, slot)
                 ? "Straight from \(source)."
                 : "Takes the place of \(original) in \(source) — a closer fit for your level, equipment or goal."
         }
@@ -764,6 +770,8 @@ public enum Planner {
         let repeating = template != nil && input.previousTemplateId == template?.id
         var days: [WorkoutDay] = []
         var decisions: [ExerciseDecision] = []
+        // Changes the plan's author makes partway; dated once the phases are known
+        var authored: [(day: Int, exercise: Int, later: SetVariation)] = []
         for (i, template) in dayTemplates.enumerated() {
             let dayId = i + 1
             var exercises: [Exercise] = []
@@ -779,11 +787,15 @@ public enum Planner {
                 // The plan's own loading belongs to the plan's own lift, and its
                 // opening weeks are run once
                 let ownLoading = slot.loading.flatMap { id in
-                    slot.original == picked.profile.name && !(repeating && Loading.rules[id]!.weeks != nil) ? id : nil
+                    isOriginal(picked.profile, slot) && !(repeating && Loading.rules[id]!.weeks != nil) ? id : nil
                 }
-                exercises.append(Exercise(id: picked.profile.id, name: picked.profile.name, sets: dose.sets, repLow: dose.repLow,
-                                          repHigh: dose.repHigh, main: slot.isMain ? true : nil, rangeSource: .plan,
-                                          loading: ownLoading, weeks: slot.weeks))
+                var exercise = Exercise(id: picked.profile.id, name: picked.profile.name, sets: dose.sets, repLow: dose.repLow,
+                                        repHigh: dose.repHigh, main: slot.isMain ? true : nil, rangeSource: .plan,
+                                        loading: ownLoading, weeks: slot.weeks)
+                exercise.variation = PlanVariations.offered(exercise.id, exercise.name, slot.variation)
+                exercises.append(exercise)
+                let later = PlanVariations.offered(exercise.id, exercise.name, slot.later ?? SetVariation())
+                if Variations.hasVariation(later) { authored.append((i, exercises.count - 1, later)) }
                 decisions.append(ExerciseDecision(exerciseId: picked.profile.id, name: picked.profile.name, dayId: dayId,
                                                   status: ctx.currentIds.contains(picked.profile.id) ? .kept : .new, reason: picked.reason))
             }
@@ -839,8 +851,21 @@ public enum Planner {
         }
 
         let change = stimulusChange(days, currentProgram, input.goal, input.previousGoal)
-        let phasePlan = buildPhases(input, previousRetro, change, template)
+        var phasePlan = buildPhases(input, previousRetro, change, template)
         warnings += phasePlan.warnings
+
+        // A sport block's few sets each have a job already, so it gets no variations.
+        if sportPlan == nil {
+            if let week = PlanVariations.changeWeek(phasePlan.phases) {
+                for a in authored { days[a.day].exercises[a.exercise].later = LaterVariation(week: week, a.later) }
+            }
+            for s in PlanVariations.write(&days, phasePlan.phases, input.experience) {
+                if let d = decisions.firstIndex(where: { $0.dayId == s.dayId && $0.exerciseId == s.exerciseId }) {
+                    decisions[d].reason = "The same exercise as Day \(s.firstDayId) with another grip, so the week trains the muscle from two angles."
+                }
+            }
+            if let note = PlanVariations.changeNote(days) { phasePlan.notes.append(note) }
+        }
 
         // A ready-made plan is held to its author's sets as far as the in-block
         // coach would let them stand, so the two never disagree about the same week.
@@ -906,6 +931,8 @@ public enum Planner {
             slot.preferIds = [p.id] + (slot.preferIds ?? []).filter { $0 != p.id }
             slot.main = true
             slot.mechanics = nil
+            // …and it is done the plain way, which is what its 1RM is
+            slot.technique = nil; slot.grip = nil; slot.limb = nil; slot.later = nil
             if let t = p.workoutType, !(slot.patterns ?? []).contains(t) { slot.patterns = [t] + (slot.patterns ?? []) }
             days[b.d].slots[b.s] = slot
             return
@@ -977,9 +1004,8 @@ public enum Planner {
         var weekly = OrderedDict<MuscleGroup, Double>()
         for day in days {
             for ex in day.exercises {
-                let p = Substitution.profileFor(ex.id, ex.name)
-                if let m = p.primaryMuscle { weekly[m] = weekly[m, default: 0] + Double(ex.sets) }
-                for m in p.secondaryMuscles { weekly[m] = weekly[m, default: 0] + Double(ex.sets) * 0.5 }
+                // Read the way the coach will read the logged sets, variation included
+                for m in Analytics.musclesForSlot(ex) { weekly[m.muscle] = weekly[m.muscle, default: 0] + Double(ex.sets) * m.weight }
             }
         }
         return weekly

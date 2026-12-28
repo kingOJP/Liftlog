@@ -23,7 +23,7 @@ import type { MuscleGroup, MovementPattern, Equipment, WeightType } from './taxo
 import type { Exercise, WorkoutDay } from './program';
 import { dayInPhase } from './program';
 import type { TrainingSnapshot, VolumeTarget } from './analytics';
-import { volumeTargetFor } from './analytics';
+import { musclesForSlot, volumeTargetFor } from './analytics';
 import { HIGH_VOLUME_BUFFER } from './coach';
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
@@ -35,6 +35,9 @@ import type {
 import { goalLabel, experienceLabel, validatePhases, MIN_PRODUCTIVE_WEEKS_BEFORE_DELOAD, MAX_OPENER_WEEKS, isEasyPhase } from './plan';
 import { BEGINNER_REP_FLOOR, dosage, isHeavyAxial, isNegativeOnly, NEGATIVE_REPS } from './dosage';
 import { fmtWeight } from './units';
+import type { SetVariation } from './variations';
+import { hasVariation, variationName } from './variations';
+import { changeNote, changeWeek, offeredVariation, planVariations } from './planVariations';
 import type { Slot, DayTemplate } from './sports';
 import { planTemplate, templateLayout } from './planTemplates';
 import type { PlanTemplate, PlanTemplateId } from './planTemplates';
@@ -828,6 +831,10 @@ function scoreCandidate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): number 
   return score;
 }
 
+/** Is this the lift the plan's author wrote, by its own name or the way the slot has it done? */
+const isOriginal = (p: ExerciseProfile, slot: Slot) =>
+  slot.original === p.name || slot.original === variationName(p.name, offeredVariation(p.id, p.name, slot));
+
 function reasonFor(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): string {
   // A sport slot exists for a specific, citable reason — that beats anything
   // the generic selector could say about the exercise.
@@ -845,7 +852,7 @@ function reasonFor(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): string {
     return 'You\'ve trained it before, so its progression history carries straight over.';
   }
   if (ctx.template?.sourceShort && slot.original) {
-    return slot.original === p.name
+    return isOriginal(p, slot)
       ? `Straight from ${ctx.template.sourceShort}.`
       : `Takes the place of ${slot.original} in ${ctx.template.sourceShort} — a closer fit for your level, equipment or goal.`;
   }
@@ -1112,6 +1119,8 @@ export function buildPlanProposal(
   const repeating = template != null && input.previousTemplateId === template.id;
   const days: WorkoutDay[] = [];
   const decisions: ExerciseDecision[] = [];
+  // Changes the plan's author makes partway; dated once the phases are known
+  const authored = new Map<Exercise, SetVariation>();
 
   dayTemplates.forEach((template, i) => {
     const dayId = i + 1;
@@ -1126,15 +1135,19 @@ export function buildPlanProposal(
       ctx.used.add(picked.profile.id);
       ctx.dayUsed.add(picked.profile.id);
       const dose = doseFor(input.goal, slot, picked.profile, input.experience);
-      exercises.push({
+      const exercise: Exercise = {
         id: picked.profile.id, name: picked.profile.name, ...dose, rangeSource: 'plan',
         ...(slot.main ? { main: true } : {}),
+        ...offeredVariation(picked.profile.id, picked.profile.name, slot),
         // The plan's own loading belongs to the plan's own lift, and its
         // opening weeks are run once
-        ...(slot.loading && slot.original === picked.profile.name && !(repeating && LOADING_RULES[slot.loading].weeks != null)
+        ...(slot.loading && isOriginal(picked.profile, slot) && !(repeating && LOADING_RULES[slot.loading].weeks != null)
           ? { loading: slot.loading } : {}),
         ...(slot.weeks ? { weeks: [...slot.weeks] } : {}),
-      });
+      };
+      exercises.push(exercise);
+      const later = offeredVariation(picked.profile.id, picked.profile.name, slot.later ?? {});
+      if (hasVariation(later)) authored.set(exercise, later);
       decisions.push({
         exerciseId: picked.profile.id,
         name: picked.profile.name,
@@ -1230,6 +1243,19 @@ export function buildPlanProposal(
   const { phases, notes: phaseNotes, warnings: phaseWarnings } = buildPhases(input, previousRetro, change, template);
   warnings.push(...phaseWarnings);
 
+  // ── Variations ──
+  // A sport block's few sets each have a job already, so it gets none.
+  if (!sportPlan) {
+    const week = changeWeek(phases);
+    if (week != null) for (const [ex, v] of authored) ex.later = { week, ...v };
+    for (const s of planVariations(days, phases, input.experience)) {
+      const d = decisions.find(x => x.dayId === s.dayId && x.exerciseId === s.exerciseId);
+      if (d) d.reason = `The same exercise as Day ${s.firstDayId} with another grip, so the week trains the muscle from two angles.`;
+    }
+    const note = changeNote(days);
+    if (note) phaseNotes.push(note);
+  }
+
   // Ceiling pass — last, so it sees every bump the retro and priority passes
   // made. A plan that starts over the ceiling is a plan the in-block coach will
   // spend the block undoing.
@@ -1324,6 +1350,11 @@ function anchorFocusLift(days: DayTemplate[], p: ExerciseProfile, focus: Set<str
     best.slot.preferIds = [p.id, ...(best.slot.preferIds ?? []).filter(id => id !== p.id)];
     best.slot.main = true;
     delete best.slot.mechanics; // the named lift decides, not the template's mechanics hint
+    // …and it is done the plain way, which is what its 1RM is
+    delete best.slot.technique;
+    delete best.slot.grip;
+    delete best.slot.limb;
+    delete best.slot.later;
     if (p.workoutType && !(best.slot.patterns ?? []).includes(p.workoutType)) {
       best.slot.patterns = [p.workoutType, ...(best.slot.patterns ?? [])];
     }
@@ -1405,9 +1436,8 @@ export function projectWeeklySets(days: WorkoutDay[]): Map<MuscleGroup, number> 
   const weekly = new Map<MuscleGroup, number>();
   for (const day of days) {
     for (const ex of day.exercises) {
-      const p = profileFor(ex.id, ex.name);
-      if (p.primaryMuscle) weekly.set(p.primaryMuscle, (weekly.get(p.primaryMuscle) ?? 0) + ex.sets);
-      for (const m of p.secondaryMuscles) weekly.set(m, (weekly.get(m) ?? 0) + ex.sets * 0.5);
+      // Read the way the coach will read the logged sets, variation included
+      for (const { muscle, weight } of musclesForSlot(ex)) weekly.set(muscle, (weekly.get(muscle) ?? 0) + ex.sets * weight);
     }
   }
   return weekly;

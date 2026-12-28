@@ -1356,7 +1356,10 @@
           },
           "original": "Lat Pull Down",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "underhand"
+          }
          },
          {
           "muscle": "Quads",
@@ -1420,7 +1423,8 @@
            "repLow": 12,
            "repHigh": 15
           },
-          "original": "Leg Press Toe Press"
+          "original": "Leg Press Toe Press",
+          "technique": "paused"
          }
         ]
        },
@@ -1479,7 +1483,10 @@
           },
           "original": "T-Bar Row",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "wide"
+          }
          },
          {
           "muscle": "Hamstrings",
@@ -1592,7 +1599,10 @@
           },
           "original": "Lat Pull Down",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "underhand"
+          }
          },
          {
           "muscle": "Quads",
@@ -1656,7 +1666,8 @@
            "repLow": 12,
            "repHigh": 15
           },
-          "original": "Leg Press Toe Press"
+          "original": "Leg Press Toe Press",
+          "technique": "paused"
          }
         ]
        },
@@ -1697,7 +1708,10 @@
           },
           "original": "T-Bar Row",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "wide"
+          }
          },
          {
           "muscle": "Biceps",
@@ -1851,6 +1865,7 @@
            "repHigh": 15
           },
           "original": "Leg Press Toe Press",
+          "technique": "paused",
           "reuse": true
          }
         ]
@@ -1898,7 +1913,10 @@
           },
           "original": "Lat Pull Down",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "underhand"
+          }
          },
          {
           "muscle": "Delts",
@@ -2013,7 +2031,8 @@
            "repLow": 12,
            "repHigh": 15
           },
-          "original": "Leg Press Toe Press"
+          "original": "Leg Press Toe Press",
+          "technique": "paused"
          }
         ]
        },
@@ -2054,7 +2073,10 @@
           },
           "original": "T-Bar Row",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "wide"
+          }
          },
          {
           "muscle": "Biceps",
@@ -2176,6 +2198,7 @@
            "repHigh": 15
           },
           "original": "Leg Press Toe Press",
+          "technique": "paused",
           "reuse": true
          }
         ]
@@ -2223,7 +2246,10 @@
           },
           "original": "Lat Pull Down",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "underhand"
+          }
          },
          {
           "muscle": "Delts",
@@ -2338,7 +2364,8 @@
            "repLow": 12,
            "repHigh": 15
           },
-          "original": "Leg Press Toe Press"
+          "original": "Leg Press Toe Press",
+          "technique": "paused"
          }
         ]
        },
@@ -2434,7 +2461,10 @@
           },
           "original": "T-Bar Row",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "wide"
+          }
          },
          {
           "muscle": "Lats",
@@ -2456,7 +2486,10 @@
           },
           "original": "Lat Pull Down",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "underhand"
+          }
          },
          {
           "muscle": "Biceps",
@@ -2560,6 +2593,7 @@
            "repHigh": 15
           },
           "original": "Leg Press Toe Press",
+          "technique": "paused",
           "reuse": true
          },
          {
@@ -3362,7 +3396,10 @@
           },
           "original": "Lat Pull Down",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "underhand"
+          }
          },
          {
           "muscle": "Delts",
@@ -3478,7 +3515,8 @@
            "repLow": 12,
            "repHigh": 15
           },
-          "original": "Leg Press Calf Raise"
+          "original": "Leg Press Calf Raise",
+          "technique": "paused"
          }
         ]
        },
@@ -3519,7 +3557,10 @@
           },
           "original": "T-Bar Row",
           "main": true,
-          "reuse": true
+          "reuse": true,
+          "later": {
+           "grip": "wide"
+          }
          },
          {
           "muscle": "Biceps",
@@ -3641,6 +3682,7 @@
            "repHigh": 15
           },
           "original": "Leg Press Calf Raise",
+          "technique": "paused",
           "reuse": true
          }
         ]
@@ -6045,7 +6087,7 @@
            "Tricep Extension"
           ],
           "preferIds": [
-           "close-grip-bench-press",
+           "flat-barbell-bench-press",
            "overhead-tricep-ext"
           ],
           "dose": {
@@ -6053,7 +6095,9 @@
            "repLow": 6,
            "repHigh": 10
           },
-          "original": "Close Grip Bench Press"
+          "original": "Close Grip Flat Barbell Bench Press",
+          "grip": "close",
+          "reuse": true
          },
          {
           "muscle": "Delts",
@@ -7855,11 +7899,10 @@
          {
           "muscle": "Lats",
           "patterns": [
-           "Pull Down",
-           "Pull Up"
+           "Pull Up",
+           "Pull Down"
           ],
           "preferIds": [
-           "lat-pull-down",
            "chin-ups",
            "dumbbell-pullover"
           ],
@@ -7909,15 +7952,17 @@
            "Pull Down"
           ],
           "preferIds": [
-           "straight-arm-pulldowns",
-           "dumbbell-pullover"
+           "lat-pull-down",
+           "straight-arm-pulldowns"
           ],
           "dose": {
            "sets": 2,
            "repLow": 15,
            "repHigh": 20
           },
-          "original": "Close-Grip Pulldown"
+          "original": "Close Grip Lat Pull Down",
+          "reuse": true,
+          "grip": "close"
          },
          {
           "muscle": "Delts",
@@ -9294,7 +9339,7 @@
            "Tricep Extension"
           ],
           "preferIds": [
-           "close-grip-bench-press",
+           "smith-machine-bench-press",
            "skull-crushers"
           ],
           "dose": {
@@ -9302,11 +9347,13 @@
            "repLow": 5,
            "repHigh": 8
           },
-          "original": "Close Grip Bench Press",
+          "original": "Close Grip Smith Machine Bench Press",
           "main": true,
           "heavy": true,
           "loading": "nsuns-second-upper",
-          "reuse": true
+          "reuse": true,
+          "grip": "close",
+          "why": "nSuns follows the heavy bench with a close-grip bench. A workout can only hold the bench press once, so this takes its place."
          },
          {
           "muscle": "Upper Back",
@@ -9702,7 +9749,7 @@
            "Tricep Extension"
           ],
           "preferIds": [
-           "close-grip-bench-press",
+           "smith-machine-bench-press",
            "skull-crushers"
           ],
           "dose": {
@@ -9710,11 +9757,13 @@
            "repLow": 5,
            "repHigh": 8
           },
-          "original": "Close Grip Bench Press",
+          "original": "Close Grip Smith Machine Bench Press",
           "main": true,
           "heavy": true,
           "loading": "nsuns-second-upper",
-          "reuse": true
+          "reuse": true,
+          "grip": "close",
+          "why": "nSuns follows the heavy bench with a close-grip bench. A workout can only hold the bench press once, so this takes its place."
          },
          {
           "muscle": "Upper Back",
@@ -13455,6 +13504,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -13500,7 +13554,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -13548,6 +13602,11 @@
      "templateId": null,
      "daysPerWeek": 4,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -13595,6 +13654,11 @@
      "templateId": null,
      "daysPerWeek": 5,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -13642,6 +13706,11 @@
      "templateId": null,
      "daysPerWeek": 6,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -13687,7 +13756,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -13726,7 +13795,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -13770,7 +13839,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -13814,7 +13883,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -13858,7 +13927,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -14355,7 +14424,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -14394,7 +14463,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -14583,7 +14652,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -14622,7 +14691,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -16153,6 +16222,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -16196,7 +16270,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -16241,6 +16315,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -16285,6 +16364,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 5,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -16329,6 +16413,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -16374,7 +16463,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -16413,7 +16502,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -16457,7 +16546,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -16501,7 +16590,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -16545,7 +16634,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -17085,7 +17174,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -17318,7 +17407,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -18858,6 +18947,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -18904,6 +18998,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -18950,6 +19049,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -18996,6 +19100,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 5,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19042,6 +19151,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19088,6 +19202,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19133,7 +19252,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19179,7 +19298,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19225,7 +19344,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19271,7 +19390,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -19318,6 +19437,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -19818,7 +19942,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": null,
@@ -20046,7 +20170,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": null,
@@ -21602,6 +21726,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -21645,7 +21774,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -21690,6 +21819,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -21734,6 +21868,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 5,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -21778,6 +21917,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -21823,7 +21967,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -21862,7 +22006,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -21906,7 +22050,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -21950,7 +22094,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -21994,7 +22138,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -22491,7 +22635,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -22530,7 +22674,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -22713,7 +22857,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -22752,7 +22896,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -24268,6 +24412,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -24313,7 +24462,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -24361,6 +24510,11 @@
      "templateId": null,
      "daysPerWeek": 4,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -24408,6 +24562,11 @@
      "templateId": null,
      "daysPerWeek": 5,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -24455,6 +24614,11 @@
      "templateId": null,
      "daysPerWeek": 6,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -24500,7 +24664,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -24539,7 +24703,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -24583,7 +24747,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -24627,7 +24791,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -24671,7 +24835,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -25170,7 +25334,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -25209,7 +25373,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -25398,7 +25562,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -25437,7 +25601,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -28647,6 +28811,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28694,7 +28863,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28744,6 +28913,11 @@
      "templateId": null,
      "daysPerWeek": 4,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28793,6 +28967,11 @@
      "templateId": null,
      "daysPerWeek": 6,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28841,6 +29020,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28888,7 +29072,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28938,6 +29122,11 @@
      "templateId": null,
      "daysPerWeek": 4,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -28987,6 +29176,11 @@
      "templateId": null,
      "daysPerWeek": 6,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -29034,7 +29228,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -29075,7 +29269,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "barbell-basics",
@@ -29121,7 +29315,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "barbell-basics",
@@ -29167,7 +29361,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "barbell-basics",
@@ -29220,7 +29414,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -29261,7 +29455,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -29307,7 +29501,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -29353,7 +29547,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -30159,6 +30353,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30208,6 +30407,11 @@
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30256,6 +30460,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30304,6 +30513,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30352,6 +30566,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30397,7 +30616,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30444,6 +30663,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30490,6 +30714,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for muscle growth rather than strength."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30538,6 +30767,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30587,6 +30821,11 @@
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30635,6 +30874,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 4."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30683,6 +30927,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 4."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30730,7 +30979,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -30771,7 +31020,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -30817,7 +31066,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -30863,7 +31112,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -31669,6 +31918,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -31717,6 +31971,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -31765,6 +32024,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -31813,6 +32077,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -31861,6 +32130,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -31909,6 +32183,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -31957,6 +32236,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32005,6 +32289,11 @@
      "templateId": "starter-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32053,6 +32342,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32101,6 +32395,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32149,6 +32448,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32197,6 +32501,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32245,6 +32554,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32292,7 +32606,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32340,7 +32654,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32388,7 +32702,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -32437,6 +32751,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -32629,6 +32948,11 @@
      "templateId": "first-steps",
      "daysPerWeek": 2,
      "note": "Written for general fitness rather than fat loss."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -33205,6 +33529,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33250,7 +33579,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33297,6 +33626,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33343,6 +33677,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33391,6 +33730,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33436,7 +33780,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33483,6 +33827,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 4,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33529,6 +33878,11 @@
      "templateId": "minimalist-upper-lower",
      "daysPerWeek": 6,
      "note": "Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33576,7 +33930,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33617,7 +33971,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "barbell-basics",
@@ -33663,7 +34017,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "barbell-basics",
@@ -33709,7 +34063,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "barbell-basics",
@@ -33762,7 +34116,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -33803,7 +34157,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -33849,7 +34203,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -33895,7 +34249,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -34701,6 +35055,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -34750,6 +35109,11 @@
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -34799,6 +35163,11 @@
      "templateId": null,
      "daysPerWeek": 4,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -34848,6 +35217,11 @@
      "templateId": null,
      "daysPerWeek": 6,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -34896,6 +35270,11 @@
      "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -34943,7 +35322,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -34993,6 +35372,11 @@
      "templateId": null,
      "daysPerWeek": 4,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35042,6 +35426,11 @@
      "templateId": null,
      "daysPerWeek": 6,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35090,6 +35479,11 @@
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35137,7 +35531,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35183,7 +35577,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35229,7 +35623,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35277,7 +35671,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Only needs dumbbells, so there is no waiting for a machine."
     }
    ],
    "now": 1773846000000
@@ -35318,7 +35712,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -35364,7 +35758,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",
@@ -35410,7 +35804,7 @@
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 4. Only needs dumbbells, so there is no waiting for a machine."
     },
     {
      "templateId": "bodyweight-full-body",

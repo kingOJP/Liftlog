@@ -6,7 +6,7 @@ import { buildSnapshot } from '../../../src/data/analytics';
 import { snapshotPositions, sessionExercisePositions } from '../../../src/data/progress';
 import type { Session, SetLog } from '../../../src/db/database';
 import type { SetVariation } from '../../../src/data/variations';
-import type { Exercise } from '../../../src/data/program';
+import type { Exercise, WorkoutDay } from '../../../src/data/program';
 import type { WeightType } from '../../../src/data/taxonomy';
 
 const DAY = 86_400_000;
@@ -51,6 +51,16 @@ it('sessionHistory fixture', () => {
     f.record(`expected ${i}`, 'expectedVariation', [ex, SESSIONS, LOGS], (e: Exercise, s: Session[], l: SetLog[]) => expectedVariation(e, buildSnapshot(s, l)));
     f.record(`expected ${i} nosnap`, 'expectedVariation', [ex, null, null], (...a: [Exercise, null, null]) => expectedVariation(a[0], null));
   });
+  // A plan's own change on another day, or in an earlier block, is not a habit
+  const day = (...exercises: Exercise[]): WorkoutDay[] => [{ id: 1, label: 'Day 1', muscleGroups: '', exercises }];
+  const PROGRAMS: WorkoutDay[][][] = [
+    [day(slots[0])],
+    [day(slots[0], { ...slots[0], technique: 'tempo', grip: 'close' })],
+    [day(slots[0]), day({ ...slots[0], grip: 'close', later: { week: 4, technique: 'tempo', grip: 'close' } }, { ...slots[6], later: { week: 3, limb: 'single-arm' } })],
+  ];
+  PROGRAMS.forEach((programs, i) => [slots[0], slots[1], slots[6]].forEach(ex =>
+    f.record(`expected followed ${i} ${ex.id} ${ex.technique ?? ''}`, 'expectedVariationFollowed', [ex, SESSIONS, LOGS, programs],
+      (e: Exercise, s: Session[], l: SetLog[], p: WorkoutDay[][]) => expectedVariation(e, buildSnapshot(s, l), p))));
   for (const id of ['bench', 'squat', 'row', 'nope']) {
     for (const v of VARS) {
       for (const depth of [1, 3, 10]) {

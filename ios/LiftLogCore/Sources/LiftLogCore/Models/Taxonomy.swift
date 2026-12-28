@@ -73,6 +73,26 @@ public struct SetVariation: Codable, Hashable, Sendable {
     }
 }
 
+/// A change a plan makes partway through a block: the block week (1-based) it starts, and the new way.
+public struct LaterVariation: Codable, Hashable, Sendable {
+    public var week: Int
+    public var technique: SetTechnique?
+    public var grip: Grip?
+    public var limb: Limb?
+    public init(week: Int, _ v: SetVariation) {
+        self.week = week; technique = v.technique; grip = v.grip; limb = v.limb
+    }
+    enum CodingKeys: String, CodingKey { case week, technique, grip, limb }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        week = try c.decodeWhole(forKey: .week)
+        technique = c.decodeLenient(SetTechnique.self, forKey: .technique)
+        grip = c.decodeLenient(Grip.self, forKey: .grip)
+        limb = c.decodeLenient(Limb.self, forKey: .limb)
+    }
+    public var variation: SetVariation { SetVariation(technique: technique, grip: grip, limb: limb) }
+}
+
 extension KeyedDecodingContainer {
     /// Unknown enum strings decode as absent — the TS client drops technique/grip
     /// values it doesn't recognize instead of rejecting the whole document.

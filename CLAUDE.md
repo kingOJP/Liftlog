@@ -233,8 +233,9 @@ Long-term milestones (roughly):
     the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
     planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
     injuries and the weekly ceiling (+ the coach's own buffer). No match, or no `templateId` →
-    the generated split, unchanged. `planChoices()` adds two alternatives, shown behind a button on
-    the plan review, each with a note on what it compromises. A beginner in a full
+    the generated split, unchanged. `planChoices()` adds two alternatives (three
+    for a beginner with more than dumbbells, who can always pick Dumbbell Full Body), shown behind a
+    button on the plan review, each with a note on what it compromises. A beginner in a full
     gym gets machine and dumbbell plans on 3–4 days, with the coach's own layout always one of the
     three choices for muscle, general or strength without barbells. `docs/plan-template-table.md`
     is the one-page table of every plan: update it when a plan or `matchTemplates` changes. The Swift copy is generated
@@ -251,6 +252,16 @@ Long-term milestones (roughly):
     the rule off. Beginners reach the barbell plans only through the wizard's "Are you comfortable
     with barbell lifts?" (`TrainingProfile.barbell`). Never rename or reuse a rule id: stored
     programs refer to them, and an unknown id falls back to the coach.
+
+34. ✅ Variations in the plans (`planVariations.ts`, `docs/plan-templates.md`) — a block keeps its
+    exercises and changes how some are done: the author's own variations first, then another grip on
+    a lift's second day of the week (not for beginners), then from halfway one or two accessories per
+    workout switch grip, side or rep style. The switch is stored on the slot as
+    `Exercise.later = { week, …variation }` and applied by `dayForWeek` (so read this week's day
+    through it, never `later` directly). Main lifts, lifts on a loading rule, sport blocks and
+    blocks under four hard weeks don't change. `expectedVariation` takes the followed programs
+    (`getFollowedPrograms`) so a scheduled style isn't read as the lifter's habit, and the
+    retrospective judges each lift on its most-trained style.
 
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
@@ -679,6 +690,9 @@ src/
     planTemplates.ts           — published training plans as data + matchTemplates(query) (best
                                   first) and templateLayout(); planner.ts builds a block from
                                   one via PlannerInput.templateId. See docs/plan-templates.md
+    planVariations.ts          — where a block changes HOW an exercise is done (second-day grips,
+                                  mid-block `later` switches) + the timeline sentence. Pure; run by
+                                  planner.ts once the phases are known
     strength.ts                — one-rep maxes + strength goals (pure): OneRepMax/StrengthGoal
                                   types, %1RM math (pctOfMaxForReps, percentBandFor,
                                   loadBandFor, programLoadsFor — the per-plan % table),

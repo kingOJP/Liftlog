@@ -1,6 +1,6 @@
 import { getProgramStart } from './settings';
 import type { PhaseKind } from './plan';
-import type { SetTechnique, Grip, Limb } from './variations';
+import type { SetTechnique, Grip, LaterVariation, Limb } from './variations';
 import { variationName } from './variations';
 
 /**
@@ -62,6 +62,12 @@ export interface Exercise {
   loading?: string;
   /** the block weeks (1-based) this slot is trained in; absent = every week */
   weeks?: number[];
+  /**
+   * A planned change: from this block week (1-based) on, the sets are done this
+   * way instead of the slot's own (planVariations.ts sets it, dayForWeek in
+   * loading.ts applies it). A variation the lifter picks themselves replaces it.
+   */
+  later?: LaterVariation;
   archived?: boolean;
 }
 
@@ -207,6 +213,11 @@ export function rangeLabel(repLow: number, repHigh: number): string {
  */
 export function slotDisplayName(ex: Pick<Exercise, 'name' | 'technique' | 'grip' | 'limb'>): string {
   return variationName(ex.name, { technique: ex.technique, grip: ex.grip, limb: ex.limb });
+}
+
+/** "From week 4: Wide Grip Seated Cable Row" — a slot's planned change; null when it has none. */
+export function laterLabel(ex: Pick<Exercise, 'name' | 'later'>): string | null {
+  return ex.later ? `From week ${ex.later.week}: ${variationName(ex.name, ex.later)}` : null;
 }
 
 /**

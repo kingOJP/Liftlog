@@ -96,13 +96,19 @@ public enum Loading {
 
     static func handedOver(_ rule: LoadingRule, _ week: Int) -> Bool { rule.weeks.map { week >= $0 } ?? false }
 
-    /// The day as it is trained in one week of the block (0-based). A nil week shows everything.
+    /// The day as it is trained in one week of the block (0-based), planned changes
+    /// (`later`) included. A nil week shows everything as the block opened.
     public static func dayForWeek(_ day: WorkoutDay, _ week: Int?) -> WorkoutDay {
         guard let week, week >= 0 else { return day }
         var out = day
         out.exercises = day.exercises.filter { ex in
             if let weeks = ex.weeks, !weeks.contains(week + 1) { return false }
             return ruleFor(ex).map { !rowsAt($0, week).isEmpty } ?? true
+        }
+        for i in out.exercises.indices {
+            if let later = out.exercises[i].later, week + 1 >= later.week {
+                out.exercises[i].variation = Variations.styleOf(later.variation)
+            }
         }
         return out
     }

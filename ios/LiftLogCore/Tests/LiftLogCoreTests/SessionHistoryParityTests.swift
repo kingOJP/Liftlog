@@ -9,6 +9,9 @@ final class SessionHistoryParityTests: XCTestCase {
                 return Dictionary(uniqueKeysWithValues: Progress.snapshotPositions(snap).map { (String($0.key), $0.value) })
             },
             "sessionExercisePositions": { c in Progress.sessionExercisePositions(try c.arg(0)) },
+            "expectedVariationFollowed": { c in
+                SessionHistory.expectedVariation(try c.arg(0), Analytics.buildSnapshot(try c.arg(1), try c.arg(2)), try c.arg(3))
+            },
             "expectedVariation": { c in
                 let sessions: [Session]? = try c.arg(1)
                 let snap = sessions.map { Analytics.buildSnapshot($0, (try? c.arg(2)) ?? []) }

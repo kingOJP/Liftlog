@@ -45,6 +45,14 @@ describe('expectedVariation — how today\'s sets are expected to be done', () =
     expect(expectedVariation(BENCH, snap)).toEqual({ technique: 'paused', grip: 'close' });
   });
 
+  it('never mistakes a plan\'s change on another day, or in an earlier block, for a habit', () => {
+    const snap = build([[[185, 8]], [[150, 8, undefined, 'close']]]);
+    const day = (over: object) => [{ id: 1, label: 'Day 1', muscleGroups: '', exercises: [{ ...BENCH, name: 'Bench', sets: 3, ...over }] }];
+    expect(expectedVariation(BENCH, snap, [day({})])).toEqual({ grip: 'close' });
+    expect(expectedVariation(BENCH, snap, [day({ grip: 'close' })])).toEqual({});
+    expect(expectedVariation(BENCH, snap, [day({}), day({ later: { week: 4, grip: 'close' } })])).toEqual({});
+  });
+
   it('reads the dominant style of the last session, ignoring its drop rows', () => {
     const snap = build([[[200, 8], [200, 8], [160, 10, 'drop'], [120, 12, 'drop']]]);
     expect(expectedVariation(BENCH, snap)).toEqual({});

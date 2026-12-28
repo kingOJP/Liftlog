@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { WorkoutDay, Exercise } from '../data/program';
-import { prescriptionDetail, slotDisplayName, weeksLabel } from '../data/program';
+import { laterLabel, prescriptionDetail, slotDisplayName, weeksLabel } from '../data/program';
 import { openingLabel } from '../data/loading';
 import { addToExerciseLibrary } from '../data/programStore';
 import { loadTrainingSnapshot } from '../data/analytics';
@@ -86,7 +86,11 @@ export default function DayEditView({
     addToExerciseLibrary({ id: s.exercise.id, name: s.exercise.name });
     // Swap in place, preserving the slot's programming (sets, rep range, order)
     setExercises(prev => prev.map(e =>
-      e.id === oldEx.id ? { ...e, id: s.exercise.id, name: s.exercise.name, loading: undefined } : e,
+      // …but not how the old lift was done: a grip or a side is that lift's own
+      e.id === oldEx.id ? {
+        ...e, id: s.exercise.id, name: s.exercise.name,
+        loading: undefined, technique: undefined, grip: undefined, limb: undefined, later: undefined,
+      } : e,
     ));
     setSwapTargetId(null);
   }
@@ -191,6 +195,7 @@ export default function DayEditView({
                     >
                       <span className="exercise-edit-name">{slotDisplayName(ex)}{ex.main ? <span className="exercise-main-tag">main</span> : null}</span>
                       <span className="exercise-edit-meta">{slotDetail(ex)} ✎</span>
+                      {ex.later && <span className="exercise-edit-meta">{laterLabel(ex)}</span>}
                     </button>
                     <InfoButton name={ex.name} onClick={() => info.open(ex.id, ex.name)} />
                     <button

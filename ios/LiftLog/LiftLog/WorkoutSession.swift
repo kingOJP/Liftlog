@@ -184,10 +184,11 @@ final class WorkoutSession {
         let resolver = PlanStore.getPhaseResolver()
         let present = Set(allExercises.map(\.id))
         let loading = week == nil ? nil : PlanStore.getLoadingContext(snap, program, dayId: day.id)
+        let followed = PlanStore.getFollowedPrograms(program)
         var out: [String: ExerciseContext] = [:]
         for ex in allExercises {
             let depth = Recommendations.historyDepthFor(experience)
-            let variation = SessionHistory.expectedVariation(ex, snap)
+            let variation = SessionHistory.expectedVariation(ex, snap, followed)
             let weightType = Catalog.getExerciseMeta(ex.id).weightType
             let h = SessionHistory.exerciseHistory(snap, ex.id, depth, positions, variation, weightType: weightType,
                                                    skip: loading.map { Loading.otherDose($0, ex.id) })
@@ -210,9 +211,15 @@ final class WorkoutSession {
                     : "You missed reps twice in a row, so the coach sets this lift now. ") + plan.goal
             }
             if h.shaded {
-                plan.goal = "First time logging this \(Variations.variationLabel(variation) ?? "variation") — the load is a light starting point from your two-sided sets. Pick the weight that fits; next time is built on what you do today. \(plan.goal)"
+                plan.goal = "First time logging it this way (\(Variations.variationLabel(variation) ?? "variation")) — the load is a light starting point from your usual sets. Pick the weight that fits; next time is built on what you do today. \(plan.goal)"
             } else if h.borrowed {
-                plan.goal = "First time logging this \(Variations.variationLabel(variation) ?? "variation") — the load comes from your other sets, so expect fewer reps. \(plan.goal)"
+                plan.goal = "First time logging it this way (\(Variations.variationLabel(variation) ?? "variation")) — the load comes from your other sets, so expect fewer reps. \(plan.goal)"
+            }
+            // The first time a plan asks for a variation, say what it means
+            if h.borrowed || h.history.isEmpty, let howTo = Variations.variationHowTo(ex.variation) { plan.goal = "\(howTo) \(plan.goal)" }
+            // The plan's own mid-block change, met for the first time
+            if h.borrowed, let later = ex.later, Variations.sameVariation(ex.variation, later.variation) {
+                plan.goal = "Your plan changes how you do this one from week \(later.week). \(plan.goal)"
             }
             var regression: ReplacementSuggestion?
             if Recommendations.needsRegression(h.history, ex),

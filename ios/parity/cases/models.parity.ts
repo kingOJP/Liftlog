@@ -18,6 +18,7 @@ const program: WorkoutDay[] = [
       { id: 'incline-db-press', name: 'Incline DB Press', sets: 3, repLow: 8, repHigh: 12, technique: 'paused', grip: 'neutral', limb: 'single-arm', progression: 'manual' },
       { id: 'tricep-pushdown', name: 'Tricep Pushdown', sets: 3, archived: true },
       { id: 'squat', name: 'Squat', sets: 5, repLow: 5, repHigh: 8, main: true, rangeSource: 'plan', loading: 'fives', weeks: [1, 3, 5] },
+      { id: 'leg-extension', name: 'Leg Extension', sets: 3, repLow: 10, repHigh: 15, later: { week: 4, limb: 'single-leg' } },
     ],
   },
   { id: 2, label: 'Day 2', muscleGroups: 'Legs', exercises: [], phases: ['accumulation', 'intensification'] },

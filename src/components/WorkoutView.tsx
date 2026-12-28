@@ -14,11 +14,11 @@ import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import { expectedVariation, exerciseHistory } from '../data/sessionHistory';
 import type { SetVariation } from '../data/variations';
-import { isExtension, variationLabel } from '../data/variations';
+import { isExtension, sameVariation, variationHowTo, variationLabel } from '../data/variations';
 import { buildSetPlan, historyDepthFor, needsRegression } from '../data/recommendations';
 import type { WeightRec, ExerciseSession, SetPlan, PrescriptionContext } from '../data/recommendations';
 import { getExerciseMeta, unitFor } from '../data/exercises';
-import { getActivePhase, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getLoadingContext } from '../data/planStore';
+import { getActivePhase, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getFollowedPrograms, getLoadingContext } from '../data/planStore';
 import { dayForWeek, heavySets, loadingPlan, otherDose, rulesInForce, targetRange } from '../data/loading';
 import type { LoadingContext } from '../data/loading';
 import { effectiveExperience } from '../data/experience';
@@ -113,6 +113,7 @@ function contextForExercise(
   positions: ReturnType<typeof snapshotPositions>,
   ctx: PrescriptionContext,
   loading: LoadingContext | null,
+  followed: WorkoutDay[][],
 ): { plan: SetPlan; rec?: WeightRec; last?: ExerciseSession; history: ExerciseSession[]; oneRepMax?: number; variation: SetVariation } {
   // Enough sessions for the athlete's stall window plus a dropped late-slot
   // one — a flat cap of four switched stall detection off for advanced lifters.
@@ -120,7 +121,7 @@ function contextForExercise(
   // The way today's sets are expected to be done (the slot's prescription, or
   // last time's), and the sessions done that way — the engine compares like
   // with like, and extension rows (drops, partials) never reach it.
-  const variation = expectedVariation(ex, snapshot);
+  const variation = expectedVariation(ex, snapshot, followed);
   const weightType = getExerciseMeta(ex.id).weightType;
   const { history, borrowed, shaded } = exerciseHistory(
     snapshot, ex.id, depth, positions, variation, weightType, loading ? otherDose(loading, ex) : undefined);
@@ -150,11 +151,18 @@ function contextForExercise(
   if (shaded) {
     // A side switch for the first time: the load is a deliberately light cut of
     // the usual one, and the lifter's own sets take over next time.
-    plan.goal = `First time logging this ${variationLabel(variation)} — the load is a light starting point from your usual sets. Pick the weight that fits; next time is built on what you do today. ${plan.goal}`;
+    plan.goal = `First time logging it this way (${variationLabel(variation)}) — the load is a light starting point from your usual sets. Pick the weight that fits; next time is built on what you do today. ${plan.goal}`;
   } else if (borrowed) {
     // Prescribed from sets done a different way — say so instead of letting the
     // number pose as earned under this style.
-    plan.goal = `First time logging this ${variationLabel(variation)} — the load comes from your other sets, so expect fewer reps. ${plan.goal}`;
+    plan.goal = `First time logging it this way (${variationLabel(variation)}) — the load comes from your other sets, so expect fewer reps. ${plan.goal}`;
+  }
+  // The first time a plan asks for a variation, say what it means
+  const howTo = borrowed || history.length === 0 ? variationHowTo(ex) : null;
+  if (howTo) plan.goal = `${howTo} ${plan.goal}`;
+  // The plan's own mid-block change, met for the first time
+  if (borrowed && ex.later && sameVariation(ex, ex.later)) {
+    plan.goal = `Your plan changes how you do this one from week ${ex.later.week}. ${plan.goal}`;
   }
   // A shaded history is a computed starting point, not something the lifter
   // did, so it never poses as the "Last time" line.
@@ -331,6 +339,7 @@ export default function WorkoutView({
     const variations: Record<string, SetVariation> = {};
     if (snapshot) {
       const positions = snapshotPositions(snapshot);
+      const followed = getFollowedPrograms(program);
       // The prescription reads the athlete as well as the lift: the plan's goal
       // decides how stalls and misses are handled, and the effective training
       // age (self-report vs what the log shows) sets the weekly climb rate.
@@ -343,7 +352,7 @@ export default function WorkoutView({
       const loading = week == null ? null : getLoadingContext(snapshot, program, day.id);
       const present = new Set([...effectiveDay.exercises, ...addedExercises].map(e => e.id));
       for (const ex of [...effectiveDay.exercises, ...addedExercises]) {
-        const { plan, rec, last, history, oneRepMax, variation } = contextForExercise(ex, snapshot, positions, ctx, loading);
+        const { plan, rec, last, history, oneRepMax, variation } = contextForExercise(ex, snapshot, positions, ctx, loading, followed);
         plans[ex.id] = plan;
         variations[ex.id] = variation;
         if (last) lasts[ex.id] = last;

@@ -12,16 +12,29 @@ public struct ExerciseHistory: Hashable, Sendable {
 }
 
 public enum SessionHistory {
-    public static func expectedVariation(_ ex: Exercise, _ snap: TrainingSnapshot?) -> SetVariation {
+    /// Every way these programs prescribe an exercise, on any day or in any week.
+    static func plannedStyles(_ id: String, _ programs: [[WorkoutDay]]) -> Set<String> {
+        let slots = programs.flatMap { $0 }.flatMap(\.exercises).filter { $0.id == id }
+        return Set(slots.flatMap { [$0.variation, $0.later?.variation].compactMap { $0 } }
+            .filter { Variations.hasVariation($0) }.map { Variations.variationKey(Variations.styleOf($0)) })
+    }
+
+    /// The way the lifter is expected to do this exercise today. `programs` are the ones
+    /// they have been following: a plan that rows wide on Thursday, or from week 4, has
+    /// not taught them a habit, so a plain slot never picks up another slot's way.
+    public static func expectedVariation(_ ex: Exercise, _ snap: TrainingSnapshot?, _ programs: [[WorkoutDay]] = []) -> SetVariation {
         if ex.technique != nil || ex.grip != nil || ex.limb != nil {
             return Variations.styleOf(SetVariation(technique: ex.technique, grip: ex.grip, limb: ex.limb))
         }
         guard let snap else { return SetVariation() }
+        let planned = plannedStyles(ex.id, programs)
         for session in snap.sessions {
             let sets = (snap.setsBySession[session.id ?? -1] ?? [])
                 .filter { $0.exerciseId == ex.id && !Variations.isExtension($0.technique) }
             if sets.isEmpty { continue }
-            return dominantVariation(sets)
+            let way = dominantVariation(sets)
+            if planned.contains(Variations.variationKey(way)) { continue }
+            return way
         }
         return SetVariation()
     }

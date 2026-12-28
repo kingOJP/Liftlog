@@ -24,7 +24,8 @@ final class ProgramParityTests: XCTestCase {
             },
             "labels": { c in
                 let e: Exercise = try c.arg(0)
-                return obj(["label": ProgramMath.prescriptionLabel(e), "detail": ProgramMath.prescriptionDetail(e), "name": ProgramMath.slotDisplayName(e)])
+                return obj(["label": ProgramMath.prescriptionLabel(e), "detail": ProgramMath.prescriptionDetail(e), "name": ProgramMath.slotDisplayName(e),
+                            "later": ProgramMath.laterLabel(e)])
             },
             "rangeLabel": { c in ProgramMath.rangeLabel(try c.arg(0), try c.arg(1)) },
             "dayInPhase": { c in ProgramMath.dayInPhase(try c.arg(0), try c.arg(1)) },

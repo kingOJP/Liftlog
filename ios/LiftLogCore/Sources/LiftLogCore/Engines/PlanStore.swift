@@ -41,6 +41,10 @@ public enum PlanStore {
             .jsSorted { PlanMath.blockAnchor($0) - PlanMath.blockAnchor($1) }
         return LoadingContext(snapshot: snapshot, blocks: earlier + [active], program: program, dayId: dayId, now: now, maxOf: getOneRepMax)
     }
+    /// The live program and every program the journey has run, for telling a plan's way of doing a lift from a habit.
+    public static func getFollowedPrograms(_ program: [WorkoutDay]) -> [[WorkoutDay]] {
+        [program] + getPlanState().plans.flatMap(\.blocks).filter { $0.status != .pending }.map(\.program)
+    }
     /// The running block's 0-based week, or nil when no scheduled block is running.
     public static func getActiveWeek(_ now: Double = LiftLogEnv.now()) -> Int? { Loading.loadingWeek(getActiveBlockInfo()?.block, now) }
     /// The published plan behind the running block, or the last one finished.

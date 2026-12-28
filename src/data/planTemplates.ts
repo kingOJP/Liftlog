@@ -18,6 +18,7 @@ import type { EquipmentAccess, ExperienceLevel, Goal, PhaseKind } from './plan';
 import { goalLabel } from './plan';
 import type { DayTemplate, Slot } from './sports';
 import { EXERCISE_MAP } from './exercises';
+import { variationName } from './variations';
 
 export type PlanTemplateId =
   | 'classic-upper-lower' | 'power-size' | 'dumbbell-full-body' | 'bodyweight-full-body'
@@ -78,7 +79,7 @@ function slot(
 ): Slot {
   return {
     muscle, patterns, preferIds, dose: { sets, repLow, repHigh },
-    original: EXERCISE_MAP.get(preferIds[0])!.name, ...extra,
+    original: variationName(EXERCISE_MAP.get(preferIds[0])!.name, extra), ...extra,
   };
 }
 
@@ -284,19 +285,21 @@ const starterLower: DayTemplate = {
 // ── Lean & Strong — Jeff Nippard's minimalist plan ────────────────────────────
 // Same movements and the same way of splitting them as days are added. Changed
 // on purpose: dumbbell and bodyweight versions lead, and the reps sit at 10–15
-// where the original opens with a heavy 4–6 set.
+// where the original opens with a heavy 4–6 set. He does the pulldown and the
+// row one set with each of two grips; here each grip gets half the block, so
+// there is something to progress. His calf raise stops at the bottom of every rep.
 
 const lean = {
   press: slot('Chest', ['Horizontal Press'], ['dumbbell-bench-press', 'dumbbell-floor-press', 'push-ups'], [3, 10, 15], main),
   hinge: slot('Hamstrings', ['Hip Hinge'], ['dumbbell-rdl'], [3, 10, 15], main),
-  pulldown: slot('Lats', ['Pull Down', 'Pull Up'], ['lat-pull-down', 'chin-ups', 'negative-pull-ups', 'dumbbell-pullover', 'chest-supported-db-row'], [3, 10, 15], { ...main, reuse: true }),
+  pulldown: slot('Lats', ['Pull Down', 'Pull Up'], ['lat-pull-down', 'chin-ups', 'negative-pull-ups', 'dumbbell-pullover', 'chest-supported-db-row'], [3, 10, 15], { ...main, reuse: true, later: { grip: 'underhand' } }),
   stepUp: slot('Quads', ['Lunge'], ['dumbbell-step-up', 'reverse-lunges'], [2, 10, 15]),
   triceps: slot('Triceps', ['Tricep Extension'], ['overhead-db-tricep-ext', 'overhead-tricep-ext'], [2, 12, 15], { original: 'Overhead Cable Triceps Extension' }),
   lateral: slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'machine-lateral-raise'], [2, 12, 15], { original: 'Machine Lateral Raise' }),
-  calves: slot('Calves', ['Calf Raise'], ['single-leg-calf-raise', 'leg-press-calf-raise'], [2, 12, 15], { original: 'Leg Press Toe Press' }),
+  calves: slot('Calves', ['Calf Raise'], ['single-leg-calf-raise', 'leg-press-calf-raise'], [2, 12, 15], { original: 'Leg Press Toe Press', technique: 'paused' }),
   squat: slot('Quads', ['Squat'], ['goblet-squat', 'dumbbell-squat', 'bodyweight-squat'], [3, 10, 15], { ...main, original: 'Hack Squat' }),
   incline: slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press', 'incline-push-ups'], [3, 10, 15], { ...main, original: 'Incline Smith Machine Press' }),
-  row: slot('Upper Back', ['Row'], ['chest-supported-db-row', 'bent-over-db-row'], [3, 10, 15], { ...main, reuse: true, original: 'T-Bar Row' }),
+  row: slot('Upper Back', ['Row'], ['chest-supported-db-row', 'bent-over-db-row'], [3, 10, 15], { ...main, reuse: true, original: 'T-Bar Row', later: { grip: 'wide' } }),
   legCurl: slot('Hamstrings', ['Leg Curl', 'Hip Thrust'], ['seated-leg-curl', 'sliding-leg-curl', 'glute-bridge'], [2, 10, 15]),
   curl: slot('Biceps', ['Curl'], ['dumbbell-curl', 'hammer-curls'], [2, 12, 15], { original: 'EZ Bar Curls' }),
   abs: slot('Abs', ['Crunch'], ['reverse-crunches', 'crunches'], [2, 12, 15], { original: 'Cable Crunch' }),
@@ -396,7 +399,7 @@ const pplul: DayTemplate[] = [
       slot('Chest', ['Horizontal Press'], ['dumbbell-bench-press', 'machine-chest-press'], [3, 8, 12], main),
       slot('Lats', ['Pull Up', 'Pull Down'], ['chin-ups', 'lat-pull-down', 'dumbbell-pullover'], [4, 6, 10], { ...main, reuse: true }),
       slot('Biceps', ['Curl'], ['incline-db-curls', 'preacher-curls'], [4, 8, 12]),
-      slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['close-grip-bench-press', 'overhead-tricep-ext'], [3, 6, 10]),
+      slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['flat-barbell-bench-press', 'overhead-tricep-ext'], [3, 6, 10], { grip: 'close', reuse: true }),
       slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises'], [4, 8, 12], { reuse: true }),
     ],
   },
@@ -582,10 +585,10 @@ const phat: DayTemplate[] = [
     title: 'Back & Shoulders — Size',
     slots: [
       barRow(SPEED_DOSE, speed),
-      slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, [3, 8, 12], { ...more, original: 'Rack Chins' }),
+      slot('Lats', ['Pull Up', 'Pull Down'], ['chin-ups', 'dumbbell-pullover'], [3, 8, 12], { ...more, original: 'Rack Chins' }),
       slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row'], [3, 8, 12]),
       slot('Upper Back', ['Row'], ['bent-over-db-row', 'chest-supported-db-row'], [2, 12, 15]),
-      slot('Lats', ['Pull Down'], ['straight-arm-pulldowns', 'dumbbell-pullover'], [2, 15, 20], { original: 'Close-Grip Pulldown' }),
+      slot('Lats', ['Pull Down'], ['lat-pull-down', 'straight-arm-pulldowns'], [2, 15, 20], { ...more, grip: 'close' }),
       slot('Delts', ['Vertical Press'], ['seated-db-overhead-press', 'machine-shoulder-press'], [3, 8, 12], more),
       slot('Delts', ['Lateral Raise'], ['cable-lateral-raises', 'machine-lateral-raise'], [2, 12, 15], { original: 'Upright Row' }),
       slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'machine-lateral-raise'], [3, 12, 20]),
@@ -709,7 +712,11 @@ const nsunsBench: DayTemplate = {
   title: 'Heavy Bench — with Close Grip, Arms',
   slots: [
     bench(LEAD, run('nsuns-bench')),
-    slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['close-grip-bench-press', 'skull-crushers'], SECOND, run('nsuns-second-upper')),
+    // The same lift can't be in one workout twice, so the close-grip bench
+    // that follows the heavy one moves to the Smith machine.
+    slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['smith-machine-bench-press', 'skull-crushers'], SECOND, run('nsuns-second-upper', {
+      grip: 'close', why: 'nSuns follows the heavy bench with a close-grip bench. A workout can only hold the bench press once, so this takes its place.',
+    })),
     slot('Upper Back', ['Row'], ['bent-over-db-row', 'seated-cable-row'], ASSIST),
     slot('Biceps', ['Curl'], ['hammer-curls', 'cable-curls'], ASSIST),
   ],
@@ -1114,6 +1121,8 @@ const NEAR_GOALS: Partial<Record<Goal, Goal[]>> = {
 const PLAN_CHOICES = 3;
 const MAX_FEWER_DAYS = 2;
 const MAX_MORE_DAYS = 1;
+/** A new lifter with more equipment than dumbbells can always see this one too. */
+const DUMBBELL_PLAN: PlanTemplateId = 'dumbbell-full-body';
 // What each compromise costs in the ranking. Giving up the athlete's own number
 // of days matters most, and asking for a day more matters more than a day less.
 const GOAL_COST = 1;
@@ -1134,7 +1143,8 @@ const MOVED_LAYOUT_COST = 3;
 const dayCost = (diff: number) => (diff < 0 ? -diff * FEWER_DAY_COST : diff * MORE_DAY_COST);
 
 /**
- * The recommended plan, then the others that could also work, always three.
+ * The recommended plan, then the others that could also work: three, plus the
+ * dumbbell plan for a beginner in a gym when it isn't among them already.
  * The first is the best exact match, or the coach's own layout when no plan
  * matches. The rest are other exact matches, then the closest compromises; the
  * athlete's level is never one of them. Sport-support plans come from sports.ts
@@ -1178,7 +1188,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
         note: [
           d === days ? '' : daysNote(d),
           nearGoal ? `Written for ${goalLabel(nearGoal).toLowerCase()} rather than ${goalLabel(q.goal).toLowerCase()}.` : '',
-          lighterGear ? 'Uses less equipment than you have.' : '',
+          !lighterGear ? '' : t.id === DUMBBELL_PLAN ? 'Only needs dumbbells, so there is no waiting for a machine.' : 'Uses less equipment than you have.',
         ].filter(Boolean).join(' '),
       },
       cost: dayCost(d - days) + (!nearGoal ? 0 : nearGoal === 'strength' && Object.keys(t.goals).length === 1 ? LIFTING_ONLY_COST : GOAL_COST) + (!lighterGear ? 0 : t.equipment.includes('dumbbells-only') ? DUMBBELL_COST : BODYWEIGHT_COST),
@@ -1201,5 +1211,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
       cost: OWN_LAYOUT_COST + MOVED_LAYOUT_COST + dayCost(d - days),
     });
   }
-  return ranked.sort((a, b) => a.cost - b.cost).slice(0, PLAN_CHOICES).map(r => r.choice);
+  const choices = ranked.sort((a, b) => a.cost - b.cost).slice(0, PLAN_CHOICES).map(r => r.choice);
+  const dumbbells = q.experience === 'beginner' ? ranked.find(r => r.choice.templateId === DUMBBELL_PLAN)?.choice : undefined;
+  return dumbbells && !choices.includes(dumbbells) ? [...choices, dumbbells] : choices;
 }

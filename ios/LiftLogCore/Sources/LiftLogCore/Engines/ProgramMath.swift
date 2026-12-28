@@ -30,6 +30,11 @@ public enum ProgramMath {
         return ex.progression == .manual ? "\(base) · your own progression" : base
     }
 
+    /// "From week 4: Wide Grip Seated Cable Row" — a slot's planned change; nil when it has none.
+    public static func laterLabel(_ ex: Exercise) -> String? {
+        ex.later.map { "From week \($0.week): \(Variations.variationName(ex.name, $0.variation))" }
+    }
+
     /// The name a slot is shown under, its pinned variation included (program.ts `slotDisplayName`).
     public static func slotDisplayName(_ ex: Exercise) -> String {
         Variations.variationName(ex.name, SetVariation(technique: ex.technique, grip: ex.grip, limb: ex.limb))

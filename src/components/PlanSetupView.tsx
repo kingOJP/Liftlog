@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { WorkoutDay, Exercise } from '../data/program';
-import { prescriptionLabel, slotDisplayName, weeksLabel } from '../data/program';
+import { laterLabel, prescriptionLabel, slotDisplayName, weeksLabel } from '../data/program';
 import { openingLabel } from '../data/loading';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
@@ -640,6 +640,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
                           <span className="review-ex-dose">
                             {openingLabel(ex) ?? prescriptionLabel(ex)}{ex.weeks ? ` · ${weeksLabel(ex.weeks)}` : ''}{ex.repLow != null && unitFor(ex.id) === 'seconds' ? 's' : ''}
                           </span>
+                          {ex.later && <span className="review-ex-dose review-ex-later">{laterLabel(ex)}</span>}
                         </div>
                         <div className="review-ex-actions">
                           <div className="review-ex-order">

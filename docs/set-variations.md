@@ -235,5 +235,7 @@ learn from, which this version starts collecting.
   out to keep the control to two rows; it slots in beside `grip` when wanted.
 - **Clusters, AMRAP, failure** are effort or structure, not a way of doing a rep; see the
   effort discussion in CLAUDE.md's roadmap — the engine should not pretend to see effort.
-- The planner and substitution engine don't yet choose between variations (e.g. propose a
-  close-grip bench for a triceps gap). `musclesForSet` is the seam.
+- The planner writes variations into a block (`planVariations.ts`, see
+  [`plan-templates.md`](plan-templates.md#changing-how-an-exercise-is-done)). The substitution
+  engine and the in-block coach don't choose between them yet (e.g. propose a close-grip bench
+  for a triceps gap). `musclesForSet` is the seam.

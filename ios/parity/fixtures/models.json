@@ -51,6 +51,17 @@
          3,
          5
         ]
+       },
+       {
+        "id": "leg-extension",
+        "name": "Leg Extension",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "later": {
+         "week": 4,
+         "limb": "single-leg"
+        }
        }
       ]
      },
@@ -112,6 +123,17 @@
         3,
         5
        ]
+      },
+      {
+       "id": "leg-extension",
+       "name": "Leg Extension",
+       "sets": 3,
+       "repLow": 10,
+       "repHigh": 15,
+       "later": {
+        "week": 4,
+        "limb": "single-leg"
+       }
       }
      ]
     },
@@ -434,6 +456,17 @@
          3,
          5
         ]
+       },
+       {
+        "id": "leg-extension",
+        "name": "Leg Extension",
+        "sets": 3,
+        "repLow": 10,
+        "repHigh": 15,
+        "later": {
+         "week": 4,
+         "limb": "single-leg"
+        }
        }
       ]
      },
@@ -528,6 +561,17 @@
         3,
         5
        ]
+      },
+      {
+       "id": "leg-extension",
+       "name": "Leg Extension",
+       "sets": 3,
+       "repLow": 10,
+       "repHigh": 15,
+       "later": {
+        "week": 4,
+        "limb": "single-leg"
+       }
       }
      ]
     },
@@ -726,6 +770,17 @@
               3,
               5
              ]
+            },
+            {
+             "id": "leg-extension",
+             "name": "Leg Extension",
+             "sets": 3,
+             "repLow": 10,
+             "repHigh": 15,
+             "later": {
+              "week": 4,
+              "limb": "single-leg"
+             }
             }
            ]
           },
@@ -816,6 +871,17 @@
             3,
             5
            ]
+          },
+          {
+           "id": "leg-extension",
+           "name": "Leg Extension",
+           "sets": 3,
+           "repLow": 10,
+           "repHigh": 15,
+           "later": {
+            "week": 4,
+            "limb": "single-leg"
+           }
           }
          ]
         },
@@ -1019,6 +1085,17 @@
              3,
              5
             ]
+           },
+           {
+            "id": "leg-extension",
+            "name": "Leg Extension",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "later": {
+             "week": 4,
+             "limb": "single-leg"
+            }
            }
           ]
          },
@@ -1109,6 +1186,17 @@
            3,
            5
           ]
+         },
+         {
+          "id": "leg-extension",
+          "name": "Leg Extension",
+          "sets": 3,
+          "repLow": 10,
+          "repHigh": 15,
+          "later": {
+           "week": 4,
+           "limb": "single-leg"
+          }
          }
         ]
        },

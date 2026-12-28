@@ -191,6 +191,11 @@ export function getLoadingContext(
   return { snapshot, blocks: [...earlier, active], program, dayId, now, maxOf: getOneRepMax };
 }
 
+/** The live program and every program the journey has run, for telling a plan's way of doing a lift from a habit. */
+export function getFollowedPrograms(program: WorkoutDay[]): WorkoutDay[][] {
+  return [program, ...getPlanState().plans.flatMap(p => p.blocks).filter(b => b.status !== 'pending').map(b => b.program)];
+}
+
 /** The running block's 0-based week, or null when no scheduled block is running. */
 export function getActiveWeek(now = Date.now()): number | null {
   return loadingWeek(getActiveBlockInfo()?.block, now);

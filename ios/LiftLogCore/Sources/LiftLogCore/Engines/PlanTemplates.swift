@@ -122,6 +122,8 @@ public enum PlanTemplates {
     ]
     static let choiceCount = 3
     static let maxFewerDays = 2, maxMoreDays = 1
+    /// A new lifter with more equipment than dumbbells can always see this one too.
+    static let dumbbellPlan = "dumbbell-full-body"
     // What each compromise costs in the ranking
     // (a plan built only to move the squat, bench and deadlift is a bigger ask
     // of someone who wants something else than one day less is)
@@ -134,8 +136,9 @@ public enum PlanTemplates {
 
     static func dayCost(_ diff: Int) -> Double { diff < 0 ? Double(-diff) * fewerDayCost : Double(diff) * moreDayCost }
 
-    /// The recommended plan, then the others that could also work, always
-    /// three. Empty for sport support, which has its own templates.
+    /// The recommended plan, then the others that could also work: three, plus the
+    /// dumbbell plan for a beginner in a gym when it isn't among them already.
+    /// Empty for sport support, which has its own templates.
     public static func choices(_ q: TemplateQuery) -> [PlanChoice] {
         if q.goal == .sportSupport { return [] }
         let days = planDays(q.daysPerWeek, q.experience)
@@ -171,7 +174,9 @@ public enum PlanTemplates {
             if let nearGoal {
                 notes.append("Written for \(PlanMath.goalLabel(nearGoal).lowercased()) rather than \(PlanMath.goalLabel(q.goal).lowercased()).")
             }
-            if lighterGear { notes.append("Uses less equipment than you have.") }
+            if lighterGear {
+                notes.append(t.id == dumbbellPlan ? "Only needs dumbbells, so there is no waiting for a machine." : "Uses less equipment than you have.")
+            }
             let gearCost = !lighterGear ? 0 : t.equipment.contains(.dumbbellsOnly) ? dumbbellCost : bodyweightCost
             ranked.append((PlanChoice(templateId: t.id, daysPerWeek: d == days ? q.daysPerWeek : d, note: notes.joined(separator: " ")),
                            dayCost(d - days) + (nearGoal == nil ? 0 : nearGoal == .strength && t.goals.count == 1 ? liftingOnlyCost : goalCost) + gearCost))
@@ -184,6 +189,9 @@ public enum PlanTemplates {
             ranked.append((PlanChoice(templateId: nil, daysPerWeek: d, note: "\(daysNote(d)) Laid out by the coach from your answers."),
                            ownLayoutCost + movedLayoutCost + dayCost(d - days)))
         }
-        return ranked.jsSorted { $0.cost - $1.cost }.prefix(choiceCount).map(\.choice)
+        let choices = ranked.jsSorted { $0.cost - $1.cost }.prefix(choiceCount).map(\.choice)
+        guard q.experience == .beginner, !choices.contains(where: { $0.templateId == dumbbellPlan }),
+              let dumbbells = ranked.first(where: { $0.choice.templateId == dumbbellPlan })?.choice else { return choices }
+        return choices + [dumbbells]
     }
 }
