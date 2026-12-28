@@ -8,6 +8,9 @@ Rule for every plan: **stay close to the original.** Days, lifts, sets and reps 
 author's unless the app can't express them, or the athlete's level, equipment, injuries or
 weekly volume ceiling says otherwise.
 
+For what each plan is, how it progresses and when it is chosen, see
+[`plan-template-table.md`](plan-template-table.md).
+
 ## The plans
 
 | Plan | Based on | Matched to | Days |
@@ -20,6 +23,9 @@ weekly volume ceiling says otherwise.
 | Dumbbell Full Body | [The Dumbbell Stopgap, r/Fitness](https://www.boostcamp.app/r-fitness/the-dumbbell-stopgap) | dumbbells only | 3 |
 | Bodyweight Full Body | [Recommended Routine, r/bodyweightfitness](https://www.liftosaur.com/programs/recommended-routine) | minimal equipment | 3 |
 | First Steps | designed here | beginners on two days | 2 |
+| Starter Push / Pull / Legs | designed here | full-gym beginners, muscle growth or general | 3 |
+| Upper / Lower A/B | designed here | full-gym beginners, muscle growth or general | 4 |
+| Minimalist Upper / Lower | the same Nippard plan as Lean & Strong | full-gym beginners, muscle growth or general | 4 |
 
 Eight more bring their own way of loading the bar (see the next section):
 
@@ -78,6 +84,8 @@ three, below the app's usual beginner floor of five, because that is the plan.
 - **Lean & Strong** — dumbbell and bodyweight versions come first, the heavy 4–6 opener becomes
   10–15, and some lifts get an extra set. The original is two or three days; four and five
   spread the same lifts out.
+- **Minimalist Upper / Lower** — his machine versions lead again, the heavy 4–6 opener becomes
+  8–12, and the lifts are spread over four days as in Lean & Strong.
 - **Dumbbell Full Body** — the original alternates workouts A and B; the app runs a fixed week,
   so there is a third day (C) made of the same lifts.
 - **Tiered Strength** — on three days the third alternates between the original's days 3 and 4.
@@ -96,7 +104,8 @@ returns all three, recommended first. The others are ranked by how much they com
 1. other plans that match every answer
 2. plans written for a nearby goal, or for less equipment than the athlete has (dumbbell plans
    before bodyweight ones)
-3. the coach's own layout for the same days
+3. the coach's own layout for the same days (for a beginner it comes before group 2: it is already
+   machines and dumbbells at their level)
 4. plans one or two days shorter, or one day longer; last, the coach's layout on other days
 
 Level is never compromised, a plan never asks for equipment the athlete lacks, and Glute Focus

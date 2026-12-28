@@ -1469,6 +1469,7 @@ function intentFor(input: PlannerInput, splitName: string, phases: PhaseKind[]):
     : hard === weeks
       ? `build across all ${weeks} weeks, then roll straight into the next block`
       : `ease in, build for ${hard} weeks, then roll straight into the next block`;
+  const band = volumeTargetFor(input.goal, input.experience);
   switch (input.goal) {
     case 'strength':
       return `${weeks} weeks aimed at moving more weight: ${splitName} keeps the big lifts fresh, loading climbs from volume work toward a heavy peak week, and assistance volume keeps joints and muscles resilient. The plan is to ${arc}.`;
@@ -1479,7 +1480,7 @@ function intentFor(input: PlannerInput, splitName: string, phases: PhaseKind[]):
     case 'general':
       return `${weeks} weeks of balanced, sustainable training: ${splitName} covers every muscle at an effective dose without any marathon sessions. The plan is to ${arc}.`;
     default:
-      return `${weeks} weeks of focused hypertrophy: ${splitName} trains every muscle about twice a week inside the 10–20 weekly hard-set band, adding reps and load as you earn them. The plan is to ${arc}.`;
+      return `${weeks} weeks of focused hypertrophy: ${splitName} aims for ${band.low}–${band.high} hard sets a week for each muscle, adding reps and load as you earn them. The plan is to ${arc}.`;
   }
 }
 

@@ -152,6 +152,33 @@ describe('matchTemplates', () => {
     expect(best({ daysPerWeek: 2, experience: 'beginner' })).toBe('first-steps');
   });
 
+  it('gives a full-gym beginner on three or four days machine and dumbbell plans, with the coach\'s layout beside them', () => {
+    for (const goal of ['hypertrophy', 'general'] as const) {
+      const ids = (daysPerWeek: number) => planChoices({ goal, daysPerWeek, experience: 'beginner' }).map(c => c.templateId);
+      expect(ids(3).slice(0, 2)).toEqual(['starter-push-pull-legs', null]);
+      expect(ids(4)).toEqual(['starter-upper-lower', 'minimalist-upper-lower', null]);
+    }
+    const strength = (daysPerWeek: number) => planChoices({ goal: 'strength', daysPerWeek, experience: 'beginner' }).map(c => c.templateId);
+    expect(strength(3).slice(0, 2)).toEqual([null, 'starter-push-pull-legs']);
+    expect(strength(4)).toEqual([null, 'starter-upper-lower', 'minimalist-upper-lower']);
+  });
+
+  it('alternates the same two workouts in the A/B plan', () => {
+    const p = buildPlanProposal(inputFor(planTemplate('starter-upper-lower')!, 4, 'beginner', 'full-gym'), [], null, null);
+    const ids = p.days.map(d => d.exercises.map(e => e.id));
+    expect(ids[2]).toEqual(ids[0]);
+    expect(ids[3]).toEqual(ids[1]);
+  });
+
+  it('never offers a machine plan to someone without a full gym', () => {
+    for (const equipmentAccess of ['home-rack', 'dumbbells-only', 'minimal'] as EquipmentAccess[]) for (const daysPerWeek of [3, 4]) {
+      const ids = planChoices({ goal: 'general', daysPerWeek, experience: 'beginner', equipmentAccess }).map(c => c.templateId);
+      expect(ids).not.toContain('starter-push-pull-legs');
+      expect(ids).not.toContain('starter-upper-lower');
+      expect(ids).not.toContain('minimalist-upper-lower');
+    }
+  });
+
   it('separates the two four-day plans by level and goal', () => {
     expect(best({})).toBe('classic-upper-lower');
     expect(best({ experience: 'advanced' })).toBe('power-size');
@@ -225,7 +252,7 @@ describe('planChoices', () => {
     const five = planChoices({ goal: 'hypertrophy', daysPerWeek: 5, experience: 'intermediate' });
     expect(five.find(c => c.templateId === 'classic-upper-lower')?.note).toContain('4 days a week instead of 5');
     // A beginner who picks six is planned at four, so the comparison is with four
-    const six = planChoices({ goal: 'hypertrophy', daysPerWeek: 6, experience: 'beginner' });
+    const six = planChoices({ goal: 'hypertrophy', daysPerWeek: 6, experience: 'beginner', equipmentAccess: 'home-rack' });
     expect(six.find(c => c.templateId === 'dumbbell-full-body')?.note).toContain('3 days a week instead of 4');
   });
 

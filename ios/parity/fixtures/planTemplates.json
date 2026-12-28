@@ -2584,6 +2584,1071 @@
      }
     },
     {
+     "id": "starter-push-pull-legs",
+     "name": "Starter Push / Pull / Legs",
+     "blurb": "One pushing day, one pulling day and one leg day, on machines and dumbbells. Each session stays on one area, so it is easy to follow and there is little to set up. Every muscle gets one full day and most of a week to recover.",
+     "goals": {
+      "hypertrophy": 3,
+      "general": 3
+     },
+     "levels": {
+      "beginner": 1
+     },
+     "equipment": [
+      "full-gym"
+     ],
+     "sessionMinutes": 60,
+     "layouts": {
+      "3": [
+       {
+        "title": "Push — Chest, Shoulders, Triceps",
+        "slots": [
+         {
+          "muscle": "Chest",
+          "patterns": [
+           "Horizontal Press"
+          ],
+          "preferIds": [
+           "machine-chest-press",
+           "dumbbell-bench-press"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Machine Chest Press",
+          "main": true
+         },
+         {
+          "muscle": "Chest",
+          "patterns": [
+           "Horizontal Press"
+          ],
+          "preferIds": [
+           "incline-machine-chest-press",
+           "incline-dumbbell-press"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Incline Machine Chest Press"
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Vertical Press"
+          ],
+          "preferIds": [
+           "machine-shoulder-press",
+           "seated-db-overhead-press"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Machine Shoulder Press",
+          "main": true
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Lateral Raise"
+          ],
+          "preferIds": [
+           "dumbbell-lateral-raises",
+           "machine-lateral-raise"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Dumbbell Lateral Raises"
+         },
+         {
+          "muscle": "Triceps",
+          "patterns": [
+           "Tricep Extension"
+          ],
+          "preferIds": [
+           "tricep-cable-pushdown",
+           "overhead-db-tricep-ext"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Tricep Cable Pushdown"
+         }
+        ]
+       },
+       {
+        "title": "Pull — Back, Biceps, Rear Delts",
+        "slots": [
+         {
+          "muscle": "Lats",
+          "patterns": [
+           "Pull Down",
+           "Pull Up"
+          ],
+          "preferIds": [
+           "lat-pull-down",
+           "assisted-pull-ups"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Lat Pull Down",
+          "main": true
+         },
+         {
+          "muscle": "Upper Back",
+          "patterns": [
+           "Row"
+          ],
+          "preferIds": [
+           "seated-cable-row",
+           "chest-supported-row",
+           "chest-supported-db-row"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Seated Cable Row",
+          "main": true
+         },
+         {
+          "muscle": "Upper Back",
+          "patterns": [
+           "Row"
+          ],
+          "preferIds": [
+           "chest-supported-db-row",
+           "bent-over-db-row"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Chest Supported Dumbbell Row"
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Face Pull",
+           "Reverse Fly"
+          ],
+          "preferIds": [
+           "face-pulls",
+           "dumbbell-rear-delt-fly"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Face Pulls"
+         },
+         {
+          "muscle": "Biceps",
+          "patterns": [
+           "Curl"
+          ],
+          "preferIds": [
+           "dumbbell-curl",
+           "hammer-curls"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Dumbbell Curl"
+         }
+        ]
+       },
+       {
+        "title": "Legs — Quads, Hamstrings, Calves, Abs",
+        "slots": [
+         {
+          "muscle": "Quads",
+          "patterns": [
+           "Leg Press",
+           "Squat"
+          ],
+          "preferIds": [
+           "leg-press",
+           "hack-squat",
+           "goblet-squat"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Leg Press",
+          "main": true
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Hip Hinge"
+          ],
+          "preferIds": [
+           "dumbbell-rdl",
+           "kettlebell-deadlift"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Dumbbell Romanian Deadlift",
+          "main": true
+         },
+         {
+          "muscle": "Quads",
+          "patterns": [
+           "Squat"
+          ],
+          "preferIds": [
+           "goblet-squat",
+           "dumbbell-squat"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Goblet Squat"
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Leg Curl"
+          ],
+          "preferIds": [
+           "seated-leg-curl",
+           "lying-leg-curl"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Seated Leg Curl"
+         },
+         {
+          "muscle": "Calves",
+          "patterns": [
+           "Calf Raise"
+          ],
+          "preferIds": [
+           "standing-calf-raises",
+           "leg-press-calf-raise",
+           "single-leg-calf-raise"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Standing Calf Raises"
+         },
+         {
+          "muscle": "Abs",
+          "patterns": [
+           "Plank"
+          ],
+          "preferIds": [
+           "plank"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 20,
+           "repHigh": 40
+          },
+          "original": "Plank"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "starter-upper-lower",
+     "name": "Upper / Lower A/B",
+     "blurb": "Two workouts that take turns: A is upper body, B is lower body, and each comes round twice a week. Repeating the same machine and dumbbell lifts is the quickest way to get good at them while every muscle still gets two sessions.",
+     "goals": {
+      "hypertrophy": 3,
+      "general": 3
+     },
+     "levels": {
+      "beginner": 1
+     },
+     "equipment": [
+      "full-gym"
+     ],
+     "sessionMinutes": 60,
+     "layouts": {
+      "4": [
+       {
+        "title": "A: Upper — Chest, Back, Shoulders, Arms",
+        "slots": [
+         {
+          "muscle": "Chest",
+          "patterns": [
+           "Horizontal Press"
+          ],
+          "preferIds": [
+           "machine-chest-press",
+           "dumbbell-bench-press"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Machine Chest Press",
+          "main": true
+         },
+         {
+          "muscle": "Upper Back",
+          "patterns": [
+           "Row"
+          ],
+          "preferIds": [
+           "seated-cable-row",
+           "chest-supported-row",
+           "chest-supported-db-row"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Seated Cable Row",
+          "main": true
+         },
+         {
+          "muscle": "Lats",
+          "patterns": [
+           "Pull Down",
+           "Pull Up"
+          ],
+          "preferIds": [
+           "lat-pull-down",
+           "assisted-pull-ups"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Lat Pull Down",
+          "main": true
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Vertical Press"
+          ],
+          "preferIds": [
+           "machine-shoulder-press",
+           "seated-db-overhead-press"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Machine Shoulder Press"
+         },
+         {
+          "muscle": "Triceps",
+          "patterns": [
+           "Tricep Extension"
+          ],
+          "preferIds": [
+           "tricep-cable-pushdown",
+           "overhead-db-tricep-ext"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Tricep Cable Pushdown"
+         },
+         {
+          "muscle": "Biceps",
+          "patterns": [
+           "Curl"
+          ],
+          "preferIds": [
+           "dumbbell-curl",
+           "hammer-curls"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Dumbbell Curl"
+         }
+        ]
+       },
+       {
+        "title": "B: Lower — Quads, Hamstrings, Calves, Abs",
+        "slots": [
+         {
+          "muscle": "Quads",
+          "patterns": [
+           "Leg Press",
+           "Squat"
+          ],
+          "preferIds": [
+           "leg-press",
+           "hack-squat",
+           "goblet-squat"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Leg Press",
+          "main": true
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Hip Hinge"
+          ],
+          "preferIds": [
+           "dumbbell-rdl",
+           "kettlebell-deadlift"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Dumbbell Romanian Deadlift",
+          "main": true
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Leg Curl"
+          ],
+          "preferIds": [
+           "seated-leg-curl",
+           "lying-leg-curl"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Seated Leg Curl"
+         },
+         {
+          "muscle": "Calves",
+          "patterns": [
+           "Calf Raise"
+          ],
+          "preferIds": [
+           "standing-calf-raises",
+           "leg-press-calf-raise",
+           "single-leg-calf-raise"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Standing Calf Raises"
+         },
+         {
+          "muscle": "Abs",
+          "patterns": [
+           "Plank"
+          ],
+          "preferIds": [
+           "plank"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 20,
+           "repHigh": 40
+          },
+          "original": "Plank"
+         }
+        ]
+       },
+       {
+        "title": "A: Upper — Chest, Back, Shoulders, Arms",
+        "slots": [
+         {
+          "muscle": "Chest",
+          "patterns": [
+           "Horizontal Press"
+          ],
+          "preferIds": [
+           "machine-chest-press",
+           "dumbbell-bench-press"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Machine Chest Press",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Upper Back",
+          "patterns": [
+           "Row"
+          ],
+          "preferIds": [
+           "seated-cable-row",
+           "chest-supported-row",
+           "chest-supported-db-row"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Seated Cable Row",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Lats",
+          "patterns": [
+           "Pull Down",
+           "Pull Up"
+          ],
+          "preferIds": [
+           "lat-pull-down",
+           "assisted-pull-ups"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Lat Pull Down",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Vertical Press"
+          ],
+          "preferIds": [
+           "machine-shoulder-press",
+           "seated-db-overhead-press"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Machine Shoulder Press",
+          "reuse": true
+         },
+         {
+          "muscle": "Triceps",
+          "patterns": [
+           "Tricep Extension"
+          ],
+          "preferIds": [
+           "tricep-cable-pushdown",
+           "overhead-db-tricep-ext"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Tricep Cable Pushdown",
+          "reuse": true
+         },
+         {
+          "muscle": "Biceps",
+          "patterns": [
+           "Curl"
+          ],
+          "preferIds": [
+           "dumbbell-curl",
+           "hammer-curls"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Dumbbell Curl",
+          "reuse": true
+         }
+        ]
+       },
+       {
+        "title": "B: Lower — Quads, Hamstrings, Calves, Abs",
+        "slots": [
+         {
+          "muscle": "Quads",
+          "patterns": [
+           "Leg Press",
+           "Squat"
+          ],
+          "preferIds": [
+           "leg-press",
+           "hack-squat",
+           "goblet-squat"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Leg Press",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Hip Hinge"
+          ],
+          "preferIds": [
+           "dumbbell-rdl",
+           "kettlebell-deadlift"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Dumbbell Romanian Deadlift",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Leg Curl"
+          ],
+          "preferIds": [
+           "seated-leg-curl",
+           "lying-leg-curl"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Seated Leg Curl",
+          "reuse": true
+         },
+         {
+          "muscle": "Calves",
+          "patterns": [
+           "Calf Raise"
+          ],
+          "preferIds": [
+           "standing-calf-raises",
+           "leg-press-calf-raise",
+           "single-leg-calf-raise"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Standing Calf Raises",
+          "reuse": true
+         },
+         {
+          "muscle": "Abs",
+          "patterns": [
+           "Plank"
+          ],
+          "preferIds": [
+           "plank"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 20,
+           "repHigh": 40
+          },
+          "original": "Plank",
+          "reuse": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "minimalist-upper-lower",
+     "name": "Minimalist Upper / Lower",
+     "source": "Jeff Nippard's minimalist workout plan",
+     "sourceShort": "Jeff Nippard's minimalist plan",
+     "blurb": "Two upper and two lower days with only a handful of lifts in each, mostly on machines. No two days are the same, so you learn more exercises, and the sessions are the shortest of the four-day plans.",
+     "goals": {
+      "hypertrophy": 3,
+      "general": 3
+     },
+     "levels": {
+      "beginner": 1
+     },
+     "equipment": [
+      "full-gym"
+     ],
+     "sessionMinutes": 50,
+     "layouts": {
+      "4": [
+       {
+        "title": "Upper — Chest, Back, Shoulders",
+        "slots": [
+         {
+          "muscle": "Chest",
+          "patterns": [
+           "Horizontal Press"
+          ],
+          "preferIds": [
+           "dumbbell-bench-press",
+           "machine-chest-press"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Dumbbell Bench Press",
+          "main": true
+         },
+         {
+          "muscle": "Lats",
+          "patterns": [
+           "Pull Down",
+           "Pull Up"
+          ],
+          "preferIds": [
+           "lat-pull-down",
+           "assisted-pull-ups"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Lat Pull Down",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Vertical Press"
+          ],
+          "preferIds": [
+           "machine-shoulder-press",
+           "seated-db-overhead-press"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 8,
+           "repHigh": 12
+          }
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Lateral Raise"
+          ],
+          "preferIds": [
+           "machine-lateral-raise",
+           "dumbbell-lateral-raises"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Machine Lateral Raise"
+         },
+         {
+          "muscle": "Triceps",
+          "patterns": [
+           "Tricep Extension"
+          ],
+          "preferIds": [
+           "overhead-tricep-ext",
+           "overhead-db-tricep-ext"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Overhead Tricep Extension"
+         }
+        ]
+       },
+       {
+        "title": "Lower — Hamstrings, Quads, Calves",
+        "slots": [
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Hip Hinge"
+          ],
+          "preferIds": [
+           "dumbbell-rdl",
+           "kettlebell-deadlift"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Dumbbell Romanian Deadlift",
+          "main": true
+         },
+         {
+          "muscle": "Quads",
+          "patterns": [
+           "Lunge"
+          ],
+          "preferIds": [
+           "dumbbell-step-up",
+           "reverse-lunges"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Dumbbell Step Up"
+         },
+         {
+          "muscle": "Glutes",
+          "patterns": [
+           "Hip Thrust"
+          ],
+          "preferIds": [
+           "hip-thrust-machine",
+           "dumbbell-hip-thrust"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          }
+         },
+         {
+          "muscle": "Calves",
+          "patterns": [
+           "Calf Raise"
+          ],
+          "preferIds": [
+           "leg-press-calf-raise",
+           "single-leg-calf-raise"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Leg Press Calf Raise"
+         }
+        ]
+       },
+       {
+        "title": "Upper — Chest, Back, Arms",
+        "slots": [
+         {
+          "muscle": "Chest",
+          "patterns": [
+           "Horizontal Press"
+          ],
+          "preferIds": [
+           "incline-machine-chest-press",
+           "incline-dumbbell-press"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Incline Smith Machine Press",
+          "main": true
+         },
+         {
+          "muscle": "Upper Back",
+          "patterns": [
+           "Row"
+          ],
+          "preferIds": [
+           "chest-supported-row",
+           "seated-cable-row",
+           "chest-supported-db-row"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "T-Bar Row",
+          "main": true,
+          "reuse": true
+         },
+         {
+          "muscle": "Biceps",
+          "patterns": [
+           "Curl"
+          ],
+          "preferIds": [
+           "dumbbell-curl",
+           "hammer-curls"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "EZ Bar Curls"
+         },
+         {
+          "muscle": "Delts",
+          "patterns": [
+           "Reverse Fly"
+          ],
+          "preferIds": [
+           "dumbbell-rear-delt-fly",
+           "band-pull-apart"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          }
+         },
+         {
+          "muscle": "Triceps",
+          "patterns": [
+           "Tricep Extension"
+          ],
+          "preferIds": [
+           "overhead-tricep-ext",
+           "overhead-db-tricep-ext"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Overhead Tricep Extension",
+          "reuse": true
+         }
+        ]
+       },
+       {
+        "title": "Lower — Quads, Hamstrings, Abs",
+        "slots": [
+         {
+          "muscle": "Quads",
+          "patterns": [
+           "Squat"
+          ],
+          "preferIds": [
+           "hack-squat",
+           "leg-press",
+           "goblet-squat"
+          ],
+          "dose": {
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12
+          },
+          "original": "Hack Squat",
+          "main": true
+         },
+         {
+          "muscle": "Hamstrings",
+          "patterns": [
+           "Leg Curl",
+           "Hip Thrust"
+          ],
+          "preferIds": [
+           "seated-leg-curl",
+           "sliding-leg-curl",
+           "glute-bridge"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 10,
+           "repHigh": 15
+          },
+          "original": "Seated Leg Curl"
+         },
+         {
+          "muscle": "Abs",
+          "patterns": [
+           "Crunch"
+          ],
+          "preferIds": [
+           "cable-crunch",
+           "reverse-crunches"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Cable Crunch"
+         },
+         {
+          "muscle": "Calves",
+          "patterns": [
+           "Calf Raise"
+          ],
+          "preferIds": [
+           "leg-press-calf-raise",
+           "single-leg-calf-raise"
+          ],
+          "dose": {
+           "sets": 2,
+           "repLow": 12,
+           "repHigh": 15
+          },
+          "original": "Leg Press Calf Raise",
+          "reuse": true
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
      "id": "bodyweight-full-body",
      "name": "Bodyweight Full Body",
      "source": "the r/bodyweightfitness Recommended Routine",
@@ -12387,9 +13452,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2."
     }
    ],
    "now": 1773846000000
@@ -12405,7 +13470,9 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-push-pull-legs"
+   ],
    "now": 1773846000000
   },
   {
@@ -12421,17 +13488,17 @@
    ],
    "output": [
     {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "The closest match for your goal, your level, your equipment and 3 days a week."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 3,
-     "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
      "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -12449,7 +13516,10 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -12465,19 +13535,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 4,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -12493,7 +13563,10 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -12509,19 +13582,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 5,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 5,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -12537,7 +13610,10 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -12553,19 +13629,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 6,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -13682,14 +14758,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Uses less equipment than you have."
-    },
-    {
      "templateId": "five-day-hybrid",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6."
+    },
+    {
+     "templateId": "classic-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 6."
     }
    ],
    "now": 1773846000000
@@ -14537,14 +15613,14 @@
      "note": "The closest match for your goal, your level, your equipment and 5 days a week."
     },
     {
-     "templateId": "advanced-power-size",
-     "daysPerWeek": 5,
-     "note": "Uses less equipment than you have."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 5,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "classic-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 5."
     }
    ],
    "now": 1773846000000
@@ -14581,14 +15657,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Uses less equipment than you have."
-    },
-    {
      "templateId": "five-day-hybrid",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6."
+    },
+    {
+     "templateId": "classic-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 6."
     }
    ],
    "now": 1773846000000
@@ -15074,9 +16150,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -15113,12 +16189,12 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
+     "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -15157,14 +16233,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -15201,14 +16277,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -15245,14 +16321,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -16381,12 +17457,12 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Written for muscle growth rather than strength. Uses less equipment than you have."
+     "templateId": "powerlifting-base",
+     "daysPerWeek": 5,
+     "note": "Trains 5 days a week instead of 6."
     },
     {
-     "templateId": "powerlifting-base",
+     "templateId": "powerlifting-peak",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6."
     }
@@ -17286,12 +18362,12 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Written for muscle growth rather than strength. Uses less equipment than you have."
+     "templateId": "powerlifting-base",
+     "daysPerWeek": 5,
+     "note": "Trains 5 days a week instead of 6."
     },
     {
-     "templateId": "powerlifting-base",
+     "templateId": "powerlifting-peak",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6."
     }
@@ -17774,14 +18850,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -17820,14 +18896,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -17871,9 +18947,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -17917,9 +18993,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -17963,9 +19039,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -18004,14 +19080,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -18050,14 +19126,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
     }
    ],
    "now": 1773846000000
@@ -18234,14 +19310,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -18280,14 +19356,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -18464,14 +19540,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -18510,14 +19586,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "bodyweight-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -19109,9 +20185,9 @@
      "note": "Trains 5 days a week instead of 6."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "five-day-hybrid",
+     "daysPerWeek": 5,
+     "note": "Trains 5 days a week instead of 6. Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -20021,9 +21097,9 @@
      "note": "Trains 5 days a week instead of 6."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "five-day-hybrid",
+     "daysPerWeek": 5,
+     "note": "Trains 5 days a week instead of 6. Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -20523,9 +21599,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -20562,12 +21638,12 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
+     "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -20606,14 +21682,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -20650,14 +21726,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -20694,14 +21770,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -21808,14 +22884,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Written for muscle growth rather than athletic. Uses less equipment than you have."
-    },
-    {
      "templateId": "five-day-hybrid",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6. Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "power-size",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 6."
     }
    ],
    "now": 1773846000000
@@ -22696,14 +23772,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Written for muscle growth rather than athletic. Uses less equipment than you have."
-    },
-    {
      "templateId": "five-day-hybrid",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6. Written for muscle growth rather than athletic."
+    },
+    {
+     "templateId": "power-size",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 6."
     }
    ],
    "now": 1773846000000
@@ -23189,9 +24265,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2."
     }
    ],
    "now": 1773846000000
@@ -23207,7 +24283,9 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-push-pull-legs"
+   ],
    "now": 1773846000000
   },
   {
@@ -23223,17 +24301,17 @@
    ],
    "output": [
     {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "The closest match for your goal, your level, your equipment and 3 days a week."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 3,
-     "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
      "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -23251,7 +24329,10 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -23267,19 +24348,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 4,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -23295,7 +24376,10 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -23311,19 +24395,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 5,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 5,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 5,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -23339,7 +24423,10 @@
      "equipmentAccess": "full-gym"
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -23355,19 +24442,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 6,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -24484,14 +25571,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Uses less equipment than you have."
-    },
-    {
      "templateId": "five-day-hybrid",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6."
+    },
+    {
+     "templateId": "classic-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 6."
     }
    ],
    "now": 1773846000000
@@ -25382,14 +26469,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 6 days for you."
     },
     {
-     "templateId": "push-pull-legs",
-     "daysPerWeek": 6,
-     "note": "Uses less equipment than you have."
-    },
-    {
      "templateId": "five-day-hybrid",
      "daysPerWeek": 5,
      "note": "Trains 5 days a week instead of 6."
+    },
+    {
+     "templateId": "classic-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Trains 4 days a week instead of 6."
     }
    ],
    "now": 1773846000000
@@ -27557,9 +28644,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2."
     }
    ],
    "now": 1773846000000
@@ -27576,7 +28663,9 @@
      "barbell": true
     }
    ],
-   "output": [],
+   "output": [
+    "starter-push-pull-legs"
+   ],
    "now": 1773846000000
   },
   {
@@ -27593,19 +28682,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "The closest match for your goal, your level, your equipment and 3 days a week."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 3,
-     "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
-    },
-    {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than muscle growth."
     }
    ],
    "now": 1773846000000
@@ -27622,7 +28711,10 @@
      "barbell": true
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -27639,19 +28731,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 4,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than muscle growth."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -27668,7 +28760,10 @@
      "barbell": true
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -27685,19 +28780,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 6,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than muscle growth."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -27743,9 +28838,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2."
     }
    ],
    "now": 1773846000000
@@ -27762,7 +28857,9 @@
      "barbell": false
     }
    ],
-   "output": [],
+   "output": [
+    "starter-push-pull-legs"
+   ],
    "now": 1773846000000
   },
   {
@@ -27779,17 +28876,17 @@
    ],
    "output": [
     {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "The closest match for your goal, your level, your equipment and 3 days a week."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 3,
-     "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
      "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -27808,7 +28905,10 @@
      "barbell": false
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -27825,19 +28925,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 4,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -27854,7 +28954,10 @@
      "barbell": false
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -27871,19 +28974,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 6,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -29102,9 +30205,9 @@
      "note": "Also fits your goal, your level, your equipment and your days."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": null,
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -29150,9 +30253,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -29198,9 +30301,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -29246,9 +30349,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -29287,12 +30390,12 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
+     "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -29333,14 +30436,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -29379,14 +30482,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than strength."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than strength."
     }
    ],
    "now": 1773846000000
@@ -29481,9 +30584,9 @@
      "note": "Also fits your goal, your level, your equipment and your days."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": null,
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -30558,14 +31661,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30606,14 +31709,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "barbell-basics",
+     "templateId": null,
      "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30659,9 +31762,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30707,9 +31810,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30750,14 +31853,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30798,14 +31901,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30851,9 +31954,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30899,9 +32002,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for general fitness rather than fat loss. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30942,14 +32045,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -30990,14 +32093,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
+     "templateId": null,
+     "daysPerWeek": 3,
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
      "templateId": "barbell-basics",
      "daysPerWeek": 3,
      "note": "Written for general fitness rather than fat loss."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
     }
    ],
    "now": 1773846000000
@@ -31134,14 +32237,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31182,14 +32285,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss. Uses less equipment than you have."
     }
    ],
    "now": 1773846000000
@@ -31326,14 +32429,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31374,14 +32477,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31518,14 +32621,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31566,14 +32669,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "dumbbell-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31710,14 +32813,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31758,14 +32861,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "bodyweight-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31902,14 +33005,14 @@
      "note": "The closest match for your goal, your level, your equipment and 2 days a week."
     },
     {
-     "templateId": "first-steps",
-     "daysPerWeek": 2,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 2,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "first-steps",
+     "daysPerWeek": 2,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -31950,14 +33053,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Written for general fitness rather than fat loss."
-    },
-    {
      "templateId": null,
      "daysPerWeek": 3,
      "note": "Laid out by the coach from your answers, not taken from a published plan."
+    },
+    {
+     "templateId": "bodyweight-full-body",
+     "daysPerWeek": 3,
+     "note": "Written for general fitness rather than fat loss."
     }
    ],
    "now": 1773846000000
@@ -32099,9 +33202,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -32140,14 +33243,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
     },
     {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "Written for muscle growth rather than athletic."
+    },
+    {
      "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
-    },
-    {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Written for strength rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -32186,14 +33289,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for strength rather than athletic."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -32232,14 +33335,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Written for strength rather than athletic."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -32285,9 +33388,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2. Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -32326,12 +33429,12 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
+     "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -32372,14 +33475,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -32418,14 +33521,14 @@
      "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
     },
     {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than athletic."
     },
     {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Written for muscle growth rather than athletic."
     }
    ],
    "now": 1773846000000
@@ -33595,7 +34698,7 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "barbell-basics",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
      "note": "Trains 3 days a week instead of 2."
     }
@@ -33615,7 +34718,8 @@
     }
    ],
    "output": [
-    "barbell-basics"
+    "barbell-basics",
+    "starter-push-pull-legs"
    ],
    "now": 1773846000000
   },
@@ -33638,14 +34742,14 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Also fits your goal, your level, your equipment and your days."
     },
     {
-     "templateId": "bodyweight-full-body",
+     "templateId": null,
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -33662,7 +34766,10 @@
      "barbell": true
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -33679,19 +34786,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 4,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -33708,7 +34815,10 @@
      "barbell": true
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -33725,19 +34835,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 6,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "barbell-basics",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -33783,9 +34893,9 @@
      "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": "starter-push-pull-legs",
      "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 2. Uses less equipment than you have."
+     "note": "Trains 3 days a week instead of 2."
     }
    ],
    "now": 1773846000000
@@ -33802,7 +34912,9 @@
      "barbell": false
     }
    ],
-   "output": [],
+   "output": [
+    "starter-push-pull-legs"
+   ],
    "now": 1773846000000
   },
   {
@@ -33819,17 +34931,17 @@
    ],
    "output": [
     {
+     "templateId": "starter-push-pull-legs",
+     "daysPerWeek": 3,
+     "note": "The closest match for your goal, your level, your equipment and 3 days a week."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 3,
-     "note": "No published plan here fits all of your answers, so the coach laid out 3 days for you."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
      "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }
@@ -33848,7 +34960,10 @@
      "barbell": false
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -33865,19 +34980,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 4,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 4,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 4,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -33894,7 +35009,10 @@
      "barbell": false
     }
    ],
-   "output": [],
+   "output": [
+    "starter-upper-lower",
+    "minimalist-upper-lower"
+   ],
    "now": 1773846000000
   },
   {
@@ -33911,19 +35029,19 @@
    ],
    "output": [
     {
+     "templateId": "starter-upper-lower",
+     "daysPerWeek": 6,
+     "note": "The closest match for your goal, your level, your equipment and 4 days a week."
+    },
+    {
+     "templateId": "minimalist-upper-lower",
+     "daysPerWeek": 6,
+     "note": "Also fits your goal, your level, your equipment and your days."
+    },
+    {
      "templateId": null,
      "daysPerWeek": 6,
-     "note": "No published plan here fits all of your answers, so the coach laid out 4 days for you."
-    },
-    {
-     "templateId": "dumbbell-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
-    },
-    {
-     "templateId": "bodyweight-full-body",
-     "daysPerWeek": 3,
-     "note": "Trains 3 days a week instead of 4. Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     }
    ],
    "now": 1773846000000
@@ -34012,12 +35130,12 @@
      "note": "The closest match for your goal, your level, your equipment and 3 days a week."
     },
     {
-     "templateId": "dumbbell-full-body",
+     "templateId": null,
      "daysPerWeek": 3,
-     "note": "Uses less equipment than you have."
+     "note": "Laid out by the coach from your answers, not taken from a published plan."
     },
     {
-     "templateId": "bodyweight-full-body",
+     "templateId": "dumbbell-full-body",
      "daysPerWeek": 3,
      "note": "Uses less equipment than you have."
     }

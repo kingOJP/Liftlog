@@ -228,13 +228,16 @@ Long-term milestones (roughly):
     Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
     `RENAMED_EXERCISES`).
 
-32. ✅ Published plans (`docs/plan-templates.md`) — sixteen known programs (PHUL, Lyle McDonald's
+32. ✅ Published plans (`docs/plan-templates.md`) — nineteen plans, most of them known programs (PHUL, Lyle McDonald's
     upper/lower, PPLUL, Strong Curves, …) as pure data in `planTemplates.ts`. The wizard picks
     the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
     planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
     injuries and the weekly ceiling (+ the coach's own buffer). No match, or no `templateId` →
     the generated split, unchanged. `planChoices()` adds two alternatives, shown behind a button on
-    the plan review, each with a note on what it compromises. The Swift copy is generated
+    the plan review, each with a note on what it compromises. A beginner in a full
+    gym gets machine and dumbbell plans on 3–4 days, with the coach's own layout always one of the
+    three choices for muscle, general or strength without barbells. `docs/plan-template-table.md`
+    is the one-page table of every plan: update it when a plan or `matchTemplates` changes. The Swift copy is generated
     (`Generated/PlanTemplatesData.swift`), so edit plans in TypeScript only.
 
 33. ✅ Published plans that bring their own loading (`loading.ts`, `docs/plan-templates.md`) —

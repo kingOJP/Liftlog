@@ -125,11 +125,14 @@ public enum PlanTemplates {
     // What each compromise costs in the ranking
     // (a plan built only to move the squat, bench and deadlift is a bigger ask
     // of someone who wants something else than one day less is)
-    static let goalCost = 1, liftingOnlyCost = 4, dumbbellCost = 1, bodyweightCost = 2, ownLayoutCost = 2
-    static let fewerDayCost = 3, moreDayCost = 4
-    static let movedLayoutCost = 3
+    static let goalCost = 1.0, liftingOnlyCost = 4.0, dumbbellCost = 1.0, bodyweightCost = 2.0, ownLayoutCost = 2.0
+    /// a beginner's own layout is machines and dumbbells at their level, so it
+    /// beats a plan for another goal or for less equipment
+    static let beginnerOwnLayoutCost = 0.5
+    static let fewerDayCost = 3.0, moreDayCost = 4.0
+    static let movedLayoutCost = 3.0
 
-    static func dayCost(_ diff: Int) -> Int { diff < 0 ? -diff * fewerDayCost : diff * moreDayCost }
+    static func dayCost(_ diff: Int) -> Double { diff < 0 ? Double(-diff) * fewerDayCost : Double(diff) * moreDayCost }
 
     /// The recommended plan, then the others that could also work, always
     /// three. Empty for sport support, which has its own templates.
@@ -137,11 +140,12 @@ public enum PlanTemplates {
         if q.goal == .sportSupport { return [] }
         let days = planDays(q.daysPerWeek, q.experience)
         let access = q.equipmentAccess ?? .fullGym
+        let ownCost = q.experience == .beginner ? beginnerOwnLayoutCost : ownLayoutCost
         let priorities = q.priorityMuscles ?? []
         let exact = match(q)
         func daysNote(_ d: Int) -> String { "Trains \(d) days a week instead of \(days)." }
 
-        var ranked: [(choice: PlanChoice, cost: Int)] = exact.enumerated().map { i, t in
+        var ranked: [(choice: PlanChoice, cost: Double)] = exact.enumerated().map { i, t in
             (PlanChoice(templateId: t.id, daysPerWeek: q.daysPerWeek, note: i == 0
                 ? "The closest match for your goal, your level, your equipment and \(days) days a week."
                 : "Also fits your goal, your level, your equipment and your days."), i == 0 ? -1 : 0)
@@ -151,7 +155,7 @@ public enum PlanTemplates {
             if let focus = t.focusMuscle, !(priorities.count <= maxFocusMuscles && priorities.contains(focus)) { continue }
             // A rack or a gym also has everything a dumbbell or bodyweight plan needs
             let lighterGear = !t.equipment.contains(access)
-            if lighterGear && access != .fullGym && access != .homeRack { continue }
+            if lighterGear && !(access == .fullGym || (access == .homeRack && t.equipment.contains { $0 != .fullGym })) { continue }
             var nearGoal: Goal?
             if t.goals[q.goal.rawValue] == nil {
                 guard let g = (nearGoals[q.goal] ?? []).first(where: { t.goals[$0.rawValue] != nil }) else { continue }
@@ -175,11 +179,11 @@ public enum PlanTemplates {
 
         ranked.append((PlanChoice(templateId: nil, daysPerWeek: q.daysPerWeek, note: exact.isEmpty
             ? "No published plan here fits all of your answers, so the coach laid out \(days) days for you."
-            : "Laid out by the coach from your answers, not taken from a published plan."), exact.isEmpty ? -1 : ownLayoutCost))
+            : "Laid out by the coach from your answers, not taken from a published plan."), exact.isEmpty ? -1 : ownCost))
         for d in [days - 1, days + 1, days - 2, days + 2] where d >= 2 && planDays(d, q.experience) == d {
             ranked.append((PlanChoice(templateId: nil, daysPerWeek: d, note: "\(daysNote(d)) Laid out by the coach from your answers."),
                            ownLayoutCost + movedLayoutCost + dayCost(d - days)))
         }
-        return ranked.jsSorted { Double($0.cost - $1.cost) }.prefix(choiceCount).map(\.choice)
+        return ranked.jsSorted { $0.cost - $1.cost }.prefix(choiceCount).map(\.choice)
     }
 }

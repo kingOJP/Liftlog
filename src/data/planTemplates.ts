@@ -23,6 +23,7 @@ export type PlanTemplateId =
   | 'classic-upper-lower' | 'power-size' | 'dumbbell-full-body' | 'bodyweight-full-body'
   | 'first-steps' | 'lean-strong' | 'five-day-hybrid' | 'glute-focus'
   | 'barbell-basics' | 'tiered-strength' | 'two-day-strength' | 'heavy-volume'
+  | 'starter-push-pull-legs' | 'starter-upper-lower' | 'minimalist-upper-lower'
   | 'advanced-power-size' | 'push-pull-legs' | 'powerlifting-base' | 'powerlifting-peak';
 
 export interface PlanTemplate {
@@ -244,6 +245,42 @@ const firstSteps: DayTemplate[] = [
   },
 ];
 
+// ── A new lifter in a full gym — three days or four ───────────────────────────
+// Machines lead, dumbbells follow, no barbells. Three days split by movement;
+// four alternate one upper and one lower workout, so each is practised twice.
+
+const starter = {
+  chest: slot('Chest', ['Horizontal Press'], ['machine-chest-press', 'dumbbell-bench-press'], [3, 8, 12], main),
+  incline: slot('Chest', ['Horizontal Press'], ['incline-machine-chest-press', 'incline-dumbbell-press'], [3, 8, 12]),
+  shoulders: slot('Delts', ['Vertical Press'], ['machine-shoulder-press', 'seated-db-overhead-press'], [2, 8, 12]),
+  lateral: slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'machine-lateral-raise'], [2, 12, 15]),
+  triceps: slot('Triceps', ['Tricep Extension'], ['tricep-cable-pushdown', 'overhead-db-tricep-ext'], [2, 10, 15]),
+  pulldown: slot('Lats', ['Pull Down', 'Pull Up'], ['lat-pull-down', 'assisted-pull-ups'], [3, 8, 12], main),
+  row: slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row', 'chest-supported-db-row'], [3, 8, 12], main),
+  dbRow: slot('Upper Back', ['Row'], ['chest-supported-db-row', 'bent-over-db-row'], [2, 8, 12]),
+  rearDelt: slot('Delts', ['Face Pull', 'Reverse Fly'], ['face-pulls', 'dumbbell-rear-delt-fly'], [2, 12, 15]),
+  curl: slot('Biceps', ['Curl'], ['dumbbell-curl', 'hammer-curls'], [2, 10, 15]),
+  legPress: slot('Quads', ['Leg Press', 'Squat'], ['leg-press', 'hack-squat', 'goblet-squat'], [3, 8, 12], main),
+  squat: slot('Quads', ['Squat'], ['goblet-squat', 'dumbbell-squat'], [2, 8, 12]),
+  hinge: slot('Hamstrings', ['Hip Hinge'], ['dumbbell-rdl', 'kettlebell-deadlift'], [3, 8, 12], main),
+  legCurl: slot('Hamstrings', ['Leg Curl'], ['seated-leg-curl', 'lying-leg-curl'], [2, 10, 15]),
+  calves: slot('Calves', ['Calf Raise'], ['standing-calf-raises', 'leg-press-calf-raise', 'single-leg-calf-raise'], [3, 10, 15]),
+  abs: slot('Abs', ['Plank'], ['plank'], [2, 20, 40]),
+};
+const starterPpl: DayTemplate[] = [
+  { title: 'Push — Chest, Shoulders, Triceps', slots: [starter.chest, starter.incline, { ...starter.shoulders, main: true }, starter.lateral, starter.triceps] },
+  { title: 'Pull — Back, Biceps, Rear Delts', slots: [starter.pulldown, starter.row, starter.dbRow, starter.rearDelt, starter.curl] },
+  { title: 'Legs — Quads, Hamstrings, Calves, Abs', slots: [starter.legPress, starter.hinge, starter.squat, starter.legCurl, starter.calves, starter.abs] },
+];
+const starterUpper: DayTemplate = {
+  title: 'Upper — Chest, Back, Shoulders, Arms',
+  slots: [starter.chest, starter.row, starter.pulldown, starter.shoulders, starter.triceps, starter.curl],
+};
+const starterLower: DayTemplate = {
+  title: 'Lower — Quads, Hamstrings, Calves, Abs',
+  slots: [starter.legPress, starter.hinge, starter.legCurl, starter.calves, starter.abs],
+};
+
 // ── Lean & Strong — Jeff Nippard's minimalist plan ────────────────────────────
 // Same movements and the same way of splitting them as days are added. Changed
 // on purpose: dumbbell and bodyweight versions lead, and the reps sit at 10–15
@@ -274,6 +311,46 @@ const leanUpper1: DayTemplate = { title: 'Upper — Chest, Back, Shoulders', slo
 const leanLower1: DayTemplate = { title: 'Lower — Hamstrings, Quads, Calves', slots: [lean.hinge, lean.stepUp, lean.glutes, lean.calves] };
 const leanUpper2: DayTemplate = { title: 'Upper — Chest, Back, Arms', slots: [lean.incline, lean.row, lean.curl, lean.rearDelt] };
 const leanLower2: DayTemplate = { title: 'Lower — Quads, Hamstrings, Abs', slots: [lean.squat, lean.legCurl, lean.abs] };
+
+// The same four days for a new lifter who isn't dieting: his machine versions
+// lead again and the reps drop to 8–12. His heavy 4–6 set waits for later.
+const machineFirst = (s: Slot, ids: string[], original?: string): Slot =>
+  ({ ...s, preferIds: ids, original: original ?? EXERCISE_MAP.get(ids[0])!.name, dose: { ...s.dose!, repLow: 8, repHigh: 12 } });
+const minimalistUpperLower: DayTemplate[] = [
+  {
+    ...leanUpper1,
+    slots: [
+      machineFirst(lean.press, ['dumbbell-bench-press', 'machine-chest-press']), machineFirst(lean.pulldown, ['lat-pull-down', 'assisted-pull-ups']),
+      { ...lean.shoulders, preferIds: ['machine-shoulder-press', 'seated-db-overhead-press'], dose: { sets: 2, repLow: 8, repHigh: 12 } },
+      { ...lean.lateral, preferIds: ['machine-lateral-raise', 'dumbbell-lateral-raises'] },
+      { ...lean.triceps, original: 'Overhead Tricep Extension', preferIds: ['overhead-tricep-ext', 'overhead-db-tricep-ext'] },
+    ],
+  },
+  {
+    ...leanLower1,
+    slots: [
+      machineFirst(lean.hinge, ['dumbbell-rdl', 'kettlebell-deadlift']), lean.stepUp,
+      { ...lean.glutes, preferIds: ['hip-thrust-machine', 'dumbbell-hip-thrust'] },
+      { ...lean.calves, original: 'Leg Press Calf Raise', preferIds: ['leg-press-calf-raise', 'single-leg-calf-raise'] },
+    ],
+  },
+  {
+    ...leanUpper2,
+    slots: [
+      machineFirst(lean.incline, ['incline-machine-chest-press', 'incline-dumbbell-press'], 'Incline Smith Machine Press'),
+      machineFirst(lean.row, ['chest-supported-row', 'seated-cable-row', 'chest-supported-db-row'], 'T-Bar Row'), lean.curl, lean.rearDelt,
+      { ...lean.triceps, original: 'Overhead Tricep Extension', preferIds: ['overhead-tricep-ext', 'overhead-db-tricep-ext'], reuse: true },
+    ],
+  },
+  {
+    ...leanLower2,
+    slots: [
+      machineFirst(lean.squat, ['hack-squat', 'leg-press', 'goblet-squat']), lean.legCurl,
+      { ...lean.abs, preferIds: ['cable-crunch', 'reverse-crunches'] },
+      { ...lean.calves, original: 'Leg Press Calf Raise', preferIds: ['leg-press-calf-raise', 'single-leg-calf-raise'], reuse: true },
+    ],
+  },
+];
 const re = (s: Slot): Slot => ({ ...s, reuse: true });
 
 // ── Five-Day Hybrid — Dr. Swole's PPLUL ───────────────────────────────────────
@@ -710,6 +787,43 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     },
   },
   {
+    id: 'starter-push-pull-legs',
+    name: 'Starter Push / Pull / Legs',
+    blurb: 'One pushing day, one pulling day and one leg day, on machines and dumbbells. Each session stays on one area, so it is easy to follow and there is little to set up. Every muscle gets one full day and most of a week to recover.',
+    goals: { hypertrophy: 3, general: 3 },
+    levels: { beginner: 1 },
+    equipment: ['full-gym'],
+    sessionMinutes: 60,
+    layouts: { 3: starterPpl },
+  },
+  {
+    id: 'starter-upper-lower',
+    name: 'Upper / Lower A/B',
+    blurb: 'Two workouts that take turns: A is upper body, B is lower body, and each comes round twice a week. Repeating the same machine and dumbbell lifts is the quickest way to get good at them while every muscle still gets two sessions.',
+    goals: { hypertrophy: 3, general: 3 },
+    levels: { beginner: 1 },
+    equipment: ['full-gym'],
+    sessionMinutes: 60,
+    layouts: {
+      4: [
+        { ...starterUpper, title: `A: ${starterUpper.title}` }, { ...starterLower, title: `B: ${starterLower.title}` },
+        again(starterUpper, `A: ${starterUpper.title}`), again(starterLower, `B: ${starterLower.title}`),
+      ],
+    },
+  },
+  {
+    id: 'minimalist-upper-lower',
+    name: 'Minimalist Upper / Lower',
+    source: 'Jeff Nippard\'s minimalist workout plan',
+    sourceShort: 'Jeff Nippard\'s minimalist plan',
+    blurb: 'Two upper and two lower days with only a handful of lifts in each, mostly on machines. No two days are the same, so you learn more exercises, and the sessions are the shortest of the four-day plans.',
+    goals: { hypertrophy: 3, general: 3 },
+    levels: { beginner: 1 },
+    equipment: ['full-gym'],
+    sessionMinutes: 50,
+    layouts: { 4: minimalistUpperLower },
+  },
+  {
     id: 'bodyweight-full-body',
     name: 'Bodyweight Full Body',
     source: 'the r/bodyweightfitness Recommended Routine',
@@ -1009,6 +1123,9 @@ const LIFTING_ONLY_COST = 4;
 const DUMBBELL_COST = 1;
 const BODYWEIGHT_COST = 2;
 const OWN_LAYOUT_COST = 2;
+// The coach's layout for a beginner is machines and dumbbells at their level, so
+// it beats a plan for another goal or for less equipment
+const BEGINNER_OWN_LAYOUT_COST = 0.5;
 const FEWER_DAY_COST = 3;
 const MORE_DAY_COST = 4;
 /** the coach's layout on other days only fills a list nothing else can */
@@ -1029,6 +1146,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
   const access = q.equipmentAccess ?? 'full-gym';
   const priorities = q.priorityMuscles ?? [];
   const exact = matchTemplates(q);
+  const ownCost = q.experience === 'beginner' ? BEGINNER_OWN_LAYOUT_COST : OWN_LAYOUT_COST;
   const daysNote = (d: number) => `Trains ${d} days a week instead of ${days}.`;
 
   const ranked: { choice: PlanChoice; cost: number }[] = exact.map((t, i) => ({
@@ -1046,7 +1164,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) continue;
     // A rack or a gym also has everything a dumbbell or bodyweight plan needs
     const lighterGear = !t.equipment.includes(access);
-    if (lighterGear && access !== 'full-gym' && access !== 'home-rack') continue;
+    if (lighterGear && !(access === 'full-gym' || (access === 'home-rack' && t.equipment.some(e => e !== 'full-gym')))) continue;
     const nearGoal = t.goals[q.goal] ? null : (NEAR_GOALS[q.goal] ?? []).find(g => t.goals[g]);
     if (nearGoal === undefined) continue;
     const layouts = Object.keys(q.experience === 'beginner' ? t.beginnerLayouts ?? t.layouts : t.layouts).map(Number)
@@ -1074,7 +1192,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
         ? `No published plan here fits all of your answers, so the coach laid out ${days} days for you.`
         : 'Laid out by the coach from your answers, not taken from a published plan.',
     },
-    cost: exact.length === 0 ? -1 : OWN_LAYOUT_COST,
+    cost: exact.length === 0 ? -1 : ownCost,
   });
   for (const d of [days - 1, days + 1, days - 2, days + 2]) {
     if (d < 2 || planDays(d, q.experience) !== d) continue;
