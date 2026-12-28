@@ -1,4 +1,4 @@
-import { prescriptionDetail } from '../data/program';
+import { prescriptionDetail, slotDisplayName } from '../data/program';
 import { useMemo } from 'react';
 import type { SharedWorkout } from '../data/share';
 import { resolveSharedExercises } from '../data/share';
@@ -40,7 +40,7 @@ export default function SharedWorkoutView({ shared, onStart, onAddToProgram, onD
           {resolved.map(({ exercise, existing }) => (
             <div key={exercise.id} className="shared-exercise">
               <div className="shared-exercise-info">
-                <span className="shared-exercise-name">{exercise.name}</span>
+                <span className="shared-exercise-name">{slotDisplayName(exercise)}</span>
                 <span className="shared-exercise-meta">
                   {prescriptionDetail(exercise)}
                 </span>

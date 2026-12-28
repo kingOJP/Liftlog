@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { isRetiredExercise } from '../data/legacyIds';
 import { getExerciseLibrary } from '../data/programStore';
 import { getExerciseMeta } from '../data/exercises';
 import { filterExercises } from '../data/search';
@@ -12,7 +13,7 @@ interface Props {
 export default function ExerciseListView({ onBack, onSelectExercise }: Props) {
   const [query, setQuery] = useState('');
   const exercises = useMemo(
-    () => getExerciseLibrary().filter(e => !e.archived).sort((a, b) => a.name.localeCompare(b.name)),
+    () => getExerciseLibrary().filter(e => !e.archived && !isRetiredExercise(e.id)).sort((a, b) => a.name.localeCompare(b.name)),
     [],
   );
   // Same matcher as the add-exercise picker, so the two never disagree.

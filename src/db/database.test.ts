@@ -13,7 +13,7 @@ import {
   createSession, completeSession, touchSession, ensureSessionGuids,
   addSetLog, getSession, updateSessionDate, getSetLogsForSession,
   deleteSetLogsForSession, deleteSetLogsByExerciseId, hasSetLogsForExercise,
-  purgeEmptySessions, migrateExerciseIds, remapSetLogExerciseIds,
+  purgeEmptySessions, migrateExerciseIds, remapSetLogExerciseIds, foldVariationMerges,
   dumpIDB, clearIDB, mergeServerSessions,
 } from './database';
 import { getSessionTombstones } from '../data/sessionTombstones';
@@ -240,6 +240,38 @@ describe('exercise id migrations', () => {
     // The remap must propagate as the newer document, or other devices keep the old ids.
     expect((await getSession(id))!.updatedAt!).toBeGreaterThan(before);
     vi.useRealTimers();
+  });
+
+  it('folds a retired exercise into its survivor as a variation, and bumps the session', async () => {
+    const id = await createSession(1, 1, 1_000);
+    await addSetLog(id, 'flat-barbell-bench-press', 1, 225, 5, 0);
+    await addSetLog(id, 'flat-barbell-bench-press', 2, 225, 5, 0);
+    await addSetLog(id, 'close-grip-bench-press', 1, 185, 8, 1);
+    await addSetLog(id, 'close-grip-bench-press', 2, 185, 7, 1);
+    await completeSession(id, 61_000);
+    const before = (await getSession(id))!.updatedAt ?? 0;
+    vi.setSystemTime(Date.now() + 1000);
+
+    expect(await migrateExerciseIds()).toBe(2);
+    const logs = (await getSetLogsForSession(id)).sort((a, b) => a.setNumber - b.setNumber);
+    expect(logs.map(l => [l.exerciseId, l.setNumber, l.weight, l.grip ?? null])).toEqual([
+      ['flat-barbell-bench-press', 1, 225, null],
+      ['flat-barbell-bench-press', 2, 225, null],
+      // Numbered after the bench sets so one session's two runs never collide.
+      ['flat-barbell-bench-press', 3, 185, 'close'],
+      ['flat-barbell-bench-press', 4, 185, 'close'],
+    ]);
+    expect((await getSession(id))!.updatedAt!).toBeGreaterThan(before);
+    expect(await migrateExerciseIds()).toBe(0);
+    vi.useRealTimers();
+  });
+
+  it('keeps a variation the folded set already recorded', async () => {
+    expect(foldVariationMerges([
+      { sessionId: 1, exerciseId: 'close-grip-bench-press', setNumber: 1, weight: 185, reps: 5, technique: 'paused', grip: 'wide' },
+    ])).toEqual([
+      { sessionId: 1, exerciseId: 'flat-barbell-bench-press', setNumber: 1, weight: 185, reps: 5, technique: 'paused', grip: 'wide' },
+    ]);
   });
 
   it('ignores a merge map with nothing relevant in it', async () => {

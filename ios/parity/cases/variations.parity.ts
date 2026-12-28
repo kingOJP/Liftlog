@@ -4,10 +4,11 @@ import {
   TECHNIQUE_INFO, GRIP_INFO, SET_TECHNIQUES, GRIPS, isExtension, isRepStyle, styleOf, variationKey, sameVariation,
   hasVariation, variationLabel, setCredit, countsForStrength, gripOptionsFor, techniqueOptionsFor,
   extensionOptionsFor, adjustInvolvement, LIMB_INFO, LIMBS, limbOptionsFor, oneSidedLoad,
+  variationName, effectiveLimb, defaultLimbFor,
 } from '../../../src/data/variations';
 import type { SetVariation, Involvement } from '../../../src/data/variations';
-import { MOVEMENT_PATTERNS, WEIGHT_TYPES } from '../../../src/data/taxonomy';
-import type { MovementPattern, WeightType } from '../../../src/data/taxonomy';
+import { MOVEMENT_PATTERNS, WEIGHT_TYPES, EQUIPMENT_OPTIONS } from '../../../src/data/taxonomy';
+import type { Equipment, MovementPattern, WeightType } from '../../../src/data/taxonomy';
 
 const VARIATIONS: (SetVariation | null)[] = [null, {}];
 for (const t of [undefined, ...SET_TECHNIQUES]) for (const g of [undefined, ...GRIPS]) {
@@ -49,6 +50,14 @@ it('variations fixture', () => {
       f.record(`limb options ${p} ${w}`, 'limbOptions', [p, w, null], limbOptionsFor);
     }
   }
+  for (const id of ['bent-over-db-row', 'kettlebell-single-arm-press', 'kettlebell-single-arm-row', 'concentration-curl', 'seated-cable-row', null]) {
+    f.record(`limb options id ${id}`, 'limbOptions', ['Row', 'Dumbbell', 'Some Row', id], limbOptionsFor);
+    f.record(`default limb ${id}`, 'defaultLimb', [id], defaultLimbFor);
+    for (const l of [null, 'bogus', ...LIMBS]) f.record(`effective limb ${id} ${l}`, 'effectiveLimb', [id, l], effectiveLimb);
+  }
+  for (const v of [null, {}, ...VARIATIONS.slice(2, 40), ...LIMB_VARIATIONS] as (SetVariation | null)[]) {
+    f.record(`name ${JSON.stringify(v)}`, 'variationName', ['Lat Pull Down', v], variationName);
+  }
   for (const name of ['Bent Over One Arm Dumbbell Row', 'Kettlebell Single-Arm Row', 'Single Leg Press', 'UNILATERAL row', 'One-leg curl', 'Dumbbell Row', 'Singles']) {
     f.record(`limb options named ${name}`, 'limbOptions', ['Row', 'Dumbbell', name], limbOptionsFor);
   }
@@ -66,8 +75,16 @@ it('variations fixture', () => {
   for (const [a, b] of pairs) f.record(`same ${JSON.stringify([a, b])}`, 'sameVariation', [a, b], sameVariation);
   for (const p of [null, ...MOVEMENT_PATTERNS] as (MovementPattern | null)[]) {
     f.record(`options ${p}`, 'options', [p], (x: MovementPattern | null) => ({
-      grips: gripOptionsFor(x), techniques: techniqueOptionsFor(x), timedTechniques: techniqueOptionsFor(x, 'seconds'),
+      techniques: techniqueOptionsFor(x), timedTechniques: techniqueOptionsFor(x, 'seconds'),
     }));
+    for (const w of [null, ...WEIGHT_TYPES] as (WeightType | null)[]) {
+      for (const e of [null, ...EQUIPMENT_OPTIONS] as (Equipment | null)[]) {
+        f.record(`grips ${p} ${w} ${e}`, 'gripOptions', [p, w, e, null], gripOptionsFor);
+      }
+    }
+  }
+  for (const id of ['t-bar-row', 'landmine-press', 'trap-bar-deadlift', 'good-mornings', 'tricep-cable-pushdown', 'cable-pushdown', 'barbell-rows']) {
+    f.record(`grips id ${id}`, 'gripOptions', ['Row', 'Barbell', 'None', id], gripOptionsFor);
   }
   f.record('extension options', 'extensionOptions', [], () => [extensionOptionsFor(), extensionOptionsFor('seconds')]);
   const bases: [MovementPattern, Involvement[]][] = [

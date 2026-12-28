@@ -142,7 +142,7 @@ extension LiftLogStore {
     /// database.ts `migrateExerciseIds`: legacy `-d1/-d2/-d4` set-log ids → canonical.
     /// Returns how many rows were remapped.
     @discardableResult
-    public func migrateExerciseIds() throws -> Int {
+    public func migrateExerciseIds(now: Double = LiftLogEnv.now()) throws -> Int {
         var fixed = 0
         try db.transaction {
             for (legacy, canonical) in ProgramStore.legacyIdMap {
@@ -152,7 +152,50 @@ extension LiftLogStore {
                 fixed += n
             }
         }
-        return fixed
+        // Retired exercises fold into their survivor as a variation; each folded
+        // session is replaced in one transaction and bumped so the fold syncs.
+        let all = try allSetLogs()
+        let folded = Self.foldVariationMerges(all)
+        for sessionId in Set(folded.map(\.sessionId)).sorted() {
+            let byId = Dictionary(folded.filter { $0.sessionId == sessionId }.compactMap { s in s.id.map { ($0, s) } }, uniquingKeysWith: { a, _ in a })
+            let next = all.filter { $0.sessionId == sessionId }.map { s in s.id.flatMap { byId[$0] } ?? s }
+            try replaceSets(sessionId: sessionId, sets: next, updatedAt: now)
+        }
+        return fixed + folded.count
+    }
+
+    /// database.ts `foldVariationMerges`: set logs of a retired exercise rewritten
+    /// as its survivor, carrying only the variation dimensions the set doesn't
+    /// already record, numbered after the survivor's own sets in that session.
+    public static func foldVariationMerges(_ logs: [SetLog]) -> [SetLog] {
+        var out: [SetLog] = []
+        var sessionOrder: [Int] = []
+        var bySession: [Int: [SetLog]] = [:]
+        for l in logs where ProgramStore.variationMerges[l.exerciseId] != nil {
+            if bySession[l.sessionId] == nil { sessionOrder.append(l.sessionId) }
+            bySession[l.sessionId, default: []].append(l)
+        }
+        for sessionId in sessionOrder {
+            let merged = bySession[sessionId] ?? []
+            var fromIds: [String] = []
+            for l in merged where !fromIds.contains(l.exerciseId) { fromIds.append(l.exerciseId) }
+            for from in fromIds {
+                guard let merge = ProgramStore.variationMerges[from] else { continue }
+                let offset = logs.filter { $0.sessionId == sessionId && $0.exerciseId == merge.to }.map(\.setNumber).max() ?? 0
+                let mine = merged.filter { $0.exerciseId == from }.enumerated()
+                    .sorted { $0.element.setNumber != $1.element.setNumber ? $0.element.setNumber < $1.element.setNumber : $0.offset < $1.offset }
+                    .map(\.element)
+                for var l in mine {
+                    l.exerciseId = merge.to
+                    l.setNumber += max(0, offset)
+                    if l.technique == nil, let t = merge.variation.technique { l.technique = t }
+                    if l.grip == nil, let g = merge.variation.grip { l.grip = g }
+                    if l.limb == nil, let lb = merge.variation.limb { l.limb = lb }
+                    out.append(l)
+                }
+            }
+        }
+        return out
     }
 
     /// database.ts `clearIDB`: every workout row. Used only by the account-switch wipe.

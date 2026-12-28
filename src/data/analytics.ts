@@ -11,7 +11,7 @@ import { startOfWeek } from './program';
 import type { Goal, ExperienceLevel } from './plan';
 import { EXERCISES, EXERCISE_MAP, getExerciseMeta, headsFor } from './exercises';
 import { getExerciseLibrary } from './programStore';
-import { adjustInvolvement, countsForStrength, setCredit, variationKey } from './variations';
+import { adjustInvolvement, countsForStrength, effectiveLimb, setCredit, variationKey } from './variations';
 import type { SetVariation } from './variations';
 
 // Secondary muscles count as a fraction of a direct ("hard") set
@@ -280,7 +280,10 @@ export function musclesForSet(id: string, variation: SetVariation | null | undef
   const base: MuscleInvolvement[] = [];
   if (identity.primaryMuscle) base.push({ muscle: identity.primaryMuscle, weight: 1 });
   for (const sm of identity.secondaryMuscles) if (sm) base.push({ muscle: sm, weight: SECONDARY_SET_WEIGHT });
-  return adjustInvolvement(base, identity.workoutType, variation);
+  // An unmarked set of a one-arm-by-default lift (a bent-over dumbbell row) was
+  // one arm; a two-arm set of it was not. Read the side the set actually had.
+  const limb = effectiveLimb(id, variation?.limb);
+  return adjustInvolvement(base, identity.workoutType, { ...variation, limb: limb ?? undefined });
 }
 
 /** A program slot's muscles, read through the variation it prescribes (if any). */

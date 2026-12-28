@@ -25274,7 +25274,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -25457,7 +25457,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -25776,7 +25776,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -25959,7 +25959,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -26820,7 +26820,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -26829,7 +26829,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -27040,14 +27040,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -27399,7 +27399,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -27408,7 +27408,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -27619,14 +27619,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -28489,7 +28489,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -28537,7 +28537,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -28764,7 +28764,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 22.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -28799,7 +28799,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -29166,7 +29166,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -29214,7 +29214,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -29441,7 +29441,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 22.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -29476,7 +29476,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -32273,7 +32273,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -32456,7 +32456,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -32777,7 +32777,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -32960,7 +32960,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -33824,7 +33824,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -33833,7 +33833,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -34045,14 +34045,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -34405,7 +34405,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -34414,7 +34414,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -34626,14 +34626,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -35498,7 +35498,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 4,
         "repHigh": 6,
@@ -35547,7 +35547,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -35774,7 +35774,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 24 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -35809,7 +35809,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -36179,7 +36179,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 4,
         "repHigh": 6,
@@ -36228,7 +36228,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -36455,7 +36455,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 24 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -36490,7 +36490,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -39257,7 +39257,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -39440,7 +39440,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -39759,7 +39759,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -39942,7 +39942,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -40803,7 +40803,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -40812,7 +40812,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -41023,14 +41023,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -41382,7 +41382,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -41391,7 +41391,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -41602,14 +41602,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -42472,7 +42472,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -42520,7 +42520,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -42747,7 +42747,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 22.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -42782,7 +42782,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -43149,7 +43149,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -43197,7 +43197,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -43424,7 +43424,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 22.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -43459,7 +43459,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -46224,7 +46224,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -46407,7 +46407,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -46727,7 +46727,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -46910,7 +46910,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -47772,7 +47772,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 5,
         "repHigh": 8,
@@ -47781,7 +47781,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -47992,14 +47992,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -48351,7 +48351,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 5,
         "repHigh": 8,
@@ -48360,7 +48360,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -48571,14 +48571,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -49441,7 +49441,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -49489,7 +49489,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 5,
         "repHigh": 8,
@@ -49716,7 +49716,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 24 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -49751,7 +49751,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -50120,7 +50120,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -50168,7 +50168,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 5,
         "repHigh": 8,
@@ -50395,7 +50395,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 24 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -50430,7 +50430,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -53197,7 +53197,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -53380,7 +53380,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -53699,7 +53699,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -53882,7 +53882,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -54743,7 +54743,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -54752,7 +54752,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -54963,14 +54963,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -55322,7 +55322,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -55331,7 +55331,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -55542,14 +55542,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -56412,7 +56412,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -56460,7 +56460,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -56687,7 +56687,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 22.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -56722,7 +56722,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -57089,7 +57089,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -57137,7 +57137,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -57364,7 +57364,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 22.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -57399,7 +57399,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -67314,7 +67314,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -67500,7 +67500,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -69892,7 +69892,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -70115,7 +70115,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -74879,7 +74879,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -75065,7 +75065,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -77459,7 +77459,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -77468,7 +77468,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -77683,14 +77683,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -82442,7 +82442,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -82628,7 +82628,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -85020,7 +85020,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -85243,7 +85243,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -90002,7 +90002,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -90188,7 +90188,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -92581,7 +92581,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 5,
         "repHigh": 8,
@@ -92804,7 +92804,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -97563,7 +97563,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -97749,7 +97749,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -100141,7 +100141,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -100364,7 +100364,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -112482,7 +112482,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -112668,7 +112668,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -115021,7 +115021,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -115207,7 +115207,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -117560,7 +117560,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -117583,11 +117583,11 @@
         "rangeSource": "plan"
        },
        {
-        "id": "close-grip-bench-press",
-        "name": "Close Grip Bench Press",
+        "id": "dumbbell-kickbacks",
+        "name": "Dumbbell Tricep Kickbacks",
         "sets": 2,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 10,
+        "repHigh": 15,
         "rangeSource": "plan"
        }
       ]
@@ -117746,7 +117746,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -117766,11 +117766,11 @@
       "reason": "Beginner-friendly Biceps work — easy to learn and load safely while you build a base."
      },
      {
-      "exerciseId": "close-grip-bench-press",
-      "name": "Close Grip Bench Press",
+      "exerciseId": "dumbbell-kickbacks",
+      "name": "Dumbbell Tricep Kickbacks",
       "dayId": 3,
       "status": "new",
-      "reason": "Direct Triceps work (horizontal press) — an evidence-based pick for this slot."
+      "reason": "Beginner-friendly Triceps work — easy to learn and load safely while you build a base."
      },
      {
       "exerciseId": "single-leg-rdl",
@@ -117814,12 +117814,12 @@
     ],
     "muscleWeeklySets": [
      {
-      "muscle": "Delts",
+      "muscle": "Glutes",
       "sets": 11
      },
      {
-      "muscle": "Glutes",
-      "sets": 11
+      "muscle": "Delts",
+      "sets": 10
      },
      {
       "muscle": "Biceps",
@@ -117847,7 +117847,7 @@
      },
      {
       "muscle": "Chest",
-      "sets": 7
+      "sets": 6
      },
      {
       "muscle": "Lower Back",
@@ -120099,7 +120099,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -120122,11 +120122,11 @@
         "rangeSource": "plan"
        },
        {
-        "id": "close-grip-bench-press",
-        "name": "Close Grip Bench Press",
+        "id": "dumbbell-skull-crushers",
+        "name": "Dumbbell Skull Crushers",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 10,
+        "repHigh": 15,
         "rangeSource": "plan"
        }
       ]
@@ -120285,7 +120285,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -120305,11 +120305,11 @@
       "reason": "Direct Biceps work (curl) — an evidence-based pick for this slot."
      },
      {
-      "exerciseId": "close-grip-bench-press",
-      "name": "Close Grip Bench Press",
+      "exerciseId": "dumbbell-skull-crushers",
+      "name": "Dumbbell Skull Crushers",
       "dayId": 3,
       "status": "new",
-      "reason": "Direct Triceps work (horizontal press) — an evidence-based pick for this slot."
+      "reason": "Direct Triceps work (tricep extension) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "good-mornings",
@@ -120354,7 +120354,7 @@
     "muscleWeeklySets": [
      {
       "muscle": "Delts",
-      "sets": 15
+      "sets": 13.5
      },
      {
       "muscle": "Glutes",
@@ -120386,7 +120386,7 @@
      },
      {
       "muscle": "Chest",
-      "sets": 7.5
+      "sets": 6
      },
      {
       "muscle": "Lower Back",
@@ -122639,7 +122639,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -122662,11 +122662,11 @@
         "rangeSource": "plan"
        },
        {
-        "id": "close-grip-bench-press",
-        "name": "Close Grip Bench Press",
+        "id": "dumbbell-skull-crushers",
+        "name": "Dumbbell Skull Crushers",
         "sets": 3,
-        "repLow": 8,
-        "repHigh": 12,
+        "repLow": 10,
+        "repHigh": 15,
         "rangeSource": "plan"
        }
       ]
@@ -122825,7 +122825,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -122845,11 +122845,11 @@
       "reason": "Direct Biceps work (curl) — an evidence-based pick for this slot."
      },
      {
-      "exerciseId": "close-grip-bench-press",
-      "name": "Close Grip Bench Press",
+      "exerciseId": "dumbbell-skull-crushers",
+      "name": "Dumbbell Skull Crushers",
       "dayId": 3,
       "status": "new",
-      "reason": "Direct Triceps work (horizontal press) — an evidence-based pick for this slot."
+      "reason": "Direct Triceps work (tricep extension) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "good-mornings",
@@ -122894,7 +122894,7 @@
     "muscleWeeklySets": [
      {
       "muscle": "Delts",
-      "sets": 15
+      "sets": 13.5
      },
      {
       "muscle": "Glutes",
@@ -122926,7 +122926,7 @@
      },
      {
       "muscle": "Chest",
-      "sets": 7.5
+      "sets": 6
      },
      {
       "muscle": "Lower Back",
@@ -125056,7 +125056,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -125263,7 +125263,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -127580,7 +127580,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -127787,7 +127787,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -130104,7 +130104,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -130311,7 +130311,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -132628,7 +132628,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -132751,7 +132751,7 @@
        },
        {
         "id": "kettlebell-single-arm-row",
-        "name": "Kettlebell Single-Arm Row",
+        "name": "Kettlebell Row",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -132844,7 +132844,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -132937,7 +132937,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -135167,7 +135167,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -135176,7 +135176,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -135290,7 +135290,7 @@
        },
        {
         "id": "kettlebell-single-arm-row",
-        "name": "Kettlebell Single-Arm Row",
+        "name": "Kettlebell Row",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -135383,14 +135383,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -135476,7 +135476,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -137707,7 +137707,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -137716,7 +137716,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -137830,7 +137830,7 @@
        },
        {
         "id": "kettlebell-single-arm-row",
-        "name": "Kettlebell Single-Arm Row",
+        "name": "Kettlebell Row",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -137923,14 +137923,14 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -138016,7 +138016,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-row",
-      "name": "Kettlebell Single-Arm Row",
+      "name": "Kettlebell Row",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -138959,7 +138959,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139057,7 +139057,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139099,7 +139099,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -139169,7 +139169,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -139319,7 +139319,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139408,7 +139408,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139443,7 +139443,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -139506,7 +139506,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -139663,7 +139663,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139712,7 +139712,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139761,7 +139761,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -139803,7 +139803,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -139838,7 +139838,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 2,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -139873,7 +139873,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -140030,7 +140030,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -140079,7 +140079,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -140128,7 +140128,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -140170,7 +140170,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -140205,7 +140205,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 2,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -140240,7 +140240,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -142620,7 +142620,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -142746,7 +142746,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 2,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -145188,7 +145188,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -145314,7 +145314,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 2,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot."
@@ -145866,7 +145866,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -145955,7 +145955,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -145990,7 +145990,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -146053,7 +146053,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -151967,7 +151967,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -152136,7 +152136,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -157032,7 +157032,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -157218,7 +157218,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -162115,7 +162115,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -162301,7 +162301,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -167198,7 +167198,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -167384,7 +167384,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -172285,7 +172285,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -172471,7 +172471,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -177372,7 +177372,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -177558,7 +177558,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -179957,7 +179957,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -180180,7 +180180,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -185000,7 +185000,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -185223,7 +185223,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -192459,7 +192459,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -192645,7 +192645,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -195122,7 +195122,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -195387,7 +195387,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -200209,7 +200209,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -200395,7 +200395,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -202826,7 +202826,7 @@
        },
        {
         "id": "kettlebell-single-arm-press",
-        "name": "Kettlebell Single-Arm Overhead Press",
+        "name": "Kettlebell Overhead Press",
         "sets": 3,
         "repLow": 4,
         "repHigh": 6,
@@ -202875,7 +202875,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 4,
         "repLow": 4,
         "repHigh": 6,
@@ -203105,7 +203105,7 @@
      },
      {
       "exerciseId": "kettlebell-single-arm-press",
-      "name": "Kettlebell Single-Arm Overhead Press",
+      "name": "Kettlebell Overhead Press",
       "dayId": 4,
       "status": "new",
       "reason": "Direct Delts work (vertical press) — an evidence-based pick for this slot. −1 set — Delts projected 23.5 weekly sets once the secondary work from your compounds is counted, past the 20-set ceiling."
@@ -203140,7 +203140,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -207958,7 +207958,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -208144,7 +208144,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -210621,7 +210621,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12,
@@ -210886,7 +210886,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 5,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -211686,7 +211686,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -211785,7 +211785,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -211827,7 +211827,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -211897,7 +211897,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -212650,7 +212650,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -212749,7 +212749,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -212791,7 +212791,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -212861,7 +212861,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -213624,7 +213624,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -213723,7 +213723,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -213766,7 +213766,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -213836,7 +213836,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -214601,7 +214601,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -214700,7 +214700,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -214743,7 +214743,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -214813,7 +214813,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -215602,7 +215602,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -215701,7 +215701,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -215750,7 +215750,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -215820,7 +215820,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -216605,7 +216605,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -216704,7 +216704,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -216753,7 +216753,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -216823,7 +216823,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -217577,7 +217577,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -217676,7 +217676,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -217718,7 +217718,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -217788,7 +217788,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -218537,7 +218537,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -218636,7 +218636,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -218678,7 +218678,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -218748,7 +218748,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -219498,7 +219498,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -219597,7 +219597,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 2,
         "repLow": 8,
         "repHigh": 12,
@@ -219639,7 +219639,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -219709,7 +219709,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -220458,7 +220458,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -220557,7 +220557,7 @@
        },
        {
         "id": "bent-over-db-row",
-        "name": "Bent Over One Arm Dumbbell Row",
+        "name": "Bent Over Dumbbell Rows",
         "sets": 3,
         "repLow": 6,
         "repHigh": 10,
@@ -220599,7 +220599,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 1,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."
@@ -220669,7 +220669,7 @@
      },
      {
       "exerciseId": "bent-over-db-row",
-      "name": "Bent Over One Arm Dumbbell Row",
+      "name": "Bent Over Dumbbell Rows",
       "dayId": 3,
       "status": "new",
       "reason": "Direct Upper Back work (row) — an evidence-based pick for this slot."

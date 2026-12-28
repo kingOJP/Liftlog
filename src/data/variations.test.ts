@@ -3,7 +3,7 @@ import {
   adjustInvolvement, setCredit, countsForStrength, isExtension, styleOf, sameVariation,
   variationLabel, variationKey, gripOptionsFor, techniqueOptionsFor, extensionOptionsFor,
   EXTENSION_SET_CREDIT, SET_TECHNIQUES, GRIPS, TECHNIQUE_INFO, GRIP_INFO,
-  limbOptionsFor, oneSidedLoad, hasVariation,
+  limbOptionsFor, oneSidedLoad, hasVariation, variationName, effectiveLimb, defaultLimbFor,
 } from './variations';
 import type { Involvement } from './variations';
 
@@ -125,11 +125,33 @@ describe('style comparison', () => {
 });
 
 describe('which options a movement offers', () => {
-  it('offers grips only where grip is a variable', () => {
-    expect(gripOptionsFor('Row')).toContain('underhand');
-    expect(gripOptionsFor('Horizontal Press')).toEqual(['close', 'wide', 'neutral']);
-    expect(gripOptionsFor('Squat')).toEqual([]);
-    expect(gripOptionsFor(null)).toEqual([]);
+  it('offers grips only where the implement lets the hands move', () => {
+    // A bar can be narrowed or widened; a dumbbell has no width at all.
+    expect(gripOptionsFor('Horizontal Press', 'Barbell', 'Bench')).toEqual(['close', 'wide']);
+    expect(gripOptionsFor('Horizontal Press', 'Dumbbell', 'Bench')).toEqual([]);
+    expect(gripOptionsFor('Horizontal Press', 'Machine', 'Smith Machine')).toEqual(['close', 'wide']);
+    expect(gripOptionsFor('Curl', 'Dumbbell', 'Bench')).toEqual([]);
+    expect(gripOptionsFor('Curl', 'EZ Bar', 'None')).toEqual(['close', 'wide']);
+    // Overhead press: width on a barbell, handle orientation on a machine.
+    expect(gripOptionsFor('Vertical Press', 'Barbell', 'Squat Rack')).toEqual(['close', 'wide']);
+    expect(gripOptionsFor('Vertical Press', 'Machine', 'Machine')).toEqual(['neutral', 'overhand']);
+    expect(gripOptionsFor('Vertical Press', 'Dumbbell', 'Bench')).toEqual([]);
+    // A straight bar can't be held neutral; handles can.
+    expect(gripOptionsFor('Row', 'Barbell', 'None')).toEqual(['close', 'wide', 'underhand']);
+    expect(gripOptionsFor('Row', 'Machine', 'Cable Machine')).toEqual(['close', 'wide', 'neutral', 'underhand']);
+    expect(gripOptionsFor('Pull Down', 'Machine', 'Cable Machine')).toEqual(['close', 'wide', 'neutral', 'underhand']);
+    // Underhand on the bar is Chin Ups, its own exercise.
+    expect(gripOptionsFor('Pull Up', 'Bodyweight', 'Pull Up Bar')).toEqual(['close', 'wide', 'neutral']);
+    expect(gripOptionsFor('Squat', 'Barbell', 'Squat Rack')).toEqual([]);
+    expect(gripOptionsFor(null, 'Barbell', null)).toEqual([]);
+  });
+
+  it('corrects the implement rule where an exercise breaks it', () => {
+    expect(gripOptionsFor('Row', 'Barbell', 'Machine', 't-bar-row')).toEqual(['close', 'wide', 'neutral']);
+    expect(gripOptionsFor('Vertical Press', 'Barbell', 'None', 'landmine-press')).toEqual([]);
+    expect(gripOptionsFor('Hip Hinge', 'Barbell', 'None', 'trap-bar-deadlift')).toEqual([]);
+    expect(gripOptionsFor('Tricep Extension', 'Machine', 'Cable Machine', 'tricep-cable-pushdown')).toEqual(['underhand']);
+    expect(gripOptionsFor('Tricep Extension', 'Machine', 'Cable Machine', 'cable-kick-backs')).toEqual([]);
   });
 
   it('offers deficit only where a block changes the lift, and nothing for timed holds', () => {
@@ -166,8 +188,8 @@ describe('one side at a time (limb)', () => {
     expect(limbOptionsFor('Row', 'Barbell')).toEqual([]);
     expect(limbOptionsFor('Curl', 'EZ Bar')).toEqual([]);
     expect(limbOptionsFor('Squat', 'Dumbbell')).toEqual([]);
-    expect(limbOptionsFor('Row', 'Dumbbell', 'Bent Over One Arm Dumbbell Row')).toEqual([]);
-    expect(limbOptionsFor('Vertical Press', 'Kettlebell', 'Kettlebell Single-Arm Overhead Press')).toEqual([]);
+    expect(limbOptionsFor('Row', 'Dumbbell', 'Some One Arm Dumbbell Row')).toEqual([]);
+    expect(limbOptionsFor('Curl', 'Dumbbell', 'Concentration Curl', 'concentration-curl')).toEqual([]);
     expect(limbOptionsFor(null, 'Dumbbell')).toEqual([]);
   });
 
@@ -186,5 +208,42 @@ describe('one side at a time (limb)', () => {
     expect(oneSidedLoad(95, 'Machine')).toBe(47.5);
     expect(oneSidedLoad(95, null)).toBe(47.5);
     expect(oneSidedLoad(0, 'Machine')).toBe(0);
+  });
+});
+
+describe('one-arm-by-default lifts', () => {
+  it('offers two arms, not one, on a lift that is normally done one arm at a time', () => {
+    expect(defaultLimbFor('bent-over-db-row')).toBe('single-arm');
+    expect(limbOptionsFor('Row', 'Dumbbell', 'Bent Over Dumbbell Rows', 'bent-over-db-row')).toEqual(['two-arm']);
+    expect(limbOptionsFor('Vertical Press', 'Kettlebell', 'Kettlebell Overhead Press', 'kettlebell-single-arm-press')).toEqual(['two-arm']);
+    expect(defaultLimbFor('seated-cable-row')).toBeNull();
+  });
+
+  it('reads an unmarked set through the exercise default', () => {
+    expect(effectiveLimb('bent-over-db-row', undefined)).toBe('single-arm');
+    expect(effectiveLimb('bent-over-db-row', 'two-arm')).toBeNull();
+    expect(effectiveLimb('seated-cable-row', undefined)).toBeNull();
+    expect(effectiveLimb('seated-cable-row', 'single-arm')).toBe('single-arm');
+  });
+
+  it('keeps two-arm sets apart from the one-arm default', () => {
+    expect(variationKey({ limb: 'two-arm' })).toBe('||two-arm');
+    expect(sameVariation({ limb: 'two-arm' }, {})).toBe(false);
+  });
+});
+
+describe('the name of a varied slot', () => {
+  it('reads side, grip, exercise, then the rep style after a dash', () => {
+    expect(variationName('Lat Pull Down', { limb: 'single-arm', grip: 'close', technique: 'paused' }))
+      .toBe('Single Arm Close Grip Lat Pull Down - Paused');
+    expect(variationName('Lat Pull Down', { grip: 'wide' })).toBe('Wide Grip Lat Pull Down');
+    expect(variationName('Romanian Deadlifts', { technique: 'tempo' })).toBe('Romanian Deadlifts - Tempo');
+    expect(variationName('Bent Over Dumbbell Rows', { limb: 'two-arm' })).toBe('Two Arm Bent Over Dumbbell Rows');
+  });
+
+  it('leaves a plain slot and an extension alone', () => {
+    expect(variationName('Lat Pull Down', {})).toBe('Lat Pull Down');
+    expect(variationName('Lat Pull Down', null)).toBe('Lat Pull Down');
+    expect(variationName('Lat Pull Down', { technique: 'drop' })).toBe('Lat Pull Down');
   });
 });

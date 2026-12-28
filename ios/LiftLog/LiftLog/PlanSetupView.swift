@@ -524,7 +524,7 @@ struct PlanSetupView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(ex.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+                    Text(ProgramMath.slotDisplayName(ex)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
                     Text(ProgramMath.prescriptionLabel(ex) + (ex.repLow != nil && Catalog.isTimedExercise(ex.id) ? "s" : ""))
                         .font(.caption).monospacedDigit().foregroundStyle(Theme.muted)
                 }

@@ -83,7 +83,7 @@
       },
       {
        "id": "bent-over-db-row",
-       "name": "Bent Over One Arm Dumbbell Row",
+       "name": "Bent Over Dumbbell Rows",
        "sets": 4,
        "repLow": 8,
        "repHigh": 10
@@ -473,7 +473,8 @@
    ],
    "output": {
     "label": "3 × 8–12",
-    "detail": "3 sets · 8–12 reps"
+    "detail": "3 sets · 8–12 reps",
+    "name": "A"
    },
    "now": 1773846000000
   },
@@ -489,7 +490,8 @@
    ],
    "output": {
     "label": "1 set",
-    "detail": "1 set"
+    "detail": "1 set",
+    "name": "B"
    },
    "now": 1773846000000
   },
@@ -507,7 +509,8 @@
    ],
    "output": {
     "label": "4 × 5",
-    "detail": "4 sets · 5 reps"
+    "detail": "4 sets · 5 reps",
+    "name": "C"
    },
    "now": 1773846000000
   },
@@ -527,7 +530,8 @@
    ],
    "output": {
     "label": "4 × 3–5",
-    "detail": "4 sets · 3–5 reps · paused · close grip"
+    "detail": "4 sets · 3–5 reps",
+    "name": "Close Grip D - Paused"
    },
    "now": 1773846000000
   },
@@ -545,7 +549,8 @@
    ],
    "output": {
     "label": "2 sets",
-    "detail": "2 sets · wide grip · your own progression"
+    "detail": "2 sets · your own progression",
+    "name": "Wide Grip E"
    },
    "now": 1773846000000
   },
@@ -565,7 +570,8 @@
    ],
    "output": {
     "label": "1 × 10–15",
-    "detail": "1 set · 10–15 reps · drop"
+    "detail": "1 set · 10–15 reps",
+    "name": "F"
    },
    "now": 1773846000000
   },
@@ -584,7 +590,8 @@
    ],
    "output": {
     "label": "3 × 10–15",
-    "detail": "3 sets · 10–15 reps · single arm"
+    "detail": "3 sets · 10–15 reps",
+    "name": "Single Arm G"
    },
    "now": 1773846000000
   },
@@ -602,7 +609,8 @@
    ],
    "output": {
     "label": "3 sets",
-    "detail": "3 sets · tempo · single leg"
+    "detail": "3 sets",
+    "name": "Single Leg H - Tempo"
    },
    "now": 1773846000000
   },

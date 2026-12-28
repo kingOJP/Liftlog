@@ -133,7 +133,7 @@ public enum Coach {
             guard let best = candidates.first else {
                 if band.low - rate >= suggestGap {
                     let inProgram = Set(program.flatMap { $0.exercises.map(\.id) })
-                    let pool = Catalog.exercises.filter { $0.primaryMuscle == muscle && !inProgram.contains($0.id)
+                    let pool = Catalog.exercises.filter { $0.primaryMuscle == muscle && !inProgram.contains($0.id) && !ProgramStore.isRetiredExercise($0.id)
                         && (experience != .beginner || Catalog.difficultyFor($0.id) != .advanced) }
                     let pick = (experience == .beginner ? pool.first { Catalog.difficultyFor($0.id) == .beginner } : nil) ?? pool.first
                     if let pick {

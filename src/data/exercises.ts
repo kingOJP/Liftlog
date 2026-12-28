@@ -29,7 +29,7 @@ export const EXERCISES: ExerciseDef[] = [
   { id: 'face-pulls',               name: 'Face Pulls',                       primaryMuscle: 'Delts',       secondaryMuscles: ['Upper Back', 'Traps', null],    workoutType: 'Face Pull',        equipment: 'Cable Machine',     weightType: 'Machine'    },
 
   // Upper Back
-  { id: 'bent-over-db-row',         name: 'Bent Over One Arm Dumbbell Row',   primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Delts', 'Biceps'],      workoutType: 'Row',              equipment: 'None',              weightType: 'Dumbbell'   },
+  { id: 'bent-over-db-row',         name: 'Bent Over Dumbbell Rows',         primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Delts', 'Biceps'],      workoutType: 'Row',              equipment: 'None',              weightType: 'Dumbbell'   },
   { id: 'barbell-rows',             name: 'Barbell Rows',                     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', null],         workoutType: 'Row',              equipment: 'None',              weightType: 'Barbell'    },
 
   // Lats
@@ -186,8 +186,8 @@ export const EXERCISES: ExerciseDef[] = [
   // Every entry needs no equipment beyond the bell itself.
   { id: 'kettlebell-swing',                  name: 'Kettlebell Swing',                    primaryMuscle: 'Glutes', secondaryMuscles: ['Hamstrings', 'Lower Back', null], workoutType: 'Hip Hinge',      equipment: 'None', weightType: 'Kettlebell' },
   { id: 'kettlebell-goblet-squat',           name: 'Kettlebell Goblet Squat',              primaryMuscle: 'Quads',  secondaryMuscles: ['Glutes', null, null],             workoutType: 'Squat',          equipment: 'None', weightType: 'Kettlebell' },
-  { id: 'kettlebell-single-arm-press',       name: 'Kettlebell Single-Arm Overhead Press', primaryMuscle: 'Delts',  secondaryMuscles: ['Triceps', null, null],            workoutType: 'Vertical Press', equipment: 'None', weightType: 'Kettlebell' },
-  { id: 'kettlebell-single-arm-row',         name: 'Kettlebell Single-Arm Row',             primaryMuscle: 'Upper Back', secondaryMuscles: ['Lats', 'Biceps', null],       workoutType: 'Row',            equipment: 'None', weightType: 'Kettlebell' },
+  { id: 'kettlebell-single-arm-press',       name: 'Kettlebell Overhead Press',           primaryMuscle: 'Delts',  secondaryMuscles: ['Triceps', null, null],            workoutType: 'Vertical Press', equipment: 'None', weightType: 'Kettlebell' },
+  { id: 'kettlebell-single-arm-row',         name: 'Kettlebell Row',                        primaryMuscle: 'Upper Back', secondaryMuscles: ['Lats', 'Biceps', null],       workoutType: 'Row',            equipment: 'None', weightType: 'Kettlebell' },
   // Anti-lateral-flexion loading, carried on one side only — a genuinely
   // different Obliques stimulus from the isometric holds (Pallof press, side
   // plank) that are otherwise the muscle's only coverage.

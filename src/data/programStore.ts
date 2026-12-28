@@ -1,5 +1,5 @@
 import { EXERCISES, EXERCISE_MAP, catalogDefFor, deleteExerciseMeta } from './exercises';
-import { LEGACY_ID_MAP, canonicalizeId } from './legacyIds';
+import { LEGACY_ID_MAP, RENAMED_EXERCISES, VARIATION_MERGES, canonicalizeId, isRetiredExercise } from './legacyIds';
 import { type Exercise, type LibraryExercise, type WorkoutDay } from './program';
 
 const PROGRAM_KEY  = 'liftlog_program';
@@ -38,17 +38,43 @@ export function getStoredProgram(): WorkoutDay[] {
 
 // Remaps legacy exercise IDs (and their display names) to canonical ones,
 // dropping any duplicate an exercise would collapse into within the same day.
-function canonicalizeProgram(program: WorkoutDay[]): { program: WorkoutDay[]; changed: boolean } {
+// A retired exercise (VARIATION_MERGES) becomes its survivor with the
+// variation pinned on the slot — unless the day already trains the survivor:
+// a day can hold an exercise once, and dropping the slot would lose part of
+// the day, so that slot keeps the retired id (it still resolves, and what it
+// logs folds into the survivor's history). Exported for tests.
+export function canonicalizeProgram(program: WorkoutDay[]): { program: WorkoutDay[]; changed: boolean } {
   let changed = false;
   const next = program.map(day => {
     const seen = new Set<string>();
+    const present = new Set(day.exercises.map(ex => canonicalizeId(ex.id)));
     const exercises: Exercise[] = [];
     for (const ex of day.exercises) {
-      const id = canonicalizeId(ex.id);
+      let id = canonicalizeId(ex.id);
+      let slot = ex;
+      const merge = VARIATION_MERGES[id];
+      if (merge && !present.has(merge.to)) {
+        const v = merge.variation;
+        slot = {
+          ...ex,
+          ...(v.technique && !ex.technique ? { technique: v.technique } : {}),
+          ...(v.grip && !ex.grip ? { grip: v.grip } : {}),
+          ...(v.limb && !ex.limb ? { limb: v.limb } : {}),
+        };
+        id = merge.to;
+        present.add(id);
+      }
       if (id !== ex.id) changed = true;
       if (seen.has(id)) { changed = true; continue; } // remap collided with a sibling — merge
       seen.add(id);
-      exercises.push(id === ex.id ? ex : { ...ex, id, name: EXERCISE_MAP.get(id)?.name ?? ex.name });
+      if (id !== ex.id) {
+        exercises.push({ ...slot, id, name: EXERCISE_MAP.get(id)?.name ?? ex.name });
+      } else if (RENAMED_EXERCISES[id] === ex.name) {
+        changed = true;
+        exercises.push({ ...ex, name: EXERCISE_MAP.get(id)?.name ?? ex.name });
+      } else {
+        exercises.push(ex);
+      }
     }
     return { ...day, exercises };
   });
@@ -190,9 +216,15 @@ export function getExerciseLibrary(): LibraryExercise[] {
   const deleted = getDeletedExerciseIds();
   try {
     const raw = localStorage.getItem(LIBRARY_KEY);
-    if (raw) return (JSON.parse(raw) as LibraryExercise[]).filter(e => !deleted.has(e.id));
+    if (raw) return (JSON.parse(raw) as LibraryExercise[]).filter(e => !deleted.has(e.id)).map(renamed);
   } catch { /* fall through */ }
   return buildDefaultLibrary().filter(e => !deleted.has(e.id));
+}
+
+// A library entry seeded under a catalog name that has since changed reads as
+// the new name. Read-time only: the stored copy is rewritten by the next save.
+function renamed(e: LibraryExercise): LibraryExercise {
+  return RENAMED_EXERCISES[e.id] === e.name ? { ...e, name: EXERCISE_MAP.get(e.id)?.name ?? e.name } : e;
 }
 
 export function saveExerciseLibrary(exercises: LibraryExercise[]): void {
@@ -244,12 +276,13 @@ export function pickableExercises(): LibraryExercise[] {
   const seenIds = new Set<string>();
   const seenNames = new Set<string>();
   for (const ex of getExerciseLibrary()) {
-    if (ex.archived) continue;
+    if (ex.archived || isRetiredExercise(ex.id)) continue;
     seenIds.add(ex.id);
     seenNames.add(slugify(ex.name));
     out.push({ id: ex.id, name: ex.name });
   }
   for (const def of EXERCISES) {
+    if (isRetiredExercise(def.id)) continue;
     if (deleted.has(def.id) || seenIds.has(def.id) || seenNames.has(slugify(def.name))) continue;
     out.push({ id: def.id, name: def.name });
   }

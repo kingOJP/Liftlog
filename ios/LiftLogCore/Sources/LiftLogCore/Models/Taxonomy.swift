@@ -57,6 +57,8 @@ public enum Grip: String, Codable, CaseIterable, Hashable, Sendable {
 public enum Limb: String, Codable, CaseIterable, Hashable, Sendable {
     case singleArm = "single-arm"
     case singleLeg = "single-leg"
+    /// Both arms, on a lift that is one arm by default (Variations.defaultLimb).
+    case twoArm = "two-arm"
 }
 
 public struct SetVariation: Codable, Hashable, Sendable {

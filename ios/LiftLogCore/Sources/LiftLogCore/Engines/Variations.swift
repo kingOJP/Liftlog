@@ -16,7 +16,7 @@ public enum Variations {
     public static let setExtensions: [SetTechnique] = [.drop, .restPause, .partials]
     public static let setTechniques: [SetTechnique] = repStyles + setExtensions
     public static let grips: [Grip] = [.close, .wide, .neutral, .underhand, .overhand, .mixed]
-    public static let limbs: [Limb] = [.singleArm, .singleLeg]
+    public static let limbs: [Limb] = [.singleArm, .singleLeg, .twoArm]
     public static let extensionSetCredit = 0.5
 
     public static func techniqueInfo(_ t: SetTechnique) -> TechniqueInfo {
@@ -45,6 +45,7 @@ public enum Variations {
         switch l {
         case .singleArm: LimbInfo(label: "Single arm", short: "single arm")
         case .singleLeg: LimbInfo(label: "Single leg", short: "single leg")
+        case .twoArm: LimbInfo(label: "Two arm", short: "two arm")
         }
     }
 
@@ -87,6 +88,32 @@ public enum Variations {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
+    /// "Single Arm Close Grip Lat Pull Down - Paused" — variations.ts `variationName`.
+    public static func variationName(_ name: String, _ v: SetVariation?) -> String {
+        guard let v else { return name }
+        var prefix: [String] = []
+        if let l = v.limb {
+            switch l {
+            case .singleArm: prefix.append("Single Arm")
+            case .singleLeg: prefix.append("Single Leg")
+            case .twoArm: prefix.append("Two Arm")
+            }
+        }
+        if let g = v.grip {
+            switch g {
+            case .close: prefix.append("Close Grip")
+            case .wide: prefix.append("Wide Grip")
+            case .neutral: prefix.append("Neutral Grip")
+            case .underhand: prefix.append("Underhand Grip")
+            case .overhand: prefix.append("Overhand Grip")
+            case .mixed: prefix.append("Mixed Grip")
+            }
+        }
+        let base = prefix.isEmpty ? name : "\(prefix.joined(separator: " ")) \(name)"
+        if let t = v.technique, isRepStyle(t) { return "\(base) - \(techniqueInfo(t).label)" }
+        return base
+    }
+
     public static func setCredit(_ technique: String?) -> Double {
         isExtension(technique.flatMap(SetTechnique.init(rawValue:))) ? extensionSetCredit : 1
     }
@@ -97,15 +124,40 @@ public enum Variations {
     }
     public static func countsForStrength(_ technique: SetTechnique?) -> Bool { countsForStrength(technique?.rawValue) }
 
-    public static func gripOptionsFor(_ pattern: MovementPattern?) -> [Grip] {
-        switch pattern {
-        case .horizontalPress?, .verticalPress?: [.close, .wide, .neutral]
-        case .row?, .pullDown?, .pullUp?: [.close, .wide, .neutral, .underhand, .overhand]
-        case .curl?: [.close, .wide, .neutral, .overhand]
-        case .hipHinge?: [.overhand, .mixed]
-        case .shrug?: [.wide]
-        case .tricepExtension?: [.underhand]
-        default: []
+    // Mirrors gripOptionsFor in variations.ts: grip is a variable only where the
+    // implement lets the hands move (a bar's width, a machine's handles, a
+    // pull-up bar), and each list holds departures from the lift's normal grip.
+    enum GripImplement { case bar, handles, bodyweight }
+
+    static func gripImplementFor(_ weightType: WeightType?, _ equipment: Equipment?) -> GripImplement? {
+        if weightType == .barbell || weightType == .ezBar || equipment == .smithMachine { return .bar }
+        if weightType == .machine { return .handles }
+        if weightType == .bodyweight { return .bodyweight }
+        return nil
+    }
+
+    static let gripOverrides: [String: [Grip]] = [
+        "t-bar-row": [.close, .wide, .neutral],
+        "landmine-press": [],
+        "trap-bar-deadlift": [],
+        "good-mornings": [],
+        "tricep-cable-pushdown": [.underhand],
+        "cable-pushdown": [.underhand],
+    ]
+
+    public static func gripOptionsFor(_ pattern: MovementPattern?, _ weightType: WeightType?, _ equipment: Equipment?, id: String? = nil) -> [Grip] {
+        if let id, let o = gripOverrides[id] { return o }
+        guard let pattern, let implement = gripImplementFor(weightType, equipment) else { return [] }
+        switch (pattern, implement) {
+        case (.horizontalPress, .bar): return [.close, .wide]
+        case (.verticalPress, .bar): return [.close, .wide]
+        case (.verticalPress, .handles): return [.neutral, .overhand]
+        case (.row, .bar), (.row, .bodyweight): return [.close, .wide, .underhand]
+        case (.row, .handles), (.pullDown, .handles): return [.close, .wide, .neutral, .underhand]
+        case (.pullUp, _): return [.close, .wide, .neutral]
+        case (.curl, .bar): return [.close, .wide]
+        case (.hipHinge, .bar): return [.mixed]
+        default: return []
         }
     }
 
@@ -130,7 +182,25 @@ public enum Variations {
     static let oneSidedNames = ["single arm", "single-arm", "one arm", "one-arm", "single leg", "single-leg", "one leg", "one-leg", "unilateral"]
 
     /// The one-sided option worth offering for a movement — empty when there is none.
-    public static func limbOptionsFor(_ pattern: MovementPattern?, _ weightType: WeightType?, name: String? = nil) -> [Limb] {
+    /// Lifts normally done one arm at a time: an unmarked set IS one arm.
+    public static let defaultLimb: [String: Limb] = [
+        "bent-over-db-row": .singleArm, "kettlebell-single-arm-press": .singleArm, "kettlebell-single-arm-row": .singleArm,
+    ]
+    /// One-sided by construction — there is no other way to do them.
+    static let onlyOneSided: Set<String> = ["concentration-curl"]
+
+    public static func defaultLimbFor(_ id: String?) -> Limb? { id.flatMap { defaultLimb[$0] } }
+
+    /// The side a set actually had, reading an unmarked set through the exercise default.
+    public static func effectiveLimb(_ id: String?, _ limb: String?) -> Limb? {
+        if limb == Limb.twoArm.rawValue { return nil }
+        if let l = limb.flatMap(Limb.init(rawValue:)) { return l }
+        return defaultLimbFor(id)
+    }
+
+    public static func limbOptionsFor(_ pattern: MovementPattern?, _ weightType: WeightType?, name: String? = nil, id: String? = nil) -> [Limb] {
+        if let id, defaultLimb[id] != nil { return [.twoArm] }
+        if let id, onlyOneSided.contains(id) { return [] }
         guard let pattern, let weightType, limbImplements.contains(weightType) else { return [] }
         if let name {
             let lower = name.lowercased()

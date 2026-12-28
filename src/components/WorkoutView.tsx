@@ -131,9 +131,9 @@ function contextForExercise(
     oneRepMax: max ? { weight: max.weight, updatedAt: max.updatedAt } : null,
   });
   if (shaded) {
-    // One side at a time for the first time: the load is a deliberately light
-    // cut of the two-sided one, and the lifter's own sets take over next time.
-    plan.goal = `First time logging this ${variationLabel(variation)} — the load is a light starting point from your two-sided sets. Pick the weight that fits; next time is built on what you do today. ${plan.goal}`;
+    // A side switch for the first time: the load is a deliberately light cut of
+    // the usual one, and the lifter's own sets take over next time.
+    plan.goal = `First time logging this ${variationLabel(variation)} — the load is a light starting point from your usual sets. Pick the weight that fits; next time is built on what you do today. ${plan.goal}`;
   } else if (borrowed) {
     // Prescribed from sets done a different way — say so instead of letting the
     // number pose as earned under this style.

@@ -41,6 +41,26 @@ it('programStore fixture', () => {
     { storage: { liftlog_program: legacyProgram, liftlog_program_updated: '123' } });
   f.record('corrupt clock', 'getStoredProgram', [], () => ({ program: getStoredProgram(), clock: getProgramUpdatedAt(), after: snapshot() }),
     { storage: { liftlog_program: [], liftlog_program_updated: 'nope' } });
+  const retiring: WorkoutDay[] = [
+    { id: 1, label: 'Push', muscleGroups: 'Chest', exercises: [
+      { id: 'close-grip-bench-press', name: 'Close Grip Bench Press', sets: 3, repLow: 6, repHigh: 8, technique: 'paused' },
+      { id: 'bent-over-db-row', name: 'Bent Over One Arm Dumbbell Row', sets: 3 },
+      { id: 'kettlebell-single-arm-row', name: 'My KB Row', sets: 3 },
+    ] },
+    { id: 2, label: 'Both', muscleGroups: 'Chest', exercises: [
+      { id: 'flat-barbell-bench-press', name: 'Flat Barbell Bench Press', sets: 3 },
+      { id: 'close-grip-bench-press', name: 'Close Grip Bench Press', sets: 3 },
+    ] },
+  ];
+  f.record('retired and renamed program', 'getStoredProgram', [], () => ({ program: getStoredProgram(), clock: getProgramUpdatedAt(), after: snapshot() }),
+    { storage: { liftlog_program: retiring, liftlog_program_updated: '123' } });
+  const oldNames = { ...migrated, liftlog_exercises: [
+    { id: 'close-grip-bench-press', name: 'Close Grip Bench Press' },
+    { id: 'kettlebell-single-arm-press', name: 'Kettlebell Single-Arm Overhead Press' },
+    { id: 'bent-over-db-row', name: 'Rows My Way' },
+  ] };
+  f.record('library with old names', 'library', [], () => ({ lib: getExerciseLibrary(), deleted: [...getDeletedExerciseIds()], after: snapshot() }), { storage: oldNames });
+  f.record('pickable without retired', 'pickableExercises', [], pickableExercises, { storage: oldNames });
   f.record('library migrate fresh', 'library', [], () => ({ lib: getExerciseLibrary(), deleted: [...getDeletedExerciseIds()], after: snapshot() }));
   f.record('library migrate legacy customs', 'library', [], () => ({ lib: getExerciseLibrary(), deleted: [...getDeletedExerciseIds()], after: snapshot() }),
     { storage: { liftlog_exercises: customLib, liftlog_deleted_exercises: ['bench-press'] } });

@@ -214,6 +214,20 @@ Long-term milestones (roughly):
     Weight = what one side moved, reps per side, one row = one set. Swift store schema v3 adds
     the `limb` column. Next: learned per-lifter variation factors for every variation.
 
+31. ✅ Variation audit (`docs/set-variations.md`) — grip follows the **implement**
+    (`gripOptionsFor(pattern, weightType, equipment, id)`: a bar's width, a machine's handles, a
+    pull-up bar; never a dumbbell or kettlebell; per-id overrides for T-bar row, landmine, trap
+    bar, pushdowns). The card's one sliders panel became three buttons, **Reps · Grip · Side**,
+    via one options helper (`variationOptions.ts`, Swift `Variations.options(for:)`). A pinned
+    variation names the slot: `slotDisplayName` → "[side] [grip] [exercise] - [rep style]".
+    **Close Grip Bench Press retired** into the bench press with `grip: 'close'`
+    (`VARIATION_MERGES` in legacyIds.ts): set logs fold in `migrateExerciseIds` (also after
+    pulls, session bumped), slots move unless the day already has the bench, the catalog entry
+    stays resolvable but `isRetiredExercise` hides it everywhere. **One arm by default**
+    (`DEFAULT_LIMB`, new `Limb` value `two-arm`): Bent Over Dumbbell Rows, Kettlebell Overhead
+    Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
+    `RENAMED_EXERCISES`).
+
 **Future milestones:**
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
   rules toward an estimator: record the prescription and per-set timestamps (Stage 0), a

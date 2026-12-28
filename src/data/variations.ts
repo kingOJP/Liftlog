@@ -8,8 +8,11 @@
 //               a rest-pause burst, partials after full reps run out)
 //   grip      — hand position: close / wide / neutral / underhand / overhand /
 //               mixed
-//   limb      — one side at a time: single arm / single leg. Absent means both
-//               sides together, the way the exercise is normally done
+//   limb      — one side at a time: single arm / single leg. Absent means the
+//               exercise's own default — both sides for most, one arm for the
+//               few that are normally done one arm at a time (a bent-over
+//               dumbbell row, a kettlebell press), where `two-arm` is the
+//               departure
 //
 // Why they matter to the engines, in three sentences. A paused 225 × 5 and a
 // touch-and-go 225 × 5 are not the same number, so progression has to compare
@@ -24,7 +27,7 @@
 // is keyed by MOVEMENT PATTERN, not exercise, because a grip changes a row the
 // same way whichever row it is.
 
-import type { MovementPattern, MuscleGroup, MeasureUnit, WeightType } from './taxonomy';
+import type { Equipment, MovementPattern, MuscleGroup, MeasureUnit, WeightType } from './taxonomy';
 
 export type SetTechnique = 'paused' | 'tempo' | 'deficit' | 'drop' | 'rest-pause' | 'partials';
 export type Grip = 'close' | 'wide' | 'neutral' | 'underhand' | 'overhand' | 'mixed';
@@ -34,7 +37,7 @@ export type Grip = 'close' | 'wide' | 'neutral' | 'underhand' | 'overhand' | 'mi
  * without looking up the movement ("single arm" on a row, "single leg" on a
  * leg extension).
  */
-export type Limb = 'single-arm' | 'single-leg';
+export type Limb = 'single-arm' | 'single-leg' | 'two-arm';
 
 /** Styles that change how every rep of a numbered set is performed. */
 export const REP_STYLES: SetTechnique[] = ['paused', 'tempo', 'deficit'];
@@ -47,7 +50,7 @@ export const REP_STYLES: SetTechnique[] = ['paused', 'tempo', 'deficit'];
 export const SET_EXTENSIONS: SetTechnique[] = ['drop', 'rest-pause', 'partials'];
 export const SET_TECHNIQUES: SetTechnique[] = [...REP_STYLES, ...SET_EXTENSIONS];
 export const GRIPS: Grip[] = ['close', 'wide', 'neutral', 'underhand', 'overhand', 'mixed'];
-export const LIMBS: Limb[] = ['single-arm', 'single-leg'];
+export const LIMBS: Limb[] = ['single-arm', 'single-leg', 'two-arm'];
 
 export interface SetVariation {
   technique?: SetTechnique;
@@ -76,6 +79,7 @@ export const GRIP_INFO: Record<Grip, { label: string; short: string }> = {
 export const LIMB_INFO: Record<Limb, { label: string; short: string }> = {
   'single-arm': { label: 'Single arm', short: 'single arm' },
   'single-leg': { label: 'Single leg', short: 'single leg' },
+  'two-arm':    { label: 'Two arm',    short: 'two arm' },
 };
 
 export function isExtension(technique: SetTechnique | null | undefined): boolean {
@@ -142,6 +146,31 @@ export function variationLabel(v: SetVariation | null | undefined): string | nul
   return parts.length > 0 ? parts.join(' · ') : null;
 }
 
+// ── The name of a varied slot ────────────────────────────────────────────────
+// A variation pinned on a program slot is part of what the lifter is asked to
+// do, so it is part of the name — "Close Grip Lat Pull Down" on the day, not a
+// tag found only inside the card. Order: side, grip, exercise, then the rep
+// style after a dash ("Single Arm Close Grip Lat Pull Down - Paused").
+// Extensions are logging-time decisions and never name a slot.
+
+const GRIP_NAME: Record<Grip, string> = {
+  close: 'Close Grip', wide: 'Wide Grip', neutral: 'Neutral Grip',
+  underhand: 'Underhand Grip', overhand: 'Overhand Grip', mixed: 'Mixed Grip',
+};
+const LIMB_NAME: Record<Limb, string> = {
+  'single-arm': 'Single Arm', 'single-leg': 'Single Leg', 'two-arm': 'Two Arm',
+};
+
+export function variationName(name: string, v: SetVariation | null | undefined): string {
+  if (!v) return name;
+  const prefix: string[] = [];
+  if (isLimb(v.limb)) prefix.push(LIMB_NAME[v.limb]);
+  if (isGrip(v.grip)) prefix.push(GRIP_NAME[v.grip]);
+  const style = isSetTechnique(v.technique) && isRepStyle(v.technique) ? TECHNIQUE_INFO[v.technique].label : null;
+  const base = prefix.length > 0 ? `${prefix.join(' ')} ${name}` : name;
+  return style ? `${base} - ${style}` : base;
+}
+
 // ── Volume accounting ────────────────────────────────────────────────────────
 
 /**
@@ -173,21 +202,64 @@ export function countsForStrength(technique: SetTechnique | string | null | unde
 
 // ── Which options make sense where ───────────────────────────────────────────
 
-const GRIP_OPTIONS: Partial<Record<MovementPattern, Grip[]>> = {
-  'Horizontal Press': ['close', 'wide', 'neutral'],
-  'Vertical Press':   ['close', 'wide', 'neutral'],
-  Row:                ['close', 'wide', 'neutral', 'underhand', 'overhand'],
-  'Pull Down':        ['close', 'wide', 'neutral', 'underhand', 'overhand'],
-  'Pull Up':          ['close', 'wide', 'neutral', 'underhand', 'overhand'],
-  Curl:               ['close', 'wide', 'neutral', 'overhand'],
-  'Hip Hinge':        ['overhand', 'mixed'],
-  Shrug:              ['wide'],
-  'Tricep Extension': ['underhand'],
+// Grip is a variable only where the implement lets the hands move: a straight
+// bar (barbell, EZ bar, Smith machine) can be held closer or wider, a cable or
+// machine takes different handles, a pull-up bar can be gripped any way. A
+// dumbbell or kettlebell has no width, and its hand orientation is either the
+// exercise itself (hammer curls) or not worth tracking, so it gets no grip at
+// all. Each list holds DEPARTURES from the lift's normal grip — "overhand" on a
+// pulldown is just a pulldown. An overhand curl is not a grip either: it is
+// Reverse Curls, its own exercise.
+
+type GripImplement = 'bar' | 'handles' | 'bodyweight';
+
+function gripImplementFor(weightType: WeightType | null | undefined, equipment: Equipment | null | undefined): GripImplement | null {
+  if (weightType === 'Barbell' || weightType === 'EZ Bar' || equipment === 'Smith Machine') return 'bar';
+  if (weightType === 'Machine') return 'handles';
+  if (weightType === 'Bodyweight') return 'bodyweight';
+  return null;
+}
+
+const GRIP_OPTIONS: Partial<Record<MovementPattern, Partial<Record<GripImplement, Grip[]>>>> = {
+  'Horizontal Press': { bar: ['close', 'wide'] },
+  // Barbell: narrow shifts toward triceps/front delts, wide toward side delts.
+  // Shoulder-press machines come with pronated or neutral handles.
+  'Vertical Press':   { bar: ['close', 'wide'], handles: ['neutral', 'overhand'] },
+  // A straight bar can't be held neutral (palms facing needs handles).
+  Row:                { bar: ['close', 'wide', 'underhand'], handles: ['close', 'wide', 'neutral', 'underhand'], bodyweight: ['close', 'wide', 'underhand'] },
+  'Pull Down':        { handles: ['close', 'wide', 'neutral', 'underhand'] },
+  // Underhand is Chin Ups, its own exercise.
+  'Pull Up':          { bar: ['close', 'wide', 'neutral'], handles: ['close', 'wide', 'neutral'], bodyweight: ['close', 'wide', 'neutral'] },
+  Curl:               { bar: ['close', 'wide'] },
+  'Hip Hinge':        { bar: ['mixed'] },
 };
 
-/** Grips worth offering for a movement — empty when grip is not a variable (squats, calves, holds). */
-export function gripOptionsFor(pattern: MovementPattern | null | undefined): Grip[] {
-  return pattern ? (GRIP_OPTIONS[pattern] ?? []) : [];
+/**
+ * Exercises the implement rule gets wrong. A T-bar row is a barbell lift
+ * pulled with handles; a landmine press, a trap-bar deadlift and good mornings
+ * use a bar the hands don't choose a width on; a reverse-grip pushdown is the
+ * one triceps grip worth telling apart.
+ */
+const GRIP_OVERRIDES: Record<string, Grip[]> = {
+  't-bar-row': ['close', 'wide', 'neutral'],
+  'landmine-press': [],
+  'trap-bar-deadlift': [],
+  'good-mornings': [],
+  'tricep-cable-pushdown': ['underhand'],
+  'cable-pushdown': ['underhand'],
+};
+
+/** Grips worth offering for an exercise — empty when grip is not a variable for it. */
+export function gripOptionsFor(
+  pattern: MovementPattern | null | undefined,
+  weightType: WeightType | null | undefined,
+  equipment: Equipment | null | undefined,
+  id?: string | null,
+): Grip[] {
+  if (id && GRIP_OVERRIDES[id]) return [...GRIP_OVERRIDES[id]];
+  const implement = gripImplementFor(weightType, equipment);
+  if (!pattern || !implement) return [];
+  return [...(GRIP_OPTIONS[pattern]?.[implement] ?? [])];
 }
 
 const DEFICIT_PATTERNS: MovementPattern[] = ['Hip Hinge', 'Lunge', 'Horizontal Press'];
@@ -215,10 +287,13 @@ export function extensionOptionsFor(unit: MeasureUnit = 'reps'): SetTechnique[] 
 // connected (one exercise, its sets told apart by how they were done) and the
 // engines compare like for like. Offered only where the implement allows it —
 // a dumbbell, kettlebell, cable or machine, never a barbell or EZ bar — and
-// never on an exercise whose name already says it is one-sided (Bent Over One
-// Arm Dumbbell Row, Kettlebell Single-Arm Press): those are logged that way by
-// definition. A one-limb version that is a genuinely different movement
-// (Bulgarian split squat, single-leg RDL, pistol squat) stays its own exercise.
+// never on an exercise whose name already says it is one-sided. A few lifts are
+// normally done one arm at a time (`DEFAULT_LIMB`: the bent-over dumbbell row,
+// the kettlebell press and row) — for those an unmarked set IS one arm, and the
+// option offered is two arms. A one-limb version that is a genuinely different
+// movement (Bulgarian split squat, single-leg RDL, pistol squat) stays its own
+// exercise, and one that can't be done any other way (a concentration curl)
+// offers nothing.
 
 const ARM_PATTERNS: MovementPattern[] = [
   'Curl', 'Fly', 'Horizontal Press', 'Lateral Raise', 'Pull Down', 'Reverse Fly', 'Row', 'Tricep Extension', 'Vertical Press',
@@ -227,12 +302,40 @@ const LEG_PATTERNS: MovementPattern[] = ['Leg Curl', 'Leg Extension', 'Leg Press
 const LIMB_IMPLEMENTS: WeightType[] = ['Dumbbell', 'Kettlebell', 'Machine', 'Resistance Band'];
 const ONE_SIDED_NAMES = ['single arm', 'single-arm', 'one arm', 'one-arm', 'single leg', 'single-leg', 'one leg', 'one-leg', 'unilateral'];
 
+/** Exercises whose normal form is one side at a time: an unmarked set is this. */
+export const DEFAULT_LIMB: Record<string, Limb> = {
+  'bent-over-db-row': 'single-arm',
+  'kettlebell-single-arm-press': 'single-arm',
+  'kettlebell-single-arm-row': 'single-arm',
+};
+/** One-sided by construction — there is no other way to do them. */
+const ONLY_ONE_SIDED = new Set(['concentration-curl']);
+
+/** The exercise's own side when a set carries no limb; null for both sides. */
+export function defaultLimbFor(id: string | null | undefined): Limb | null {
+  return id ? DEFAULT_LIMB[id] ?? null : null;
+}
+
+/**
+ * What a set's side actually was, reading an unmarked set through the
+ * exercise's default: a plain bent-over dumbbell row set is single-arm, a
+ * `two-arm` one is both sides (null).
+ */
+export function effectiveLimb(id: string | null | undefined, limb: Limb | string | null | undefined): Limb | null {
+  if (limb === 'two-arm') return null;
+  if (isLimb(limb)) return limb;
+  return defaultLimbFor(id);
+}
+
 /** The one-sided option worth offering for a movement — empty when there is none. */
 export function limbOptionsFor(
   pattern: MovementPattern | null | undefined,
   weightType: WeightType | null | undefined,
   name?: string | null,
+  id?: string | null,
 ): Limb[] {
+  if (id && DEFAULT_LIMB[id]) return ['two-arm'];
+  if (id && ONLY_ONE_SIDED.has(id)) return [];
   if (!pattern || !weightType || !LIMB_IMPLEMENTS.includes(weightType)) return [];
   if (name) {
     const lower = name.toLowerCase();

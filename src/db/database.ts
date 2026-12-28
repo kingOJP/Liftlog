@@ -1,4 +1,4 @@
-import { LEGACY_ID_MAP } from '../data/legacyIds';
+import { LEGACY_ID_MAP, VARIATION_MERGES } from '../data/legacyIds';
 import { addSessionTombstones } from '../data/sessionTombstones';
 import { planSessionMerge, mergePlanIsEmpty } from '../data/syncMerge';
 import type { SessionDoc, SessionMergePlan } from '../data/syncMerge';
@@ -470,15 +470,60 @@ export async function migrateExerciseIds(): Promise<number> {
     db.transaction('setLogs', 'readonly').objectStore('setLogs').getAll(),
   );
   const toFix = logs.filter(l => LEGACY_ID_MAP[l.exerciseId]);
-  if (toFix.length === 0) return 0;
+  const folded = foldVariationMerges(logs);
+  if (toFix.length === 0 && folded.length === 0) return 0;
 
   const tx = db.transaction('setLogs', 'readwrite');
   const store = tx.objectStore('setLogs');
   for (const log of toFix) {
     store.put({ ...log, exerciseId: LEGACY_ID_MAP[log.exerciseId] });
   }
+  for (const log of folded) store.put(log);
   await txDone(tx);
-  return toFix.length;
+  // A fold changes what a session's document says, so the session must read
+  // as newer or merge sync keeps the server's unfolded copy.
+  for (const sessionId of new Set(folded.map(l => l.sessionId))) {
+    await touchSession(sessionId);
+  }
+  return toFix.length + folded.length;
+}
+
+/**
+ * Set logs of a retired exercise rewritten as the exercise it folded into,
+ * carrying the variation (VARIATION_MERGES in legacyIds.ts) — only the
+ * dimensions the set doesn't already record, so a paused close-grip set keeps
+ * its pause. Set numbers move past the survivor's own sets in the same session
+ * (bench and close-grip bench on one day stay two ordered runs, not
+ * interleaved duplicates). Pure; exported for tests.
+ */
+export function foldVariationMerges(logs: SetLog[]): SetLog[] {
+  const out: SetLog[] = [];
+  const bySession = new Map<number, SetLog[]>();
+  for (const l of logs) {
+    if (!VARIATION_MERGES[l.exerciseId]) continue;
+    const list = bySession.get(l.sessionId) ?? [];
+    list.push(l);
+    bySession.set(l.sessionId, list);
+  }
+  for (const [sessionId, merged] of bySession) {
+    for (const from of new Set(merged.map(l => l.exerciseId))) {
+      const { to, variation } = VARIATION_MERGES[from];
+      const offset = Math.max(0, ...logs
+        .filter(l => l.sessionId === sessionId && l.exerciseId === to)
+        .map(l => l.setNumber));
+      for (const l of merged.filter(m => m.exerciseId === from).sort((a, b) => a.setNumber - b.setNumber)) {
+        out.push({
+          ...l,
+          exerciseId: to,
+          setNumber: l.setNumber + offset,
+          ...(variation.technique && !l.technique ? { technique: variation.technique } : {}),
+          ...(variation.grip && !l.grip ? { grip: variation.grip } : {}),
+          ...(variation.limb && !l.limb ? { limb: variation.limb } : {}),
+        });
+      }
+    }
+  }
+  return out;
 }
 
 // Remap set-log exercise ids through an admin merge map (data/merges.ts).

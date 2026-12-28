@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import type { Exercise } from '../data/program';
 import { parseDose } from '../data/dosage';
-import { movementPatternFor, resolveExerciseIdentity } from '../data/analytics';
-import { unitFor } from '../data/exercises';
-import { GRIP_INFO, LIMB_INFO, TECHNIQUE_INFO, gripOptionsFor, limbOptionsFor, techniqueOptionsFor } from '../data/variations';
+import { GRIP_INFO, LIMB_INFO, TECHNIQUE_INFO } from '../data/variations';
+import { variationOptionsFor } from '../data/variationOptions';
 import './DayEditView.css';
 
 interface Props {
@@ -26,17 +25,15 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
   const [low, setLow] = useState(exercise.repLow == null ? '' : String(exercise.repLow));
   const [high, setHigh] = useState(exercise.repHigh == null ? '' : String(exercise.repHigh));
   const manual = exercise.progression === 'manual';
-  // Which variations this movement can be prescribed with — grip only where
-  // grip is a variable, deficit only where a block changes the lift, none for
-  // timed holds. Extensions (drop sets etc.) are a logging-time decision.
-  const pattern = movementPatternFor(exercise.id);
-  const techniques = techniqueOptionsFor(pattern, unitFor(exercise.id));
-  const grips = gripOptionsFor(pattern);
-  // One side at a time: "Dumbbell Row · single arm" is pinned here, so the day
-  // reads like its own exercise while the history stays the row's. A pin the
-  // movement no longer offers (its metadata changed) stays clearable.
-  const offered = limbOptionsFor(pattern, resolveExerciseIdentity(exercise.id, exercise.name).weightType, exercise.name);
-  const limbs = exercise.limb && !offered.includes(exercise.limb) ? [...offered, exercise.limb] : offered;
+  // Which variations this exercise can be prescribed with — the same table the
+  // workout card reads (grip only where the implement allows it, a side only
+  // where one arm or leg can work alone). Extensions (drop sets etc.) are a
+  // logging-time decision. A pin the exercise no longer offers stays clearable.
+  // A pin becomes part of the slot's name: "Single Arm Seated Cable Row".
+  const options = variationOptionsFor(exercise.id, exercise.name, exercise);
+  const techniques = options.techniques;
+  const grips = options.grips;
+  const limbs = options.limbs;
 
   function commit(nextSets = sets, nextLow = low, nextHigh = high) {
     const fallback = suggested ? { sets: suggested.sets, repLow: suggested.repLow, repHigh: suggested.repHigh } : null;
@@ -161,7 +158,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
                   className={`var-chip${exercise.limb == null ? ' var-chip--on' : ''}`}
                   onClick={() => onChange({ limb: undefined })}
                 >
-                  Both
+                  {options.defaultLimb ? LIMB_INFO[options.defaultLimb].label : 'Both'}
                 </button>
                 {limbs.map(l => (
                   <button
@@ -182,7 +179,7 @@ export default function SlotDoseEditor({ exercise, suggested, onChange }: Props)
           ? 'No chip, no targets — last time’s weight is pre-filled and the rest is yours.'
           : 'The coach prescribes each set from your history and this range.'}
         {exercise.technique || exercise.grip || exercise.limb
-          ? ' Sets default to this variation, and the coach reads only sessions done the same way.'
+          ? ' The slot is named for this variation, sets default to it, and the coach reads only sessions done the same way.'
           : ''}
       </p>
     </div>

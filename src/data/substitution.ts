@@ -34,6 +34,7 @@ import {
 } from './analytics';
 import type { Goal } from './plan';
 import { assessSnapshot, progressDirections } from './progress';
+import { isRetiredExercise } from './legacyIds';
 import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, unitFor } from './exercises';
 import type { ExerciseDifficulty } from './exercises';
 import { getExerciseLibrary, getDeletedExerciseIds } from './programStore';
@@ -107,13 +108,14 @@ export function candidateProfiles(): ExerciseProfile[] {
   const out: ExerciseProfile[] = [];
 
   for (const ex of getExerciseLibrary()) {
-    if (ex.archived) continue;
+    if (ex.archived || isRetiredExercise(ex.id)) continue;
     seenIds.add(ex.id);
     seenNames.add(normalizeName(ex.name));
     const p = profileFor(ex.id, ex.name);
     if (p.primaryMuscle) out.push(p);
   }
   for (const def of EXERCISES) {
+    if (isRetiredExercise(def.id)) continue;
     if (deleted.has(def.id) || seenIds.has(def.id)) continue;
     if (seenNames.has(normalizeName(def.name))) continue;
     const p = profileFor(def.id);

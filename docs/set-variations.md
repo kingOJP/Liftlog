@@ -78,20 +78,80 @@ prescribed as close-grip is credited to the triceps when it plans where a set sh
 
 ## Which options appear where
 
-`gripOptionsFor(pattern)` and `techniqueOptionsFor(pattern, unit)` keep the UI honest: grips
-only where grip is a variable (presses, rows, pulls, curls, hinges, shrugs, pushdowns),
-deficit only where standing on a block changes the lift (hinges, lunges, push-ups), and
-nothing at all for timed holds. An exercise that offers nothing shows no control.
+`techniqueOptionsFor(pattern, unit)` offers deficit only where standing on a block changes
+the lift (hinges, lunges, push-ups), and nothing at all for timed holds. Every screen asks
+`variationOptionsFor(id, name, current)` (`variationOptions.ts`, Swift
+`Variations.options(for:)`), which resolves the exercise's identity once and keeps a value
+already chosen clearable. An exercise that offers nothing shows no control.
+
+### Grip follows the implement (December 2026 audit)
+
+The first version keyed grip on the movement pattern alone, so a dumbbell bench offered
+close/wide/neutral and an incline dumbbell curl offered four grips. Grip is a variable only
+where the implement lets the hands move, so `gripOptionsFor(pattern, weightType, equipment,
+id)` reads the implement too. Each list holds **departures** from the lift's normal grip
+("overhand" on a pulldown is just a pulldown).
+
+| Movement | Bar (barbell, EZ, Smith) | Handles (cable, machine) | Bodyweight |
+|---|---|---|---|
+| Bench-style press | close, wide | — | — |
+| Overhead press | close, wide | neutral, overhand | — |
+| Row | close, wide, underhand | close, wide, neutral, underhand | close, wide, underhand |
+| Pulldown | — | close, wide, neutral, underhand | — |
+| Pull-up | close, wide, neutral | close, wide, neutral | close, wide, neutral |
+| Curl | close, wide | — | — |
+| Hip hinge | mixed | — | — |
+
+- **Dumbbells and kettlebells get no grip.** Their hand orientation is either the exercise
+  (Hammer Curls) or not worth tracking.
+- **Neutral is not offered on a straight barbell.** Palms facing each other needs handles,
+  which is why cable, machine and T-bar rows have it.
+- **No underhand pull-up.** That is Chin Ups, its own exercise.
+- **No overhand curl.** That is Reverse Curls, its own exercise.
+- **The shrug's wide grip was dropped.**
+- **Per-exercise overrides (`GRIP_OVERRIDES`)** correct the few lifts the implement rule
+  gets wrong:
+  - T-bar row: handles on a barbell lift.
+  - Landmine press, trap-bar deadlift and good mornings: no grip choice.
+  - The two cable pushdowns: underhand (reverse grip) is the one triceps grip worth telling
+    apart.
+- **Already-logged grips are kept.** A set logged with a grip that is no longer offered
+  keeps its tag.
+
+### Retired: Close Grip Bench Press
+
+A close-grip bench is the bench press with the hands moved in. It is now
+`flat-barbell-bench-press` with `grip: 'close'` (`VARIATION_MERGES` in `legacyIds.ts`, Swift
+`ProgramStore.variationMerges`). Nothing is deleted:
+
+- **History.** `migrateExerciseIds()` (startup, and after every pull that brought data, on
+  both clients) rewrites its set logs to the bench press with the grip added. Set numbers go
+  after the session's own bench sets, and the session is bumped so the fold syncs
+  (`foldVariationMerges`). A set from an older build that still logs the old id folds on its
+  next arrival.
+- **Program slots.** A slot becomes the bench press with close grip pinned. The exception is
+  a day that already trains the bench press: a day holds an exercise once, and dropping the
+  slot would lose part of the day, so that slot keeps the retired id. What it logs folds into
+  the bench history.
+- **The catalog entry stays defined,** so old ids still resolve (past blocks, older builds).
+  `isRetiredExercise` keeps it out of every picker, the exercise list, substitution and the
+  coach's gap suggestions.
+- **Known limitation.** A day can't hold the bench press twice, so "bench, then close-grip
+  bench" on one day keeps the retired slot rather than two bench slots.
 
 ## Surfaces
 
-- **ExerciseCard** — a sliders button beside Log set (shows the chosen tag once set) opens a
-  two-row chip panel (Reps / Grip; extensions after a divider). The choice carries to every
-  following numbered set. "＋ Drop set" (or "＋ Rest-pause" on unloaded work) is the one-tap
+- **ExerciseCard** — one button per dimension above Log set: **Reps · Grip · Side**, each
+  showing its current value and opening its own row of chips (extensions after a divider
+  under Reps). Only the dimensions the exercise offers appear. The choice carries to every
+  following numbered set, and the card's title follows it ("Close Grip Lat Pull Down"). "＋ Drop set" (or "＋ Rest-pause" on unloaded work) is the one-tap
   path to an extension row. Logged rows carry a quiet tag; extension rows are labelled
   "↳ Drop" in the accent colour. The inline editor has the same control.
-- **SlotDoseEditor** (day editor, quick workout) — pins a technique/grip on the slot;
-  `prescriptionDetail` names it ("4 sets · 3–5 reps · paused · close grip").
+- **SlotDoseEditor** (day editor, quick workout) — pins a technique, grip or side on the
+  slot. The pin becomes part of the slot's **name** everywhere the slot is listed
+  (`slotDisplayName` → `variationName`), in the order
+  **[side] [grip] [exercise] - [rep style]**: "Single Arm Close Grip Lat Pull Down - Paused".
+  The dose line no longer repeats it.
 - **History / ExerciseHistorySheet** — tags per set; the sheet summarises a session's style
   and extras ("paused · close grip", "+ warm-up, drop set").
 
@@ -125,9 +185,19 @@ style because a set can be paused **and** single-arm.
 - **Where it's offered.** `limbOptionsFor(pattern, weightType, name)`: arm patterns (rows,
   presses, curls, tricep extensions, lateral raises, flys, reverse flys, pulldowns) and leg
   machine patterns (leg extension, leg curl, leg press), only with a dumbbell, kettlebell,
-  machine or band. It is never offered on a barbell or EZ bar, or on an exercise whose name
-  already says it is one-sided (`bent-over-db-row`, `kettlebell-single-arm-row`,
-  `kettlebell-single-arm-press` keep their ids and history).
+  machine or band. It is never offered on a barbell or EZ bar, or on a custom exercise whose
+  name already says it is one-sided, or on one that can't be done any other way (concentration
+  curl).
+- **One arm by default** (`DEFAULT_LIMB`). Three lifts are normally done one arm at a time:
+  - Bent Over Dumbbell Rows (was "Bent Over One Arm Dumbbell Row").
+  - Kettlebell Overhead Press (was "Kettlebell Single-Arm Overhead Press").
+  - Kettlebell Row (was "Kettlebell Single-Arm Row").
+
+  They keep their ids and history. An unmarked set of one of them IS one arm, and the option
+  offered is `two-arm` ("Two Arm Bent Over Dumbbell Rows"). `effectiveLimb` reads an unmarked
+  set through the default, so the Obliques shift applies to it. The first two-arm session
+  starts from the one-arm sets, cut the same conservative way. Old names in a stored program
+  or library update on read (`RENAMED_EXERCISES`), and a name the user typed is left alone.
 - **What stays a separate exercise.** A one-limb version that is a genuinely different
   movement: Bulgarian split squat, single-leg RDL, pistol squat, single-leg calf raise.
 - **Pinning.** `Exercise.limb` on a slot ("Dumbbell Row · single arm") makes every set default

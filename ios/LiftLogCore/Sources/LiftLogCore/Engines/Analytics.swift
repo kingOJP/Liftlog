@@ -160,7 +160,10 @@ public enum Analytics {
 
     public static func musclesForSet(_ id: String, _ variation: SetVariation?) -> [Involvement] {
         let identity = resolveExerciseIdentity(id)
-        return Variations.adjustInvolvement(baseInvolvement(identity), identity.workoutType, variation)
+        // An unmarked set of a one-arm-by-default lift was one arm; a two-arm set was not.
+        var v = variation ?? SetVariation()
+        v.limb = Variations.effectiveLimb(id, variation?.limb?.rawValue)
+        return Variations.adjustInvolvement(baseInvolvement(identity), identity.workoutType, v)
     }
     public static func musclesForSlot(_ slot: Exercise) -> [Involvement] {
         musclesForSet(slot.id, SetVariation(technique: slot.technique, grip: slot.grip, limb: slot.limb))

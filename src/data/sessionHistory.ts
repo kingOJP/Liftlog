@@ -24,7 +24,10 @@
 // stack moved by one arm is not the stack moved by two. So a one-sided
 // variation borrows from one-sided sets first (a paused single-arm row from
 // plain single-arm rows), and only then from two-sided sets with their loads
-// cut to a safe starting point (`oneSidedLoad`) — flagged `shaded`.
+// cut to a safe starting point (`oneSidedLoad`) — flagged `shaded`. The same
+// cascade runs the other way on a lift that is one arm by default (a bent-over
+// dumbbell row): its first two-arm session starts from the one-arm sets, cut
+// the same conservative way.
 
 import type { Exercise } from './program';
 import type { TrainingSnapshot } from './analytics';
@@ -99,7 +102,8 @@ export function exerciseHistory(
     // load is already the one-sided load, only the style differs.
     const sameSide = collect(snapshot, exerciseId, depth, positions, s => s.limb === limb);
     if (sameSide.length > 0) return { history: sameSide, borrowed: true, shaded: false };
-    // Then two-sided sets, cut to a safe one-sided starting load.
+    // Then sets done the exercise's usual way (both sides, or one arm for a
+    // one-arm-by-default lift), cut to a safe starting load.
     const twoSided = collect(snapshot, exerciseId, depth, positions, s => !isLimb(s.limb),
       w => oneSidedLoad(w, weightType));
     return { history: twoSided, borrowed: twoSided.length > 0, shaded: twoSided.length > 0 };

@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { canonicalizeId } from './legacyIds';
+import { canonicalizeId, isRetiredExercise } from './legacyIds';
 import {
   getStoredProgram, getExerciseLibrary, saveExerciseLibrary,
   deleteExerciseFromLibrary, addToExerciseLibrary,
   getDeletedExerciseIds, addDeletedExerciseIds,
   mergeExerciseLibrary, ensureProgramExercisesInLibrary, getExerciseName,
   findExerciseByName, getRestoredExerciseIds, clearRestoredExerciseIds,
-  saveStoredProgram, clearStoredProgram, getProgramUpdatedAt, pickableExercises,
+  saveStoredProgram, clearStoredProgram, getProgramUpdatedAt, pickableExercises, canonicalizeProgram,
 } from './programStore';
 import { getAllExerciseMeta, saveExerciseMeta, getExerciseMeta, EXERCISES } from './exercises';
 import type { WorkoutDay } from './program';
@@ -236,7 +236,13 @@ describe('pickableExercises', () => {
     localStorage.setItem('liftlog_library_v3', '1'); // skip the seeding migration
     saveExerciseLibrary([{ id: 'bench-press', name: 'Bench Press' }]);
     const ids = new Set(pickableExercises().map(e => e.id));
-    for (const def of EXERCISES) expect(ids.has(def.id)).toBe(true);
+    for (const def of EXERCISES) expect(ids.has(def.id)).toBe(!isRetiredExercise(def.id));
+  });
+
+  it('never offers a retired exercise, even one still in the library', () => {
+    localStorage.setItem('liftlog_library_v3', '1');
+    saveExerciseLibrary([{ id: 'close-grip-bench-press', name: 'Close Grip Bench Press' }]);
+    expect(pickableExercises().some(e => e.id === 'close-grip-bench-press')).toBe(false);
   });
 
   it('lets a library entry shadow its catalog namesake, so history keeps one id', () => {
@@ -255,5 +261,43 @@ describe('pickableExercises', () => {
     expect(list.some(e => e.id === 'romanian-deadlifts')).toBe(false);
     const names = list.map(e => e.name);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
+});
+
+describe('retired and renamed catalog exercises', () => {
+  const day = (exercises: WorkoutDay['exercises']): WorkoutDay[] => [{ id: 1, label: 'Push', muscleGroups: 'Chest', exercises }];
+
+  it('turns a close-grip bench slot into the bench press with close grip pinned', () => {
+    const { program, changed } = canonicalizeProgram(day([
+      { id: 'close-grip-bench-press', name: 'Close Grip Bench Press', sets: 3, repLow: 6, repHigh: 8 },
+    ]));
+    expect(changed).toBe(true);
+    expect(program[0].exercises[0]).toEqual({
+      id: 'flat-barbell-bench-press', name: 'Flat Barbell Bench Press', sets: 3, repLow: 6, repHigh: 8, grip: 'close',
+    });
+  });
+
+  it('keeps the slot as it is when the day already trains the bench press, rather than lose it', () => {
+    const before = day([
+      { id: 'flat-barbell-bench-press', name: 'Flat Barbell Bench Press', sets: 3 },
+      { id: 'close-grip-bench-press', name: 'Close Grip Bench Press', sets: 3 },
+    ]);
+    const { program, changed } = canonicalizeProgram(before);
+    expect(changed).toBe(false);
+    expect(program[0].exercises.map(e => e.id)).toEqual(['flat-barbell-bench-press', 'close-grip-bench-press']);
+  });
+
+  it('updates an old catalog name, and leaves a name the user typed alone', () => {
+    const { program } = canonicalizeProgram(day([
+      { id: 'bent-over-db-row', name: 'Bent Over One Arm Dumbbell Row', sets: 3 },
+      { id: 'kettlebell-single-arm-row', name: 'My KB Row', sets: 3 },
+    ]));
+    expect(program[0].exercises.map(e => e.name)).toEqual(['Bent Over Dumbbell Rows', 'My KB Row']);
+  });
+
+  it('reads a library entry seeded under an old catalog name as the new one', () => {
+    localStorage.setItem('liftlog_library_v3', '1');
+    saveExerciseLibrary([{ id: 'kettlebell-single-arm-press', name: 'Kettlebell Single-Arm Overhead Press' }]);
+    expect(getExerciseLibrary()[0].name).toBe('Kettlebell Overhead Press');
   });
 });
