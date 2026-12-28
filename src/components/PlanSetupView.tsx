@@ -16,7 +16,8 @@ import type {
 import { SPORTS, sportLabel, eventsFor, defaultEventFor, nigglesFor } from '../data/sports';
 import { buildPlanProposal, defaultBlockWeeks } from '../data/planner';
 import type { PlannerInput, PlanProposal, ExerciseDecision } from '../data/planner';
-import { matchTemplates } from '../data/planTemplates';
+import { planChoices } from '../data/planTemplates';
+import type { PlanChoice } from '../data/planTemplates';
 import {
   activateProposal, getActiveBlockInfo, getLatestRetrospective,
   getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
@@ -92,6 +93,9 @@ function orderFor(goal: Goal, sport: SportId): QId[] {
     return !limited || limited.includes(sport);
   });
 }
+
+/** A plan the athlete can choose, already built for them. */
+interface PlanOption { note: string | null; proposal: PlanProposal }
 
 type Stage = 'questions' | 'structure' | 'workouts';
 
@@ -185,6 +189,10 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
 
   // Proposal + review
   const [proposal, setProposal] = useState<PlanProposal | null>(null);
+  // The recommended plan first, then the others that could also work
+  const [options, setOptions] = useState<PlanOption[]>([]);
+  const [showOthers, setShowOthers] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [days, setDays] = useState<WorkoutDay[]>([]);
   const [decisions, setDecisions] = useState<Map<string, ExerciseDecision>>(new Map());
   const [swapTarget, setSwapTarget] = useState<{ dayId: number; exerciseId: string } | null>(null);
@@ -266,6 +274,21 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
     };
   }
 
+  function review(p: PlanProposal) {
+    setProposal(p);
+    setDays(p.days.map(d => ({ ...d, exercises: [...d.exercises] })));
+    setDecisions(new Map(p.decisions.map(d => [`${d.dayId}:${d.exerciseId}`, d])));
+    setSwapTarget(null);
+    setPicker(null);
+  }
+
+  function choosePlan(p: PlanProposal) {
+    review(p);
+    setShowOthers(false);
+    window.scrollTo(0, 0);
+    bodyRef.current?.focus({ preventScroll: true });
+  }
+
   function buildProfile(): TrainingProfile {
     return {
       injuries: injuries.trim(),
@@ -287,9 +310,6 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
     // Plan with the *effective* experience — self-report maxed with inference —
     // so a beginner whose data says otherwise still gets the better plan.
     const effExp = effectiveExperience(profile, snapshot);
-    // The published plan that suits these answers best; none means the coach
-    // lays out its own split.
-    const [template] = matchTemplates({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles });
     const input: PlannerInput = {
       goal, daysPerWeek, weeks, includeDeload, startDate,
       openWithRecovery: opensWithRecovery(
@@ -305,15 +325,22 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       previousGoal: activeGoal ?? null,
       ...(goal === 'sport-support' ? { sport: sportContext() } : {}),
       ...(focusExerciseIds.length > 0 ? { focusExerciseIds } : {}),
-      ...(template ? { templateId: template.id } : {}),
     };
-    const p = buildPlanProposal(input, program, snapshot, plannerRetro, getPhaseResolver());
+    const phaseOf = getPhaseResolver();
+    // The recommended plan and the two others, built up front so choosing
+    // between them is instant. A sport-support block has only the one.
+    const choices = planChoices({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles });
+    const build = (c: PlanChoice) => buildPlanProposal(
+      { ...input, daysPerWeek: c.daysPerWeek, ...(c.templateId ? { templateId: c.templateId } : {}) },
+      program, snapshot, plannerRetro, phaseOf,
+    );
+    const built: PlanOption[] = choices.length > 0
+      ? choices.map(c => ({ note: c.note, proposal: build(c) }))
+      : [{ note: null, proposal: buildPlanProposal(input, program, snapshot, plannerRetro, phaseOf) }];
     setPlanExperience(effExp);
-    setProposal(p);
-    setDays(p.days.map(d => ({ ...d, exercises: [...d.exercises] })));
-    setDecisions(new Map(p.decisions.map(d => [`${d.dayId}:${d.exerciseId}`, d])));
-    setSwapTarget(null);
-    setPicker(null);
+    setOptions(built);
+    setShowOthers(false);
+    review(built[0].proposal);
     setStage('structure');
   }
 
@@ -470,6 +497,8 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
 
   // ── Structure review ──────────────────────────────────────────────────────────
   if (stage === 'structure' && proposal) {
+    const current = options.find(o => o.proposal === proposal);
+    const others = options.filter(o => o.proposal !== proposal);
     return (
       <div className="plan-setup">
         <header className="plan-setup-header">
@@ -479,7 +508,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
             <span className="plan-setup-step">Review the structure</span>
           </div>
         </header>
-        <div className="plan-setup-body">
+        <div className="plan-setup-body" ref={bodyRef} tabIndex={-1}>
           <div className={`confidence confidence--${proposal.confidence.level}`}>
             <span className="confidence-level">
               {proposal.confidence.level === 'high' ? 'Personalized to your training'
@@ -493,6 +522,32 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
             <span className="setup-label">{proposal.input.templateId ? 'Your training plan' : 'Training split'}</span>
             <div className="structure-split">{proposal.splitName}</div>
             <p className="setup-hint">{proposal.splitReason}</p>
+            {current?.note && (
+              <p className="setup-hint plan-option-why">
+                <strong>{current === options[0] ? 'Why this one:' : 'How it compares:'}</strong> {current.note}
+              </p>
+            )}
+            {others.length > 0 && (
+              <button className="plan-options-toggle" aria-expanded={showOthers} aria-controls="plan-options"
+                onClick={() => setShowOthers(v => !v)}>
+                {showOthers ? 'Hide the other plans' : `See ${others.length} other plans that could work`}
+              </button>
+            )}
+            {showOthers && (
+              <div className="plan-options" id="plan-options">
+                {others.map(o => (
+                  <button className="opt-card" key={o.proposal.splitName + o.proposal.days.length} onClick={() => choosePlan(o.proposal)}>
+                    <span className="opt-card-label">
+                      {o.proposal.splitName}
+                      {o === options[0] && <em className="plan-option-badge">Recommended</em>}
+                    </span>
+                    <span className="plan-option-days">{o.proposal.days.length} days a week</span>
+                    <span className="opt-card-blurb">{o.proposal.splitReason}</span>
+                    <span className="opt-card-blurb plan-option-why">{o.note}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
 
           <section className="setup-section">

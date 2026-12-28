@@ -556,6 +556,37 @@
   line-height: 1.4;
 }
 
+/* the plan and its two alternatives */
+.plan-setup-body:focus { outline: none; }
+.plan-option-why, .opt-card-blurb.plan-option-why { color: var(--text); }
+.plan-options-toggle {
+  min-height: 44px;
+  background: var(--purple-tint);
+  border: none;
+  border-radius: 12px;
+  color: var(--purple-bright);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.plan-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.plan-option-days {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--purple-bright);
+}
+.plan-option-badge {
+  margin-left: 8px;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--purple-bright);
+}
+
 /* chip grids (days, training age, priority, weekdays, block length) */
 .chip-grid {
   display: flex;

@@ -15,6 +15,7 @@
 
 import type { MuscleGroup, MovementPattern } from './taxonomy';
 import type { EquipmentAccess, ExperienceLevel, Goal } from './plan';
+import { goalLabel } from './plan';
 import type { DayTemplate, Slot } from './sports';
 import { EXERCISE_MAP } from './exercises';
 
@@ -541,4 +542,109 @@ export function matchTemplates(q: TemplateQuery): PlanTemplate[] {
     .filter(x => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .map(x => x.t);
+}
+
+// ── The plan and its two alternatives ─────────────────────────────────────────
+
+export interface PlanChoice {
+  /** null = the coach's own layout */
+  templateId: PlanTemplateId | null;
+  /** what to plan with: the athlete's own answer, unless this plan runs on other days */
+  daysPerWeek: number;
+  /** why it is offered, and what it asks the athlete to give up */
+  note: string;
+}
+
+/** Goals close enough that a plan written for one still serves the other, nearest first. */
+const NEAR_GOALS: Partial<Record<Goal, Goal[]>> = {
+  hypertrophy: ['general', 'strength'],
+  strength: ['hypertrophy', 'general'],
+  general: ['hypertrophy', 'strength'],
+  athletic: ['strength', 'hypertrophy'],
+  'fat-loss': ['general', 'hypertrophy'],
+};
+const PLAN_CHOICES = 3;
+const MAX_FEWER_DAYS = 2;
+const MAX_MORE_DAYS = 1;
+// What each compromise costs in the ranking. Giving up the athlete's own number
+// of days matters most, and asking for a day more matters more than a day less.
+const GOAL_COST = 1;
+const DUMBBELL_COST = 1;
+const BODYWEIGHT_COST = 2;
+const OWN_LAYOUT_COST = 2;
+const FEWER_DAY_COST = 3;
+const MORE_DAY_COST = 4;
+/** the coach's layout on other days only fills a list nothing else can */
+const MOVED_LAYOUT_COST = 3;
+
+const dayCost = (diff: number) => (diff < 0 ? -diff * FEWER_DAY_COST : diff * MORE_DAY_COST);
+
+/**
+ * The recommended plan, then the others that could also work, always three.
+ * The first is the best exact match, or the coach's own layout when no plan
+ * matches. The rest are other exact matches, then the closest compromises; the
+ * athlete's level is never one of them. Sport-support plans come from sports.ts
+ * and have no alternatives, so the list is empty.
+ */
+export function planChoices(q: TemplateQuery): PlanChoice[] {
+  if (q.goal === 'sport-support') return [];
+  const days = planDays(q.daysPerWeek, q.experience);
+  const access = q.equipmentAccess ?? 'full-gym';
+  const priorities = q.priorityMuscles ?? [];
+  const exact = matchTemplates(q);
+  const daysNote = (d: number) => `Trains ${d} days a week instead of ${days}.`;
+
+  const ranked: { choice: PlanChoice; cost: number }[] = exact.map((t, i) => ({
+    choice: {
+      templateId: t.id, daysPerWeek: q.daysPerWeek,
+      note: i === 0
+        ? `The closest match for your goal, your level, your equipment and ${days} days a week.`
+        : 'Also fits your goal, your level, your equipment and your days.',
+    },
+    cost: i === 0 ? -1 : 0,
+  }));
+
+  for (const t of PLAN_TEMPLATES) {
+    if (exact.includes(t) || !t.levels[q.experience]) continue;
+    if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) continue;
+    // A rack or a gym also has everything a dumbbell or bodyweight plan needs
+    const lighterGear = !t.equipment.includes(access);
+    if (lighterGear && access !== 'full-gym' && access !== 'home-rack') continue;
+    const nearGoal = t.goals[q.goal] ? null : (NEAR_GOALS[q.goal] ?? []).find(g => t.goals[g]);
+    if (nearGoal === undefined) continue;
+    const layouts = Object.keys(q.experience === 'beginner' ? t.beginnerLayouts ?? t.layouts : t.layouts).map(Number)
+      .filter(d => d - days >= -MAX_FEWER_DAYS && d - days <= MAX_MORE_DAYS && planDays(d, q.experience) === d)
+      .sort((a, b) => dayCost(a - days) - dayCost(b - days));
+    if (layouts.length === 0) continue;
+    const d = layouts[0];
+    ranked.push({
+      choice: {
+        templateId: t.id, daysPerWeek: d === days ? q.daysPerWeek : d,
+        note: [
+          d === days ? '' : daysNote(d),
+          nearGoal ? `Written for ${goalLabel(nearGoal).toLowerCase()} rather than ${goalLabel(q.goal).toLowerCase()}.` : '',
+          lighterGear ? 'Uses less equipment than you have.' : '',
+        ].filter(Boolean).join(' '),
+      },
+      cost: dayCost(d - days) + (nearGoal ? GOAL_COST : 0) + (!lighterGear ? 0 : t.equipment.includes('dumbbells-only') ? DUMBBELL_COST : BODYWEIGHT_COST),
+    });
+  }
+
+  ranked.push({
+    choice: {
+      templateId: null, daysPerWeek: q.daysPerWeek,
+      note: exact.length === 0
+        ? `No published plan here fits all of your answers, so the coach laid out ${days} days for you.`
+        : 'Laid out by the coach from your answers, not taken from a published plan.',
+    },
+    cost: exact.length === 0 ? -1 : OWN_LAYOUT_COST,
+  });
+  for (const d of [days - 1, days + 1, days - 2, days + 2]) {
+    if (d < 2 || planDays(d, q.experience) !== d) continue;
+    ranked.push({
+      choice: { templateId: null, daysPerWeek: d, note: `${daysNote(d)} Laid out by the coach from your answers.` },
+      cost: OWN_LAYOUT_COST + MOVED_LAYOUT_COST + dayCost(d - days),
+    });
+  }
+  return ranked.sort((a, b) => a.cost - b.cost).slice(0, PLAN_CHOICES).map(r => r.choice);
 }

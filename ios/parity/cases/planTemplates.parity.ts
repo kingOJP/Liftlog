@@ -5,7 +5,7 @@ import { it } from 'vitest';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fixture } from '../harness';
-import { PLAN_TEMPLATES, matchTemplates, planDays, planTemplate, templateLayout } from '../../../src/data/planTemplates';
+import { PLAN_TEMPLATES, matchTemplates, planChoices, planDays, planTemplate, templateLayout } from '../../../src/data/planTemplates';
 import type { TemplateQuery } from '../../../src/data/planTemplates';
 import type { EquipmentAccess, ExperienceLevel, Goal } from '../../../src/data/plan';
 import type { MuscleGroup } from '../../../src/data/taxonomy';
@@ -39,8 +39,10 @@ it('planTemplates fixture', () => {
   for (const x of EXP) for (const d of [1, 2, 3, 4, 5, 6, 7]) f.record(`days ${d} ${x}`, 'planDays', [d, x], planDays);
   for (const x of EXP) for (const d of [3, 4, 5])
     f.record(`layout ${d} ${x}`, 'layout', ['glute-focus', d, x], (id: string, days: number, e: ExperienceLevel) => templateLayout(planTemplate(id)!, days, e));
-  const match = (name: string, q: TemplateQuery) =>
+  const match = (name: string, q: TemplateQuery) => {
     f.record(name, 'match', [q], (qq: TemplateQuery) => matchTemplates(qq).map(t => t.id));
+    f.record(name.replace('match', 'choices'), 'choices', [q], planChoices);
+  };
   for (const goal of GOALS) for (const experience of EXP) for (const equipmentAccess of ACCESS) for (const daysPerWeek of [2, 3, 4, 5, 6])
     match(`match ${goal} ${experience} ${equipmentAccess} ${daysPerWeek}`, { goal, daysPerWeek, experience, equipmentAccess });
   for (const priorityMuscles of [['Glutes'], ['Glutes', 'Delts'], ['Glutes', 'Delts', 'Chest'], ['Chest']] as MuscleGroup[][])

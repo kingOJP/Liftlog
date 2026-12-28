@@ -64,6 +64,10 @@ struct PlanSetupView: View {
 
     // Proposal + review
     @State private var proposal: PlanProposal?
+    /// The recommended plan first, then the others that could also work
+    @State private var options: [PlanOption] = []
+    @State private var chosen = 0
+    @State private var showOthers = false
     @State private var days: [WorkoutDay] = []
     @State private var decisions: [String: ReviewDecision] = [:]
     @State private var planExperience: ExperienceLevel = .beginner
@@ -71,6 +75,7 @@ struct PlanSetupView: View {
     @State private var addTarget: AddTarget?
     @State private var didLoad = false
 
+    struct PlanOption { var note: String?; var proposal: PlanProposal }
     struct ReviewDecision: Hashable { var badge: String; var tone: Color; var reason: String }
     struct SlotRef: Identifiable, Hashable { let dayId: Int; let exerciseId: String; var id: String { "\(dayId):\(exerciseId)" } }
     struct AddTarget: Identifiable { let dayId: Int; let replacing: String?; var id: String { "\(dayId):\(replacing ?? "+")" } }
@@ -181,18 +186,36 @@ struct PlanSetupView: View {
     private func generate() {
         let profile = buildProfile()
         let effExp = Experience.effectiveExperience(profile, snapshot)
-        // The published plan that suits these answers best; none means the coach
-        // lays out its own split.
-        let template = PlanTemplates.match(TemplateQuery(
-            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles)).first
         let input = PlannerInput(
             goal: goal, daysPerWeek: daysPerWeek, weeks: Double(weeks),
             includeDeload: includeDeload, openWithRecovery: openWithRecovery, startDate: startDateValue,
             experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
             injuries: injuries.trimmingCharacters(in: .whitespacesAndNewlines), injuryAreas: injuryAreas,
-            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal, templateId: template?.id)
-        let p = Planner.buildPlanProposal(input, model.program, snapshot, plannerRetro, phaseOf: PlanStore.getPhaseResolver())
+            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal)
+        let retro = plannerRetro, phaseOf = PlanStore.getPhaseResolver()
+        func build(_ i: PlannerInput) -> PlanProposal {
+            Planner.buildPlanProposal(i, model.program, snapshot, retro, phaseOf: phaseOf)
+        }
+        // The recommended plan and the two others, built up front so choosing
+        // between them is instant. A sport-support block has only the one.
+        options = PlanTemplates.choices(TemplateQuery(
+            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles
+        )).map { c in
+            var i = input
+            i.daysPerWeek = c.daysPerWeek
+            i.templateId = c.templateId
+            return PlanOption(note: c.note, proposal: build(i))
+        }
+        if options.isEmpty { options = [PlanOption(note: nil, proposal: build(input))] }
         planExperience = effExp
+        showOthers = false
+        review(0)
+        withAnimation(.snappy) { stage = .structure }
+    }
+
+    private func review(_ index: Int) {
+        chosen = index
+        let p = options[index].proposal
         proposal = p
         days = p.days
         decisions = Dictionary(p.decisions.map { d in
@@ -201,7 +224,6 @@ struct PlanSetupView: View {
                 tone: d.status == .kept ? Theme.greenBright : d.status == .replacement ? Theme.amber : Theme.accentBright,
                 reason: d.reason))
         }, uniquingKeysWith: { a, _ in a })
-        withAnimation(.snappy) { stage = .structure }
     }
 
     private func activate() {
@@ -427,6 +449,18 @@ struct PlanSetupView: View {
                     section(p.input.templateId != nil ? "Your training plan" : "Training split") {
                         Text(p.splitName).font(.headline).foregroundStyle(Theme.text)
                         hint(p.splitReason)
+                        if let note = options[chosen].note {
+                            hint("\(chosen == 0 ? "Why this one:" : "How it compares:") \(note)")
+                        }
+                        if options.count > 1 {
+                            Button(showOthers ? "Hide the other plans" : "See \(options.count - 1) other plans that could work") {
+                                withAnimation(.snappy) { showOthers.toggle() }
+                            }
+                            .buttonStyle(SecondaryButtonStyle(tone: Theme.accentBright))
+                        }
+                        if showOthers {
+                            ForEach(options.indices.filter { $0 != chosen }, id: \.self) { planOptionCard($0) }
+                        }
                     }
                     section("The \(p.phases.count) weeks") {
                         ForEach(Array(p.phases.enumerated()), id: \.offset) { i, phase in
@@ -476,6 +510,30 @@ struct PlanSetupView: View {
                 }
             }
         }
+    }
+
+    private func planOptionCard(_ index: Int) -> some View {
+        let option = options[index]
+        return Button {
+            Haptics.tap()
+            withAnimation(.snappy) { review(index); showOthers = false }
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(option.proposal.splitName).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+                    if index == 0 { Text("Recommended").font(.caption2.weight(.bold)).foregroundStyle(Theme.accentBright) }
+                }
+                Text("\(option.proposal.days.count) days a week").font(.caption.weight(.semibold)).foregroundStyle(Theme.accentBright)
+                hint(option.proposal.splitReason)
+                if let note = option.note { Text(note).font(.caption).foregroundStyle(Theme.text) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .multilineTextAlignment(.leading)
+            .padding(12)
+            .background(RoundedRectangle(cornerRadius: 14).stroke(Theme.hairline))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Workouts stage

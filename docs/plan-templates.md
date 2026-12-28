@@ -42,6 +42,22 @@ weekly volume ceiling says otherwise.
 - **Bodyweight Full Body** — doesn't move you to a harder variation on its own. Squats, hinges,
   rows and push-ups run to 12 reps, and core work is two sets.
 
+## The two other plans
+
+The review shows one plan with its reasons and a button for two others. `planChoices(query)`
+returns all three, recommended first. The others are ranked by how much they compromise:
+
+1. other plans that match every answer
+2. plans written for a nearby goal, or for less equipment than the athlete has (dumbbell plans
+   before bodyweight ones)
+3. the coach's own layout for the same days
+4. plans one or two days shorter, or one day longer; last, the coach's layout on other days
+
+Level is never compromised, a plan never asks for equipment the athlete lacks, and Glute Focus
+is only offered when glutes are a priority. Every option carries a `note` saying what it gives
+up. Choosing one on different days changes this block only: the saved profile keeps the
+athlete's own answer. Sport-support blocks have one plan and no button.
+
 ## Rules the data follows
 
 - `slot(...)` lists exercises best first; the first is the author's own lift. `original` names
@@ -60,7 +76,6 @@ weekly volume ceiling says otherwise.
 
 ## Not built yet
 
-- Showing two alternatives beside the recommended plan.
 - Plans with their own loading rules (Barbell Basics, GZCLP, 5/3/1 BBB, Tactical Barbell, PHAT,
   Reddit PPL, nSuns, Candito): those rules have to be built first.
 - "Shake it up": a deliberate change of plan and main lifts.

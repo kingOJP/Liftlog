@@ -233,11 +233,12 @@ Long-term milestones (roughly):
     the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
     planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
     injuries and the weekly ceiling (+ the coach's own buffer). No match, or no `templateId` →
-    the generated split, unchanged. The Swift copy is generated
+    the generated split, unchanged. `planChoices()` adds two alternatives, shown behind a button on
+    the plan review, each with a note on what it compromises. The Swift copy is generated
     (`Generated/PlanTemplatesData.swift`), so edit plans in TypeScript only.
 
 **Future milestones:**
-- Published plans v2 — show two alternatives beside the recommended plan; plans that bring
+- Published plans v2 — plans that bring
   their own loading rules (GZCLP, 5/3/1, …), followed closely for the first weeks before the
   coach takes over; "Shake it up" (a deliberate change of plan, main lifts included).
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned

@@ -39,6 +39,24 @@ public struct TemplateQuery: Codable, Hashable, Sendable {
     }
 }
 
+public struct PlanChoice: Codable, Hashable, Sendable {
+    /// nil = the coach's own layout
+    public var templateId: String?
+    /// what to plan with: the athlete's own answer, unless this plan runs on other days
+    public var daysPerWeek: Int
+    /// why it is offered, and what it asks the athlete to give up
+    public var note: String
+
+    enum CodingKeys: String, CodingKey { case templateId, daysPerWeek, note }
+    /// An explicit null, as the TypeScript side writes it
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(templateId, forKey: .templateId)
+        try c.encode(daysPerWeek, forKey: .daysPerWeek)
+        try c.encode(note, forKey: .note)
+    }
+}
+
 public enum PlanTemplates {
     /// Order breaks ties, so the more specific plan comes first.
     public static let all: [PlanTemplate] = {
@@ -76,5 +94,73 @@ public enum PlanTemplates {
             return (t, goal + level)
         }
         return scored.jsSorted { Double($1.score - $0.score) }.map(\.t)
+    }
+
+    // MARK: The plan and its two alternatives — see planChoices in planTemplates.ts
+
+    /// Goals close enough that a plan written for one still serves the other, nearest first.
+    static let nearGoals: [Goal: [Goal]] = [
+        .hypertrophy: [.general, .strength], .strength: [.hypertrophy, .general], .general: [.hypertrophy, .strength],
+        .athletic: [.strength, .hypertrophy], .fatLoss: [.general, .hypertrophy],
+    ]
+    static let choiceCount = 3
+    static let maxFewerDays = 2, maxMoreDays = 1
+    // What each compromise costs in the ranking
+    static let goalCost = 1, dumbbellCost = 1, bodyweightCost = 2, ownLayoutCost = 2
+    static let fewerDayCost = 3, moreDayCost = 4
+    static let movedLayoutCost = 3
+
+    static func dayCost(_ diff: Int) -> Int { diff < 0 ? -diff * fewerDayCost : diff * moreDayCost }
+
+    /// The recommended plan, then the others that could also work, always
+    /// three. Empty for sport support, which has its own templates.
+    public static func choices(_ q: TemplateQuery) -> [PlanChoice] {
+        if q.goal == .sportSupport { return [] }
+        let days = planDays(q.daysPerWeek, q.experience)
+        let access = q.equipmentAccess ?? .fullGym
+        let priorities = q.priorityMuscles ?? []
+        let exact = match(q)
+        func daysNote(_ d: Int) -> String { "Trains \(d) days a week instead of \(days)." }
+
+        var ranked: [(choice: PlanChoice, cost: Int)] = exact.enumerated().map { i, t in
+            (PlanChoice(templateId: t.id, daysPerWeek: q.daysPerWeek, note: i == 0
+                ? "The closest match for your goal, your level, your equipment and \(days) days a week."
+                : "Also fits your goal, your level, your equipment and your days."), i == 0 ? -1 : 0)
+        }
+
+        for t in all where !exact.contains(where: { $0.id == t.id }) && t.levels[q.experience.rawValue] != nil {
+            if let focus = t.focusMuscle, !(priorities.count <= maxFocusMuscles && priorities.contains(focus)) { continue }
+            // A rack or a gym also has everything a dumbbell or bodyweight plan needs
+            let lighterGear = !t.equipment.contains(access)
+            if lighterGear && access != .fullGym && access != .homeRack { continue }
+            var nearGoal: Goal?
+            if t.goals[q.goal.rawValue] == nil {
+                guard let g = (nearGoals[q.goal] ?? []).first(where: { t.goals[$0.rawValue] != nil }) else { continue }
+                nearGoal = g
+            }
+            let layouts = q.experience == .beginner ? t.beginnerLayouts ?? t.layouts : t.layouts
+            let near = layouts.keys.compactMap(Int.init)
+                .filter { $0 - days >= -maxFewerDays && $0 - days <= maxMoreDays && planDays($0, q.experience) == $0 }
+                .min { dayCost($0 - days) < dayCost($1 - days) }
+            guard let d = near else { continue }
+            var notes: [String] = []
+            if d != days { notes.append(daysNote(d)) }
+            if let nearGoal {
+                notes.append("Written for \(PlanMath.goalLabel(nearGoal).lowercased()) rather than \(PlanMath.goalLabel(q.goal).lowercased()).")
+            }
+            if lighterGear { notes.append("Uses less equipment than you have.") }
+            let gearCost = !lighterGear ? 0 : t.equipment.contains(.dumbbellsOnly) ? dumbbellCost : bodyweightCost
+            ranked.append((PlanChoice(templateId: t.id, daysPerWeek: d == days ? q.daysPerWeek : d, note: notes.joined(separator: " ")),
+                           dayCost(d - days) + (nearGoal != nil ? goalCost : 0) + gearCost))
+        }
+
+        ranked.append((PlanChoice(templateId: nil, daysPerWeek: q.daysPerWeek, note: exact.isEmpty
+            ? "No published plan here fits all of your answers, so the coach laid out \(days) days for you."
+            : "Laid out by the coach from your answers, not taken from a published plan."), exact.isEmpty ? -1 : ownLayoutCost))
+        for d in [days - 1, days + 1, days - 2, days + 2] where d >= 2 && planDays(d, q.experience) == d {
+            ranked.append((PlanChoice(templateId: nil, daysPerWeek: d, note: "\(daysNote(d)) Laid out by the coach from your answers."),
+                           ownLayoutCost + movedLayoutCost + dayCost(d - days)))
+        }
+        return ranked.jsSorted { Double($0.cost - $1.cost) }.prefix(choiceCount).map(\.choice)
     }
 }

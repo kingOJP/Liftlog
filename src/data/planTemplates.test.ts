@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { BEGINNER_MAX_DAYS, PLAN_TEMPLATES, matchTemplates, planTemplate, templateLayout } from './planTemplates';
+import { BEGINNER_MAX_DAYS, PLAN_TEMPLATES, matchTemplates, planChoices, planTemplate, templateLayout } from './planTemplates';
 import type { PlanTemplate, TemplateQuery } from './planTemplates';
 import { buildPlanProposal, projectWeeklySets } from './planner';
 import type { PlannerInput } from './planner';
@@ -128,5 +128,53 @@ describe('matchTemplates', () => {
   it('leaves the coach its own split where no plan fits yet', () => {
     expect(best({ daysPerWeek: 6 })).toBeUndefined();
     expect(best({ goal: 'sport-support' })).toBeUndefined();
+  });
+});
+
+describe('planChoices', () => {
+  const GOALS: Goal[] = ['hypertrophy', 'strength', 'fat-loss', 'general', 'athletic'];
+  const ACCESS: EquipmentAccess[] = ['full-gym', 'home-rack', 'dumbbells-only', 'minimal'];
+  const queries: TemplateQuery[] = GOALS.flatMap(goal => LEVELS.flatMap(experience => ACCESS.flatMap(equipmentAccess =>
+    [2, 3, 4, 5, 6].map(daysPerWeek => ({ goal, experience, equipmentAccess, daysPerWeek })))));
+
+  it('always offers three different plans, recommended first', () => {
+    for (const q of queries) {
+      const c = planChoices(q);
+      const name = JSON.stringify(q);
+      expect(c, name).toHaveLength(3);
+      expect(new Set(c.map(x => `${x.templateId}@${x.daysPerWeek}`)).size, name).toBe(3);
+      expect(c[0].templateId, name).toBe(matchTemplates(q)[0]?.id ?? null);
+      expect(c[0].daysPerWeek, name).toBe(q.daysPerWeek);
+      for (const x of c) expect(x.note.length, name).toBeGreaterThan(0);
+    }
+  });
+
+  it('never compromises on level or on equipment the athlete lacks', () => {
+    for (const q of queries) for (const c of planChoices(q)) {
+      const t = planTemplate(c.templateId);
+      if (!t) continue;
+      expect(t.levels[q.experience], `${t.id} for ${JSON.stringify(q)}`).toBeDefined();
+      expect(templateLayout(t, c.daysPerWeek, q.experience)).not.toBeNull();
+      if (q.equipmentAccess === 'dumbbells-only' || q.equipmentAccess === 'minimal') {
+        expect(t.equipment, JSON.stringify(q)).toContain(q.equipmentAccess);
+      }
+    }
+  });
+
+  it('says so when a plan trains on a different number of days', () => {
+    const five = planChoices({ goal: 'hypertrophy', daysPerWeek: 5, experience: 'intermediate' });
+    expect(five.find(c => c.templateId === 'classic-upper-lower')?.note).toContain('4 days a week instead of 5');
+    // A beginner who picks six is planned at four, so the comparison is with four
+    const six = planChoices({ goal: 'hypertrophy', daysPerWeek: 6, experience: 'beginner' });
+    expect(six.find(c => c.templateId === 'dumbbell-full-body')?.note).toContain('3 days a week instead of 4');
+  });
+
+  it('says so when a plan was written for another goal', () => {
+    const c = planChoices({ goal: 'fat-loss', daysPerWeek: 4, experience: 'intermediate' });
+    expect(c.find(x => x.templateId === 'classic-upper-lower')?.note).toBe('Written for general fitness rather than fat loss.');
+  });
+
+  it('has nothing to compare for a sport-support block', () => {
+    expect(planChoices({ goal: 'sport-support', daysPerWeek: 3, experience: 'intermediate' })).toEqual([]);
   });
 });

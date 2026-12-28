@@ -38,6 +38,7 @@ final class SportsPlannerParityTests: XCTestCase {
                 let t = try XCTUnwrap(PlanTemplates.template(try c.arg(0, String.self)))
                 return PlanTemplates.layout(t, try c.arg(1), try c.arg(2))
             },
+            "choices": { c in PlanTemplates.choices(try c.arg(0)) },
             "match": { c in PlanTemplates.match(try c.arg(0)).map(\.id) },
         ])
     }
