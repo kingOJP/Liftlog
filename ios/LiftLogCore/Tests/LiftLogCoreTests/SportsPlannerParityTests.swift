@@ -39,6 +39,13 @@ final class SportsPlannerParityTests: XCTestCase {
                 return PlanTemplates.layout(t, try c.arg(1), try c.arg(2))
             },
             "choices": { c in PlanTemplates.choices(try c.arg(0)) },
+            "leftOut": { c in PlanTemplates.leftOut(try XCTUnwrap(PlanTemplates.template(try c.arg(0, String.self))), try c.arg(1), try c.arg(2)) },
+            "longestWorkout": { c in PlanTemplates.longestWorkout(try XCTUnwrap(PlanTemplates.template(try c.arg(0, String.self))), try c.arg(1), try c.arg(2)) },
+            "barbellPlanFor": { c in PlanTemplates.barbellPlanFor(try c.arg(0), try c.arg(1), try c.arg(2)) },
+            "fitsGear": { c in
+                let gear: Gear = try c.arg(0)
+                return Catalog.exercises.filter { gear.fits($0.weightType, $0.equipment) }.map(\.id)
+            },
             "match": { c in PlanTemplates.match(try c.arg(0)).map(\.id) },
         ])
     }

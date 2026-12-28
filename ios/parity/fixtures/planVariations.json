@@ -9638,6 +9638,60 @@
    "now": 1773846000000
   },
   {
+   "name": "offered bodyweight-split-squat",
+   "fn": "offered",
+   "args": [
+    "bodyweight-split-squat",
+    "Bodyweight Split Squat",
+    [
+     {},
+     {
+      "grip": "close"
+     },
+     {
+      "grip": "wide"
+     },
+     {
+      "grip": "neutral"
+     },
+     {
+      "grip": "underhand"
+     },
+     {
+      "technique": "paused"
+     },
+     {
+      "technique": "deficit",
+      "limb": "single-leg"
+     },
+     {
+      "technique": "drop",
+      "grip": "overhand",
+      "limb": "single-arm"
+     },
+     {
+      "limb": "two-arm"
+     }
+    ]
+   ],
+   "output": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+     "technique": "paused"
+    },
+    {
+     "technique": "deficit"
+    },
+    {},
+    {}
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "write catalog 0 beginner",
    "fn": "write",
    "args": [
@@ -11134,6 +11188,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -12641,6 +12702,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -14144,6 +14212,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -15644,6 +15719,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -17141,6 +17223,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -18652,6 +18741,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -20153,6 +20249,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -21659,6 +21762,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -23159,6 +23269,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -24656,6 +24773,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -26167,6 +26291,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -27668,6 +27799,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -29174,6 +29312,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -30674,6 +30819,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -32171,6 +32323,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -33682,6 +33841,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -35191,6 +35357,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -36694,6 +36867,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -38194,6 +38374,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -39691,6 +39878,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -41202,6 +41396,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -42711,6 +42912,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -44214,6 +44422,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -45714,6 +45929,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -47211,6 +47433,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -48722,6 +48951,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -50231,6 +50467,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -51734,6 +51977,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -53234,6 +53484,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -54731,6 +54988,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -56242,6 +56506,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -57881,6 +58152,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -59512,6 +59790,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -61172,6 +61457,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -62829,6 +63121,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -64340,6 +64639,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -66039,6 +66345,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -67730,6 +68043,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -69465,6 +69785,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -71197,6 +71524,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -72708,6 +73042,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -74407,6 +74748,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -76098,6 +76446,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -77833,6 +78188,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -79565,6 +79927,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -81076,6 +81445,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -82715,6 +83091,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -84346,6 +84729,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -86006,6 +86396,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -87663,6 +88060,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -89174,6 +89578,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -90873,6 +91284,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -92564,6 +92982,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -94299,6 +94724,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -96031,6 +96463,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -97542,6 +97981,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -99241,6 +99687,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -100932,6 +101385,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -102667,6 +103127,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -104399,6 +104866,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -105910,6 +106384,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -107553,6 +108034,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -109184,6 +109672,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -110809,6 +111304,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -112469,6 +112971,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -113980,6 +114489,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -115683,6 +116199,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -117374,6 +117897,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -119059,6 +119589,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -120794,6 +121331,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -122305,6 +122849,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -124005,6 +124556,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -125699,6 +126257,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -127384,6 +127949,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -129119,6 +129691,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -130630,6 +131209,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -132139,6 +132725,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -133642,6 +134235,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -135142,6 +135742,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -136639,6 +137246,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -138150,6 +138764,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -139659,6 +140280,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -141162,6 +141790,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -142662,6 +143297,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -144159,6 +144801,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -145667,6 +146316,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -147179,6 +147835,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -148682,6 +149345,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -150182,6 +150852,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -151679,6 +152356,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -153187,6 +153871,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -154829,6 +155520,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -156460,6 +157158,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -158120,6 +158825,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -159777,6 +160489,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -161285,6 +162004,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -162987,6 +163713,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -164678,6 +165411,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -166413,6 +167153,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -168145,6 +168892,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
@@ -169653,6 +170407,13 @@
        {
         "id": "bodyweight-squat",
         "name": "Bodyweight Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
@@ -171355,6 +172116,13 @@
         "sets": 3,
         "repLow": 8,
         "repHigh": 12
+       },
+       {
+        "id": "bodyweight-split-squat",
+        "name": "Bodyweight Split Squat",
+        "sets": 3,
+        "repLow": 8,
+        "repHigh": 12
        }
       ]
      }
@@ -173046,6 +173814,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -174781,6 +175556,13 @@
          "sets": 3,
          "repLow": 8,
          "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
         }
        ]
       }
@@ -176513,6 +177295,13 @@
         {
          "id": "bodyweight-squat",
          "name": "Bodyweight Squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "bodyweight-split-squat",
+         "name": "Bodyweight Split Squat",
          "sets": 3,
          "repLow": 8,
          "repHigh": 12

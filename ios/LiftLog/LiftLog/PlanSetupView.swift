@@ -15,10 +15,10 @@ struct PlanSetupView: View {
 
     // ── The question flow ──
     enum Question: Hashable {
-        case goal, experience, trainingAge, days, equipment, barbell, injuries, priority, schedule, startDate
+        case goal, experience, trainingAge, days, time, equipment, barbell, injuries, priority, schedule, startDate
         case sport, sportEvent, raceProximity, sportLoad, weakLink, niggles, sportWeeks
     }
-    private static let baseOrder: [Question] = [.goal, .experience, .trainingAge, .days, .equipment, .barbell, .injuries, .priority, .schedule, .startDate]
+    private static let baseOrder: [Question] = [.goal, .experience, .trainingAge, .days, .time, .equipment, .barbell, .injuries, .priority, .schedule, .startDate]
     // Supporting another sport asks a different set of questions (see the web
     // wizard): the sport and its hours set the ceiling, the distance sets the
     // rep ranges, race proximity sets how much of the block builds vs holds.
@@ -28,6 +28,9 @@ struct PlanSetupView: View {
     private static let weekOptions = [4, 5, 6, 8]
     private static let sportWeekOptions = [4, 6, 8, 10, 12]
     private static let dayOptions = [2, 3, 4, 5, 6]
+    // Minutes a workout may take. The last one never cuts anything, so it reads as
+    // "no limit"; a sport block sets its own short sessions and doesn't ask.
+    private static let timeOptions: [(String, Int)] = [("30 min", 30), ("45 min", 45), ("1 hour", 60), ("75 min", 75), ("As long as it takes", 120)]
     private static let trainingAgeOptions: [(String, Double)] = [
         ("Just starting", 0), ("< 6 months", 3), ("6–12 months", 9), ("1–2 years", 18), ("2–5 years", 42), ("5+ years", 72),
     ]
@@ -52,6 +55,7 @@ struct PlanSetupView: View {
     @State private var experience: ExperienceLevel = .beginner
     @State private var trainingAgeMonths: Double?
     @State private var daysPerWeek = 3
+    @State private var sessionMinutes = 60
     @State private var equipment: EquipmentAccess = .fullGym
     /// A beginner who already knows the barbell lifts; nil = not asked yet
     @State private var barbell: Bool?
@@ -87,9 +91,7 @@ struct PlanSetupView: View {
             // Beginners start on machines and dumbbells. One who already knows the
             // barbell lifts has other plans open to them, so they are asked, but
             // only when one of those plans fits the rest of their answers.
-            let ask = experience == .beginner && PlanTemplates.all.contains {
-                $0.barbell == true && $0.goals[goal.rawValue] != nil && $0.levels[ExperienceLevel.beginner.rawValue] != nil && $0.equipment.contains(equipment)
-            }
+            let ask = experience == .beginner && PlanTemplates.barbellPlanFor(goal, equipment, sessionMinutes)
             return ask ? Self.baseOrder : Self.baseOrder.filter { $0 != .barbell }
         }
         // Triathlon is the only multi-sport event, so the only one with a weak link.
@@ -124,6 +126,7 @@ struct PlanSetupView: View {
         experience = saved.experience
         trainingAgeMonths = saved.trainingAgeMonths
         daysPerWeek = saved.daysPerWeek
+        sessionMinutes = saved.sessionMinutes ?? 60
         equipment = saved.equipment
         barbell = saved.barbell
         injuries = saved.injuries
@@ -163,6 +166,8 @@ struct PlanSetupView: View {
         p.injuryAreas = injuryAreas
         p.equipment = equipment
         p.barbell = barbell
+        // A sport block never asks, so it keeps whatever was answered before
+        if goal != .sportSupport { p.sessionMinutes = sessionMinutes }
         p.daysPerWeek = daysPerWeek
         p.experience = experience
         p.trainingAgeMonths = trainingAgeMonths
@@ -204,7 +209,8 @@ struct PlanSetupView: View {
             experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
             injuries: injuries.trimmingCharacters(in: .whitespacesAndNewlines), injuryAreas: injuryAreas,
             sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal,
-            previousTemplateId: PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil)
+            previousTemplateId: PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil,
+            sessionMinutes: goal == .sportSupport ? nil : sessionMinutes)
         let retro = plannerRetro, phaseOf = PlanStore.getPhaseResolver()
         func build(_ i: PlannerInput) -> PlanProposal {
             Planner.buildPlanProposal(i, model.program, snapshot, retro, phaseOf: phaseOf)
@@ -212,7 +218,8 @@ struct PlanSetupView: View {
         // The recommended plan and the two others, built up front so choosing
         // between them is instant. A sport-support block has only the one.
         options = PlanTemplates.choices(TemplateQuery(
-            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles, barbell: barbell
+            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles, barbell: barbell,
+            sessionMinutes: sessionMinutes
         )).map { c in
             var i = input
             i.daysPerWeek = c.daysPerWeek
@@ -325,6 +332,9 @@ struct PlanSetupView: View {
         case .days:
             header("How many days a week can you train?", "Be honest — the best plan is the one you'll actually keep.")
             chipGrid(Self.dayOptions.map { n in ("\(n)", daysPerWeek == n, { pick { daysPerWeek = n } }) }, large: true)
+        case .time:
+            header("How much time do you want to spend in the gym?", "Per workout, warm-up included. Less time means fewer exercises: the big lifts stay and the smaller ones go.")
+            chipGrid(Self.timeOptions.map { o in (o.0, sessionMinutes == o.1, { pick { sessionMinutes = o.1 } }) })
         case .equipment:
             header("What can you train with?", "Every exercise picked will fit what you've got.")
             ForEach(PlanMath.equipmentAccess, id: \.id) { e in
@@ -469,6 +479,7 @@ struct PlanSetupView: View {
 
                     section(p.input.templateId != nil ? "Your training plan" : "Training split") {
                         Text(p.splitName).font(.headline).foregroundStyle(Theme.text)
+                        Text(scheduleLine(p)).font(.caption.weight(.semibold)).foregroundStyle(Theme.accentBright)
                         hint(p.splitReason)
                         if let note = options[chosen].note {
                             hint("\(chosen == 0 ? "Why this one:" : "How it compares:") \(note)")
@@ -544,7 +555,7 @@ struct PlanSetupView: View {
                     Text(option.proposal.splitName).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
                     if index == 0 { Text("Recommended").font(.caption2.weight(.bold)).foregroundStyle(Theme.accentBright) }
                 }
-                Text("\(option.proposal.days.count) days a week").font(.caption.weight(.semibold)).foregroundStyle(Theme.accentBright)
+                Text(scheduleLine(option.proposal)).font(.caption.weight(.semibold)).foregroundStyle(Theme.accentBright)
                 hint(option.proposal.splitReason)
                 if let note = option.note { Text(note).font(.caption).foregroundStyle(Theme.text) }
             }
@@ -649,12 +660,18 @@ struct PlanSetupView: View {
         .padding(.vertical, 4)
     }
 
+    /// "4 days a week, up to about 55 minutes"
+    private func scheduleLine(_ p: PlanProposal) -> String {
+        "\(p.days.count) days a week, up to about \(Int((Double(p.longestWorkout) / 5).rounded()) * 5) minutes"
+    }
+
     private func swapSheet(_ ref: SlotRef) -> some View {
         let day = days.first { $0.id == ref.dayId }
         let ex = day?.exercises.first { $0.id == ref.exerciseId }
         let allIds = Set(days.flatMap { $0.exercises.map(\.id) })
+        let gear = Gear(access: equipment, only: PlanTemplates.template(proposal?.input.templateId)?.only)
         let suggestions: [ReplacementSuggestion] = (day != nil && ex != nil)
-            ? Array(Substitution.suggestReplacements(ex!, day!, snapshot, limit: 5, goal: goal, experience: experience).filter { !allIds.contains($0.exercise.id) }.prefix(3))
+            ? Array(Substitution.suggestReplacements(ex!, day!, snapshot, limit: 5, goal: goal, experience: experience, gear: gear).filter { !allIds.contains($0.exercise.id) }.prefix(3))
             : []
         return NavigationStack {
             List {

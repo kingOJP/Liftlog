@@ -58,6 +58,7 @@ function makeProposal(overrides: Partial<PlanProposal['input']> = {}): PlanPropo
     splitName: 'Test', splitReason: '',
     phases: ['accumulation', 'accumulation', 'accumulation', 'deload'],
     phaseNotes: [],
+    longestWorkout: 0,
     days: [{
       id: 1, label: 'Day 1', muscleGroups: 'Legs',
       exercises: [{ id: 'leg-press', name: 'Leg Press', sets: 3, repLow: 8, repHigh: 12 }],

@@ -30,6 +30,8 @@ import {
   volumeTargetFor,
 } from './analytics';
 import { EXERCISES, withinLevel } from './exercises';
+import type { Gear } from './gear';
+import { fitsGear } from './gear';
 import { isRetiredExercise } from './legacyIds';
 import { assessSnapshot, progressDirections } from './progress';
 
@@ -45,11 +47,14 @@ const MIN_DAY_SESSIONS = 2;          // recent sessions required before touching
 export const HIGH_VOLUME_BUFFER = 2;        // sets past the ceiling before we trim
 const SUGGEST_GAP = 3;               // weekly-set gap that earns an add-exercise suggestion
 export const MINUTES_PER_SET = 3;    // set + rest, for duration projections
+export const SESSION_OVERHEAD_MIN = 10;     // getting started and warming up
+/** About how long a workout runs, from its working sets. */
+export const minutesFor = (sets: number) => SESSION_OVERHEAD_MIN + sets * MINUTES_PER_SET;
 
-/** "~45 min" for a day card — the same 3-minutes-a-set estimate the coach budgets with, to the nearest 5. */
+/** "~45 min" for a day card — the same estimate the planner fits a workout to, to the nearest 5. */
 export function estimatedMinutesFor(day: { exercises: Array<{ sets: number }> }): number {
   const sets = day.exercises.reduce((n, e) => n + Math.max(1, e.sets), 0);
-  return Math.round((sets * MINUTES_PER_SET) / 5) * 5;
+  return Math.round(minutesFor(sets) / 5) * 5;
 }
 const DURATION_TOLERANCE = 0.15;     // keep days within ±15% of their average
 
@@ -111,6 +116,8 @@ export function computeProgramPlan(
   decisions: CoachDecision[] = [],
   /** a published plan's own rules are running this week (loading.rulesInForce) */
   rulesRun = false,
+  /** what they can train with (planStore.getGear) — a gap is never filled with anything else */
+  gear: Gear | null = null,
 ): ProgramPlan {
   const declined = new Set(decisions.filter(d => !d.accepted).map(d => d.key));
   const { sessions } = snapshot;
@@ -272,7 +279,7 @@ export function computeProgramPlan(
         // their level (the gap suggestion once offered a hanging leg raise to
         // a newcomer). A muscle with nothing at their level gets no suggestion.
         const pick = EXERCISES.find(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
-          && (experience == null || withinLevel(e.id, experience)));
+          && (experience == null || withinLevel(e.id, experience)) && fitsGear(e, gear));
         if (pick) {
           const shortestDay = [...program].sort(
             (a, b) => a.exercises.reduce((s, e) => s + e.sets, 0) - b.exercises.reduce((s, e) => s + e.sets, 0),

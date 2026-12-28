@@ -263,6 +263,20 @@ Long-term milestones (roughly):
     (`getFollowedPrograms`) so a scheduled style isn't read as the lifter's habit, and the
     retrospective judges each lift on its most-trained style.
 
+35. ✅ The plan is the bounds, and workouts are sized to the athlete (`docs/plan-templates.md`, "How big
+    a workout is") — `pickForSlot` chooses only from the plan's own list for a slot while anything on
+    it fits; the current program and the log are worth about one place on that list, never an exercise
+    from outside it. `gear.ts` (`Gear = { access, only }`, `fitsGear`) is THE equipment test, shared by
+    the planner, substitution, the coach's gap suggestions and the mid-workout regression through
+    `planStore.getGear()`; a plan's own limit (`PlanTemplate.only`) holds for the whole block, so
+    nothing suggests a dumbbell on Bodyweight Full Body, which is itself only offered on `minimal`
+    equipment. Slots carry `from` (`fromMid`/`fromAdv`): beginners get at most 5 exercises, intermediates
+    6, advanced the author's full version, and the review names what was left out. New wizard question
+    "How much time do you want to spend in the gym?" (`TrainingProfile.sessionMinutes`) →
+    `fitToTime` cuts the smaller lifts; a plan on its author's own set counts (`asWritten`) can't be cut,
+    so it is only offered when it fits. Intermediate weekly band 8–16. `minutesFor(sets)` = 10 + 3 × sets
+    is THE session-length estimate (day cards included).
+
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
@@ -595,7 +609,7 @@ src/
     settings.ts                — device-local settings (localStorage): the week-numbering
                                   anchor (managed automatically — first-use stamp, then the
                                   journey via planStore.ensureWeekAnchor) + rest-timer default
-    exercises.ts               — Single source of truth for the ~178 built-in exercises
+    exercises.ts               — Single source of truth for the ~179 built-in exercises
                                   (ExerciseDef), EXERCISES array, EXERCISE_MAP, getExerciseMeta(),
                                   saveExerciseMeta() — metadata overrides in localStorage.
                                   Includes the curated catalog expansion that feeds the
@@ -609,7 +623,8 @@ src/
                                   old -d1/-d2/-d4 → canonical exercise-ID remap (used by set-log
                                   migration in database.ts and program canonicalization here)
     analytics.ts               — shared analytics core + volumeTargetFor(goal) (THE weekly
-                                  set band; 4–10 for sport-support, 10–20 otherwise):
+                                  set band; 4–10 for sport-support, 6–12 beginner,
+                                  8–16 intermediate, 10–20 otherwise):
                                   loadTrainingSnapshot() (ONE dumpIDB read
                                   powering every consumer), buildSnapshot() (pure, for tests),
                                   epley1RM, e1rmSeries(), musclesForExercise()/primaryMuscleFor()
@@ -658,6 +673,9 @@ src/
                                   ExperienceLevel/EquipmentAccess and their option arrays, plus
                                   SportContext (SportId/SportEvent/RaceProximity/EnduranceLoad/
                                   Discipline) for sport-support
+    gear.ts                    — what the athlete can be asked to train with: fitsGear(profile,
+                                  { access, only }) — their equipment narrowed by the plan's own
+                                  limit. Pure; planStore.getGear() reads it for the active block
     dosage.ts                  — THE prescription resolver (pure): dosage(goal, slot, profile,
                                   experience) → sets × rep range for every goal INCLUDING
                                   sport-support (so the day editor/quick workouts dose it right)
@@ -773,7 +791,7 @@ src/
     Dashboard.tsx/css          — Coach card (next day + top insight + "coach adjusted" note)
                                   + 4 day cards + icon nav row
     DayCard.tsx/css            — single day card (exercise count + ~duration from the coach's
-                                  3-min-per-set estimate) as two real buttons: start, Edit
+                                  estimate: 10 min + 3 per set) as two real buttons: start, Edit
     WorkoutView.tsx/css        — workout logging + edit-session mode + recommendations + rest
                                   timer + coach-plan overlay/banner + duration capture. Owns
                                   `activeId` — the ONE open exercise card (accordion); logging
@@ -1491,7 +1509,7 @@ How it decides:
 - **Guardrails** — no adaptation until 6 completed sessions; ≤2 sets added and ≤2 trimmed per
   plan; ±1 set per exercise; exercises stay within 2–5 sets; a day is only touched once it has
   2+ recent sessions; added sets must keep the day within **+15% of its average duration**
-  (`avgDurationByDay` — 3 min/set estimate).
+  (`avgDurationByDay`, else `minutesFor`: 10 min + 3 per set).
 - **Structural gaps** — if a muscle is ≥3 sets under target with no eligible slot, the plan emits
   a suggestion (add exercise X to day Y) surfaced as a `program-gap` opportunity.
 
@@ -1801,7 +1819,7 @@ serves first-run onboarding and every replan; it saves the profile on activate.
 
 ## Exercise data architecture
 
-`src/data/exercises.ts` is the single source of truth for the ~178 built-in exercises
+`src/data/exercises.ts` is the single source of truth for the ~179 built-in exercises
 (the original 28 plus a curated catalog expansion that feeds the substitution engine's
 candidate pool — catalog-only exercises join the user's library when swapped into the
 program, not before):
@@ -2114,7 +2132,8 @@ PROGRAM references) that are otherwise only checked by hand.
   `SETS_TARGET_LOW/HIGH`: 4–10 on sport-support, **6–12 for a beginner**
   (`BEGINNER_VOLUME_TARGET` — the beginner templates prescribe ~5–8 sets a muscle by
   design; judging that against 10–20 made the coach add a set at every workout and the
-  retrospective report "0 of 12 muscles in band"), 10–20 otherwise. The planner also caps
+  retrospective report "0 of 12 muscles in band"), **8–16 for an intermediate**
+  (`INTERMEDIATE_VOLUME_TARGET`, a coaching judgement, not a finding), 10–20 otherwise. The planner also caps
   block-over-block growth (`MAX_BLOCK_GROWTH`, +25% weekly sets; retro bumps come back off
   first) and limits retro +1s to three muscles, holds each split to the session length its
   own copy promises (`sessionBudgetFor`), lets full-body day C **reuse** day A's big

@@ -1437,6 +1437,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "bench"
@@ -2167,6 +2171,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "press dumbbell"
@@ -2897,6 +2905,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "curl"
@@ -3640,6 +3652,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "plank side"
@@ -4365,6 +4381,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "zzz"
@@ -5088,6 +5108,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "kettlebell"
@@ -5822,6 +5846,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "leg"
@@ -6557,6 +6585,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "row"
@@ -7290,6 +7322,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     ""
@@ -7472,7 +7508,8 @@
     "assisted-pull-ups",
     "assisted-dips",
     "negative-pull-ups",
-    "bodyweight-squat"
+    "bodyweight-squat",
+    "bodyweight-split-squat"
    ],
    "now": 1773846000000
   },

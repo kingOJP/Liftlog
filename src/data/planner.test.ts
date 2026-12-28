@@ -461,7 +461,9 @@ describe('block-over-block volume growth is capped (audit F6)', () => {
 
   it('judges a beginner against the beginner band', () => {
     expect(volumeTargetFor('hypertrophy', 'beginner')).toEqual({ low: 6, high: 12 });
-    expect(volumeTargetFor('hypertrophy', 'intermediate')).toEqual({ low: 10, high: 20 });
+    expect(volumeTargetFor('hypertrophy', 'intermediate')).toEqual({ low: 8, high: 16 });
+    expect(volumeTargetFor('hypertrophy', 'advanced')).toEqual({ low: 10, high: 20 });
+    expect(volumeTargetFor('hypertrophy', null)).toEqual({ low: 10, high: 20 });
     expect(volumeTargetFor('sport-support', 'beginner')).toEqual({ low: 4, high: 10 });
   });
 });

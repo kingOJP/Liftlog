@@ -29,6 +29,7 @@ import {
 import type { VolumeTarget } from './analytics';
 import { assessSnapshot, MIN_TREND_SESSIONS } from './progress';
 import type { ExerciseProgress } from './progress';
+import type { Gear } from './gear';
 import { computeProgramPlan } from './coach';
 import type { ProgramPlan } from './coach';
 
@@ -109,9 +110,11 @@ export function computeCoaching(
   decisions: CoachDecision[] = [],
   /** a published plan's own rules are running this week (loading.rulesInForce) */
   rulesRun = false,
+  /** what they can train with (planStore.getGear) */
+  gear: Gear | null = null,
 ): Coaching {
   const { sessions, setsBySession } = snapshot;
-  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun);
+  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun, gear);
   const currentWeekStart = startOfWeek(now);
   // The weekly set band is a property of the goal and the athlete, not a
   // constant: a sport-support athlete measured against a hypertrophy dose

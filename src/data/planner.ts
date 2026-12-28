@@ -23,12 +23,12 @@ import type { MuscleGroup, MovementPattern, Equipment, WeightType } from './taxo
 import type { Exercise, WorkoutDay } from './program';
 import { dayInPhase } from './program';
 import type { TrainingSnapshot, VolumeTarget } from './analytics';
-import { musclesForSlot, volumeTargetFor } from './analytics';
-import { HIGH_VOLUME_BUFFER } from './coach';
+import { musclesForSlot, normalizeName, volumeTargetFor } from './analytics';
+import { HIGH_VOLUME_BUFFER, MINUTES_PER_SET, SESSION_OVERHEAD_MIN, minutesFor } from './coach';
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
 import { candidateProfiles, profileFor } from './substitution';
-import { DIFFICULTY_RANK, onlyPlannedOnRequest, selectionTier, unitFor, withinLevel } from './exercises';
+import { DIFFICULTY_RANK, EXERCISES, EXERCISE_MAP, onlyPlannedOnRequest, selectionTier, unitFor, withinLevel } from './exercises';
 import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
@@ -39,9 +39,11 @@ import type { SetVariation } from './variations';
 import { hasVariation, variationName } from './variations';
 import { changeNote, changeWeek, offeredVariation, planVariations } from './planVariations';
 import type { Slot, DayTemplate } from './sports';
-import { planTemplate, templateLayout } from './planTemplates';
+import type { Gear } from './gear';
+import { fitsGear } from './gear';
+import { TIME_GRACE_MIN, daysAtLevel, leftOutAt, namedByDay, planTemplate, templateLayout } from './planTemplates';
 import type { PlanTemplate, PlanTemplateId } from './planTemplates';
-import { LOADING_RULES, ruleFor, sizedDayForWeek } from './loading';
+import { LOADING_RULES, dayForWeek, ruleFor, sizedDayForWeek } from './loading';
 import { buildSportPlan, buildSportPhases, sportLabel, sportMeta } from './sports';
 
 // ── Input / output ────────────────────────────────────────────────────────────
@@ -92,6 +94,11 @@ export interface PlannerInput {
   previousTemplateId?: string;
   /** a beginner who already knows the barbell lifts */
   barbell?: boolean;
+  /**
+   * How long the athlete wants a workout to take. The days are cut to fit it,
+   * except on a plan run at its author's set counts. Absent = not asked.
+   */
+  sessionMinutes?: number;
 }
 
 export interface PlannerConfidence {
@@ -123,6 +130,8 @@ export interface PlanProposal {
   guidanceNotes: string[];
   /** projected weekly hard sets per muscle (primary 1, secondary 0.5) */
   muscleWeeklySets: { muscle: MuscleGroup; sets: number }[];
+  /** minutes the block's longest workout takes, estimated from its sets */
+  longestWorkout: number;
   intent: string;
   progression: string;
   warnings: string[];
@@ -139,6 +148,8 @@ interface Guidance {
   bannedEquipment: Set<Equipment>;
   avoidPatterns: Set<MovementPattern>;
   avoidNameParts: string[];
+  /** the equipment they have, narrowed by the plan they picked (gear.ts) */
+  gear?: Gear;
   notes: string[];
 }
 
@@ -247,33 +258,29 @@ export function applyInjuryArea(g: Guidance, area: InjuryArea): void {
   }
 }
 
-// Structured equipment access → the same constraint shape. Applied on top of
-// the free-text parse so a picked "Dumbbells only" and a typed "no barbell"
-// compound rather than fight.
-function applyEquipmentAccess(g: Guidance, access: EquipmentAccess | undefined): void {
-  if (!access || access === 'full-gym') return;
-  const ban = (ws: WeightType[], es: Equipment[]) => {
-    for (const w of ws) g.bannedWeightTypes.add(w);
-    for (const e of es) g.bannedEquipment.add(e);
-  };
-  if (access === 'home-rack') {
-    // Rack + barbell + some plates, but no selectorized machines or cables.
-    ban([], ['Cable Machine', 'Machine', 'Smith Machine']);
-    g.notes.push('Home gym with a rack — machine and cable work is swapped for barbell, dumbbell and bodyweight versions.');
-  } else if (access === 'dumbbells-only') {
-    ban(['Barbell', 'EZ Bar', 'Machine', 'Kettlebell'], ['Cable Machine', 'Machine', 'Smith Machine', 'Squat Rack', 'Pull Up Bar', 'Dip Station']);
-    g.notes.push('Dumbbell-only setup — the whole plan is built from dumbbell and bodyweight movements.');
-  } else if (access === 'minimal') {
-    ban(['Barbell', 'EZ Bar', 'Machine'], ['Cable Machine', 'Machine', 'Smith Machine', 'Squat Rack']);
-    g.notes.push('Minimal equipment — bodyweight, bands and dumbbell work carry the plan; loads matter less than effort here.');
-  }
+// Structured equipment access, and the plan's own limit on top of it. Applied
+// beside the free-text parse, so a picked "Dumbbells only" and a typed "no
+// barbell" compound rather than fight.
+const ACCESS_NOTES: Partial<Record<EquipmentAccess, string>> = {
+  'home-rack': 'Home gym with a rack — machine and cable work is swapped for barbell, dumbbell and bodyweight versions.',
+  'dumbbells-only': 'Dumbbell-only setup — the whole plan is built from dumbbell and bodyweight movements.',
+  minimal: 'Minimal equipment — bodyweight, bands and dumbbell work carry the plan; loads matter less than effort here.',
+};
+function applyGear(g: Guidance, gear: Gear): void {
+  g.gear = gear;
+  const note = gear.only === 'bodyweight'
+    ? 'Bodyweight plan — nothing in it uses a dumbbell, a barbell or a machine. You need a bar to hang from and a low one to row under.'
+    : ACCESS_NOTES[gear.access ?? 'full-gym'];
+  if (note) g.notes.push(note);
 }
 
 // ── Split templates ───────────────────────────────────────────────────────────
 // Each slot names the training intent (muscle + acceptable movement patterns);
 // the selector fills it with the best exercise the user's history supports.
-// Templates are pre-calibrated so the weekly per-muscle volume lands inside
-// the 10–20 hard-set band at default set counts.
+// Templates are pre-calibrated so the weekly per-muscle volume lands around the
+// athlete's band at default set counts; a slot marked `from` waits for that
+// level, which keeps a beginner's day to five exercises and most of an
+// intermediate's too.
 
 function splitFor(
   daysPerWeek: number,
@@ -287,7 +294,7 @@ function splitFor(
       { muscle: 'Delts',      patterns: ['Vertical Press', 'Lateral Raise'] },
       { muscle: 'Lats',       patterns: ['Pull Down', 'Pull Up'] },
       { muscle: 'Triceps',    patterns: ['Tricep Extension', 'Dip'] },
-      { muscle: 'Biceps',     patterns: ['Curl'] },
+      { muscle: 'Biceps',     patterns: ['Curl'], from: 'intermediate' },
     ],
   };
   const lowerA: DayTemplate = {
@@ -307,9 +314,9 @@ function splitFor(
       { muscle: 'Chest',      patterns: ['Horizontal Press', 'Fly'], main: true },
       { muscle: 'Delts',      patterns: ['Lateral Raise'] },
       { muscle: 'Upper Back', patterns: ['Row'] },
-      { muscle: 'Delts',      patterns: ['Face Pull', 'Reverse Fly'] },
+      { muscle: 'Delts',      patterns: ['Face Pull', 'Reverse Fly'], from: 'advanced' },
       { muscle: 'Biceps',     patterns: ['Curl'] },
-      { muscle: 'Triceps',    patterns: ['Tricep Extension', 'Dip'] },
+      { muscle: 'Triceps',    patterns: ['Tricep Extension', 'Dip'], from: 'intermediate' },
     ],
   };
   const lowerB: DayTemplate = {
@@ -330,7 +337,7 @@ function splitFor(
       { muscle: 'Delts',   patterns: ['Vertical Press', 'Lateral Raise'] },
       { muscle: 'Delts',   patterns: ['Lateral Raise'] },
       { muscle: 'Triceps', patterns: ['Tricep Extension', 'Dip'] },
-      { muscle: 'Triceps', patterns: ['Tricep Extension'] },
+      { muscle: 'Triceps', patterns: ['Tricep Extension'], from: 'advanced' },
     ],
   };
   const pull: DayTemplate = {
@@ -341,7 +348,7 @@ function splitFor(
       { muscle: 'Lats',       patterns: ['Pull Over', 'Pull Down', 'Row'] },
       { muscle: 'Delts',      patterns: ['Face Pull', 'Reverse Fly'] },
       { muscle: 'Biceps',     patterns: ['Curl'] },
-      { muscle: 'Biceps',     patterns: ['Curl'] },
+      { muscle: 'Biceps',     patterns: ['Curl'], from: 'advanced' },
     ],
   };
   const legs: DayTemplate = {
@@ -678,7 +685,10 @@ interface SelectCtx {
   goal: Goal;
   experience: ExperienceLevel;
   byMuscle: Map<MuscleGroup, ExerciseProfile[]>;
-  /** every candidate by id — lets a slot's preferIds reach past its muscle pool */
+  /**
+   * Every candidate by id — lets a slot's preferIds reach past its muscle pool.
+   * A custom exercise that stands in for a catalog one is under both ids.
+   */
   byId: Map<string, ExerciseProfile>;
   used: Set<string>;
   /** exercises already placed in the day being built (reuse never repeats within a day) */
@@ -709,13 +719,13 @@ function meetsSkillGate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): boolean
   // earned by a beginner; none of them is rated beginner, so the level covers it.
   if (withinLevel(p.id, ctx.experience)) return true;
   // A barbell plan is only built for a beginner who said they know the lifts
-  if (ctx.template?.barbell && ctx.barbell && slot.loading && slot.preferIds?.includes(p.id)) return true;
+  if (ctx.template?.barbell && ctx.barbell && slot.loading && listPlace(p, slot, ctx) >= 0) return true;
   if (ctx.experience === 'beginner') {
     return p.weightType !== 'Barbell' && p.prerequisites.some(id => ctx.loggedIds.has(id));
   }
   // An intermediate gets an advanced lift when the block is built on it (a
   // strength block's squat and deadlift) or a prerequisite is in the log.
-  return (slot.preferIds?.includes(p.id) ?? false) || p.prerequisites.some(id => ctx.loggedIds.has(id));
+  return listPlace(p, slot, ctx) >= 0 || p.prerequisites.some(id => ctx.loggedIds.has(id));
 }
 
 // ── Beginner starters ─────────────────────────────────────────────────────────
@@ -775,6 +785,7 @@ function anchorStrengthMains(days: DayTemplate[]): DayTemplate[] {
 }
 
 function allowedByGuidance(p: ExerciseProfile, g: Guidance): boolean {
+  if (!fitsGear(p, g.gear)) return false;
   if (p.weightType && g.bannedWeightTypes.has(p.weightType)) return false;
   if (p.equipment && g.bannedEquipment.has(p.equipment)) return false;
   if (p.workoutType && g.avoidPatterns.has(p.workoutType)) return false;
@@ -783,16 +794,43 @@ function allowedByGuidance(p: ExerciseProfile, g: Guidance): boolean {
   return true;
 }
 
+// ── A plan is the bounds ──────────────────────────────────────────────────────
+// A published plan's slot is filled from the plan's own list, never from the
+// athlete's history: what they trained last block can choose between the lifts
+// the plan allows, but it can't bring in one the plan doesn't. Only when nothing
+// on the list can be done (equipment, injuries, level) does the slot fall back to
+// the general pool, still inside the same limits.
+
+/** Where this exercise stands on the slot's own list; -1 = not on it. */
+const listPlace = (p: ExerciseProfile, slot: Slot, ctx: SelectCtx) =>
+  (slot.preferIds ?? []).findIndex(id => id === p.id || ctx.byId.get(id) === p);
+
+/** Reps this low need a lift that can be loaded for them, so the author's order stands. */
+const HEAVY_REPS = 5;
+
+/**
+ * History inside a plan is worth one place on the list, not two: a lift the
+ * athlete already trains beats the plan's next choice, but the list's last
+ * resorts (a dumbbell pullover where there is no pulldown) stay last resorts.
+ */
+function planScore(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): number {
+  const place = listPlace(p, slot, ctx);
+  let score = 40 - place * 4;
+  if (slot.dose && slot.dose.repHigh <= HEAVY_REPS) return score;
+  if (ctx.review.has(p.id) || ctx.trendDown.has(p.id)) score -= 12;
+  else if (ctx.currentIds.has(p.id)) score += ctx.trendUp.has(p.id) ? 7 : 6;
+  else if (ctx.loggedIds.has(p.id)) score += ctx.trendUp.has(p.id) ? 5 : 3;
+  return score;
+}
+
 function scoreCandidate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): number {
   let score = 0;
   // A sport template names the movements it actually wants. The bonus is large
   // enough to win a normal slot contest but still loses to the hard filters
   // (equipment, injuries, skill gate), so an unavailable preference degrades to
   // the generically-best exercise rather than to nothing.
-  if (slot.preferIds) {
-    const idx = slot.preferIds.indexOf(p.id);
-    if (idx >= 0) score += 40 - idx * 4;
-  }
+  const place = listPlace(p, slot, ctx);
+  if (place >= 0) score += 40 - place * 4;
   if (slot.patterns && p.workoutType) {
     const idx = slot.patterns.indexOf(p.workoutType);
     if (idx >= 0) score += 12 - idx * 2;
@@ -842,6 +880,18 @@ function reasonFor(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): string {
   if (ctx.focus.has(p.id)) {
     return 'Your goal lift — it leads this day so every week trains it heavy and fresh, and the block\'s loading is built to move its 1RM.';
   }
+  if (ctx.template && slot.original) {
+    const source = ctx.template.sourceShort;
+    const known = ctx.currentIds.has(p.id) ? ' You already train it, so your weights carry over.'
+      : ctx.loggedIds.has(p.id) ? ' You have trained it before, so your history carries over.' : '';
+    if (source && isOriginal(p, slot)) return `Straight from ${source}.${known}`;
+    if (source) {
+      return known
+        ? `Takes the place of ${slot.original} in ${source}.${known}`
+        : `Takes the place of ${slot.original} in ${source} — a closer fit for your level, equipment or goal.`;
+    }
+    if (known) return `Part of ${ctx.template.name}.${known}`;
+  }
   if (ctx.currentIds.has(p.id)) {
     if (ctx.trendUp.has(p.id)) return 'Kept — your strength on it is climbing, and momentum like that is never rotated away.';
     if (ctx.review.has(p.id)) return 'Kept despite a recent stall — no stronger alternative fit this slot; the deload should unstick it.';
@@ -850,11 +900,6 @@ function reasonFor(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): string {
   if (ctx.loggedIds.has(p.id)) {
     if (ctx.trendUp.has(p.id)) return 'Brought back — it was producing progress when you last trained it.';
     return 'You\'ve trained it before, so its progression history carries straight over.';
-  }
-  if (ctx.template?.sourceShort && slot.original) {
-    return isOriginal(p, slot)
-      ? `Straight from ${ctx.template.sourceShort}.`
-      : `Takes the place of ${slot.original} in ${ctx.template.sourceShort} — a closer fit for your level, equipment or goal.`;
   }
   if (ctx.experience === 'beginner' && p.difficulty === 'beginner') {
     return `Beginner-friendly ${slot.muscle} work — easy to learn and load safely while you build a base.`;
@@ -868,6 +913,23 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   // proposal carries a warning when it clashes with what they told us.
   const eligible = (p: ExerciseProfile) =>
     !ctx.dayUsed.has(p.id) && (slot.reuse || !ctx.used.has(p.id)) && (ctx.focus.has(p.id) || allowedByGuidance(p, guidance));
+  const oneHeavyLift = (from: ExerciseProfile[]) => {
+    if (slot.heavy || ![...ctx.dayUsed].some(id => isHeavyAxial(profileFor(id)))) return from;
+    const unloaded = from.filter(p => !isHeavyAxial(p));
+    return unloaded.length > 0 ? unloaded : from;
+  };
+
+  if (ctx.template) {
+    const listed = oneHeavyLift([...new Set((slot.preferIds ?? []).flatMap(id => ctx.byId.get(id) ?? []))]
+      .filter(p => eligible(p) && meetsSkillGate(p, slot, ctx)));
+    // A lift the plan has its own loading for is that plan's own lift, and a
+    // goal lift is the athlete's: either stays wherever it can be done.
+    const first = listed.find(p => listPlace(p, slot, ctx) === 0);
+    const best = first && (slot.loading || ctx.focus.has(first.id)) ? first
+      : listed.sort((a, b) => planScore(b, slot, ctx) - planScore(a, slot, ctx) || listPlace(a, slot, ctx) - listPlace(b, slot, ctx))[0];
+    if (best) return { profile: best, reason: reasonFor(best, slot, ctx) };
+  }
+
   let pool = (ctx.byMuscle.get(slot.muscle) ?? []).filter(eligible);
   // A slot's preferred lifts are explicit, and may be filed under a
   // neighbouring muscle (the conventional deadlift is Glutes-primary; a
@@ -902,7 +964,7 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   const starters = startersFor(slot, ctx);
   const familiar = (p: ExerciseProfile) =>
     selectionTier(p.id) === 0 || starters.includes(p.id) || ctx.focus.has(p.id) || ctx.currentIds.has(p.id) ||
-    ctx.loggedIds.has(p.id) || (slot.preferIds?.includes(p.id) ?? false);
+    ctx.loggedIds.has(p.id) || listPlace(p, slot, ctx) >= 0;
   // Olympic lifts and sleds are never the planner's own idea
   // (onlyPlannedOnRequest in exercises.ts says why).
   pool = pool.filter(p => !onlyPlannedOnRequest(p.id) || familiar(p));
@@ -918,20 +980,14 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   // machine — unless nothing else fits the muscle.
   // A sport template's `heavy` slot is an explicit prescription (squat AND
   // hinge on the one lifting day a triathlete has) and is left alone.
-  if (!slot.heavy && [...ctx.dayUsed].some(id => isHeavyAxial(profileFor(id)))) {
-    const unloaded = pool.filter(p => !isHeavyAxial(p));
-    if (unloaded.length > 0) pool = unloaded;
-  }
+  pool = oneHeavyLift(pool);
 
   // Prefer candidates matching the slot's movement patterns; fall back to any
   // exercise for the muscle when constraints (equipment, injuries) empty that set.
   const patternPool = slot.patterns
     ? pool.filter(p => p.workoutType != null && slot.patterns!.includes(p.workoutType))
     : pool;
-  // A lift the plan has its own loading for is that plan's own lift: it stays
-  // wherever the athlete can do it.
-  const own = slot.loading ? pool.find(p => p.id === slot.preferIds?.[0]) : undefined;
-  const candidates = own ? [own] : patternPool.length > 0 ? patternPool : pool;
+  const candidates = patternPool.length > 0 ? patternPool : pool;
 
   // Starters lead, unless the program already trains this slot with something
   // that isn't stalling: consistency beats a fresh start.
@@ -969,8 +1025,6 @@ function confidenceFor(snapshot: TrainingSnapshot | null, experience: Experience
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 
-const MINUTES_PER_SET = 3;       // matches the coach planner's estimate
-const SESSION_OVERHEAD_MIN = 10;
 const LONG_SESSION_MIN = 95;
 const HOUR_SESSION_MIN = 65;    // "under an hour" splits, with the warm-up overhead
 const NO_MARATHON_MIN = 75;     // "no marathon sessions"
@@ -1005,7 +1059,6 @@ export function buildPlanProposal(
     const idx = guidance.notes.indexOf('Notes saved with the plan — review the workouts below and swap anything that doesn\'t fit.');
     if (idx >= 0) guidance.notes.splice(idx, 1);
   }
-  applyEquipmentAccess(guidance, input.equipmentAccess);
 
   // Supporting another sport replaces the split wholesale: the sport registry
   // decides which sessions exist, how many the athlete's weekly sport load can
@@ -1015,12 +1068,14 @@ export function buildPlanProposal(
     : null;
   const requested = sportPlan ? null : planTemplate(input.templateId);
   const template = requested && templateLayout(requested, input.daysPerWeek, input.experience) ? requested : null;
+  applyGear(guidance, { access: input.equipmentAccess, ...(template?.only ? { only: template.only } : {}) });
   const generic = sportPlan ? null : template ? templateSplit(template, input) : splitFor(input.daysPerWeek, input.experience);
   const split = sportPlan
     ? { name: sportPlan.splitName, reason: sportPlan.splitReason, days: sportPlan.days, warning: undefined }
     : input.goal === 'strength' && !template
       ? { ...generic!, days: anchorStrengthMains(generic!.days) }
       : generic!;
+  if (generic && !template) split.days = daysAtLevel(split.days, input.experience);
   // Phases are resolved *after* the workouts, further down: whether the block
   // opens with an introductory week depends on how much of the selection is new
   // to this athlete, which isn't known until the days exist.
@@ -1029,6 +1084,11 @@ export function buildPlanProposal(
   if (sportPlan) {
     warnings.push(...sportPlan.warnings);
     guidance.notes.push(...sportPlan.rationale);
+  }
+  const leftOut = template ? leftOutAt(template, input.daysPerWeek, input.experience) : [];
+  if (leftOut.length > 0) {
+    const source = template!.sourceShort ?? template!.name;
+    guidance.notes.push(`${source[0].toUpperCase()}${source.slice(1)} has more in it than this. For your level the plan leaves out ${listOf(leftOut)}. You can add to it in the review.`);
   }
   const confidence = confidenceFor(snapshot, input.experience);
 
@@ -1054,9 +1114,11 @@ export function buildPlanProposal(
 
   const byMuscle = new Map<MuscleGroup, ExerciseProfile[]>();
   const byId = new Map<string, ExerciseProfile>();
+  const custom = new Map<string, ExerciseProfile>();
   for (const p of candidateProfiles()) {
     if (!p.primaryMuscle) continue;
     byId.set(p.id, p);
+    if (!EXERCISE_MAP.has(p.id)) custom.set(normalizeName(p.name), p);
     const arr = byMuscle.get(p.primaryMuscle);
     if (arr) arr.push(p);
     else byMuscle.set(p.primaryMuscle, [p]);
@@ -1081,6 +1143,13 @@ export function buildPlanProposal(
     }
     anchorFocusLift(dayTemplates, p, focus);
     guidance.notes.push(`Designed around your ${p.name} goal — it leads its day as the main lift, and the block's loading is built to move its 1RM.`);
+  }
+
+  // Someone's own "Lat Pull Down" holds their history, so a plan that asks for
+  // the catalog's id is given theirs.
+  for (const def of EXERCISES) {
+    const own = custom.get(normalizeName(def.name));
+    if (own && (!byId.has(def.id) || (loggedIds.has(own.id) && !loggedIds.has(def.id)))) byId.set(def.id, own);
   }
 
   const ctx: SelectCtx = {
@@ -1236,6 +1305,15 @@ export function buildPlanProposal(
     }
   }
 
+  if (input.sessionMinutes != null && !sportPlan && !asWritten) {
+    const cut = fitToTime(days, decisions, input.sessionMinutes, input.priorityMuscles ?? []);
+    if (cut.dropped.length > 0) {
+      guidance.notes.push(`Kept to about ${input.sessionMinutes} minutes a workout by leaving out ${listOf(cut.dropped)}${cut.trimmed ? ' and trimming a few sets' : ''}. The big lifts stayed.`);
+    } else if (cut.trimmed) {
+      guidance.notes.push(`Kept to about ${input.sessionMinutes} minutes a workout by trimming a few sets.`);
+    }
+  }
+
   // ── Phase layout ──
   // Now that the workouts exist we can tell how much of this block is new to the
   // athlete, which is what decides whether it opens with an introductory week.
@@ -1263,7 +1341,7 @@ export function buildPlanProposal(
   // would let them stand, so the two never disagree about the same week.
   const target = volumeTargetFor(input.goal, input.experience);
   const band = template ? { ...target, high: target.high + HIGH_VOLUME_BUFFER } : target;
-  if (!asWritten) capWeeklyVolume(days, decisions, band);
+  if (!asWritten) capWeeklyVolume(days, decisions, band, phases.length - 1);
 
   const weekly = asWritten ? averageWeeklySets(days, phases) : projectWeeklySets(days);
   const rulesKeepBlock = days.some(d => d.exercises.some(e => { const r = ruleFor(e); return r?.kind === 'wave' && r.weeks == null; }));
@@ -1285,11 +1363,18 @@ export function buildPlanProposal(
   // general fitness, and a sport-support session has to fit around training
   // that matters more. A flat 95-minute line let an 82-minute "under an hour"
   // day through without a word.
-  const sessionCap = template?.sessionMinutes ?? sessionBudgetFor(split.name, input.goal, sportPlan != null);
+  // What the athlete asked for comes before what the split promises.
+  const asked = sportPlan ? undefined : input.sessionMinutes;
+  const sessionCap = asked != null ? asked + TIME_GRACE_MIN
+    : template?.sessionMinutes ?? sessionBudgetFor(split.name, input.goal, sportPlan != null);
+  let longestWorkout = 0;
   for (const day of days) {
     const setCount = Math.max(...phases.map((_, w) => sizedDayForWeek(day, w).exercises.reduce((s, e) => s + e.sets, 0)));
-    const est = SESSION_OVERHEAD_MIN + setCount * MINUTES_PER_SET;
-    if (est > sessionCap) {
+    const est = minutesFor(setCount);
+    longestWorkout = Math.max(longestWorkout, est);
+    if (est > sessionCap && asked != null) {
+      warnings.push(`Day ${day.id} runs about ${est} minutes, past the ${asked} you asked for. Drop an exercise below if that doesn't fit.`);
+    } else if (est > sessionCap) {
       warnings.push(`Day ${day.id} projects ~${est} minutes against the ~${sessionCap} this split promises — trim a set or drop an exercise if that doesn't fit your schedule.`);
     }
   }
@@ -1311,6 +1396,7 @@ export function buildPlanProposal(
     decisions,
     guidanceNotes: guidance.notes,
     muscleWeeklySets,
+    longestWorkout,
     intent: asWritten
       ? `${phases.length} weeks of ${template!.name}, run close to the way it was written.`
       : intentFor(input, split.name, phases),
@@ -1401,6 +1487,56 @@ function bumpSets(
   return best;
 }
 
+/** A workout never shrinks below this many exercises; past it, sets give way instead. */
+const MIN_EXERCISES = 3;
+
+/**
+ * Cut each day to the athlete's time. Fourth sets go first, then whole
+ * exercises, because fewer movements done properly is a shorter workout than
+ * the same ones rushed: the smallest work goes first, and a muscle another
+ * workout also trains before one only this day does. Main lifts and flagged
+ * priorities are never dropped, only trimmed, and nothing goes under two sets.
+ */
+function fitToTime(
+  days: WorkoutDay[], decisions: ExerciseDecision[], minutes: number, priorities: MuscleGroup[],
+): { dropped: string[]; trimmed: boolean } {
+  const budget = Math.floor((minutes + TIME_GRACE_MIN - SESSION_OVERHEAD_MIN) / MINUTES_PER_SET);
+  const dropped: { name: string; day: number }[] = [];
+  let trimmed = false;
+  const muscleOf = (e: Exercise) => profileFor(e.id, e.name).primaryMuscle;
+  for (const day of days) {
+    const over = () => day.exercises.reduce((n, e) => n + e.sets, 0) - budget;
+    const isPriority = (e: Exercise) => { const m = muscleOf(e); return m != null && priorities.includes(m); };
+    /** the last of the least important exercises with more than `floor` sets */
+    const trimmable = (floor: number) => {
+      const pool = day.exercises.filter(e => e.sets > floor);
+      return pool.filter(e => !e.main && !isPriority(e)).pop() ?? pool.filter(e => !isPriority(e)).pop() ?? pool.pop();
+    };
+    while (over() > 0) {
+      const fourth = trimmable(3);
+      if (fourth) { fourth.sets -= 1; trimmed = true; continue; }
+      const spare = day.exercises.length <= MIN_EXERCISES ? [] : day.exercises
+        .map((e, i) => ({
+          e, i,
+          elsewhere: days.some(d => d.exercises.some(x => x !== e && muscleOf(x) === muscleOf(e))),
+          small: profileFor(e.id, e.name).mechanics === 'isolation',
+        }))
+        .filter(x => !x.e.main && !isPriority(x.e))
+        .sort((a, b) => Number(b.elsewhere) - Number(a.elsewhere) || Number(b.small) - Number(a.small) || b.i - a.i);
+      const third = trimmable(2);
+      // One set over is one set to lose, not an exercise
+      if (third && (spare.length === 0 || (over() === 1 && !third.main))) { third.sets -= 1; trimmed = true; continue; }
+      if (spare.length === 0) break;
+      const { e, i } = spare[0];
+      day.exercises.splice(i, 1);
+      dropped.push({ name: e.name, day: day.id });
+      const at = decisions.findIndex(d => d.dayId === day.id && d.exerciseId === e.id);
+      if (at >= 0) decisions.splice(at, 1);
+    }
+  }
+  return { dropped: namedByDay(dropped, days.length), trimmed };
+}
+
 /** "Chest, Lats and Delts" */
 const listOf = (names: string[]) =>
   names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
@@ -1460,9 +1596,13 @@ function capWeeklyVolume(
   days: WorkoutDay[],
   decisions: ExerciseDecision[],
   band: VolumeTarget,
+  lastWeek: number,
 ): void {
   for (let guard = 0; guard < MAX_VOLUME_TRIMS; guard++) {
+    // A planned change of grip or side moves some of the work, so both halves of the block count
+    const late = projectWeeklySets(days.map(d => dayForWeek(d, lastWeek)));
     const over = [...projectWeeklySets(days)]
+      .map(([m, sets]): [MuscleGroup, number] => [m, Math.max(sets, late.get(m) ?? 0)])
       .filter(([, sets]) => sets > band.high)
       .sort((a, b) => b[1] - a[1])[0];
     if (!over) return;

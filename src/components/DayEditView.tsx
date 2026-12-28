@@ -7,7 +7,7 @@ import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import { suggestReplacements, profileFor } from '../data/substitution';
 import { prescribeFor } from '../data/prescribe';
-import { getProfileOrDefault, getTrainingGoal } from '../data/planStore';
+import { getGear, getProfileOrDefault, getTrainingGoal } from '../data/planStore';
 import { effectiveExperience } from '../data/experience';
 import type { ReplacementSuggestion } from '../data/substitution';
 import AddExercisePanel from './AddExercisePanel';
@@ -72,7 +72,7 @@ export default function DayEditView({
   const suggestions = useMemo<ReplacementSuggestion[]>(() => {
     if (!swapTarget) return [];
     return suggestReplacements(swapTarget, { ...day, exercises }, snapshot, 3, now, getTrainingGoal(),
-      { experience: effectiveExperience(getProfileOrDefault(), snapshot) });
+      { experience: effectiveExperience(getProfileOrDefault(), snapshot), gear: getGear() });
   }, [swapTarget, exercises, snapshot, day, now]);
   const swapTargetHasMeta =
     swapTarget != null && profileFor(swapTarget.id, swapTarget.name).primaryMuscle != null;

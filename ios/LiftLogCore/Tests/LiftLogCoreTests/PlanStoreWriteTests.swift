@@ -21,7 +21,7 @@ final class PlanStoreWriteTests: XCTestCase {
                                  injuryAreas: nil, sport: nil, previousGoal: nil, focusExerciseIds: nil)
         return PlanProposal(input: input, confidence: PlannerConfidence(level: .low, sessions: 0, detail: ""), splitName: "Full body",
                             splitReason: "", phases: [.accumulation, .accumulation, .intensification, .deload], phaseNotes: [],
-                            days: [day(1), day(2)], decisions: [], guidanceNotes: [], muscleWeeklySets: [], intent: "i", progression: "p", warnings: [])
+                            days: [day(1), day(2)], decisions: [], guidanceNotes: [], muscleWeeklySets: [], longestWorkout: 0, intent: "i", progression: "p", warnings: [])
     }
 
     func testJourneyMigrationWrapsHistoryInAFoundationBlock() throws {

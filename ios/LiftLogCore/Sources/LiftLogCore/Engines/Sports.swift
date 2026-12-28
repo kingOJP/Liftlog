@@ -25,6 +25,8 @@ public struct Slot: Codable, Hashable, Sendable {
     public var original: String?
     /// the plan's own loading rule for that lift (Loading); dropped if another lift fills the slot
     public var loading: String?
+    /// the lowest level that gets this slot; nil = everyone
+    public var from: ExperienceLevel?
     /// the block weeks (1-based) the slot is trained in; nil = every week
     public var weeks: [Int]?
     /// how the plan does this lift; a part the picked exercise doesn't offer is dropped
@@ -36,10 +38,10 @@ public struct Slot: Codable, Hashable, Sendable {
 
     public init(muscle: MuscleGroup, patterns: [MovementPattern]? = nil, mechanics: Mechanics? = nil, main: Bool? = nil,
                 heavy: Bool? = nil, reuse: Bool? = nil, preferIds: [String]? = nil, dose: SlotDose? = nil, why: String? = nil, original: String? = nil,
-                loading: String? = nil, weeks: [Int]? = nil) {
+                loading: String? = nil, from: ExperienceLevel? = nil, weeks: [Int]? = nil) {
         self.muscle = muscle; self.patterns = patterns; self.mechanics = mechanics; self.main = main; self.heavy = heavy
         self.reuse = reuse; self.preferIds = preferIds; self.dose = dose; self.why = why; self.original = original
-        self.loading = loading; self.weeks = weeks
+        self.loading = loading; self.from = from; self.weeks = weeks
     }
 
     var isMain: Bool { main == true }

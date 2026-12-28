@@ -16,8 +16,12 @@
 import type { MuscleGroup, MovementPattern } from './taxonomy';
 import type { EquipmentAccess, ExperienceLevel, Goal, PhaseKind } from './plan';
 import { goalLabel } from './plan';
+import type { PlanGear } from './gear';
 import type { DayTemplate, Slot } from './sports';
-import { EXERCISE_MAP } from './exercises';
+import type { WorkoutDay } from './program';
+import { DIFFICULTY_RANK, EXERCISE_MAP } from './exercises';
+import { sizedDayForWeek } from './loading';
+import { minutesFor } from './coach';
 import { variationName } from './variations';
 
 export type PlanTemplateId =
@@ -41,6 +45,8 @@ export interface PlanTemplate {
   /** fit per level, higher = better; a level not listed is never matched */
   levels: Partial<Record<ExperienceLevel, number>>;
   equipment: EquipmentAccess[];
+  /** the plan is this kind of training by definition, whatever else the athlete owns (gear.ts) */
+  only?: PlanGear;
   /** only matched when the athlete made this muscle a priority */
   focusMuscle?: MuscleGroup;
   /** needs barbell lifts from day one: a beginner is only matched when comfortable with them */
@@ -86,10 +92,15 @@ function slot(
 const main = { main: true } as const;
 /** a barbell squat or hinge the original programs even beside another one */
 const heavy = { main: true, heavy: true } as const;
+// The original's extras. A published plan's full list is a lot of exercises for
+// most people, so the smaller work and the third lift for a muscle wait until
+// the athlete's level calls for them. An advanced lifter gets the plan as written.
+const fromMid = { from: 'intermediate' } as const;
+const fromAdv = { from: 'advanced' } as const;
 
 /** The same workout again later in the week, on the same exercises. */
-const again = (day: DayTemplate, title = day.title): DayTemplate =>
-  ({ title, slots: day.slots.map(s => ({ ...s, reuse: true })) });
+const again = (day: DayTemplate): DayTemplate =>
+  ({ ...day, slots: day.slots.map(s => ({ ...s, reuse: true })) });
 
 // Fallbacks shared by several plans, in the order they should be tried.
 const SQUAT = ['barbell-back-squat', 'safety-bar-squat', 'smith-machine-squat', 'hack-squat', 'dumbbell-squat'];
@@ -104,17 +115,23 @@ const SEATED_CALF = ['seated-calf-raises', 'single-leg-calf-raise'];
 
 // ── Classic Upper / Lower — Lyle McDonald's Generic Bulking Routine ───────────
 
-const gbrLower: DayTemplate = {
-  title: 'Lower — Quads, Hamstrings, Calves',
+// He suggests other main lifts on the second lower day, and cutting back when it
+// is too much. So below advanced the two barbell lifts take a day each: the squat
+// opens one and the deadlift the other, never both before the leg press.
+
+const gbrSquat = slot('Quads', ['Squat'], SQUAT, [4, 6, 8], heavy);
+const gbrHinge = slot('Hamstrings', ['Hip Hinge'], ['romanian-deadlifts', 'dumbbell-rdl'], [3, 6, 8], { ...heavy, original: 'Stiff-Leg Deadlift' });
+const gbrLegPress = slot('Quads', ['Leg Press', 'Squat', 'Lunge'], LEG_PRESS, [3, 10, 12]);
+const gbrLegCurl = slot('Hamstrings', ['Leg Curl'], LEG_CURL, [3, 10, 12]);
+const gbrStandingCalf = slot('Calves', ['Calf Raise'], STANDING_CALF, [3, 6, 8]);
+const gbrSeatedCalf = slot('Calves', ['Calf Raise'], SEATED_CALF, [3, 10, 12]);
+const gbrLower = (lead: 'squat' | 'hinge'): DayTemplate => ({
+  title: lead === 'squat' ? 'Lower — Quads, Hamstrings, Calves' : 'Lower — Hamstrings, Quads, Calves',
   slots: [
-    slot('Quads', ['Squat'], SQUAT, [4, 6, 8], heavy),
-    slot('Hamstrings', ['Hip Hinge'], ['romanian-deadlifts', 'dumbbell-rdl'], [3, 6, 8], { ...heavy, original: 'Stiff-Leg Deadlift' }),
-    slot('Quads', ['Leg Press', 'Squat', 'Lunge'], LEG_PRESS, [3, 10, 12]),
-    slot('Hamstrings', ['Leg Curl'], LEG_CURL, [2, 10, 12]),
-    slot('Calves', ['Calf Raise'], STANDING_CALF, [3, 6, 8]),
-    slot('Calves', ['Calf Raise'], SEATED_CALF, [3, 10, 12]),
+    { ...gbrSquat, ...(lead === 'hinge' && fromAdv) }, { ...gbrHinge, ...(lead === 'squat' && fromAdv) },
+    gbrLegPress, gbrLegCurl, gbrStandingCalf, { ...gbrSeatedCalf, ...(lead === 'squat' && fromAdv) },
   ],
-};
+});
 const gbrUpper = (second: Slot): DayTemplate => ({
   title: 'Upper — Chest, Back, Arms',
   slots: [
@@ -134,7 +151,7 @@ const phul: DayTemplate[] = [
     title: 'Upper Power — Chest, Back, Shoulders',
     slots: [
       slot('Chest', ['Horizontal Press'], BENCH, [3, 3, 5], main),
-      slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press'], [3, 6, 10]),
+      slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press'], [3, 6, 10], fromAdv),
       slot('Upper Back', ['Row'], ROW, [3, 3, 5], main),
       slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, [3, 6, 10]),
       slot('Delts', ['Vertical Press'], ['barbell-overhead-press', 'seated-db-overhead-press'], [3, 5, 8]),
@@ -147,7 +164,7 @@ const phul: DayTemplate[] = [
     slots: [
       slot('Quads', ['Squat'], SQUAT, [3, 3, 5], heavy),
       slot('Glutes', ['Hip Hinge'], ['conventional-deadlift', 'trap-bar-deadlift', 'romanian-deadlifts'], [3, 3, 5], heavy),
-      slot('Quads', ['Leg Press', 'Squat', 'Lunge'], LEG_PRESS, [4, 10, 15]),
+      slot('Quads', ['Leg Press', 'Squat', 'Lunge'], LEG_PRESS, [4, 10, 15], fromAdv),
       slot('Hamstrings', ['Leg Curl'], LYING_CURL, [3, 6, 10]),
       slot('Calves', ['Calf Raise'], STANDING_CALF, [4, 6, 10]),
     ],
@@ -158,7 +175,7 @@ const phul: DayTemplate[] = [
       slot('Chest', ['Horizontal Press'], ['incline-barbell-press', 'incline-dumbbell-press', 'dumbbell-bench-press'], [3, 8, 12], main),
       slot('Chest', ['Fly'], ['dumbbell-fly', 'cable-fly'], [3, 8, 12]),
       slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-db-row'], [3, 8, 12], main),
-      slot('Upper Back', ['Row'], ['bent-over-db-row', 'chest-supported-row'], [3, 8, 12]),
+      slot('Upper Back', ['Row'], ['bent-over-db-row', 'chest-supported-row'], [3, 8, 12], fromAdv),
       slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'cable-lateral-raises'], [3, 8, 12]),
       slot('Biceps', ['Curl'], ['incline-db-curls', 'cable-curls'], [3, 8, 12]),
       slot('Triceps', ['Tricep Extension'], ['tricep-cable-pushdown', 'overhead-db-tricep-ext'], [3, 8, 12]),
@@ -174,7 +191,7 @@ const phul: DayTemplate[] = [
       slot('Quads', ['Leg Extension', 'Lunge'], ['leg-extension', 'dumbbell-step-up'], [3, 10, 15]),
       slot('Hamstrings', ['Leg Curl', 'Hip Hinge'], ['seated-leg-curl', 'single-leg-rdl', 'dumbbell-rdl'], [3, 10, 15]),
       slot('Calves', ['Calf Raise'], SEATED_CALF, [3, 8, 12]),
-      slot('Calves', ['Calf Raise'], ['leg-press-calf-raise', 'standing-calf-raises', 'single-leg-calf-raise'], [3, 8, 12], { reuse: true }),
+      slot('Calves', ['Calf Raise'], ['leg-press-calf-raise', 'standing-calf-raises', 'single-leg-calf-raise'], [3, 8, 12], { reuse: true, ...fromAdv }),
     ],
   },
 ];
@@ -204,18 +221,20 @@ const stopgap: DayTemplate[] = [
 // The push-up, squat, row and hinge slots run to 12 because the app doesn't
 // climb the ladder for you, and the easier rungs stop being work at 8.
 
+// Nothing in it needs more than a bar to hang from, and the plan says so (`only`).
+
 const recommendedRoutine: DayTemplate = {
   title: 'Full Body',
   slots: [
     slot('Lats', ['Pull Up'], ['weighted-pull-ups', 'chin-ups', 'negative-pull-ups'], [3, 5, 8], { ...main, original: 'Pull-Up' }),
-    slot('Quads', ['Squat', 'Lunge'], ['pistol-squat', 'bulgarian-split-squat', 'bodyweight-squat'], [3, 8, 12], { ...main, original: 'Shrimp Squat' }),
-    slot('Chest', ['Dip', 'Horizontal Press'], ['weighted-dips', 'push-ups'], [3, 5, 8], { original: 'Parallel Bar Dip' }),
+    slot('Quads', ['Squat', 'Lunge'], ['pistol-squat', 'bodyweight-split-squat', 'bodyweight-squat'], [3, 8, 12], { ...main, original: 'Shrimp Squat' }),
+    slot('Chest', ['Dip', 'Horizontal Press'], ['weighted-dips', 'push-ups'], [3, 5, 8], { original: 'Parallel Bar Dip', ...fromAdv }),
     slot('Hamstrings', ['Leg Curl', 'Hip Hinge', 'Hip Thrust'], ['nordic-hamstring-curl', 'sliding-leg-curl', 'glute-bridge'], [3, 8, 12]),
-    slot('Upper Back', ['Row'], ['inverted-row', 'chest-supported-db-row', 'bent-over-db-row'], [3, 8, 12]),
-    slot('Chest', ['Horizontal Press'], ['archer-push-ups', 'push-ups', 'incline-push-ups'], [3, 8, 12], { original: 'Push Ups' }),
-    slot('Abs', ['Plank'], ['plank'], [2, 20, 60]),
-    slot('Obliques', ['Anti-Rotation'], ['pallof-press', 'dead-bug'], [2, 8, 12]),
-    slot('Lower Back', ['Hip Hinge', 'Anti-Rotation'], ['back-extensions', 'bird-dog'], [2, 8, 12], { original: 'Reverse Hyperextension' }),
+    slot('Upper Back', ['Row'], ['inverted-row'], [3, 8, 12], main),
+    slot('Chest', ['Horizontal Press'], ['archer-push-ups', 'push-ups', 'incline-push-ups'], [3, 8, 12], { ...main, original: 'Push Ups' }),
+    slot('Abs', ['Plank'], ['plank'], [2, 20, 60], fromMid),
+    slot('Obliques', ['Anti-Rotation'], ['dead-bug'], [2, 8, 12], { original: 'Pallof Press', ...fromAdv }),
+    slot('Lower Back', ['Hip Hinge', 'Anti-Rotation'], ['back-extensions', 'bird-dog'], [2, 8, 12], { original: 'Reverse Hyperextension', ...fromAdv }),
   ],
 };
 
@@ -225,23 +244,21 @@ const firstSteps: DayTemplate[] = [
   {
     title: 'Full Body A',
     slots: [
-      slot('Quads', ['Leg Press', 'Squat'], ['leg-press', 'goblet-squat', 'dumbbell-squat'], [2, 8, 12], main),
-      slot('Chest', ['Horizontal Press'], ['machine-chest-press', 'dumbbell-bench-press', 'push-ups'], [2, 8, 12], main),
-      slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row', 'chest-supported-db-row'], [2, 8, 12], main),
+      slot('Quads', ['Leg Press', 'Squat'], ['leg-press', 'goblet-squat', 'dumbbell-squat'], [3, 8, 12], main),
+      slot('Chest', ['Horizontal Press'], ['machine-chest-press', 'dumbbell-bench-press', 'push-ups'], [3, 8, 12], main),
+      slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row', 'chest-supported-db-row'], [3, 8, 12], main),
       slot('Hamstrings', ['Leg Curl', 'Hip Hinge'], ['seated-leg-curl', 'dumbbell-rdl'], [2, 8, 12]),
       slot('Delts', ['Vertical Press'], ['machine-shoulder-press', 'seated-db-overhead-press'], [2, 8, 12]),
-      slot('Abs', ['Plank'], ['plank'], [2, 20, 40]),
     ],
   },
   {
     title: 'Full Body B',
     slots: [
-      slot('Quads', ['Squat'], ['goblet-squat', 'dumbbell-squat', 'bodyweight-squat'], [2, 8, 12], { ...main, reuse: true }),
-      slot('Lats', ['Pull Down', 'Pull Up'], ['lat-pull-down', 'assisted-pull-ups', 'negative-pull-ups', 'dumbbell-pullover', 'chest-supported-db-row'], [2, 8, 12], { ...main, reuse: true }),
-      slot('Chest', ['Horizontal Press'], ['dumbbell-bench-press', 'dumbbell-floor-press', 'incline-push-ups'], [2, 8, 12], main),
+      slot('Quads', ['Squat'], ['goblet-squat', 'dumbbell-squat', 'bodyweight-squat'], [3, 8, 12], { ...main, reuse: true }),
+      slot('Lats', ['Pull Down', 'Pull Up'], ['lat-pull-down', 'assisted-pull-ups', 'negative-pull-ups', 'dumbbell-pullover', 'chest-supported-db-row'], [3, 8, 12], { ...main, reuse: true }),
+      slot('Chest', ['Horizontal Press'], ['dumbbell-bench-press', 'dumbbell-floor-press', 'incline-push-ups'], [3, 8, 12], main),
       slot('Hamstrings', ['Hip Hinge'], ['dumbbell-rdl', 'kettlebell-deadlift'], [2, 8, 12], { reuse: true }),
-      slot('Glutes', ['Hip Thrust'], ['hip-thrust-machine', 'dumbbell-hip-thrust', 'glute-bridge'], [2, 8, 12]),
-      slot('Obliques', ['Anti-Rotation'], ['dead-bug', 'pallof-press'], [2, 8, 12]),
+      slot('Abs', ['Plank'], ['plank'], [2, 20, 40]),
     ],
   },
 ];
@@ -262,7 +279,6 @@ const starter = {
   rearDelt: slot('Delts', ['Face Pull', 'Reverse Fly'], ['face-pulls', 'dumbbell-rear-delt-fly'], [2, 12, 15]),
   curl: slot('Biceps', ['Curl'], ['dumbbell-curl', 'hammer-curls'], [2, 10, 15]),
   legPress: slot('Quads', ['Leg Press', 'Squat'], ['leg-press', 'hack-squat', 'goblet-squat'], [3, 8, 12], main),
-  squat: slot('Quads', ['Squat'], ['goblet-squat', 'dumbbell-squat'], [2, 8, 12]),
   hinge: slot('Hamstrings', ['Hip Hinge'], ['dumbbell-rdl', 'kettlebell-deadlift'], [3, 8, 12], main),
   legCurl: slot('Hamstrings', ['Leg Curl'], ['seated-leg-curl', 'lying-leg-curl'], [2, 10, 15]),
   calves: slot('Calves', ['Calf Raise'], ['standing-calf-raises', 'leg-press-calf-raise', 'single-leg-calf-raise'], [3, 10, 15]),
@@ -271,14 +287,15 @@ const starter = {
 const starterPpl: DayTemplate[] = [
   { title: 'Push — Chest, Shoulders, Triceps', slots: [starter.chest, starter.incline, { ...starter.shoulders, main: true }, starter.lateral, starter.triceps] },
   { title: 'Pull — Back, Biceps, Rear Delts', slots: [starter.pulldown, starter.row, starter.dbRow, starter.rearDelt, starter.curl] },
-  { title: 'Legs — Quads, Hamstrings, Calves, Abs', slots: [starter.legPress, starter.hinge, starter.squat, starter.legCurl, starter.calves, starter.abs] },
+  { title: 'Legs — Quads, Hamstrings, Calves, Abs', slots: [starter.legPress, starter.hinge, starter.legCurl, starter.calves, starter.abs] },
 ];
-const starterUpper: DayTemplate = {
-  title: 'Upper — Chest, Back, Shoulders, Arms',
-  slots: [starter.chest, starter.row, starter.pulldown, starter.shoulders, starter.triceps, starter.curl],
-};
+// Arms take turns, so neither upper day runs past five exercises
+const starterUpper = (arms: Slot): DayTemplate => ({
+  title: 'A: Upper — Chest, Back, Shoulders, Arms',
+  slots: [starter.chest, starter.row, starter.pulldown, starter.shoulders, arms],
+});
 const starterLower: DayTemplate = {
-  title: 'Lower — Quads, Hamstrings, Calves, Abs',
+  title: 'B: Lower — Quads, Hamstrings, Calves, Abs',
   slots: [starter.legPress, starter.hinge, starter.legCurl, starter.calves, starter.abs],
 };
 
@@ -309,7 +326,10 @@ const lean = {
   hammer: slot('Biceps', ['Curl'], ['hammer-curls', 'incline-db-curls'], [2, 12, 15], { original: undefined }),
   rearDelt: slot('Delts', ['Reverse Fly'], ['dumbbell-rear-delt-fly', 'band-pull-apart'], [2, 12, 15], { original: undefined }),
 };
-const leanFull1: DayTemplate = { title: 'Full Body A', slots: [lean.press, lean.hinge, lean.pulldown, lean.stepUp, lean.triceps, lean.lateral, lean.calves] };
+const leanFull1: DayTemplate = {
+  title: 'Full Body A',
+  slots: [lean.press, lean.hinge, lean.pulldown, lean.stepUp, lean.triceps, { ...lean.lateral, ...fromMid }, { ...lean.calves, ...fromAdv }],
+};
 const leanUpper1: DayTemplate = { title: 'Upper — Chest, Back, Shoulders', slots: [lean.press, lean.pulldown, lean.shoulders, lean.lateral, lean.triceps] };
 const leanLower1: DayTemplate = { title: 'Lower — Hamstrings, Quads, Calves', slots: [lean.hinge, lean.stepUp, lean.glutes, lean.calves] };
 const leanUpper2: DayTemplate = { title: 'Upper — Chest, Back, Arms', slots: [lean.incline, lean.row, lean.curl, lean.rearDelt] };
@@ -366,7 +386,7 @@ const pplul: DayTemplate[] = [
       slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, [3, 8, 12], main),
       slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-db-row'], [3, 10, 15]),
       slot('Biceps', ['Curl'], ['hammer-curls', 'dumbbell-curl'], [3, 8, 12]),
-      slot('Biceps', ['Curl'], ['cable-curls', 'concentration-curl'], [3, 10, 15]),
+      slot('Biceps', ['Curl'], ['cable-curls', 'concentration-curl'], [3, 10, 15], fromAdv),
       slot('Delts', ['Face Pull', 'Reverse Fly'], ['face-pulls', 'dumbbell-rear-delt-fly'], [3, 10, 15], { original: 'Upright Row' }),
     ],
   },
@@ -376,9 +396,9 @@ const pplul: DayTemplate[] = [
       slot('Chest', ['Horizontal Press'], BENCH, [4, 5, 8], main),
       slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press'], [3, 6, 10]),
       slot('Triceps', ['Tricep Extension'], ['skull-crushers', 'dumbbell-skull-crushers'], [3, 8, 12]),
-      slot('Triceps', ['Tricep Extension'], ['tricep-cable-pushdown', 'overhead-db-tricep-ext'], [3, 10, 15]),
+      slot('Triceps', ['Tricep Extension'], ['tricep-cable-pushdown', 'overhead-db-tricep-ext'], [3, 10, 15], fromAdv),
       slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'machine-lateral-raise'], [3, 8, 12]),
-      slot('Delts', ['Lateral Raise', 'Reverse Fly'], ['cable-lateral-raises', 'machine-lateral-raise', 'db-y-raise'], [3, 10, 15]),
+      slot('Delts', ['Lateral Raise', 'Reverse Fly'], ['cable-lateral-raises', 'machine-lateral-raise', 'db-y-raise'], [3, 10, 15], fromAdv),
     ],
   },
   {
@@ -386,8 +406,8 @@ const pplul: DayTemplate[] = [
     slots: [
       slot('Quads', ['Squat'], SQUAT, [4, 5, 8], heavy),
       slot('Hamstrings', ['Hip Hinge'], ['romanian-deadlifts', 'dumbbell-rdl'], [3, 6, 10], heavy),
-      slot('Quads', ['Leg Press', 'Squat', 'Lunge'], LEG_PRESS, [3, 8, 12]),
-      slot('Quads', ['Lunge'], ['walking-lunges', 'forward-lunges'], [3, 8, 12]),
+      slot('Quads', ['Leg Press', 'Squat', 'Lunge'], LEG_PRESS, [3, 8, 12], fromAdv),
+      slot('Quads', ['Lunge'], ['walking-lunges', 'forward-lunges'], [3, 8, 12], fromAdv),
       slot('Calves', ['Calf Raise'], STANDING_CALF, [4, 8, 12]),
       slot('Abs', ['Crunch'], ['cable-crunch', 'reverse-crunches'], [3, 10, 15], { original: undefined }),
     ],
@@ -399,7 +419,7 @@ const pplul: DayTemplate[] = [
       slot('Chest', ['Horizontal Press'], ['dumbbell-bench-press', 'machine-chest-press'], [3, 8, 12], main),
       slot('Lats', ['Pull Up', 'Pull Down'], ['chin-ups', 'lat-pull-down', 'dumbbell-pullover'], [4, 6, 10], { ...main, reuse: true }),
       slot('Biceps', ['Curl'], ['incline-db-curls', 'preacher-curls'], [4, 8, 12]),
-      slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['flat-barbell-bench-press', 'overhead-tricep-ext'], [3, 6, 10], { grip: 'close', reuse: true }),
+      slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['flat-barbell-bench-press', 'overhead-tricep-ext'], [3, 6, 10], { grip: 'close', reuse: true, ...fromAdv }),
       slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises'], [4, 8, 12], { reuse: true }),
     ],
   },
@@ -411,7 +431,7 @@ const pplul: DayTemplate[] = [
       slot('Quads', ['Leg Extension', 'Lunge'], ['leg-extension', 'bulgarian-split-squat'], [3, 10, 15]),
       slot('Hamstrings', ['Leg Curl'], LEG_CURL, [3, 10, 15]),
       slot('Calves', ['Calf Raise'], ['seated-calf-raises', 'leg-press-calf-raise', 'standing-calf-raises', 'single-leg-calf-raise'], [4, 10, 15], { original: 'Machine Calf Raise', reuse: true }),
-      slot('Abs', ['Crunch'], ['captains-chair-knee-raise', 'crunches'], [3, 10, 15], { original: undefined }),
+      slot('Abs', ['Crunch'], ['captains-chair-knee-raise', 'crunches'], [3, 10, 15], { original: undefined, ...fromAdv }),
     ],
   },
 ];
@@ -432,11 +452,11 @@ const curvesA = (legSets: number): DayTemplate => ({
     slot('Quads', ['Squat'], ['goblet-squat', 'dumbbell-squat'], [legSets, 10, 20], { ...main, original: 'Dumbbell Box Squat' }),
     slot('Chest', ['Horizontal Press'], ['dumbbell-bench-press', 'machine-chest-press', 'push-ups'], [3, 8, 12], main),
     slot('Hamstrings', ['Hip Hinge'], ['dumbbell-rdl'], [legSets, 10, 20]),
-    slot('Abductors', ['Abduction'], ['lateral-band-walk', 'hip-abduction'], [1, 15, 30]),
-    slot('Abs', ['Plank'], ['plank'], [1, 30, 60]),
+    slot('Abductors', ['Abduction'], ['lateral-band-walk', 'hip-abduction'], [1, 15, 30], fromMid),
+    slot('Abs', ['Plank'], ['plank'], [1, 30, 60], fromAdv),
   ],
 });
-const curvesB = (legSets: number, beginner = false): DayTemplate => ({
+const curvesB = (legSets: number): DayTemplate => ({
   title: 'Full Body B — Glutes, Lats, Shoulders',
   slots: [
     slot('Glutes', ['Hip Thrust'], ['glute-bridge', 'dumbbell-hip-thrust'], [3, 10, 20], { original: 'Single-Leg Glute Bridge' }),
@@ -444,8 +464,8 @@ const curvesB = (legSets: number, beginner = false): DayTemplate => ({
     slot('Quads', ['Lunge'], ['dumbbell-step-up', 'reverse-lunges'], [legSets, 10, 20], main),
     slot('Delts', ['Vertical Press'], ['seated-db-overhead-press', 'machine-shoulder-press'], [3, 8, 12], main),
     slot('Lower Back', ['Hip Hinge'], ['back-extensions'], [legSets, 10, 20]),
-    ...(beginner ? [] : [slot('Abductors', ['Abduction'], ['clamshell', 'cable-hip-abduction'], [1, 15, 30])]),
-    slot('Obliques', ['Plank'], ['side-plank'], [1, 20, 45]),
+    slot('Abductors', ['Abduction'], ['clamshell', 'cable-hip-abduction'], [1, 15, 30], fromMid),
+    slot('Obliques', ['Plank'], ['side-plank'], [1, 20, 45], fromAdv),
   ],
 });
 const curvesC = (legSets: number): DayTemplate => ({
@@ -456,8 +476,8 @@ const curvesC = (legSets: number): DayTemplate => ({
     slot('Quads', ['Squat', 'Leg Press', 'Lunge'], ['bulgarian-split-squat', 'leg-press', 'bodyweight-squat'], [legSets, 10, 20], main),
     slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press', 'incline-push-ups'], [3, 8, 12], main),
     slot('Hamstrings', ['Hip Hinge'], ['single-leg-rdl', 'dumbbell-rdl'], [legSets, 10, 20], { reuse: true }),
-    slot('Abductors', ['Abduction'], ['hip-abduction', 'banded-hip-abduction'], [1, 15, 30]),
-    slot('Abs', ['Crunch'], ['crunches'], [1, 15, 30]),
+    slot('Abductors', ['Abduction'], ['hip-abduction', 'banded-hip-abduction'], [1, 15, 30], fromMid),
+    slot('Abs', ['Crunch'], ['crunches'], [1, 15, 30], fromAdv),
   ],
 });
 
@@ -635,7 +655,7 @@ const pplPull = (lead: Slot): DayTemplate => ({
     slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row'], [3, 8, 12], more),
     slot('Delts', ['Face Pull', 'Reverse Fly'], ['face-pulls', 'reverse-pec-deck'], [5, 15, 20], more),
     slot('Biceps', ['Curl'], ['hammer-curls'], [4, 8, 12], more),
-    slot('Biceps', ['Curl'], CURL, [4, 8, 12], more),
+    slot('Biceps', ['Curl'], CURL, [4, 8, 12], { ...more, ...fromAdv }),
   ],
 });
 const pplPush = (lead: Slot, second: Slot): DayTemplate => ({
@@ -644,7 +664,7 @@ const pplPush = (lead: Slot, second: Slot): DayTemplate => ({
     lead, second,
     slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press'], [3, 8, 12], more),
     slot('Triceps', ['Tricep Extension'], ['cable-pushdown', 'tricep-cable-pushdown'], [3, 8, 12], more),
-    slot('Triceps', ['Tricep Extension'], ['overhead-tricep-ext', 'overhead-db-tricep-ext'], [3, 8, 12], more),
+    slot('Triceps', ['Tricep Extension'], ['overhead-tricep-ext', 'overhead-db-tricep-ext'], [3, 8, 12], { ...more, ...fromAdv }),
     slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'cable-lateral-raises'], [6, 15, 20], more),
   ],
 });
@@ -761,10 +781,12 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     sessionMinutes: 75,
     layouts: {
       3: [curvesA(3), curvesB(3), curvesC(3)],
-      // A fourth session spreads the squat and hinge sets out instead of adding to them
-      4: [curvesA(2), curvesB(2), again(curvesA(2)), curvesC(2)],
+      // A fourth session spreads the squat and hinge sets out instead of adding
+      // to them, and four openers are plenty of glute work without the band finisher
+      4: [curvesA(2), curvesB(2), again(curvesA(2)), curvesC(2)].map(d =>
+        ({ ...d, slots: d.slots.map(s => (s.muscle === 'Abductors' ? { ...s, ...fromAdv } : s)) })),
     },
-    beginnerLayouts: { 3: [curvesA(2), curvesB(2, true), curvesC(2)] },
+    beginnerLayouts: { 3: [curvesA(2), curvesB(2), curvesC(2)] },
   },
   {
     id: 'lean-strong',
@@ -777,9 +799,9 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     equipment: ['full-gym', 'home-rack', 'dumbbells-only', 'minimal'],
     sessionMinutes: 65,
     layouts: {
-      2: [leanFull1, { title: 'Full Body B', slots: [lean.squat, lean.incline, lean.row, lean.legCurl, lean.curl, lean.abs] }],
+      2: [leanFull1, { title: 'Full Body B', slots: [lean.squat, lean.incline, lean.row, lean.legCurl, lean.curl, { ...lean.abs, ...fromMid }] }],
       3: [leanFull1, leanUpper2, leanLower2].map((d, i) =>
-        i === 1 ? { ...d, slots: [...d.slots, re(lean.lateral), re(lean.triceps)] }
+        i === 1 ? { ...d, slots: [...d.slots.map(s => (s === lean.rearDelt ? { ...s, ...fromMid } : s)), re(lean.lateral), re(lean.triceps)] }
           : i === 2 ? { ...d, slots: [...d.slots, lean.glutes, re(lean.calves)] } : d),
       4: [
         leanUpper1, leanLower1, { ...leanUpper2, slots: [...leanUpper2.slots, re(lean.triceps)] },
@@ -806,16 +828,13 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
   {
     id: 'starter-upper-lower',
     name: 'Upper / Lower A/B',
-    blurb: 'Two workouts that take turns: A is upper body, B is lower body, and each comes round twice a week. Repeating the same machine and dumbbell lifts is the quickest way to get good at them while every muscle still gets two sessions.',
+    blurb: 'Two workouts that take turns: A is upper body, B is lower body, and each comes round twice a week. Repeating the same machine and dumbbell lifts is the quickest way to get good at them; only the arm exercise that closes the upper day changes.',
     goals: { hypertrophy: 3, general: 3 },
     levels: { beginner: 1 },
     equipment: ['full-gym'],
     sessionMinutes: 60,
     layouts: {
-      4: [
-        { ...starterUpper, title: `A: ${starterUpper.title}` }, { ...starterLower, title: `B: ${starterLower.title}` },
-        again(starterUpper, `A: ${starterUpper.title}`), again(starterLower, `B: ${starterLower.title}`),
-      ],
+      4: [starterUpper(starter.triceps), starterLower, again(starterUpper(starter.curl)), again(starterLower)],
     },
   },
   {
@@ -835,10 +854,11 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     name: 'Bodyweight Full Body',
     source: 'the r/bodyweightfitness Recommended Routine',
     sourceShort: 'the Recommended Routine',
-    blurb: 'A pull-up, a squat, a dip, a hinge, a row and a push-up, three times a week. When you reach the top of the reps on something, swap it for the next harder version.',
+    blurb: 'Pull-ups, squats, rows, push-ups and a leg curl or bridge, three times a week, with nothing but your own bodyweight. When you reach the top of the reps on something, swap it for the next harder version.',
     goals: { hypertrophy: 4, strength: 4, general: 4, athletic: 4 },
     levels: { beginner: 1, intermediate: 1, advanced: 1 },
     equipment: ['minimal'],
+    only: 'bodyweight',
     sessionMinutes: 90,
     layouts: { 3: [recommendedRoutine, again(recommendedRoutine), again(recommendedRoutine)] },
   },
@@ -851,13 +871,14 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     goals: { hypertrophy: 4, strength: 4, general: 4, athletic: 4 },
     levels: { beginner: 1, intermediate: 1 },
     equipment: ['dumbbells-only'],
+    only: 'dumbbells',
     sessionMinutes: 55,
     layouts: { 3: stopgap },
   },
   {
     id: 'first-steps',
     name: 'First Steps',
-    blurb: 'Two full-body workouts that use machines and dumbbells and train every big muscle in both. Two sets of each on purpose: enough to grow on when you are new, and the coach adds more once it can see you recovering.',
+    blurb: 'Two full-body workouts of five exercises each, on machines and dumbbells. Every big muscle is trained in both, which is enough to grow on when you are new, and the coach adds more once it can see you recovering.',
     goals: { hypertrophy: 3, strength: 3, general: 3, athletic: 3 },
     levels: { beginner: 1 },
     equipment: ['full-gym', 'home-rack', 'dumbbells-only', 'minimal'],
@@ -876,9 +897,9 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     sessionMinutes: 70,
     layouts: {
       4: [
-        gbrLower,
+        gbrLower('squat'),
         gbrUpper(slot('Delts', ['Vertical Press'], ['seated-db-overhead-press', 'machine-shoulder-press'], [3, 10, 12])),
-        again(gbrLower),
+        again(gbrLower('hinge')),
         again(gbrUpper(slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-barbell-press'], [3, 10, 12]))),
       ],
     },
@@ -1055,10 +1076,56 @@ export function planDays(daysPerWeek: number, experience: ExperienceLevel): numb
   return Math.min(experience === 'beginner' ? BEGINNER_MAX_DAYS : 6, Math.max(2, daysPerWeek));
 }
 
+const writtenLayout = (t: PlanTemplate, daysPerWeek: number, experience: ExperienceLevel): DayTemplate[] | null =>
+  (experience === 'beginner' ? t.beginnerLayouts ?? t.layouts : t.layouts)[planDays(daysPerWeek, experience)] ?? null;
+
+/** Is this slot part of the plan at this level? (Slot.from) */
+const atLevel = (s: Slot, experience: ExperienceLevel) =>
+  !s.from || DIFFICULTY_RANK[experience] >= DIFFICULTY_RANK[s.from];
+
+/** The workouts with only the slots this level gets. */
+export const daysAtLevel = (days: DayTemplate[], experience: ExperienceLevel): DayTemplate[] =>
+  days.map(d => ({ ...d, slots: d.slots.filter(s => atLevel(s, experience)) }));
+
 /** The plan's week for this athlete, or null when it isn't written for that many days. */
 export function templateLayout(t: PlanTemplate, daysPerWeek: number, experience: ExperienceLevel): DayTemplate[] | null {
-  const layouts = experience === 'beginner' ? t.beginnerLayouts ?? t.layouts : t.layouts;
-  return layouts[planDays(daysPerWeek, experience)] ?? null;
+  const days = writtenLayout(t, daysPerWeek, experience);
+  return days && daysAtLevel(days, experience);
+}
+
+/** What the original has that this level doesn't get yet: "Leg Press (Day 2)". */
+export function leftOutAt(t: PlanTemplate, daysPerWeek: number, experience: ExperienceLevel): string[] {
+  const days = writtenLayout(t, daysPerWeek, experience) ?? [];
+  return namedByDay(days.flatMap((d, i) =>
+    d.slots.filter(s => !atLevel(s, experience)).map(s => ({ name: s.original ?? EXERCISE_MAP.get(s.preferIds![0])!.name, day: i + 1 }))), days.length);
+}
+
+/** "Leg Press (Day 2)", "Face Pulls (Days 1 and 3)", or just "Plank" when it is every day. */
+export function namedByDay(lifts: { name: string; day: number }[], dayCount: number): string[] {
+  const days = new Map<string, number[]>();
+  for (const l of lifts) if (!days.get(l.name)?.includes(l.day)) days.set(l.name, [...(days.get(l.name) ?? []), l.day]);
+  return [...days].map(([name, on]) => {
+    if (on.length === dayCount) return name;
+    return on.length === 1 ? `${name} (Day ${on[0]})` : `${name} (Days ${on.slice(0, -1).join(', ')} and ${on[on.length - 1]})`;
+  });
+}
+
+/** the estimate is a rough one, so a plan this close to the athlete's answer still fits it */
+export const TIME_GRACE_MIN = 5;
+/** an opening rule and an alternating week both show inside the first six */
+const WEEKS_TO_TIME = 6;
+
+/** The plan's longest workout at the author's own set counts, in minutes. */
+export function longestWorkout(t: PlanTemplate, daysPerWeek: number, experience: ExperienceLevel): number {
+  const days = (templateLayout(t, daysPerWeek, experience) ?? []).map((d, i): WorkoutDay => ({
+    id: i + 1, label: '', muscleGroups: '',
+    exercises: d.slots.map(s => ({
+      id: s.preferIds![0], name: '', sets: s.dose!.sets, ...(s.loading ? { loading: s.loading } : {}), ...(s.weeks ? { weeks: s.weeks } : {}),
+    })),
+  }));
+  const sets = days.flatMap(d => Array.from({ length: WEEKS_TO_TIME }, (_, w) =>
+    sizedDayForWeek(d, w).exercises.reduce((n, e) => n + e.sets, 0)));
+  return minutesFor(Math.max(0, ...sets));
 }
 
 export interface TemplateQuery {
@@ -1069,6 +1136,8 @@ export interface TemplateQuery {
   priorityMuscles?: MuscleGroup[];
   /** a beginner who already knows the barbell lifts */
   barbell?: boolean;
+  /** how long the athlete wants a workout to take; absent = not asked */
+  sessionMinutes?: number;
 }
 
 /** Flagging more muscles than this is asking for balance, not for a specialization. */
@@ -1077,6 +1146,18 @@ const MAX_FOCUS_MUSCLES = 2;
 /** Barbell plans are for beginners who said they know the lifts; anyone else can run them. */
 const knowsTheLifts = (t: PlanTemplate, q: TemplateQuery) =>
   !t.barbell || q.experience !== 'beginner' || q.barbell === true;
+
+/** Is there a barbell plan a beginner with these answers could run? Decides whether the wizard asks. */
+export const barbellPlanFor = (goal: Goal, equipment: EquipmentAccess, sessionMinutes: number): boolean =>
+  PLAN_TEMPLATES.some(t => !!t.barbell && !!t.goals[goal] && !!t.levels.beginner && t.equipment.includes(equipment)
+    && Object.keys(t.layouts).some(d => longestWorkout(t, Number(d), 'beginner') <= sessionMinutes + TIME_GRACE_MIN));
+
+/**
+ * A plan run at its author's set counts takes the time it takes, so it is only
+ * offered when that fits. Every other plan is cut to the athlete's time.
+ */
+const fitsTime = (t: PlanTemplate, q: TemplateQuery, daysPerWeek: number) =>
+  !t.asWritten || q.sessionMinutes == null || longestWorkout(t, daysPerWeek, q.experience) <= q.sessionMinutes + TIME_GRACE_MIN;
 
 /**
  * The published plans that suit this athlete, best first. Empty when none does,
@@ -1088,7 +1169,8 @@ export function matchTemplates(q: TemplateQuery): PlanTemplate[] {
   const fit = (t: PlanTemplate): number => {
     const goal = t.goals[q.goal] ?? 0;
     const level = t.levels[q.experience] ?? 0;
-    if (!goal || !level || !templateLayout(t, q.daysPerWeek, q.experience) || !t.equipment.includes(access) || !knowsTheLifts(t, q)) return 0;
+    if (!goal || !level || !templateLayout(t, q.daysPerWeek, q.experience) || !t.equipment.includes(access) || !knowsTheLifts(t, q)
+      || !fitsTime(t, q, q.daysPerWeek)) return 0;
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) return 0;
     return goal + level;
   };
@@ -1130,7 +1212,6 @@ const GOAL_COST = 1;
 // someone who wants something else than one day less is
 const LIFTING_ONLY_COST = 4;
 const DUMBBELL_COST = 1;
-const BODYWEIGHT_COST = 2;
 const OWN_LAYOUT_COST = 2;
 // The coach's layout for a beginner is machines and dumbbells at their level, so
 // it beats a plan for another goal or for less equipment
@@ -1172,13 +1253,14 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
   for (const t of PLAN_TEMPLATES) {
     if (exact.includes(t) || !t.levels[q.experience] || !knowsTheLifts(t, q)) continue;
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) continue;
-    // A rack or a gym also has everything a dumbbell or bodyweight plan needs
+    // A rack or a gym also has everything a dumbbell plan needs. Nobody with
+    // either is offered the bodyweight plan: they said they have weights.
     const lighterGear = !t.equipment.includes(access);
-    if (lighterGear && !(access === 'full-gym' || (access === 'home-rack' && t.equipment.some(e => e !== 'full-gym')))) continue;
+    if (lighterGear && !(t.only === 'dumbbells' && (access === 'full-gym' || access === 'home-rack'))) continue;
     const nearGoal = t.goals[q.goal] ? null : (NEAR_GOALS[q.goal] ?? []).find(g => t.goals[g]);
     if (nearGoal === undefined) continue;
     const layouts = Object.keys(q.experience === 'beginner' ? t.beginnerLayouts ?? t.layouts : t.layouts).map(Number)
-      .filter(d => d - days >= -MAX_FEWER_DAYS && d - days <= MAX_MORE_DAYS && planDays(d, q.experience) === d)
+      .filter(d => d - days >= -MAX_FEWER_DAYS && d - days <= MAX_MORE_DAYS && planDays(d, q.experience) === d && fitsTime(t, q, d))
       .sort((a, b) => dayCost(a - days) - dayCost(b - days));
     if (layouts.length === 0) continue;
     const d = layouts[0];
@@ -1188,10 +1270,10 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
         note: [
           d === days ? '' : daysNote(d),
           nearGoal ? `Written for ${goalLabel(nearGoal).toLowerCase()} rather than ${goalLabel(q.goal).toLowerCase()}.` : '',
-          !lighterGear ? '' : t.id === DUMBBELL_PLAN ? 'Only needs dumbbells, so there is no waiting for a machine.' : 'Uses less equipment than you have.',
+          lighterGear ? 'Only needs dumbbells, so there is no waiting for a machine.' : '',
         ].filter(Boolean).join(' '),
       },
-      cost: dayCost(d - days) + (!nearGoal ? 0 : nearGoal === 'strength' && Object.keys(t.goals).length === 1 ? LIFTING_ONLY_COST : GOAL_COST) + (!lighterGear ? 0 : t.equipment.includes('dumbbells-only') ? DUMBBELL_COST : BODYWEIGHT_COST),
+      cost: dayCost(d - days) + (!nearGoal ? 0 : nearGoal === 'strength' && Object.keys(t.goals).length === 1 ? LIFTING_ONLY_COST : GOAL_COST) + (lighterGear ? DUMBBELL_COST : 0),
     });
   }
 

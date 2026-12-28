@@ -50,6 +50,11 @@ public enum PlanStore {
     /// The published plan behind the running block, or the last one finished.
     public static func getLatestTemplateId() -> String? { (getActiveBlockInfo()?.block ?? getLatestCompletedBlock())?.templateId }
 
+    /// What the coach may suggest training with: their equipment, inside the plan they are running.
+    public static func getGear() -> Gear {
+        Gear(access: getProfileOrDefault().equipment, only: PlanTemplates.template(getActiveBlockInfo()?.block.templateId)?.only)
+    }
+
     public static func getPhaseResolver() -> PlanMath.PhaseResolver { PlanMath.phaseResolverFor(getPlanState().plans) }
 
     public static func planHasChosenGoal(_ plan: TrainingPlan) -> Bool {

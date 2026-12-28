@@ -172,6 +172,8 @@ export interface TrainingProfile {
   injuryAreas?: InjuryArea[];
   /** a beginner who already knows the barbell lifts; opens up the barbell plans */
   barbell?: boolean;
+  /** how long a workout may take, in minutes; absent = never asked */
+  sessionMinutes?: number;
   /** present once the athlete has planned a 'sport-support' block */
   sport?: SportContext;
   updatedAt: number;

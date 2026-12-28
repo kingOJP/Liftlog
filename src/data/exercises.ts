@@ -234,8 +234,8 @@ export const EXERCISES: ExerciseDef[] = [
   // Back
   { id: 'pendlay-row',              name: 'Pendlay Row',                      primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', 'Lower Back'], workoutType: 'Row',              equipment: 'None',              weightType: 'Barbell'    },
   { id: 'chest-supported-db-row',   name: 'Chest Supported Dumbbell Row',     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', 'Delts'],      workoutType: 'Row',              equipment: 'Bench',             weightType: 'Dumbbell'   },
-  // A bar set in a rack (or a Smith machine) — and a pull-up's regression.
-  { id: 'inverted-row',             name: 'Inverted Row',                     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', null],         workoutType: 'Row',              equipment: 'Squat Rack',        weightType: 'Bodyweight' },
+  // Any low bar will do, so it isn't tied to a rack — and a pull-up's regression.
+  { id: 'inverted-row',             name: 'Inverted Row',                     primaryMuscle: 'Upper Back',  secondaryMuscles: ['Lats', 'Biceps', null],         workoutType: 'Row',              equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
   // Bird dog resists rotation from all fours — classified alongside dead bug,
   // but the spinal extensors hold the position, so it files under Lower Back.
   { id: 'bird-dog',                 name: 'Bird Dog',                         primaryMuscle: 'Lower Back',  secondaryMuscles: ['Glutes', 'Obliques', null],     workoutType: 'Anti-Rotation',    equipment: 'None',              weightType: 'Bodyweight' },
@@ -353,6 +353,7 @@ export const EXERCISES: ExerciseDef[] = [
   // First rungs of the bodyweight plan's ladders (planTemplates.ts)
   { id: 'negative-pull-ups',        name: 'Negative Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
   { id: 'bodyweight-squat',         name: 'Bodyweight Squat',                 primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', null, null],           workoutType: 'Squat',            equipment: 'None',              weightType: 'Bodyweight' },
+  { id: 'bodyweight-split-squat',   name: 'Bodyweight Split Squat',           primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', null],   workoutType: 'Lunge',            equipment: 'None',              weightType: 'Bodyweight' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
@@ -432,7 +433,7 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   // The hinge a new lifter can learn on: light, and nothing on the back.
   'dumbbell-rdl': 'beginner',
   'assisted-pull-ups': 'beginner', 'assisted-dips': 'beginner',
-  'negative-pull-ups': 'beginner', 'bodyweight-squat': 'beginner',
+  'negative-pull-ups': 'beginner', 'bodyweight-squat': 'beginner', 'bodyweight-split-squat': 'beginner',
   'overhead-tricep-ext': 'beginner', 'tricep-cable-pushdown': 'beginner',
   'cable-pushdown': 'beginner', 'cable-kick-backs': 'beginner',
   'incline-db-curls': 'beginner', 'hammer-curls': 'beginner', 'reverse-curls': 'beginner',

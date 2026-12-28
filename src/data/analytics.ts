@@ -44,7 +44,7 @@ export const DEFAULT_VOLUME_TARGET: VolumeTarget = { low: SETS_TARGET_LOW, high:
  * three multi-joint lifts at 3–4 sets is the dose the concurrent-training
  * literature supports (Rønnestad & Mujika 2014), and pushing past it buys
  * fatigue that lands on the next endurance session rather than adaptation.
- * Every other goal keeps the 10–20 band unchanged.
+ * Every other goal takes its band from the athlete's level.
  */
 export function volumeTargetFor(
   goal: Goal | null | undefined,
@@ -57,10 +57,18 @@ export function volumeTargetFor(
   // workout, the metrics call every muscle "low", and the retrospective carry
   // "0 of 12 muscles in band" into a block-2 that jumped 60–70% in volume.
   if (experience === 'beginner') return BEGINNER_VOLUME_TARGET;
+  if (experience === 'intermediate') return INTERMEDIATE_VOLUME_TARGET;
   return DEFAULT_VOLUME_TARGET;
 }
 
 export const BEGINNER_VOLUME_TARGET: VolumeTarget = { low: 6, high: 12 };
+/**
+ * A step between the two. Growth per set falls steadily past ~10 weekly sets
+ * (Pelland et al. 2025) and the ACSM's 2026 target is about 10 for everyone, so
+ * an intermediate isn't asked for an advanced lifter's 20. The studies don't
+ * separate the levels; where the steps sit is this app's call.
+ */
+export const INTERMEDIATE_VOLUME_TARGET: VolumeTarget = { low: 8, high: 16 };
 
 // ── Training snapshot ─────────────────────────────────────────────────────────
 

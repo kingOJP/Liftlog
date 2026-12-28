@@ -18,7 +18,7 @@ import { isExtension, sameVariation, variationHowTo, variationLabel } from '../d
 import { buildSetPlan, historyDepthFor, needsRegression } from '../data/recommendations';
 import type { WeightRec, ExerciseSession, SetPlan, PrescriptionContext } from '../data/recommendations';
 import { getExerciseMeta, unitFor } from '../data/exercises';
-import { getActivePhase, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getFollowedPrograms, getLoadingContext } from '../data/planStore';
+import { getActivePhase, getGear, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getFollowedPrograms, getLoadingContext } from '../data/planStore';
 import { dayForWeek, heavySets, loadingPlan, otherDose, rulesInForce, targetRange } from '../data/loading';
 import type { LoadingContext } from '../data/loading';
 import { effectiveExperience } from '../data/experience';
@@ -309,7 +309,7 @@ export default function WorkoutView({
       setSnapshot(snap);
       const plan = computeProgramPlan(
         program, snap, Date.now(), phase, getTrainingGoal(), getPhaseResolver(),
-        getProfileOrDefault().experience, coachDecisions, rulesInForce(program, getActiveWeek()),
+        getProfileOrDefault().experience, coachDecisions, rulesInForce(program, getActiveWeek()), getGear(),
       );
       // The coach's set counts, then this week's rep ranges: a strength
       // block's main lifts tighten as the block advances (dosage.phaseRange).
@@ -361,7 +361,7 @@ export default function WorkoutView({
         // Three sessions under the range on unloaded work: offer an easier
         // way to train the same muscle (audit F11) — unless it's already here.
         if (!isEditMode && needsRegression(history, ex)) {
-          const [best] = suggestReplacements(ex, effectiveDay, snapshot, 1, sessionStart, ctx.goal, { regression: true });
+          const [best] = suggestReplacements(ex, effectiveDay, snapshot, 1, sessionStart, ctx.goal, { regression: true, gear: getGear() });
           if (best && !present.has(best.exercise.id)) easier[ex.id] = best;
         }
       }

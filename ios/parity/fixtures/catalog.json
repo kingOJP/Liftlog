@@ -183,7 +183,8 @@
     "assisted-pull-ups",
     "assisted-dips",
     "negative-pull-ups",
-    "bodyweight-squat"
+    "bodyweight-squat",
+    "bodyweight-split-squat"
    ],
    "now": 1773846000000
   },
@@ -4476,7 +4477,7 @@
       null
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight"
     },
     "difficulty": "beginner",
@@ -4491,7 +4492,7 @@
      "secondaryMuscle2": "Biceps",
      "secondaryMuscle3": null,
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight"
     }
    },
@@ -7427,6 +7428,44 @@
    "now": 1773846000000
   },
   {
+   "name": "lookup bodyweight-split-squat",
+   "fn": "lookup",
+   "args": [
+    "bodyweight-split-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "within level beginner",
    "fn": "withinLevel",
    "args": [
@@ -7532,6 +7571,7 @@
     "assisted-dips",
     "negative-pull-ups",
     "bodyweight-squat",
+    "bodyweight-split-squat",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7693,6 +7733,7 @@
     "assisted-dips",
     "negative-pull-ups",
     "bodyweight-squat",
+    "bodyweight-split-squat",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7882,6 +7923,7 @@
     "assisted-dips",
     "negative-pull-ups",
     "bodyweight-squat",
+    "bodyweight-split-squat",
     "my-own-lift"
    ],
    "now": 1773846000000

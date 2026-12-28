@@ -607,6 +607,7 @@
        "lower-back"
       ],
       "barbell": true,
+      "sessionMinutes": 45,
       "updatedAt": 1773800000000,
       "sport": {
        "sport": "running",
@@ -922,6 +923,7 @@
       "lower-back"
      ],
      "barbell": true,
+     "sessionMinutes": 45,
      "updatedAt": 1773800000000,
      "sport": {
       "sport": "running",

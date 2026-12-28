@@ -401,6 +401,16 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     ],
     faults: ['Heels lifting', 'Knees caving in', 'Stopping well above parallel'],
   },
+  'bodyweight-split-squat': {
+    setup: 'Stand in a long stride, one foot forward and one back, up on the toes of the back foot. Hands on your hips, or on a wall for balance.',
+    cues: [
+      'Drop straight down until your back knee almost touches the floor.',
+      'Keep most of your weight on the front foot, heel down.',
+      'Push through the front foot to stand up.',
+      'Do all your reps on one leg, then switch. When it gets easy, put the back foot up on a chair or a step.',
+    ],
+    faults: ['Standing on a tightrope, one foot straight in front of the other', 'Pushing off the back foot', 'Cutting the bottom short'],
+  },
   'chin-ups': {
     setup: 'Hang from the bar with palms facing you, hands about shoulder width apart.',
     cues: [
@@ -1081,7 +1091,7 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     faults: ['Lifting the chest off the pad to heave the weight', 'Shrugging the shoulders up'],
   },
   'inverted-row': {
-    setup: 'Set a bar in a rack (or a Smith machine) at about waist height. Lie under it, grip just wider than your shoulders, heels on the floor and body straight.',
+    setup: 'Use any steady bar at about waist height: in a rack, a Smith machine, a low playground bar, or rings. Lie under it, grip just wider than your shoulders, heels on the floor and body straight.',
     cues: [
       'Pull your chest up to the bar, leading with the chest.',
       'Squeeze your shoulder blades together at the top.',

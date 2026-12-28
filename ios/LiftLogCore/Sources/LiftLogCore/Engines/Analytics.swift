@@ -47,10 +47,12 @@ public enum Analytics {
     public static let setsTargetHigh = 20.0
     public static let defaultVolumeTarget = VolumeTarget(low: setsTargetLow, high: setsTargetHigh)
     public static let beginnerVolumeTarget = VolumeTarget(low: 6, high: 12)
+    public static let intermediateVolumeTarget = VolumeTarget(low: 8, high: 16)
 
     public static func volumeTargetFor(_ goal: Goal?, _ experience: ExperienceLevel? = nil) -> VolumeTarget {
         if goal == .sportSupport { return VolumeTarget(low: 4, high: 10) }
         if experience == .beginner { return beginnerVolumeTarget }
+        if experience == .intermediate { return intermediateVolumeTarget }
         return defaultVolumeTarget
     }
 

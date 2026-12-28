@@ -384,6 +384,10 @@
      "name": "Bird Dog"
     },
     {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat"
+    },
+    {
      "id": "bodyweight-squat",
      "name": "Bodyweight Squat"
     },
@@ -1741,6 +1745,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      }
     ],
     "deleted": [],
@@ -2459,6 +2467,10 @@
       {
        "id": "bodyweight-squat",
        "name": "Bodyweight Squat"
+      },
+      {
+       "id": "bodyweight-split-squat",
+       "name": "Bodyweight Split Squat"
       }
      ],
      "liftlog_deleted_exercises": null,
@@ -3185,6 +3197,10 @@
      {
       "id": "bodyweight-squat",
       "name": "Bodyweight Squat"
+     },
+     {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat"
      },
      {
       "id": "my-thing-1782325116469",
@@ -3918,6 +3934,10 @@
        "name": "Bodyweight Squat"
       },
       {
+       "id": "bodyweight-split-squat",
+       "name": "Bodyweight Split Squat"
+      },
+      {
        "id": "bench-press",
        "name": "Bench Press",
        "updatedAt": 10
@@ -4206,6 +4226,10 @@
     {
      "id": "bird-dog",
      "name": "Bird Dog"
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat"
     },
     {
      "id": "bodyweight-squat",

@@ -5,7 +5,10 @@ import { it } from 'vitest';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { Fixture } from '../harness';
-import { PLAN_TEMPLATES, matchTemplates, planChoices, planDays, planTemplate, templateLayout } from '../../../src/data/planTemplates';
+import { PLAN_TEMPLATES, barbellPlanFor, leftOutAt, longestWorkout, matchTemplates, planChoices, planDays, planTemplate, templateLayout } from '../../../src/data/planTemplates';
+import { EXERCISES } from '../../../src/data/exercises';
+import { fitsGear } from '../../../src/data/gear';
+import type { Gear } from '../../../src/data/gear';
 import type { TemplateQuery } from '../../../src/data/planTemplates';
 import type { EquipmentAccess, ExperienceLevel, Goal } from '../../../src/data/plan';
 import type { MuscleGroup } from '../../../src/data/taxonomy';
@@ -50,5 +53,15 @@ it('planTemplates fixture', () => {
   for (const priorityMuscles of [['Glutes'], ['Glutes', 'Delts'], ['Glutes', 'Delts', 'Chest'], ['Chest']] as MuscleGroup[][])
     for (const goal of ['hypertrophy', 'fat-loss', 'strength'] as Goal[])
       match(`match ${goal} priority ${priorityMuscles.join('-')}`, { goal, daysPerWeek: 4, experience: 'intermediate', priorityMuscles });
+  for (const t of PLAN_TEMPLATES) for (const d of [2, 3, 4, 5, 6]) for (const x of EXP) {
+    f.record(`left out ${t.id} ${d} ${x}`, 'leftOut', [t.id, d, x], (id: string, days: number, e: ExperienceLevel) => leftOutAt(planTemplate(id)!, days, e));
+    f.record(`longest ${t.id} ${d} ${x}`, 'longestWorkout', [t.id, d, x], (id: string, days: number, e: ExperienceLevel) => longestWorkout(planTemplate(id)!, days, e));
+  }
+  for (const sessionMinutes of [30, 45, 60, 75, 120]) for (const goal of ['hypertrophy', 'strength'] as Goal[]) for (const experience of EXP) for (const daysPerWeek of [3, 4, 5, 6])
+    match(`match ${goal} ${experience} ${daysPerWeek} ${sessionMinutes}min`, { goal, daysPerWeek, experience, equipmentAccess: 'full-gym', barbell: true, sessionMinutes });
+  for (const goal of GOALS) for (const access of ACCESS) for (const minutes of [30, 45, 60])
+    f.record(`barbell ${goal} ${access} ${minutes}`, 'barbellPlanFor', [goal, access, minutes], barbellPlanFor);
+  for (const access of ACCESS) for (const only of [undefined, 'bodyweight', 'dumbbells'] as Gear['only'][])
+    f.record(`gear ${access} ${only}`, 'fitsGear', [{ access, only }], (g: Gear) => EXERCISES.filter(e => fitsGear(e, g)).map(e => e.id));
   f.write();
 });

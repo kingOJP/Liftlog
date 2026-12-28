@@ -57,7 +57,7 @@ const planState: PlanState = {
   updatedAt: 1773849600000,
   profile: {
     injuries: 'left knee', equipment: 'home-rack', daysPerWeek: 3, experience: 'intermediate', trainingAgeMonths: 18,
-    priorityMuscles: ['Upper Back', 'Glutes'], injuryAreas: ['knee', 'lower-back'], barbell: true, updatedAt: 1773800000000,
+    priorityMuscles: ['Upper Back', 'Glutes'], injuryAreas: ['knee', 'lower-back'], barbell: true, sessionMinutes: 45, updatedAt: 1773800000000,
     sport: { sport: 'running', event: 'run-half', proximity: 'mid', load: 'very-high', weakLink: 'run', niggles: ['achilles'] },
   },
   strength: {

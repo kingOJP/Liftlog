@@ -171,7 +171,7 @@ final class WorkoutSession {
         guard let snap = snapshot else { return }
         let plan = Coach.computeProgramPlan(program, snap, phase: phase, goal: goal, phaseOf: PlanStore.getPhaseResolver(),
                                             experience: PlanStore.getProfileOrDefault().experience, decisions: coachDecisions,
-                                            rulesRun: Loading.rulesInForce(program, PlanStore.getActiveWeek()))
+                                            rulesRun: Loading.rulesInForce(program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
         effectiveDay = Dosage.applyPhaseRanges(Coach.applyPlanToDay(thisWeek, plan), goal, phase)
         planChanges = plan.days[day.id]?.changes ?? []
         recomputeContexts()
@@ -223,7 +223,7 @@ final class WorkoutSession {
             }
             var regression: ReplacementSuggestion?
             if Recommendations.needsRegression(h.history, ex),
-               let best = Substitution.suggestReplacements(ex, effectiveDay, snap, limit: 1, now: sessionStart, goal: goal, regression: true).first,
+               let best = Substitution.suggestReplacements(ex, effectiveDay, snap, limit: 1, now: sessionStart, goal: goal, regression: true, gear: PlanStore.getGear()).first,
                !present.contains(best.exercise.id) {
                 regression = best
             }

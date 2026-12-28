@@ -2845,7 +2845,7 @@
      "Biceps"
     ],
     "workoutType": "Row",
-    "equipment": "Squat Rack",
+    "equipment": "Pull Up Bar",
     "weightType": "Bodyweight",
     "mechanics": "compound",
     "difficulty": "beginner",
@@ -4914,6 +4914,34 @@
      "Glutes"
     ],
     "workoutType": "Squat",
+    "equipment": "None",
+    "weightType": "Bodyweight",
+    "mechanics": "compound",
+    "difficulty": "beginner",
+    "prerequisites": [],
+    "unit": "reps"
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_library_v3": "1",
+    "liftlog_exercises": "[{\"id\":\"my-rdl-1782325116469\",\"name\":\"Romanian Deadlifts\"}]"
+   }
+  },
+  {
+   "name": "profile bodyweight-split-squat",
+   "fn": "profileFor",
+   "args": [
+    "bodyweight-split-squat"
+   ],
+   "output": {
+    "id": "bodyweight-split-squat",
+    "name": "Bodyweight Split Squat",
+    "primaryMuscle": "Quads",
+    "secondaryMuscles": [
+     "Glutes",
+     "Hamstrings"
+    ],
+    "workoutType": "Lunge",
     "equipment": "None",
     "weightType": "Bodyweight",
     "mechanics": "compound",
@@ -77286,7 +77314,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77314,7 +77342,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77347,7 +77375,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77380,7 +77408,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77413,7 +77441,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77446,7 +77474,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77479,7 +77507,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77512,7 +77540,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77545,7 +77573,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77578,7 +77606,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77611,7 +77639,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77644,7 +77672,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77677,7 +77705,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77710,7 +77738,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77743,7 +77771,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77776,7 +77804,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77809,7 +77837,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77842,7 +77870,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77875,7 +77903,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77908,7 +77936,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77941,7 +77969,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -77974,7 +78002,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78007,7 +78035,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78040,7 +78068,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78073,7 +78101,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78106,7 +78134,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78139,7 +78167,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78172,7 +78200,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78205,7 +78233,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78238,7 +78266,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78271,7 +78299,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78304,7 +78332,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78337,7 +78365,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78370,7 +78398,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78403,7 +78431,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78436,7 +78464,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -78469,7 +78497,7 @@
       "Biceps"
      ],
      "workoutType": "Row",
-     "equipment": "Squat Rack",
+     "equipment": "Pull Up Bar",
      "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
@@ -102711,6 +102739,1218 @@
      "workoutType": "Dip",
      "equipment": "Machine",
      "weightType": "Assisted Machine",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "axial bodyweight-split-squat",
+   "fn": "isHeavyAxial",
+   "args": [
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    }
+   ],
+   "output": false,
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat hypertrophy beginner false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat hypertrophy beginner true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat hypertrophy intermediate false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat hypertrophy intermediate true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat hypertrophy advanced false",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat hypertrophy advanced true",
+   "fn": "dosage",
+   "args": [
+    "hypertrophy",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat strength beginner false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat strength beginner true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat strength intermediate false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat strength intermediate true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat strength advanced false",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 10
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat strength advanced true",
+   "fn": "dosage",
+   "args": [
+    "strength",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat fat-loss beginner false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat fat-loss beginner true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat fat-loss intermediate false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat fat-loss intermediate true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat fat-loss advanced false",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat fat-loss advanced true",
+   "fn": "dosage",
+   "args": [
+    "fat-loss",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat athletic beginner false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat athletic beginner true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat athletic intermediate false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat athletic intermediate true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat athletic advanced false",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat athletic advanced true",
+   "fn": "dosage",
+   "args": [
+    "athletic",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat general beginner false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat general beginner true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat general intermediate false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat general intermediate true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat general advanced false",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat general advanced true",
+   "fn": "dosage",
+   "args": [
+    "general",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat sport-support beginner false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 2,
+    "repLow": 8,
+    "repHigh": 12
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat sport-support beginner true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "beginner"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 5,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat sport-support intermediate false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat sport-support intermediate true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "intermediate"
+   ],
+   "output": {
+    "sets": 4,
+    "repLow": 4,
+    "repHigh": 6
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat sport-support advanced false",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": false
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
+     "mechanics": "compound",
+     "difficulty": "beginner",
+     "prerequisites": [],
+     "unit": "reps"
+    },
+    "advanced"
+   ],
+   "output": {
+    "sets": 3,
+    "repLow": 6,
+    "repHigh": 8
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "dose bodyweight-split-squat sport-support advanced true",
+   "fn": "dosage",
+   "args": [
+    "sport-support",
+    {
+     "main": true
+    },
+    {
+     "id": "bodyweight-split-squat",
+     "name": "Bodyweight Split Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Bodyweight",
      "mechanics": "compound",
      "difficulty": "beginner",
      "prerequisites": [],

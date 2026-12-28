@@ -6,7 +6,11 @@ the planner lays out its own split, exactly as before.
 
 Rule for every plan: **stay close to the original.** Days, lifts, sets and reps are the
 author's unless the app can't express them, or the athlete's level, equipment, injuries or
-weekly volume ceiling says otherwise.
+weekly volume ceiling or time says otherwise.
+
+The second rule, for the coach: **the chosen plan is the bounds.** The athlete's history decides
+between the exercises a plan lists for a slot, and carries their weights over. It never brings in an
+exercise from outside the plan while one of the plan's own fits.
 
 For what each plan is, how it progresses and when it is chosen, see
 [`plan-template-table.md`](plan-template-table.md).
@@ -40,6 +44,51 @@ Eight more bring their own way of loading the bar (see the next section):
 | Powerlifting Base | nSuns 5/3/1 LP | strength, intermediate and up | 4, 5 | nine-set waves; the all-out set decides the raise. 4 weeks, then the coach |
 | Powerlifting Peak | Candito 6 Week Strength Program | strength, intermediate and up | 4, 5 | percentages week by week, the whole six weeks |
 
+## How big a workout is
+
+Three things set it, in this order.
+
+**1. Level.** A template slot can say it only belongs from intermediate (`fromMid`) or advanced
+(`fromAdv`). Advanced gets the author's full version; below that the plan leaves out second and third
+exercises for the same muscle, never a main lift. The review names what was left out, and lifts can
+be added there.
+
+| | Exercises a workout | Sets a workout | Weekly sets per muscle (the band) |
+|---|---|---|---|
+| Beginner | 5 at most | 15 at most | 6–12 |
+| Intermediate | 6 at most | about 18 | 8–16 |
+| Advanced | the author's | the author's | 10–20 |
+
+Plans on an author's own loading (StrongLifts, nSuns, the Reddit PPL …) keep his set counts: they
+have few exercises and many sets by design.
+
+**2. Time.** The wizard asks "How much time do you want to spend in the gym?" (30, 45, 60 or
+75 minutes, or as long as it takes; saved as `TrainingProfile.sessionMinutes`). A workout is
+estimated at 10 minutes plus 3 per set (`minutesFor`), and may run 5 minutes past the answer.
+`fitToTime` drops the least important exercise first, keeps at least three, and never drops a main
+lift or a priority muscle's exercise. A plan on its author's loading can't be cut, so it is only
+offered when it fits. Running and triathlon plans don't ask; they set their own short sessions.
+
+**3. The weekly ceiling**, as before (`capWeeklyVolume`). It looks at both halves of a block, since a
+mid-block change of grip or side can move work onto another muscle.
+
+What the evidence says, and doesn't:
+
+- Growth keeps rising with weekly sets but each one adds less. In
+  [Pelland's meta-regression](https://doi.org/10.1007/s40279-025-02344-w) about 4 sets a muscle a week is
+  the least that works and 5–10 is the most efficient range (an indirect set counts as half).
+- [Rhea 2003](https://pubmed.ncbi.nlm.nih.gov/12618576/) and
+  [Peterson 2005](https://pubmed.ncbi.nlm.nih.gov/16287373/) put the best strength gains at about 4 sets a
+  muscle group for untrained and recreationally trained people, and 8 for athletes.
+- [Baz-Valle 2022](https://pubmed.ncbi.nlm.nih.gov/35291645/) puts trained young men at 12–20 weekly sets.
+- When time is short, keep the multi-joint lifts and at least 4 weekly sets a muscle
+  ([Iversen 2021](https://pubmed.ncbi.nlm.nih.gov/34125411/)).
+- People's real workouts: [a million logged on Boostcamp](https://www.boostcamp.app/state-of-lifting-2025)
+  have a median of 6 exercises and 58 minutes.
+- **Nobody has published a number of exercises per level.** The caps above, and the intermediate band
+  of 8–16, are our reading of the studies, not a finding. So is the idea that a shorter workout is
+  easier to keep up: we found no study that tests it.
+
 ## Loading rules
 
 `src/data/loading.ts` holds the authors' progressions as data (`LOADING_RULES`). A template slot
@@ -70,8 +119,10 @@ three, below the app's usual beginner floor of five, because that is the plan.
 
 ## What was changed from the originals
 
+- **Every plan below advanced** is shorter than the original (see "How big a workout is").
 - **Classic Upper/Lower** — Romanian deadlift in place of the stiff-legged deadlift, which the
-  catalog doesn't have.
+  catalog doesn't have. The original squats and hinges on both lower days; below advanced, one day
+  opens with the squat and the other with the Romanian deadlift.
 - **Power + Size** — an intermediate gets the hack squat
   where the original has a front squat (rated advanced here). On a strength goal the app's own
   top-set and phase rules still apply to the main lifts.
@@ -95,8 +146,9 @@ three, below the app's usual beginner floor of five, because that is the plan.
   close-grip bench under the bench press, and a day holds each exercise once.
 - **Plans with advanced-rated lifts** (hanging leg raise, ab wheel, weighted pull-ups) give an
   intermediate an easier version, and the review says so.
-- **Bodyweight Full Body** — doesn't move you to a harder variation on its own. Squats, hinges,
-  rows and push-ups run to 12 reps, and core work is two sets.
+- **Bodyweight Full Body** — nothing in it uses a dumbbell, a barbell or a machine. It needs a bar to
+  hang from and a low one to row under. Doesn't move you to a harder variation on its own. Squats,
+  hinges, rows and push-ups run to 12 reps. Dips and the extra core work start at advanced.
 
 ## The other plans
 
@@ -106,14 +158,14 @@ it isn't already one of the two, and it is never the recommendation there. `plan
 returns them all, recommended first. The others are ranked by how much they compromise:
 
 1. other plans that match every answer
-2. plans written for a nearby goal, or for less equipment than the athlete has (dumbbell plans
-   before bodyweight ones)
+2. plans written for a nearby goal, or the dumbbell plan for someone with more than dumbbells. The
+   bodyweight plan is never offered to anyone who has equipment
 3. the coach's own layout for the same days (for a beginner it comes before group 2: it is already
    machines and dumbbells at their level)
 4. plans one or two days shorter, or one day longer; last, the coach's layout on other days
 
-Level is never compromised, a plan never asks for equipment the athlete lacks, and Glute Focus
-is only offered when glutes are a priority. Every option carries a `note` saying what it gives
+Level is never compromised, a plan never asks for equipment the athlete lacks, a plan that can't be
+cut never runs past the athlete's time, and Glute Focus is only offered when glutes are a priority. Every option carries a `note` saying what it gives
 up. Choosing one on different days changes this block only: the saved profile keeps the
 athlete's own answer. Sport-support blocks have one plan and no button.
 
@@ -158,9 +210,18 @@ lift on the way it was mostly trained, so switching to one arm halfway doesn't r
 
 ## Rules the data follows
 
+- **The list is the choice.** `pickForSlot` only looks outside a slot's list when nothing on it fits
+  the athlete's equipment, injuries or level. Within the list, an exercise from the current program or
+  the log moves up about one place and a stalled one moves down. A `heavy` slot (5 reps or fewer)
+  ignores the log.
+- **`only` holds for the whole block.** Bodyweight Full Body and Dumbbell Full Body say what they may
+  use (`PlanGear`, `src/data/gear.ts`). The planner, "Find replacement", the coach's "add an exercise"
+  suggestions and the easier version offered mid-workout all keep to it, and to the athlete's own
+  equipment. The search in the pickers shows everything, because that choice is the athlete's.
 - `slot(...)` lists exercises best first; the first is the author's own lift. `original` names
   the author's lift when the catalog lacks it, and drives the reason shown in the review
-  ("Straight from PHUL." / "Takes the place of Front Squat in PHUL").
+  ("Straight from PHUL. You already train it, so your weights carry over." / "Takes the place of Front
+  Squat in PHUL.").
 - `heavy` marks a barbell squat or hinge the author programs even beside another one. It is
   exempt from the one-heavy-axial-lift rule, and an intermediate may be given an advanced lift
   there. Every other slot goes through `withinLevel`.

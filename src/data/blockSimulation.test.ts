@@ -319,6 +319,13 @@ describe('a 10-week block, simulated end to end', () => {
       if (profile.builds) {
         it('finishes stronger than it started on its main work', () => {
           const loaded = loadSpans(sim);
+          if (planTemplate(profile.input.templateId ?? null)?.only === 'bodyweight') {
+            // Nothing in it has a load to climb, so the reps have to
+            expect(loaded).toEqual([]);
+            const hard = sim.weeks.filter(w => !isEasyPhase(w.phase));
+            expect([...hard[0].volume].filter(([id, reps]) => (hard[hard.length - 1].volume.get(id) ?? 0) > reps).length).toBeGreaterThan(0);
+            return;
+          }
           expect(loaded.length).toBeGreaterThan(0);
           const climbed = loaded.filter(l => l.end > l.start);
           expect(climbed.length, 'no lift gained load across the block').toBeGreaterThan(0);

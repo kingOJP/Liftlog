@@ -66,6 +66,9 @@ export interface Slot {
   /** takes the event's main-lift rep range (bilateral squat/hinge only — a
    *  step-up or chin-up is a main slot but not a 4×4–6 lift) */
   heavy?: boolean;
+  /** the lowest level that gets this slot: the rest of the original waits until
+   *  the athlete is ready for it. Absent = everyone */
+  from?: ExperienceLevel;
   /** may repeat an exercise already programmed on ANOTHER day (full-body
    *  A/B alternation of the big compounds); never twice in one day */
   reuse?: boolean;

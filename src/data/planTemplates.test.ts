@@ -1,10 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { BEGINNER_MAX_DAYS, PLAN_TEMPLATES, matchTemplates, planChoices, planTemplate, templateLayout } from './planTemplates';
+import { BEGINNER_MAX_DAYS, PLAN_TEMPLATES, TIME_GRACE_MIN, matchTemplates, planChoices, planTemplate, templateLayout } from './planTemplates';
 import type { PlanTemplate, TemplateQuery } from './planTemplates';
 import { buildPlanProposal, projectWeeklySets } from './planner';
 import type { PlannerInput } from './planner';
 import { HIGH_VOLUME_BUFFER } from './coach';
-import { volumeTargetFor } from './analytics';
+import { buildSnapshot, volumeTargetFor } from './analytics';
+import type { Session, SetLog } from '../db/database';
+import { addToExerciseLibrary } from './programStore';
 import { EXERCISE_MAP, difficultyFor, unitFor } from './exercises';
 import type { EquipmentAccess, ExperienceLevel, Goal } from './plan';
 
@@ -144,6 +146,165 @@ describe('plans that bring their own loading', () => {
   });
 });
 
+describe('how big a workout is', () => {
+  const MOST = { beginner: { exercises: 5, sets: 15 }, intermediate: { exercises: 6, sets: 18 } };
+  const levels = ['beginner', 'intermediate'] as const;
+
+  it.each(COMBOS.filter(c => c.x !== 'advanced' && !c.t.asWritten).map(c => [label(c), c] as const))('%s', (_, { t, x, d, e }) => {
+    for (const day of buildPlanProposal(inputFor(t, d, x, e), [], null, null).days) {
+      const most = MOST[x as 'beginner' | 'intermediate'];
+      expect(day.exercises.length, day.label).toBeLessThanOrEqual(most.exercises);
+      expect(day.exercises.reduce((n, ex) => n + ex.sets, 0), day.label).toBeLessThanOrEqual(most.sets);
+    }
+  });
+
+  it('holds for the coach\'s own layouts', () => {
+    for (const experience of levels) for (const goal of ['hypertrophy', 'general', 'fat-loss', 'strength'] as const) for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+      const p = buildPlanProposal({ ...inputFor(PLAN_TEMPLATES[0], daysPerWeek, experience, 'full-gym'), goal, priorityMuscles: [], templateId: undefined }, [], null, null);
+      for (const day of p.days) {
+        expect(day.exercises.length, `${experience} ${goal} ${daysPerWeek}d`).toBeLessThanOrEqual(MOST[experience].exercises);
+      }
+    }
+  });
+
+  it('gives an intermediate one barbell lift to open each Classic Upper / Lower leg day, and an advanced lifter both', () => {
+    const legs = (x: ExperienceLevel) => buildPlanProposal(inputFor(planTemplate('classic-upper-lower')!, 4, x, 'full-gym'), [], null, null)
+      .days.filter(d => d.muscleGroups.startsWith('Lower')).map(d => d.exercises.map(e => e.id));
+    expect(legs('intermediate').map(d => d[0])).toEqual(['barbell-back-squat', 'romanian-deadlifts']);
+    for (const d of legs('intermediate')) expect(d.filter(id => ['barbell-back-squat', 'romanian-deadlifts'].includes(id))).toHaveLength(1);
+    for (const d of legs('advanced')) expect(d.slice(0, 2)).toEqual(['barbell-back-squat', 'romanian-deadlifts']);
+  });
+
+  it('names what it left out, so it can be put back', () => {
+    const notes = (x: ExperienceLevel) => buildPlanProposal(inputFor(planTemplate('power-size')!, 4, x, 'full-gym'), [], null, null).guidanceNotes.join(' ');
+    expect(notes('intermediate')).toMatch(/PHUL has more in it than this.*Leg Press \(Day 2\)/);
+    expect(notes('advanced')).not.toMatch(/has more in it/);
+  });
+
+  it('says it once when a lift is left out of every day', () => {
+    const [note] = buildPlanProposal(inputFor(planTemplate('bodyweight-full-body')!, 3, 'intermediate', 'minimal'), [], null, null)
+      .guidanceNotes.filter(n => /has more in it/.test(n));
+    expect(note).toMatch(/^The Recommended Routine has more/);
+    expect(note.match(/Parallel Bar Dip/g)).toHaveLength(1);
+    expect(note).not.toContain('(Day');
+  });
+});
+
+describe('time in the gym', () => {
+  const timed = (id: string, d: number, x: ExperienceLevel, sessionMinutes: number, extra: Partial<PlannerInput> = {}) =>
+    buildPlanProposal({ ...inputFor(planTemplate(id as never)!, d, x, 'full-gym'), sessionMinutes, ...extra }, [], null, null);
+  const setsOf = (d: { exercises: { sets: number }[] }) => d.exercises.reduce((n, e) => n + e.sets, 0);
+
+  it.each([30, 45, 60, 75])('cuts every workout to about %i minutes', minutes => {
+    for (const [id, d, x] of [['classic-upper-lower', 4, 'advanced'], ['five-day-hybrid', 5, 'intermediate'], ['starter-push-pull-legs', 3, 'beginner']] as const) {
+      const p = timed(id, d, x, minutes);
+      expect(p.longestWorkout, id).toBeLessThanOrEqual(minutes + TIME_GRACE_MIN);
+      expect(p.warnings.filter(w => w.includes('minutes'))).toEqual([]);
+      for (const day of p.days) expect(day.exercises.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('gives up the small work first and keeps the big lifts and the flagged muscle', () => {
+    const p = timed('classic-upper-lower', 4, 'intermediate', 30, { priorityMuscles: ['Biceps'] });
+    expect(p.days[0].exercises[0].id).toBe('barbell-back-squat');
+    expect(p.days[1].exercises.some(e => EXERCISE_MAP.get(e.id)!.primaryMuscle === 'Biceps')).toBe(true);
+    expect(p.days[1].exercises.filter(e => e.main).length).toBeGreaterThan(0);
+    // Nothing the review lists is missing from the days
+    expect(p.decisions.length).toBe(p.days.reduce((n, day) => n + day.exercises.length, 0));
+    expect(p.guidanceNotes.join(' ')).toMatch(/Kept to about 30 minutes a workout by leaving out/);
+  });
+
+  it('leaves a plan that already fits alone', () => {
+    const p = timed('starter-push-pull-legs', 3, 'beginner', 60);
+    expect(p.days.map(setsOf)).toEqual(buildPlanProposal(inputFor(planTemplate('starter-push-pull-legs')!, 3, 'beginner', 'full-gym'), [], null, null).days.map(setsOf));
+    expect(p.guidanceNotes.join(' ')).not.toMatch(/minutes a workout/);
+  });
+
+  it('does not offer a plan that has to run longer than the answer', () => {
+    const q: TemplateQuery = { goal: 'hypertrophy', daysPerWeek: 6, experience: 'intermediate', equipmentAccess: 'full-gym' };
+    expect(matchTemplates(q)[0].id).toBe('push-pull-legs');
+    expect(matchTemplates({ ...q, sessionMinutes: 45 }).map(t => t.id)).not.toContain('push-pull-legs');
+    expect(matchTemplates({ ...q, sessionMinutes: 120 })[0].id).toBe('push-pull-legs');
+    // Everything on offer fits, whichever length was asked for
+    for (const sessionMinutes of [30, 45, 60, 75]) for (const x of LEVELS) for (const goal of ['strength', 'hypertrophy'] as const) {
+      for (const c of planChoices({ goal, daysPerWeek: 4, experience: x, equipmentAccess: 'full-gym', sessionMinutes, barbell: true })) {
+        const p = buildPlanProposal({ ...inputFor(PLAN_TEMPLATES[0], c.daysPerWeek ?? 4, x, 'full-gym'), goal, priorityMuscles: [], templateId: c.templateId ?? undefined, barbell: true, sessionMinutes }, [], null, null);
+        expect(p.longestWorkout, `${c.templateId} ${x} ${sessionMinutes}`).toBeLessThanOrEqual(sessionMinutes + TIME_GRACE_MIN);
+      }
+    }
+  });
+});
+
+describe('the plan is the bounds', () => {
+  // Someone whose last block was all barbells and dumbbells
+  const PAST = ['chest-supported-db-row', 'bent-over-db-row', 'dumbbell-bench-press', 'bulgarian-split-squat', 'barbell-back-squat',
+    'romanian-deadlifts', 'dumbbell-rdl', 'lat-pull-down', 'dumbbell-floor-press', 'pallof-press', 'cable-crunch'];
+  const program = [{ id: 1, label: 'Old', muscleGroups: '', exercises: PAST.map(id => ({ id, name: EXERCISE_MAP.get(id)!.name, sets: 3, repLow: 8, repHigh: 12 })) }];
+  const history = () => {
+    const sessions: Session[] = []; const logs: SetLog[] = [];
+    for (let s = 1; s <= 8; s++) {
+      const at = new Date('2026-05-01T12:00:00').getTime() + s * 3 * 86_400_000;
+      sessions.push({ id: s, dayId: 1, weekNumber: 1, startedAt: at, completedAt: at + 3_600_000 });
+      PAST.forEach((exerciseId, order) => { for (let n = 1; n <= 3; n++) logs.push({ id: logs.length + 1, sessionId: s, exerciseId, setNumber: n, weight: 40 + 5 * s, reps: 10, order }); });
+    }
+    return buildSnapshot(sessions, logs);
+  };
+  const withPast = (id: string, d: number, x: ExperienceLevel, e: EquipmentAccess) =>
+    buildPlanProposal(inputFor(planTemplate(id as never)!, d, x, e), program, history(), null);
+
+  it.each(LEVELS)('keeps a bodyweight plan bodyweight for a %s who trained with weights last block', x => {
+    for (const p of [withPast('bodyweight-full-body', 3, x, 'minimal'), buildPlanProposal(inputFor(planTemplate('bodyweight-full-body')!, 3, x, 'minimal'), [], null, null)]) {
+      for (const day of p.days) {
+        expect(day.exercises.length).toBeGreaterThanOrEqual(5);
+        for (const e of day.exercises) expect(['Bodyweight', 'Resistance Band'], e.id).toContain(EXERCISE_MAP.get(e.id)!.weightType);
+      }
+    }
+  });
+
+  it('keeps the dumbbell plan to dumbbells in a full gym', () => {
+    for (const day of withPast('dumbbell-full-body', 3, 'beginner', 'full-gym').days) for (const e of day.exercises) {
+      expect(['Bodyweight', 'Dumbbell'], e.id).toContain(EXERCISE_MAP.get(e.id)!.weightType);
+    }
+  });
+
+  it('fills every slot from the plan\'s own list whenever one of its lifts can be done', () => {
+    for (const t of PLAN_TEMPLATES.filter(t => t.equipment.includes('full-gym'))) for (const d of [2, 3, 4, 5, 6]) {
+      const layout = templateLayout(t, d, 'advanced');
+      if (!layout || !t.levels.advanced) continue;
+      const p = withPast(t.id, d, 'advanced', 'full-gym');
+      p.days.forEach((day, i) => {
+        const allowed = new Set(layout[i].slots.flatMap(s => s.preferIds!));
+        for (const e of day.exercises) expect(allowed.has(e.id), `${t.id} ${day.label}: ${e.id}`).toBe(true);
+      });
+    }
+  });
+
+  it('lets history choose between the lifts the plan allows, but not on its heavy ones', () => {
+    const p = withPast('power-size', 4, 'intermediate', 'full-gym');
+    const upper = p.days[0].exercises.map(e => e.id);
+    // PHUL's heavy sets of 3-5 stay on the bar, whatever was trained last block
+    expect(upper.slice(0, 2)).toEqual(['flat-barbell-bench-press', 'barbell-rows']);
+    const swapped = p.decisions.find(d => /^Takes the place of .* You already train it/.test(d.reason));
+    expect(swapped).toBeDefined();
+  });
+
+  it('finds the athlete\'s own copy of a catalog lift', () => {
+    const own = 'lat-pull-down-1782325116469';
+    addToExerciseLibrary({ id: own, name: 'Lat Pull Down' });
+    const at = new Date('2026-05-01T12:00:00').getTime();
+    const logged = buildSnapshot([{ id: 1, dayId: 1, weekNumber: 1, startedAt: at, completedAt: at + 3_600_000 }], [{ id: 1, sessionId: 1, exerciseId: own, setNumber: 1, weight: 100, reps: 10 }]);
+    const p = buildPlanProposal(inputFor(planTemplate('starter-push-pull-legs')!, 3, 'beginner', 'full-gym'), [], logged, null);
+    expect(p.days.flatMap(d => d.exercises.map(e => e.id))).toContain(own);
+  });
+
+  it('offers the bodyweight plan only to someone without weights', () => {
+    for (const equipmentAccess of ['full-gym', 'home-rack', 'dumbbells-only'] as const) for (const experience of LEVELS) for (const daysPerWeek of [2, 3, 4]) {
+      expect(planChoices({ goal: 'hypertrophy', daysPerWeek, experience, equipmentAccess }).map(c => c.templateId)).not.toContain('bodyweight-full-body');
+    }
+    expect(planChoices({ goal: 'hypertrophy', daysPerWeek: 3, experience: 'beginner', equipmentAccess: 'minimal' })[0].templateId).toBe('bodyweight-full-body');
+  });
+});
+
 describe('matchTemplates', () => {
   const best = (q: Partial<TemplateQuery>) =>
     matchTemplates({ goal: 'hypertrophy', daysPerWeek: 4, experience: 'intermediate', ...q })[0]?.id;
@@ -166,7 +327,9 @@ describe('matchTemplates', () => {
   it('alternates the same two workouts in the A/B plan', () => {
     const p = buildPlanProposal(inputFor(planTemplate('starter-upper-lower')!, 4, 'beginner', 'full-gym'), [], null, null);
     const ids = p.days.map(d => d.exercises.map(e => e.id));
-    expect(ids[2]).toEqual(ids[0]);
+    // Arms take turns on the upper day; everything else repeats
+    expect(ids[2].slice(0, -1)).toEqual(ids[0].slice(0, -1));
+    expect(ids[2].slice(-1)).not.toEqual(ids[0].slice(-1));
     expect(ids[3]).toEqual(ids[1]);
   });
 

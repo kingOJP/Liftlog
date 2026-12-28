@@ -61,6 +61,8 @@ public struct TrainingProfile: Codable, Hashable, Sendable {
     public var injuryAreas: [InjuryArea]?
     /// a beginner who already knows the barbell lifts; opens up the barbell plans
     public var barbell: Bool?
+    /// how long a workout may take, in minutes; nil = never asked
+    public var sessionMinutes: Int?
     public var sport: SportContext?
     public var updatedAt: Double
 }
