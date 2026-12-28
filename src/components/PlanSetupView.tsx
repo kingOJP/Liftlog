@@ -82,6 +82,12 @@ const SPORT_ORDER: QId[] = [
   'experience', 'days', 'equipment', 'niggles', 'injuries', 'sportWeeks', 'startDate',
 ];
 
+// The injuries question is switched off for now. Everything behind it still works:
+// the screen below, the saved answers and the planner's rules. While it is off,
+// answers saved earlier are kept but not used, because nobody could see or change
+// them. What it needs before it comes back is under Future milestones in CLAUDE.md.
+const ASK_INJURIES: boolean = false;
+
 // Questions that only apply to some sports. Triathlon is the only multi-sport
 // event here, so it is the only one with a weak discipline to bias toward.
 const SPORT_ONLY_QUESTIONS: Partial<Record<QId, SportId[]>> = {
@@ -92,11 +98,12 @@ const SPORT_ONLY_QUESTIONS: Partial<Record<QId, SportId[]>> = {
 // lifts has other plans open to them, so they are asked, but only when one of
 // those plans fits the rest of their answers.
 function orderFor(goal: Goal, sport: SportId, experience: ExperienceLevel, equipment: EquipmentAccess, sessionMinutes: number): QId[] {
+  const asked = (q: QId) => q !== 'injuries' || ASK_INJURIES;
   if (goal !== 'sport-support') {
     const ask = experience === 'beginner' && barbellPlanFor(goal, equipment, sessionMinutes);
-    return ask ? BASE_ORDER : BASE_ORDER.filter(q => q !== 'barbell');
+    return BASE_ORDER.filter(q => asked(q) && (q !== 'barbell' || ask));
   }
-  return SPORT_ORDER.filter(q => {
+  return SPORT_ORDER.filter(asked).filter(q => {
     const limited = SPORT_ONLY_QUESTIONS[q];
     return !limited || limited.includes(sport);
   });
@@ -347,8 +354,8 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       experience: effExp,
       equipmentAccess: equipment,
       priorityMuscles,
-      injuries: injuries.trim(),
-      injuryAreas,
+      injuries: ASK_INJURIES ? injuries.trim() : '',
+      injuryAreas: ASK_INJURIES ? injuryAreas : [],
       // A goal change is one of the things that earns an introductory week.
       previousGoal: activeGoal ?? null,
       previousTemplateId: getLatestTemplateId(),

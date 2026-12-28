@@ -1053,7 +1053,7 @@ export function buildPlanProposal(
 ): PlanProposal {
   // Injuries and free-text notes are parsed together, structured injury areas
   // and equipment access are layered on top.
-  const guidance = parseGuidance([input.notes, input.injuries ?? ''].join('. '));
+  const guidance = parseGuidance([input.notes, input.injuries ?? ''].filter(t => t.trim() !== '').join('. '));
   for (const area of input.injuryAreas ?? []) applyInjuryArea(guidance, area);
   if (guidance.notes.length > 1) {
     const idx = guidance.notes.indexOf('Notes saved with the plan — review the workouts below and swap anything that doesn\'t fit.');

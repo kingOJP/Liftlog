@@ -733,7 +733,8 @@ public enum Planner {
 
     public static func buildPlanProposal(_ input: PlannerInput, _ currentProgram: [WorkoutDay], _ snapshot: TrainingSnapshot?,
                                          _ previousRetro: BlockRetrospective? = nil, phaseOf: PlanMath.PhaseResolver? = nil) -> PlanProposal {
-        var guidance = parseGuidance([input.notes, input.injuries ?? ""].joined(separator: ". "))
+        var guidance = parseGuidance([input.notes, input.injuries ?? ""]
+            .filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.joined(separator: ". "))
         for area in input.injuryAreas ?? [] { applyInjuryArea(&guidance, area) }
         if guidance.notes.count > 1, let idx = guidance.notes.firstIndex(of: defaultNote) { guidance.notes.remove(at: idx) }
 

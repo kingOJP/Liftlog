@@ -160,6 +160,18 @@ describe('buildPlanProposal', () => {
   });
 });
 
+describe('notes the athlete never wrote', () => {
+  const input = { goal: 'hypertrophy', daysPerWeek: 4, weeks: 6, includeDeload: true, startDate: '2026-12-28', openWithRecovery: false, experience: 'intermediate' } as const;
+  const notes = (extra: { notes: string; injuries?: string }) =>
+    buildPlanProposal({ ...input, ...extra }, [], null, null).guidanceNotes.join(' ');
+
+  it('are not claimed to be saved with the plan', () => {
+    expect(notes({ notes: '', injuries: '' })).not.toMatch(/Notes saved/);
+    expect(notes({ notes: '' })).not.toMatch(/Notes saved/);
+    expect(notes({ notes: '', injuries: 'sore ankle' })).toMatch(/Notes saved/);
+  });
+});
+
 describe('parseGuidance', () => {
   it('reads injury mentions conservatively', () => {
     const g = parseGuidance('my left knee hurts on deep bends');

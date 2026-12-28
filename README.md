@@ -15,7 +15,7 @@ suggested, or exercise swapped comes with a plain-English reason.
 ## What it does
 
 - **Training journey** — the planning layer above individual workouts. A collaborative wizard
-  turns your goal, schedule, equipment, injuries and experience into a proposed **training block**
+  turns your goal, schedule, equipment and experience into a proposed **training block**
   (a multi-week mesocycle with weekly phases: accumulation → intensification → peak → deload).
   You review every workout — with reasons — before it starts. Blocks stack into a journey; each
   one ends with a retrospective that feeds the next planning cycle.
@@ -33,7 +33,7 @@ suggested, or exercise swapped comes with a plain-English reason.
 - **Exercise intelligence** — "Find replacement" ranks and explains substitutions that preserve a
   slot's programming, from a curated catalog of ~68 exercises, personalized to your history,
   equipment and volume balance.
-- **Athlete-aware planning** — a training profile (injuries, equipment access, experience level,
+- **Athlete-aware planning** — a training profile (equipment access, experience level,
   priority muscles) steers exercise selection: beginners get low-skill, higher-rep work and
   gentler volume; advanced lifts are skill-gated behind their prerequisites. Experience is also
   inferred from your data and only ratchets up.

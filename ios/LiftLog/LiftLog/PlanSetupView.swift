@@ -25,6 +25,11 @@ struct PlanSetupView: View {
     private static let sportOrder: [Question] = [.goal, .sport, .sportEvent, .raceProximity, .sportLoad, .weakLink,
                                                  .experience, .days, .equipment, .niggles, .injuries, .sportWeeks, .startDate]
 
+    // The injuries question is switched off for now, as on the web (ASK_INJURIES in
+    // PlanSetupView.tsx). Everything behind it still works; while it is off, answers
+    // saved earlier are kept but not used.
+    private static let asksInjuries = false
+
     private static let weekOptions = [4, 5, 6, 8]
     private static let sportWeekOptions = [4, 6, 8, 10, 12]
     private static let dayOptions = [2, 3, 4, 5, 6]
@@ -86,7 +91,9 @@ struct PlanSetupView: View {
     struct SlotRef: Identifiable, Hashable { let dayId: Int; let exerciseId: String; var id: String { "\(dayId):\(exerciseId)" } }
     struct AddTarget: Identifiable { let dayId: Int; let replacing: String?; var id: String { "\(dayId):\(replacing ?? "+")" } }
 
-    private var order: [Question] {
+    private var order: [Question] { allQuestions.filter { $0 != .injuries || Self.asksInjuries } }
+
+    private var allQuestions: [Question] {
         guard goal == .sportSupport else {
             // Beginners start on machines and dumbbells. One who already knows the
             // barbell lifts has other plans open to them, so they are asked, but
@@ -207,7 +214,8 @@ struct PlanSetupView: View {
             goal: goal, daysPerWeek: daysPerWeek, weeks: Double(weeks),
             includeDeload: includeDeload, openWithRecovery: openWithRecovery, startDate: startDateValue,
             experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
-            injuries: injuries.trimmingCharacters(in: .whitespacesAndNewlines), injuryAreas: injuryAreas,
+            injuries: Self.asksInjuries ? injuries.trimmingCharacters(in: .whitespacesAndNewlines) : nil,
+            injuryAreas: Self.asksInjuries ? injuryAreas : nil,
             sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal,
             previousTemplateId: PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil,
             sessionMinutes: goal == .sportSupport ? nil : sessionMinutes)

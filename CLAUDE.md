@@ -290,6 +290,11 @@ Long-term milestones (roughly):
   enforces the constraints), LLM-backed proposal source (`PlanProposal` is the
   seam: any generator that emits one plugs into the same review-and-activate
   flow), block-over-block comparison charts, rehab/peaking block presets.
+- Injuries, properly — the question is switched off (see Athlete profile). Body areas already
+  shape the plan when it is built. Before it comes back: typed movements ("avoid lunges") have to
+  ban something, "Find replacement", the coach's suggestions and the mid-workout easier version
+  have to respect it (today a knee answer still gets lunges offered as a swap), a slot whose list
+  is all banned should be refilled rather than dropped, and it needs editing outside the wizard.
 - Body-weight log — so bodyweight-exercise e1RM and "total lifted" include the lifter
   (the kg/lb preference landed in Phase 8; see `data/units.ts`).
 - Delta push — pull is conditional (ETag/304) but every push still re-upserts every session
@@ -1749,6 +1754,10 @@ holds two tiers, collected by the onboarding wizard:
   "years ago"), lift names stripped first ("back squat" is not a back) and the complaint
   vocabulary people use ("sore", "tight", "niggle"); `EquipmentAccess` (full-gym / home-rack /
   dumbbells-only / minimal → banned weight/equipment sets), days per week.
+  **The injuries question is switched off** by owner decision (`ASK_INJURIES` in
+  PlanSetupView.tsx, `asksInjuries` in PlanSetupView.swift). The screen, the stored answers and
+  the planner's rules all stay; while it is off, saved answers are kept but not passed to the
+  planner. The niggles question in the sport-support flow is separate and still asked.
 - **Tier 2 — calibration:** `ExperienceLevel` (+ training age), `priorityMuscles`
   (weak points).
 
