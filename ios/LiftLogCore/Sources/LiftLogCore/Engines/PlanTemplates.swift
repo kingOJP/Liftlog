@@ -19,6 +19,16 @@ public struct PlanTemplate: Codable, Hashable, Sendable {
     /// only matched when the athlete made this muscle a priority
     public var focusMuscle: MuscleGroup?
     public var sessionMinutes: Int
+    /// needs barbell lifts from day one: a beginner is only matched when comfortable with them
+    public var barbell: Bool?
+    /// run at the author's own set counts, untrimmed and with nothing added
+    public var asWritten: Bool?
+    /// the weights start light by design, so the block needs no introductory week
+    public var lightStart: Bool?
+    /// a plan that is a fixed cycle: these weeks, whatever block length was picked
+    public var phases: [PhaseKind]?
+    /// how its weights go up, in place of the planner's own explanation
+    public var progression: String?
     /// training days per week → that week's workouts
     public var layouts: [String: [DayTemplate]]
     /// replaces `layouts` for beginners
@@ -31,11 +41,13 @@ public struct TemplateQuery: Codable, Hashable, Sendable {
     public var experience: ExperienceLevel
     public var equipmentAccess: EquipmentAccess?
     public var priorityMuscles: [MuscleGroup]?
+    /// a beginner who already knows the barbell lifts
+    public var barbell: Bool?
 
     public init(goal: Goal, daysPerWeek: Int, experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
-                priorityMuscles: [MuscleGroup]? = nil) {
+                priorityMuscles: [MuscleGroup]? = nil, barbell: Bool? = nil) {
         self.goal = goal; self.daysPerWeek = daysPerWeek; self.experience = experience
-        self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles
+        self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.barbell = barbell
     }
 }
 
@@ -82,6 +94,11 @@ public enum PlanTemplates {
         return layouts[String(planDays(daysPerWeek, experience))]
     }
 
+    /// Barbell plans are for beginners who said they know the lifts; anyone else can run them.
+    static func knowsTheLifts(_ t: PlanTemplate, _ q: TemplateQuery) -> Bool {
+        t.barbell != true || q.experience != .beginner || q.barbell == true
+    }
+
     /// The published plans that suit this athlete, best first. Empty when none
     /// does, and the planner then lays out its own split.
     public static func match(_ q: TemplateQuery) -> [PlanTemplate] {
@@ -89,7 +106,7 @@ public enum PlanTemplates {
         let priorities = q.priorityMuscles ?? []
         let scored: [(t: PlanTemplate, score: Int)] = all.compactMap { t in
             guard let goal = t.goals[q.goal.rawValue], let level = t.levels[q.experience.rawValue],
-                  layout(t, q.daysPerWeek, q.experience) != nil, t.equipment.contains(access) else { return nil }
+                  layout(t, q.daysPerWeek, q.experience) != nil, t.equipment.contains(access), knowsTheLifts(t, q) else { return nil }
             if let focus = t.focusMuscle, !(priorities.count <= maxFocusMuscles && priorities.contains(focus)) { return nil }
             return (t, goal + level)
         }
@@ -106,7 +123,9 @@ public enum PlanTemplates {
     static let choiceCount = 3
     static let maxFewerDays = 2, maxMoreDays = 1
     // What each compromise costs in the ranking
-    static let goalCost = 1, dumbbellCost = 1, bodyweightCost = 2, ownLayoutCost = 2
+    // (a plan built only to move the squat, bench and deadlift is a bigger ask
+    // of someone who wants something else than one day less is)
+    static let goalCost = 1, liftingOnlyCost = 4, dumbbellCost = 1, bodyweightCost = 2, ownLayoutCost = 2
     static let fewerDayCost = 3, moreDayCost = 4
     static let movedLayoutCost = 3
 
@@ -128,7 +147,7 @@ public enum PlanTemplates {
                 : "Also fits your goal, your level, your equipment and your days."), i == 0 ? -1 : 0)
         }
 
-        for t in all where !exact.contains(where: { $0.id == t.id }) && t.levels[q.experience.rawValue] != nil {
+        for t in all where !exact.contains(where: { $0.id == t.id }) && t.levels[q.experience.rawValue] != nil && knowsTheLifts(t, q) {
             if let focus = t.focusMuscle, !(priorities.count <= maxFocusMuscles && priorities.contains(focus)) { continue }
             // A rack or a gym also has everything a dumbbell or bodyweight plan needs
             let lighterGear = !t.equipment.contains(access)
@@ -151,7 +170,7 @@ public enum PlanTemplates {
             if lighterGear { notes.append("Uses less equipment than you have.") }
             let gearCost = !lighterGear ? 0 : t.equipment.contains(.dumbbellsOnly) ? dumbbellCost : bodyweightCost
             ranked.append((PlanChoice(templateId: t.id, daysPerWeek: d == days ? q.daysPerWeek : d, note: notes.joined(separator: " ")),
-                           dayCost(d - days) + (nearGoal != nil ? goalCost : 0) + gearCost))
+                           dayCost(d - days) + (nearGoal == nil ? 0 : nearGoal == .strength && t.goals.count == 1 ? liftingOnlyCost : goalCost) + gearCost))
         }
 
         ranked.append((PlanChoice(templateId: nil, daysPerWeek: q.daysPerWeek, note: exact.isEmpty

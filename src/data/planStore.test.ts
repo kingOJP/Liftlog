@@ -33,6 +33,7 @@ import {
   saveOneRepMax,
   saveStrengthGoal,
   saveTrainingProfile,
+  getActiveWeek, getLatestTemplateId, getLoadingContext,
   startPendingActivation, cancelPendingActivation, getPlannedGoal, getTrainingGoal, ensureJourneyMigrated,
 } from './planStore';
 import { defaultTrainingProfile } from './plan';
@@ -536,5 +537,26 @@ describe('strength records (1RMs + goals)', () => {
     expect(mergeServerPlanState(server)).toBe(true);
     expect(getOneRepMax('bench')).toBeNull();
     expect(getStrengthGoal('squat')!.targetWeight).toBe(405);
+  });
+});
+
+describe('what a published plan\'s loading rules read', () => {
+  const NOW = JUN1 + 8 * 86_400_000;
+  const snapshot = buildSnapshot([], []);
+
+  it('replays every started block, the running one last', () => {
+    activateProposal(makeProposal({ templateId: 'barbell-basics' }), null, JUN1);
+    activateProposal(makeProposal({ startDate: '2026-07-06', templateId: 'tiered-strength' }), null, JUL6);
+    const ctx = getLoadingContext(snapshot, getStoredProgram(), 1, JUL6)!;
+    expect(ctx.blocks.map(b => b.startDate)).toEqual(['2026-06-01', '2026-07-06']);
+    expect(getLatestTemplateId()).toBe('tiered-strength');
+  });
+
+  it('knows which week it is, and says nothing outside a scheduled block', () => {
+    expect(getActiveWeek(NOW)).toBeNull();
+    expect(getLoadingContext(snapshot, [], 1, NOW)).toBeNull();
+    activateProposal(makeProposal(), null, JUN1);
+    expect(getActiveWeek(NOW)).toBe(1);
+    expect(getActiveWeek(JUN1 + 40 * 86_400_000)).toBeNull();
   });
 });

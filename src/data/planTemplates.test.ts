@@ -16,12 +16,13 @@ const inputFor = (t: PlanTemplate, days: number, experience: ExperienceLevel, eq
   goal: Object.keys(t.goals)[0] as Goal,
   daysPerWeek: days, weeks: 8, includeDeload: true, openWithRecovery: false, startDate: '2026-03-02', notes: '',
   experience, equipmentAccess, templateId: t.id,
+  ...(t.barbell && experience === 'beginner' ? { barbell: true } : {}),
   ...(t.focusMuscle ? { priorityMuscles: [t.focusMuscle] } : {}),
 });
 
 /** Every combination of answers a plan can be matched to. */
 const COMBOS = PLAN_TEMPLATES.flatMap(t => LEVELS.filter(x => t.levels[x]).flatMap(x =>
-  [2, 3, 4, 5].filter(d => templateLayout(t, d, x)).flatMap(d => t.equipment.map(e => ({ t, x, d, e })))));
+  [2, 3, 4, 5, 6].filter(d => templateLayout(t, d, x)).flatMap(d => t.equipment.map(e => ({ t, x, d, e })))));
 const label = (c: (typeof COMBOS)[number]) => `${c.t.id} ${c.d}d ${c.x} ${c.e}`;
 const slotsOf = (t: PlanTemplate) =>
   [...Object.values(t.layouts), ...Object.values(t.beginnerLayouts ?? {})].flat().flatMap(d => d.slots);
@@ -51,7 +52,9 @@ describe('a block built from each plan', () => {
     expect(p.warnings.filter(w => !w.startsWith('You picked'))).toEqual([]);
 
     const ceiling = volumeTargetFor(p.input.goal, x).high + HIGH_VOLUME_BUFFER;
-    for (const [muscle, sets] of projectWeeklySets(p.days)) expect(sets, muscle).toBeLessThanOrEqual(ceiling);
+    for (const [muscle, sets] of projectWeeklySets(p.days)) {
+      if (!t.asWritten) expect(sets, muscle).toBeLessThanOrEqual(ceiling);
+    }
 
     for (const day of p.days) {
       const ids = day.exercises.map(ex => ex.id);
@@ -59,8 +62,8 @@ describe('a block built from each plan', () => {
       for (const ex of day.exercises) {
         const def = EXERCISE_MAP.get(ex.id)!;
         if (x === 'beginner') {
-          expect(difficultyFor(ex.id), ex.id).toBe('beginner');
-          expect(def.weightType, ex.id).not.toBe('Barbell');
+          if (!t.barbell) expect(difficultyFor(ex.id), ex.id).toBe('beginner');
+          if (!t.barbell) expect(def.weightType, ex.id).not.toBe('Barbell');
           expect(ex.repLow!, ex.id).toBeGreaterThanOrEqual(5);
         }
         // A plank's 60 is seconds; nobody is asked for 60 reps of a fallback
@@ -94,6 +97,53 @@ describe('a block built from each plan', () => {
   });
 });
 
+describe('plans that bring their own loading', () => {
+  const build = (id: PlanTemplate['id'], days: number, extra: Partial<PlannerInput> = {}) => {
+    const t = planTemplate(id)!;
+    return buildPlanProposal({ ...inputFor(t, days, Object.keys(t.levels)[0] as ExperienceLevel, 'full-gym'), ...extra }, [], null, null);
+  };
+  const loadings = (p: ReturnType<typeof build>) => p.days.flatMap(d => d.exercises).flatMap(e => e.loading ?? []);
+
+  it('puts every rule on the lift the author wrote it for', () => {
+    for (const t of PLAN_TEMPLATES) for (const days of Object.keys(t.layouts).map(Number)) {
+      const p = build(t.id, days);
+      expect(loadings(p), `${t.id} ${days}`).toEqual(t.layouts[days]!.flatMap(d => d.slots).flatMap(s => s.loading ?? []));
+    }
+  });
+
+  it('gives the lift to the coach when another one has to fill the slot', () => {
+    const p = build('barbell-basics', 3, { injuryAreas: ['knee'] });
+    const squats = p.days.flatMap(d => d.exercises).filter(e => e.id === 'barbell-back-squat');
+    expect(squats).toEqual([]);
+    expect(loadings(p).length).toBeGreaterThan(0);
+  });
+
+  it('runs a cycle for its own number of weeks and says so', () => {
+    const p = build('heavy-volume', 4);
+    expect(p.phases).toHaveLength(7);
+    expect(p.phaseNotes[0]).toContain('7 weeks rather than the 8 you picked');
+  });
+
+  it('does not drop a repeat back to opening weights, but keeps a wave going', () => {
+    const again = build('barbell-basics', 3, { previousTemplateId: 'barbell-basics' });
+    expect(loadings(again)).toEqual([]);
+    expect(again.progression).toContain('already run the opening weeks');
+    expect(loadings(build('heavy-volume', 4, { previousTemplateId: 'heavy-volume' }))).toHaveLength(4);
+    expect(loadings(build('advanced-power-size', 5, { previousTemplateId: 'advanced-power-size' }))).toHaveLength(3);
+  });
+
+  it('opens a plan that starts light without an extra easy week', () => {
+    expect(build('barbell-basics', 3).phases[0]).toBe('accumulation');
+  });
+
+  it('leaves the author\'s set counts alone and says so', () => {
+    const p = build('push-pull-legs', 6, { priorityMuscles: ['Chest'] });
+    expect(p.days[1].exercises.find(e => e.id === 'dumbbell-lateral-raises')?.sets).toBe(6);
+    expect(p.guidanceNotes.join(' ')).toMatch(/Chest gets no extra sets/);
+    expect(p.guidanceNotes.join(' ')).toMatch(/weekly sets\. That is how Push \/ Pull \/ Legs is written/);
+  });
+});
+
 describe('matchTemplates', () => {
   const best = (q: Partial<TemplateQuery>) =>
     matchTemplates({ goal: 'hypertrophy', daysPerWeek: 4, experience: 'intermediate', ...q })[0]?.id;
@@ -105,7 +155,16 @@ describe('matchTemplates', () => {
   it('separates the two four-day plans by level and goal', () => {
     expect(best({})).toBe('classic-upper-lower');
     expect(best({ experience: 'advanced' })).toBe('power-size');
-    expect(best({ goal: 'strength' })).toBe('power-size');
+    expect(best({ goal: 'strength' })).toBe('heavy-volume');
+    expect(best({ goal: 'strength', experience: 'advanced' })).toBe('powerlifting-peak');
+  });
+
+  it('offers a beginner barbell plans only when they say they know the lifts', () => {
+    const q = { goal: 'strength', daysPerWeek: 3, experience: 'beginner' } as const;
+    expect(best(q)).toBeUndefined();
+    expect(best({ ...q, barbell: false })).toBeUndefined();
+    expect(best({ ...q, barbell: true })).toBe('barbell-basics');
+    expect(planChoices(q).some(c => planTemplate(c.templateId)?.barbell)).toBe(false);
   });
 
   it('uses one fat-loss plan for every schedule and every kit', () => {
@@ -126,7 +185,8 @@ describe('matchTemplates', () => {
   });
 
   it('leaves the coach its own split where no plan fits yet', () => {
-    expect(best({ daysPerWeek: 6 })).toBeUndefined();
+    expect(best({ daysPerWeek: 6, goal: 'fat-loss' })).toBeUndefined();
+    expect(best({ daysPerWeek: 6, equipmentAccess: 'minimal' })).toBeUndefined();
     expect(best({ goal: 'sport-support' })).toBeUndefined();
   });
 });

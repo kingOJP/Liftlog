@@ -2,7 +2,7 @@ import XCTest
 @testable import LiftLogCore
 
 private struct Opts: Decodable {
-    var goal: Goal?, experience: ExperienceLevel?, phase: PhaseKind?, decisions: [CoachDecision]?, phased: Bool?, now: Double?
+    var goal: Goal?, experience: ExperienceLevel?, phase: PhaseKind?, decisions: [CoachDecision]?, phased: Bool?, now: Double?, rulesRun: Bool?
 }
 
 private struct PlanJSON: Encodable {
@@ -37,14 +37,14 @@ final class CoachParityTests: XCTestCase {
                 let program: [WorkoutDay] = try c.arg(0), o: Opts = try c.arg(3)
                 let plan = Coach.computeProgramPlan(program, Analytics.buildSnapshot(try c.arg(1), try c.arg(2)), now: o.now ?? c.now,
                     phase: o.phase, goal: o.goal, phaseOf: o.phased == true ? PlanMath.phaseResolverFor(plans) : nil,
-                    experience: o.experience, decisions: o.decisions ?? [])
+                    experience: o.experience, decisions: o.decisions ?? [], rulesRun: o.rulesRun ?? false)
                 return PlanCase(plan: PlanJSON(plan), applied: program.map { Coach.applyPlanToDay($0, plan) })
             },
             "computeCoaching": { c in
                 let program: [WorkoutDay] = try c.arg(0), o: Opts = try c.arg(3)
                 return CoachingJSON(Insights.computeCoaching(program, Analytics.buildSnapshot(try c.arg(1), try c.arg(2)), now: o.now ?? c.now,
                     phase: o.phase, goal: o.goal ?? .general, phaseOf: o.phased == true ? PlanMath.phaseResolverFor(plans) : nil,
-                    experience: o.experience, decisions: o.decisions ?? []))
+                    experience: o.experience, decisions: o.decisions ?? [], rulesRun: o.rulesRun ?? false))
             },
             "estimatedMinutesFor": { c in Coach.estimatedMinutesFor(try c.arg(0)) },
         ])

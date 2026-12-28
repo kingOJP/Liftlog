@@ -116,6 +116,15 @@ describe('the payload contract between this client and this worker', () => {
     expect(getPlanState().profile?.experience).toBe('advanced');
   });
 
+  it('carries a published plan\'s loading rule and week pattern', async () => {
+    const d = day(1);
+    saveStoredProgram([{ ...d, exercises: [{ ...d.exercises[0], loading: 'fives', weeks: [1, 3] }] }]);
+    await pushSync();
+    localStorage.clear();
+    await pullSync();
+    expect(getStoredProgram()[0].exercises[0]).toMatchObject({ loading: 'fives', weeks: [1, 3] });
+  });
+
   it('carries exercise metadata overrides across devices', async () => {
     addToExerciseLibrary({ id: 'my-lift-1700000000000', name: 'My Lift' });
     saveExerciseMeta('my-lift-1700000000000', {

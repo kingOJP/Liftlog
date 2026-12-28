@@ -57,10 +57,13 @@ public enum Coach {
 
     public static func computeProgramPlan(_ program: [WorkoutDay], _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now(),
                                           phase: PhaseKind? = nil, goal: Goal? = nil, phaseOf: PlanMath.PhaseResolver? = nil,
-                                          experience: ExperienceLevel? = nil, decisions: [CoachDecision] = []) -> ProgramPlan {
+                                          experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
+                                          rulesRun: Bool = false) -> ProgramPlan {
         let declined = Set(decisions.filter { !$0.accepted }.map(\.key))
         let sessions = snap.sessions
         if PlanMath.isEasyPhase(phase) { return .empty }
+        // A published plan is followed as written until its rules hand over (Loading.rulesInForce)
+        if rulesRun { return .empty }
         if sessions.count < minSessionsToAdapt || program.isEmpty { return .empty }
         let band = Analytics.volumeTargetFor(goal, experience)
         let mayAddSets = goal != .sportSupport && phase != .maintenance

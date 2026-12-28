@@ -41,12 +41,18 @@ public struct PrescribedSet: Codable, Hashable, Sendable {
     public var setNumber: Int
     public var weight: Double?
     public var targetReps: Double?
+    /// as many good reps as possible, with targetReps the least (a published plan's "5+")
+    public var amrap: Bool?
+    /// the top of this set's own range, when it isn't exactly targetReps ("4–6")
+    public var repCap: Double?
 }
 
 public struct SetPlan: Codable, Hashable, Sendable {
     public var rec: WeightRec?
     public var sets: [PrescribedSet]
     public var goal: String
+    /// the sets come from a published plan's own loading rule (Loading), not the coach
+    public var byRule: Bool?
 }
 
 public struct OneRepMaxInput: Codable, Hashable, Sendable {

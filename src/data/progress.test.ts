@@ -369,3 +369,25 @@ describe('assisted machines', () => {
     expect(exercisePointSeries(run([-60])).get('assisted-pull-ups')![0].tonnage).toBe(0);
   });
 });
+
+describe('a lift with a heavy day and a light day in the same published plan', () => {
+  // 5 lbs up on the heavy day each time, with speed work in between
+  const entries: Entry[] = [0, 1, 2, 3].flatMap(w => [
+    { day: 1, sets: s('bench', 200 + w * 5, 5) },
+    { day: 2, sets: s('bench', 130, 3) },
+  ]);
+  const read = (exact: boolean) => {
+    const snapshot = build(entries);
+    if (exact) for (const l of snapshot.setsBySession.values()) for (const x of l) if (x.weight === 130) { x.repLow = 3; x.repHigh = 3; }
+    return assessSnapshot(snapshot, 'strength').get('bench')!;
+  };
+
+  it('judges the lift on its heavy day', () => {
+    expect(read(true).status).toBe('progressing');
+    expect(read(true).totalSessions).toBe(8);
+  });
+
+  it('leaves logs without a plan\'s exact targets as they were', () => {
+    expect(read(false).status).not.toBe('progressing');
+  });
+});

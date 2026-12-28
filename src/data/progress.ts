@@ -22,7 +22,7 @@
 import type { Session, SetLog } from '../db/database';
 import { fmtWeight } from './units';
 import type { TrainingSnapshot } from './analytics';
-import { epley1RM, sessionTimestamp, setTonnage, movementPatternFor } from './analytics';
+import { epley1RM, hasExactTarget, lighterDays, sessionTimestamp, setTonnage, movementPatternFor } from './analytics';
 import { isExtension, styleOf, variationKey, variationLabel } from './variations';
 import { getExerciseName } from './programStore';
 import type { Goal, PhaseResolver } from './plan';
@@ -103,6 +103,9 @@ export interface ExercisePoint {
    * otherwise swing the volume signal for reasons that are not progress.
    */
   style: string;
+  /** the workout it was logged in, and whether to a plan's exact targets — see lighterDays */
+  dayId: number;
+  exact: boolean;
 }
 
 // Position of each exercise within a session: explicit `order` when the logs
@@ -232,6 +235,8 @@ export function exercisePointSeries(
         prLabels: [...new Set(prLabels)].slice(0, 2),
         easy,
         style,
+        dayId: session.dayId,
+        exact: hasExactTarget(sets),
       };
       const arr = series.get(exerciseId);
       if (arr) arr.push(point);
@@ -311,13 +316,16 @@ function styleLabel(style: string): string {
 
 export function assessExercise(
   exerciseId: string,
-  points: ExercisePoint[],
+  allPoints: ExercisePoint[],
   goal: Goal,
   name = getExerciseName(exerciseId),
   windowSize = TREND_WINDOW_SESSIONS, // Infinity → judge the whole series (block retros)
 ): ExerciseProgress {
+  // A plan that trains the lift heavy one day and light another is judged on the
+  // heavy day; next to each other they read as a lift falling and recovering.
+  const light = lighterDays(allPoints.map(p => ({ ts: p.ts, dayId: p.dayId, e1rm: p.validE1rm, exact: p.exact })));
+  const points = light.size > 0 ? allPoints.filter(p => !light.has(p.dayId)) : allPoints;
   const window = Number.isFinite(windowSize) ? points.slice(-windowSize) : [...points];
-  const last = window[window.length - 1];
 
   // Planned easy weeks are never trend endpoints: a deload at 90% is the plan
   // working, not strength leaving. When every session in the window was easy
@@ -431,8 +439,8 @@ export function assessExercise(
     status,
     score: Math.round(score * 100) / 100,
     sessions: window.length,
-    totalSessions: points.length,
-    lastTs: last?.ts ?? 0,
+    totalSessions: allPoints.length,
+    lastTs: allPoints[allPoints.length - 1]?.ts ?? 0,
     e1rmChangePct: e1rmChangePct == null ? null : Math.round(e1rmChangePct * 10) / 10,
     volumeChangePct: volumeChangePct == null ? null : Math.round(volumeChangePct * 10) / 10,
     weightPRs,

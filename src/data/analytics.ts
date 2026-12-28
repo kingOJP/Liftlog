@@ -416,3 +416,30 @@ export function headSetTotals(
   }
   return { byHead, unspecified };
 }
+
+// ── A lift with a heavy day and a light day ───────────────────────────────────
+
+const SAME_WEEK_MS = 10 * 86_400_000;
+/** a day whose strength estimate is under this share of the best day's is a lighter dose */
+const SAME_DOSE_SHARE = 0.95;
+
+/**
+ * Published plans train one lift at two very different doses in a week: heavy
+ * triples on Monday, speed work or sets of ten on Thursday. Compared with each
+ * other they read as strength lost and found again every few days. These are
+ * the workout days carrying the lighter dose, so a trend can follow the heavy
+ * one. Only applies when recent sets were done to a plan's exact targets
+ * (`exact`); every other log is read as it always was.
+ */
+export function lighterDays(sessions: Array<{ ts: number; dayId: number; e1rm: number; exact: boolean }>): Set<number> {
+  const latest = Math.max(...sessions.map(s => s.ts));
+  const recent = sessions.filter(s => latest - s.ts < SAME_WEEK_MS).sort((a, b) => a.ts - b.ts);
+  if (!recent.some(s => s.exact)) return new Set();
+  const byDay = new Map(recent.map(s => [s.dayId, s.e1rm] as const)); // the day's latest session wins
+  const best = Math.max(...byDay.values());
+  return new Set([...byDay].filter(([, e]) => e < best * SAME_DOSE_SHARE).map(([d]) => d));
+}
+
+/** Was any set done to an exact target, the way a published plan's rules log it? */
+export const hasExactTarget = (sets: Array<{ repLow?: number; repHigh?: number }>) =>
+  sets.some(s => s.repLow != null && s.repLow === s.repHigh);

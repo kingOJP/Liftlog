@@ -45,12 +45,12 @@ const plans: TrainingPlan[] = [{ id: 'p', goal: 'hypertrophy', origin: 'planned'
   id: 'b', name: 'B', focus: 'hypertrophy', startDate: '2026-02-09', program: [], intent: '', progression: '', status: 'active', activatedAt: 1,
   phases: ['accumulation', 'accumulation', 'deload', 'accumulation', 'accumulation', 'accumulation'],
 }] }];
-interface Opts { goal?: Goal | null; experience?: ExperienceLevel | null; phase?: PhaseKind | null; decisions?: CoachDecision[]; phased?: boolean; now?: number }
+interface Opts { goal?: Goal | null; experience?: ExperienceLevel | null; phase?: PhaseKind | null; decisions?: CoachDecision[]; phased?: boolean; now?: number; rulesRun?: boolean }
 const CONTEXTS: Opts[] = [
   {}, { goal: 'hypertrophy' }, { goal: 'sport-support' }, { goal: 'fat-loss', experience: 'beginner' }, { goal: 'strength', experience: 'advanced' },
   { phase: 'deload' }, { phase: 'maintenance' }, { phase: 'accumulation', phased: true }, { experience: 'beginner' },
   { decisions: [{ key: '1:cable-lateral-raises:add-set', accepted: false, at: 1 }, { key: '2:ez-bar-curls:add-set', accepted: false, at: 1 }, { key: '3:barbell-back-squat:remove-set', accepted: false, at: 1 }, { key: '1:cable-pushdown:add-set', accepted: true, at: 1 }] },
-  { now: DEFAULT_NOW + 20 * DAY }, { now: DEFAULT_NOW + 40 * DAY },
+  { rulesRun: true }, { now: DEFAULT_NOW + 20 * DAY }, { now: DEFAULT_NOW + 40 * DAY },
 ];
 const planObj = (p: ProgramPlan) => ({
   ready: p.ready, changes: p.changes, suggestions: p.suggestions,
@@ -66,12 +66,12 @@ it('coach fixture', () => {
       const args = [program, h.sessions, h.logs, o] as [WorkoutDay[], Session[], SetLog[], Opts];
       f.record(`plan ${hn} ${i}`, 'computeProgramPlan', args, (p, s, l, c) => {
         const plan = computeProgramPlan(p, buildSnapshot(s, l), c.now ?? DEFAULT_NOW, c.phase ?? null, c.goal ?? null,
-          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? []);
+          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? [], c.rulesRun ?? false);
         return { plan: planObj(plan), applied: p.map(d => applyPlanToDay(d, plan)) };
       });
       f.record(`coaching ${hn} ${i}`, 'computeCoaching', args, (p, s, l, c) => {
         const r = computeCoaching(p, buildSnapshot(s, l), c.now ?? DEFAULT_NOW, c.phase ?? null, c.goal ?? 'general',
-          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? []);
+          c.phased ? phaseResolverFor(plans) : null, c.experience ?? null, c.decisions ?? [], c.rulesRun ?? false);
         return { ...r, plan: planObj(r.plan) };
       });
     });

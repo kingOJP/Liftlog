@@ -228,7 +228,7 @@ Long-term milestones (roughly):
     Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
     `RENAMED_EXERCISES`).
 
-32. ✅ Published plans (`docs/plan-templates.md`) — eight known programs (PHUL, Lyle McDonald's
+32. ✅ Published plans (`docs/plan-templates.md`) — sixteen known programs (PHUL, Lyle McDonald's
     upper/lower, PPLUL, Strong Curves, …) as pure data in `planTemplates.ts`. The wizard picks
     the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
     planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
@@ -237,10 +237,20 @@ Long-term milestones (roughly):
     the plan review, each with a note on what it compromises. The Swift copy is generated
     (`Generated/PlanTemplatesData.swift`), so edit plans in TypeScript only.
 
+33. ✅ Published plans that bring their own loading (`loading.ts`, `docs/plan-templates.md`) —
+    StrongLifts, GZCLP, Fighter, 5/3/1 BBB, PHAT, Reddit PPL, nSuns, Candito. A slot carries a
+    rule id (`Exercise.loading`) and optionally the block weeks it trains (`Exercise.weeks`).
+    `loadingPlan()` replays the log into the day's sets and returns either a `SetPlan` with
+    `byRule: true` or a handover to the coach (after four weeks, or two missed sessions running;
+    whole-block waves never hand over). WorkoutView asks it **before** `buildSetPlan`. No state is
+    stored: each set logs its own target as `repLow`/`repHigh`. While `rulesInForce()` (plus two
+    settling weeks) the coach planner returns the empty plan. A manual slot or a typed dose turns
+    the rule off. Beginners reach the barbell plans only through the wizard's "Are you comfortable
+    with barbell lifts?" (`TrainingProfile.barbell`). Never rename or reuse a rule id: stored
+    programs refer to them, and an unknown id falls back to the coach.
+
 **Future milestones:**
-- Published plans v2 — plans that bring
-  their own loading rules (GZCLP, 5/3/1, …), followed closely for the first weeks before the
-  coach takes over; "Shake it up" (a deliberate change of plan, main lifts included).
+- "Shake it up" — a deliberate change of plan, main lifts included.
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
   rules toward an estimator: record the prescription and per-set timestamps (Stage 0), a
   capacity filter with real uncertainty replacing the dead band / stall window / e1RM cliff
@@ -325,9 +335,9 @@ npm run parity:fixtures                       # TS engines → ios/parity/fixtur
   and Apple-only imports (CryptoKit, AuthenticationServices) are guarded. In a container:
   `docker run --rm -v "$PWD":/w -w /w/ios/LiftLogCore swift:6.0-jammy swift test` (after
   installing `libsqlite3-dev` in the image). Only the SwiftUI app target needs Xcode.
-- Three generated Swift files come out of `npm run parity:fixtures` and must be committed with
-  it: `Generated/CatalogData.swift`, `Generated/InstructionsData.swift` and
-  `Generated/PlanTemplatesData.swift`.
+- Four generated Swift files come out of `npm run parity:fixtures` and must be committed with
+  it: `Generated/CatalogData.swift`, `Generated/InstructionsData.swift`,
+  `Generated/PlanTemplatesData.swift` and `Generated/LoadingRulesData.swift`.
 - Swift-only, no TS counterpart (so no parity fixture, unit tests instead): `RestTimer` /
   `RestTimerStore` (the rest countdown as a persisted deadline — use it, not a ticking
   counter, for anything that must survive suspension).
@@ -660,6 +670,9 @@ src/
                                   Also introWeeksFor()/stimulusChange() — novelty-driven
                                   intro weeks (phases are computed AFTER the days, so
                                   selection novelty can be measured)
+    loading.ts                 — published plans' own loading rules as data (LOADING_RULES) +
+                                  loadingPlan() (the day's sets, or a handover to the coach),
+                                  dayForWeek(), rulesInForce(), otherDose(), targetRange(). Pure
     planTemplates.ts           — published training plans as data + matchTemplates(query) (best
                                   first) and templateLayout(); planner.ts builds a block from
                                   one via PlannerInput.templateId. See docs/plan-templates.md

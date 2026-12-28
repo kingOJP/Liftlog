@@ -34,6 +34,7 @@ it('program fixture', () => {
     { id: 'd', name: 'D', sets: 4, repLow: 3, repHigh: 5, technique: 'paused', grip: 'close' }, { id: 'e', name: 'E', sets: 2, progression: 'manual', grip: 'wide' },
     { id: 'f', name: 'F', sets: 1, repLow: 10, repHigh: 15, technique: 'drop', progression: 'coach' },
     { id: 'g', name: 'G', sets: 3, repLow: 10, repHigh: 15, limb: 'single-arm' }, { id: 'h', name: 'H', sets: 3, technique: 'tempo', limb: 'single-leg' },
+    { id: 'i', name: 'I', sets: 5, repLow: 5, repHigh: 8, weeks: [2, 4, 6] }, { id: 'j', name: 'J', sets: 3, weeks: [3], progression: 'manual' },
   ];
   for (const ex of exs) f.record(`labels ${ex.id}`, 'labels', [ex], (e: Exercise) => ({ label: prescriptionLabel(e), detail: prescriptionDetail(e), name: slotDisplayName(e) }));
   f.record('rangeLabel', 'rangeLabel', [6, 6], rangeLabel);

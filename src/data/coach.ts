@@ -109,12 +109,16 @@ export function computeProgramPlan(
   experience: ExperienceLevel | null = null,
   /** the user's earlier answers to this block's adjustments (planStore.getCoachDecisions) */
   decisions: CoachDecision[] = [],
+  /** a published plan's own rules are running this week (loading.rulesInForce) */
+  rulesRun = false,
 ): ProgramPlan {
   const declined = new Set(decisions.filter(d => !d.accepted).map(d => d.key));
   const { sessions } = snapshot;
   // A planned deload/recovery/race week is deliberately lighter — adding or
   // trimming sets there would fight the block's design.
   if (isEasyPhase(phase)) return EMPTY_PLAN;
+  // And a published plan is followed as written until its rules hand over.
+  if (rulesRun) return EMPTY_PLAN;
   if (sessions.length < MIN_SESSIONS_TO_ADAPT || program.length === 0) return EMPTY_PLAN;
 
   const band = volumeTargetFor(goal, experience);

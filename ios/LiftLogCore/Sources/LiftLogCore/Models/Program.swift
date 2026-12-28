@@ -18,17 +18,22 @@ public struct Exercise: Codable, Hashable, Sendable {
     public var grip: Grip?
     /// One side at a time ("Dumbbell Row · single arm") — the slot's pinned limb.
     public var limb: Limb?
+    /// The published plan's own loading rule for this lift (an id in Loading.rules);
+    /// an id this build doesn't know is ignored.
+    public var loading: String?
+    /// the block weeks (1-based) this slot is trained in; nil = every week
+    public var weeks: [Int]?
     public var archived: Bool?
 
     public init(id: String, name: String, sets: Int, repLow: Int? = nil, repHigh: Int? = nil, main: Bool? = nil,
                 rangeSource: RangeSource? = nil, progression: ProgressionMode? = nil, technique: SetTechnique? = nil,
-                grip: Grip? = nil, limb: Limb? = nil, archived: Bool? = nil) {
+                grip: Grip? = nil, limb: Limb? = nil, loading: String? = nil, weeks: [Int]? = nil, archived: Bool? = nil) {
         self.id = id; self.name = name; self.sets = sets; self.repLow = repLow; self.repHigh = repHigh; self.main = main
         self.rangeSource = rangeSource; self.progression = progression; self.technique = technique; self.grip = grip
-        self.limb = limb; self.archived = archived
+        self.limb = limb; self.loading = loading; self.weeks = weeks; self.archived = archived
     }
 
-    enum CodingKeys: String, CodingKey { case id, name, sets, repLow, repHigh, main, rangeSource, progression, technique, grip, limb, archived }
+    enum CodingKeys: String, CodingKey { case id, name, sets, repLow, repHigh, main, rangeSource, progression, technique, grip, limb, loading, weeks, archived }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -43,6 +48,8 @@ public struct Exercise: Codable, Hashable, Sendable {
         technique = c.decodeLenient(SetTechnique.self, forKey: .technique)
         grip = c.decodeLenient(Grip.self, forKey: .grip)
         limb = c.decodeLenient(Limb.self, forKey: .limb)
+        loading = try? c.decodeIfPresent(String.self, forKey: .loading)
+        weeks = try? c.decodeIfPresent([Int].self, forKey: .weeks)
         archived = try c.decodeIfPresent(Bool.self, forKey: .archived)
     }
 }

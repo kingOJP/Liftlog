@@ -22,6 +22,9 @@ public struct ExercisePoint: Codable, Hashable, Sendable {
     public var prLabels: [String]
     public var easy: Bool
     public var style: String
+    /// the workout it was logged in, and whether to a plan's exact targets — see Analytics.lighterDays
+    public var dayId: Int
+    public var exact: Bool
 }
 
 public struct DatedLabel: Codable, Hashable, Sendable { public var ts: Double; public var label: String }
@@ -135,7 +138,8 @@ public enum Progress {
                     ts: ts, sessionId: session.id ?? 0, bestE1rm: bestE1rm, validE1rm: validE1rm, tonnage: tonnage,
                     totalReps: totalReps, maxWeight: maxWeight, workingWeight: workingWeight,
                     sets: sets.map { WeightReps(weight: $0.weight, reps: $0.reps) }, position: posMap?[exerciseId],
-                    weightPR: weightPR, repPR: repPR, prLabels: labels, easy: easy, style: style))
+                    weightPR: weightPR, repPR: repPR, prLabels: labels, easy: easy, style: style,
+                    dayId: session.dayId, exact: Analytics.hasExactTarget(sets)))
             }
         }
         return series
@@ -178,10 +182,12 @@ public enum Progress {
         return Variations.variationLabel(v) ?? "straight sets"
     }
 
-    public static func assessExercise(_ exerciseId: String, _ points: [ExercisePoint], _ goal: Goal,
+    public static func assessExercise(_ exerciseId: String, _ allPoints: [ExercisePoint], _ goal: Goal,
                                       name: String? = nil, windowSize: Int? = trendWindowSessions) -> ExerciseProgress {
+        // A plan that trains the lift heavy one day and light another is judged on the heavy day
+        let light = Analytics.lighterDays(allPoints.map { .init(ts: $0.ts, dayId: $0.dayId, e1rm: $0.validE1rm, exact: $0.exact) })
+        let points = light.isEmpty ? allPoints : allPoints.filter { !light.contains($0.dayId) }
         let window = windowSize.map { Array(points.suffix($0)) } ?? points
-        let last = window.last
         let hardWindow = window.filter { !$0.easy }
         let hardOrAll = hardWindow.isEmpty ? window : hardWindow
         let latestStyle = hardOrAll.last?.style ?? ""
@@ -233,7 +239,7 @@ public enum Progress {
         else if judged.count < minTrendSessions && !styleChanged { evidence.append("only a couple of hard sessions since the easy week — no verdict yet") }
         return ExerciseProgress(
             exerciseId: exerciseId, name: name ?? ProgramStore.getExerciseName(exerciseId), status: status,
-            score: JS.round(score * 100) / 100, sessions: window.count, totalSessions: points.count, lastTs: last?.ts ?? 0,
+            score: JS.round(score * 100) / 100, sessions: window.count, totalSessions: allPoints.count, lastTs: allPoints.last?.ts ?? 0,
             e1rmChangePct: e1rmChangePct.map { JS.round($0 * 10) / 10 }, volumeChangePct: volumeChangePct.map { JS.round($0 * 10) / 10 },
             weightPRs: weightPRs, repPRs: repPRs, positionShifted: positionShifted, evidence: evidence, recentPRs: recentPRs)
     }

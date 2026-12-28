@@ -57,9 +57,11 @@ public enum Insights {
 
     public static func computeCoaching(_ program: [WorkoutDay], _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now(),
                                        phase: PhaseKind? = nil, goal: Goal = .general, phaseOf: PlanMath.PhaseResolver? = nil,
-                                       experience: ExperienceLevel? = nil, decisions: [CoachDecision] = []) -> Coaching {
+                                       experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
+                                       rulesRun: Bool = false) -> Coaching {
         let sessions = snap.sessions
-        let plan = Coach.computeProgramPlan(program, snap, now: now, phase: phase, goal: goal, phaseOf: phaseOf, experience: experience, decisions: decisions)
+        let plan = Coach.computeProgramPlan(program, snap, now: now, phase: phase, goal: goal, phaseOf: phaseOf, experience: experience,
+                                             decisions: decisions, rulesRun: rulesRun)
         let currentWeekStart = ProgramMath.startOfWeek(now)
         let band = Analytics.volumeTargetFor(goal, experience)
         let scheduled = program.filter { ProgramMath.dayInPhase($0, phase) }

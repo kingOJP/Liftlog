@@ -36,6 +36,21 @@
         "name": "Tricep Pushdown",
         "sets": 3,
         "archived": true
+       },
+       {
+        "id": "squat",
+        "name": "Squat",
+        "sets": 5,
+        "repLow": 5,
+        "repHigh": 8,
+        "main": true,
+        "rangeSource": "plan",
+        "loading": "fives",
+        "weeks": [
+         1,
+         3,
+         5
+        ]
        }
       ]
      },
@@ -82,6 +97,21 @@
        "name": "Tricep Pushdown",
        "sets": 3,
        "archived": true
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "sets": 5,
+       "repLow": 5,
+       "repHigh": 8,
+       "main": true,
+       "rangeSource": "plan",
+       "loading": "fives",
+       "weeks": [
+        1,
+        3,
+        5
+       ]
       }
      ]
     },
@@ -338,6 +368,12 @@
         "reps": 7,
         "technique": "rest-pause",
         "grip": "wide"
+       },
+       {
+        "weight": 200,
+        "reps": 4,
+        "repLow": 3,
+        "repHigh": 5
        }
       ],
       "seated-cable-row": [
@@ -383,6 +419,21 @@
         "name": "Tricep Pushdown",
         "sets": 3,
         "archived": true
+       },
+       {
+        "id": "squat",
+        "name": "Squat",
+        "sets": 5,
+        "repLow": 5,
+        "repHigh": 8,
+        "main": true,
+        "rangeSource": "plan",
+        "loading": "fives",
+        "weeks": [
+         1,
+         3,
+         5
+        ]
        }
       ]
      },
@@ -411,6 +462,12 @@
        "reps": 7,
        "technique": "rest-pause",
        "grip": "wide"
+      },
+      {
+       "weight": 200,
+       "reps": 4,
+       "repLow": 3,
+       "repHigh": 5
       }
      ],
      "seated-cable-row": [
@@ -456,6 +513,21 @@
        "name": "Tricep Pushdown",
        "sets": 3,
        "archived": true
+      },
+      {
+       "id": "squat",
+       "name": "Squat",
+       "sets": 5,
+       "repLow": 5,
+       "repHigh": 8,
+       "main": true,
+       "rangeSource": "plan",
+       "loading": "fives",
+       "weeks": [
+        1,
+        3,
+        5
+       ]
       }
      ]
     },
@@ -490,6 +562,7 @@
        "knee",
        "lower-back"
       ],
+      "barbell": true,
       "updatedAt": 1773800000000,
       "sport": {
        "sport": "running",
@@ -638,6 +711,21 @@
              "name": "Tricep Pushdown",
              "sets": 3,
              "archived": true
+            },
+            {
+             "id": "squat",
+             "name": "Squat",
+             "sets": 5,
+             "repLow": 5,
+             "repHigh": 8,
+             "main": true,
+             "rangeSource": "plan",
+             "loading": "fives",
+             "weeks": [
+              1,
+              3,
+              5
+             ]
             }
            ]
           },
@@ -657,6 +745,7 @@
          "status": "active",
          "activatedAt": 1770000000000,
          "experience": "intermediate",
+         "templateId": "barbell-basics",
          "replacedBlockId": "block-0",
          "replacedProgram": [],
          "coachDecisions": [
@@ -712,6 +801,21 @@
            "name": "Tricep Pushdown",
            "sets": 3,
            "archived": true
+          },
+          {
+           "id": "squat",
+           "name": "Squat",
+           "sets": 5,
+           "repLow": 5,
+           "repHigh": 8,
+           "main": true,
+           "rangeSource": "plan",
+           "loading": "fives",
+           "weeks": [
+            1,
+            3,
+            5
+           ]
           }
          ]
         },
@@ -751,6 +855,7 @@
       "knee",
       "lower-back"
      ],
+     "barbell": true,
      "updatedAt": 1773800000000,
      "sport": {
       "sport": "running",
@@ -899,6 +1004,21 @@
             "name": "Tricep Pushdown",
             "sets": 3,
             "archived": true
+           },
+           {
+            "id": "squat",
+            "name": "Squat",
+            "sets": 5,
+            "repLow": 5,
+            "repHigh": 8,
+            "main": true,
+            "rangeSource": "plan",
+            "loading": "fives",
+            "weeks": [
+             1,
+             3,
+             5
+            ]
            }
           ]
          },
@@ -918,6 +1038,7 @@
         "status": "active",
         "activatedAt": 1770000000000,
         "experience": "intermediate",
+        "templateId": "barbell-basics",
         "replacedBlockId": "block-0",
         "replacedProgram": [],
         "coachDecisions": [
@@ -973,6 +1094,21 @@
           "name": "Tricep Pushdown",
           "sets": 3,
           "archived": true
+         },
+         {
+          "id": "squat",
+          "name": "Squat",
+          "sets": 5,
+          "repLow": 5,
+          "repHigh": 8,
+          "main": true,
+          "rangeSource": "plan",
+          "loading": "fives",
+          "weeks": [
+           1,
+           3,
+           5
+          ]
          }
         ]
        },

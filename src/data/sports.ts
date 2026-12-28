@@ -76,6 +76,10 @@ export interface Slot {
   why?: string;
   /** the exercise a published plan uses here (planTemplates.ts), by name */
   original?: string;
+  /** the plan's own loading rule for that lift (loading.ts); dropped if another lift fills the slot */
+  loading?: string;
+  /** the block weeks (1-based) the slot is trained in; absent = every week */
+  weeks?: number[];
 }
 
 export interface DayTemplate {

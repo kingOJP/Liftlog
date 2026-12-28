@@ -615,6 +615,51 @@
    "now": 1773846000000
   },
   {
+   "name": "labels i",
+   "fn": "labels",
+   "args": [
+    {
+     "id": "i",
+     "name": "I",
+     "sets": 5,
+     "repLow": 5,
+     "repHigh": 8,
+     "weeks": [
+      2,
+      4,
+      6
+     ]
+    }
+   ],
+   "output": {
+    "label": "5 × 5–8",
+    "detail": "5 sets · 5–8 reps · even weeks",
+    "name": "I"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "labels j",
+   "fn": "labels",
+   "args": [
+    {
+     "id": "j",
+     "name": "J",
+     "sets": 3,
+     "weeks": [
+      3
+     ],
+     "progression": "manual"
+    }
+   ],
+   "output": {
+    "label": "3 sets",
+    "detail": "3 sets · week 3 · your own progression",
+    "name": "J"
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "rangeLabel",
    "fn": "rangeLabel",
    "args": [

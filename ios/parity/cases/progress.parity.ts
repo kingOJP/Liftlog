@@ -32,6 +32,15 @@ const plans: TrainingPlan[] = [{ id: 'p', goal: 'hypertrophy', origin: 'planned'
   id: 'b', name: 'B', focus: 'hypertrophy', startDate: '2026-01-05', program: [], intent: '', progression: '', status: 'active', activatedAt: 1,
   phases: ['accumulation', 'accumulation', 'accumulation', 'accumulation', 'accumulation', 'accumulation', 'accumulation', 'deload', 'accumulation', 'accumulation'],
 }] }];
+// A published plan's heavy day and light day for one lift, logged to exact targets (lighterDays)
+const DUAL: Session[] = [];
+const DUAL_LOGS: SetLog[] = [];
+for (let i = 0; i < 8; i++) {
+  const start = DEFAULT_NOW - (30 - i * 4) * DAY, heavy = i % 2 === 0;
+  DUAL.push({ id: i + 1, guid: `d${i}`, dayId: heavy ? 1 : 2, weekNumber: 1, startedAt: start, completedAt: start + 3_600_000 });
+  for (let k = 0; k < 3; k++) DUAL_LOGS.push({ id: DUAL_LOGS.length + 1, sessionId: i + 1, exerciseId: 'barbell-back-squat', setNumber: k + 1,
+    weight: (heavy ? 250 : 135) + i * 5, reps: heavy ? 3 : 10, repLow: heavy ? 3 : 10, repHigh: heavy ? 3 : 10 });
+}
 const GOALS: Goal[] = ['hypertrophy', 'strength', 'fat-loss', 'sport-support'];
 const obj = <V>(m: Map<string, V>) => Object.fromEntries(m);
 
@@ -49,6 +58,12 @@ it('progress fixture', () => {
         assessExercise(e, p, goal, 'Name', w ?? Infinity));
     }
   }
+  f.record('series dual', 'exercisePointSeries', [DUAL, DUAL_LOGS], (s: Session[], l: SetLog[]) => obj(exercisePointSeries(buildSnapshot(s, l))));
+  for (const g of GOALS) f.record(`dual ${g}`, 'assessSnapshot', [DUAL, DUAL_LOGS, g, []], (s: Session[], l: SetLog[], goal: Goal, p: TrainingPlan[]) => {
+    const a = assessSnapshot(buildSnapshot(s, l), goal, () => true, phaseResolverFor(p));
+    const d = progressDirections(a);
+    return { a: obj(a), up: [...d.up].sort(), down: [...d.down].sort(), stalled: [...d.stalled].sort() };
+  });
   for (const g of GOALS) {
     f.record(`snapshot ${g}`, 'assessSnapshot', [SESSIONS, LOGS, g, plans], (s: Session[], l: SetLog[], goal: Goal, p: TrainingPlan[]) => {
       const a = assessSnapshot(buildSnapshot(s, l), goal, () => true, phaseResolverFor(p));

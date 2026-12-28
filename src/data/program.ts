@@ -52,6 +52,16 @@ export interface Exercise {
   technique?: SetTechnique;
   grip?: Grip;
   limb?: Limb;
+  /**
+   * The published plan's own loading rule for this lift (an id in
+   * data/loading.ts). `sets`/`repLow`/`repHigh` are then the dose the coach
+   * uses once the rule has run its course. An id this build doesn't know is
+   * ignored, and so is the rule once the lifter edits the dose or takes over
+   * the progression.
+   */
+  loading?: string;
+  /** the block weeks (1-based) this slot is trained in; absent = every week */
+  weeks?: number[];
   archived?: boolean;
 }
 
@@ -205,13 +215,22 @@ export function slotDisplayName(ex: Pick<Exercise, 'name' | 'technique' | 'grip'
  * (`slotDisplayName`), where it can't be missed.
  */
 export function prescriptionDetail(
-  ex: Pick<Exercise, 'sets' | 'repLow' | 'repHigh' | 'progression' | 'technique' | 'grip' | 'limb'>,
+  ex: Pick<Exercise, 'sets' | 'repLow' | 'repHigh' | 'progression' | 'technique' | 'grip' | 'limb' | 'weeks'>,
 ): string {
   const sets = `${ex.sets} set${ex.sets === 1 ? '' : 's'}`;
-  const base = ex.repLow != null && ex.repHigh != null
+  let base = ex.repLow != null && ex.repHigh != null
     ? `${sets} · ${rangeLabel(ex.repLow, ex.repHigh)} reps`
     : sets;
+  if (ex.weeks) base = `${base} · ${weeksLabel(ex.weeks)}`;
   return ex.progression === 'manual' ? `${base} · your own progression` : base;
+}
+
+/** "odd weeks", "even weeks" or "weeks 2, 4" — when a slot isn't trained every week. */
+export function weeksLabel(weeks: number[]): string {
+  if (weeks.length > 2 && weeks.every((w, i) => w === weeks[0] + 2 * i) && weeks[0] <= 2) {
+    return weeks[0] === 1 ? 'odd weeks' : 'even weeks';
+  }
+  return `week${weeks.length === 1 ? '' : 's'} ${weeks.join(', ')}`;
 }
 
 // ── Calendar weeks (Monday-anchored) ─────────────────────────────────────────

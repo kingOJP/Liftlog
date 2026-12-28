@@ -45,6 +45,8 @@ it('planTemplates fixture', () => {
   };
   for (const goal of GOALS) for (const experience of EXP) for (const equipmentAccess of ACCESS) for (const daysPerWeek of [2, 3, 4, 5, 6])
     match(`match ${goal} ${experience} ${equipmentAccess} ${daysPerWeek}`, { goal, daysPerWeek, experience, equipmentAccess });
+  for (const goal of GOALS) for (const equipmentAccess of ACCESS) for (const barbell of [true, false]) for (const daysPerWeek of [2, 3, 4, 6])
+    match(`match ${goal} barbell=${barbell} ${equipmentAccess} ${daysPerWeek}`, { goal, daysPerWeek, experience: 'beginner', equipmentAccess, barbell });
   for (const priorityMuscles of [['Glutes'], ['Glutes', 'Delts'], ['Glutes', 'Delts', 'Chest'], ['Chest']] as MuscleGroup[][])
     for (const goal of ['hypertrophy', 'fat-loss', 'strength'] as Goal[])
       match(`match ${goal} priority ${priorityMuscles.join('-')}`, { goal, daysPerWeek: 4, experience: 'intermediate', priorityMuscles });

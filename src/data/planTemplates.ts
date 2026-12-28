@@ -7,21 +7,23 @@
 //
 // This file is data plus one matcher. The Swift copy is GENERATED from it
 // (ios/parity/cases/planTemplates.parity.ts), so a plan is only edited here.
-// Every plan below progresses by double progression in the original too, which
-// is what the coach already does — plans with their own loading rules (5/3/1,
-// GZCLP, …) need those rules built first.
+// Half of them progress by double progression in the original too, which is what
+// the coach already does. The others bring their own loading (5/3/1, GZCLP, …);
+// their slots name a rule in loading.ts, which runs it.
 //
 // Where each came from, and what was changed: docs/plan-templates.md.
 
 import type { MuscleGroup, MovementPattern } from './taxonomy';
-import type { EquipmentAccess, ExperienceLevel, Goal } from './plan';
+import type { EquipmentAccess, ExperienceLevel, Goal, PhaseKind } from './plan';
 import { goalLabel } from './plan';
 import type { DayTemplate, Slot } from './sports';
 import { EXERCISE_MAP } from './exercises';
 
 export type PlanTemplateId =
   | 'classic-upper-lower' | 'power-size' | 'dumbbell-full-body' | 'bodyweight-full-body'
-  | 'first-steps' | 'lean-strong' | 'five-day-hybrid' | 'glute-focus';
+  | 'first-steps' | 'lean-strong' | 'five-day-hybrid' | 'glute-focus'
+  | 'barbell-basics' | 'tiered-strength' | 'two-day-strength' | 'heavy-volume'
+  | 'advanced-power-size' | 'push-pull-legs' | 'powerlifting-base' | 'powerlifting-peak';
 
 export interface PlanTemplate {
   id: PlanTemplateId;
@@ -39,6 +41,19 @@ export interface PlanTemplate {
   equipment: EquipmentAccess[];
   /** only matched when the athlete made this muscle a priority */
   focusMuscle?: MuscleGroup;
+  /** needs barbell lifts from day one: a beginner is only matched when comfortable with them */
+  barbell?: boolean;
+  /**
+   * Run at the author's own set counts. The planner neither trims it to the
+   * weekly ceiling nor adds sets for a weak point, and says so.
+   */
+  asWritten?: boolean;
+  /** the weights start light by design, so the block needs no introductory week */
+  lightStart?: boolean;
+  /** a plan that is a fixed cycle: these weeks, whatever block length was picked */
+  phases?: PhaseKind[];
+  /** how its weights go up, in place of the planner's own explanation */
+  progression?: string;
   /** the session length the plan commits to */
   sessionMinutes: number;
   /** training days per week (as a string key) → that week's workouts */
@@ -366,6 +381,285 @@ const curvesC = (legSets: number): DayTemplate => ({
   ],
 });
 
+// ── Plans that bring their own loading ────────────────────────────────────────
+// `loading` names the rule in loading.ts that runs the lift; the sets and reps
+// beside it are the dose the coach uses once that rule hands over (and all the
+// time, when another lift has to fill the slot).
+
+const run = (loading: string, extra: Partial<Slot> = {}): Partial<Slot> => ({ ...heavy, loading, reuse: true, ...extra });
+const more = { reuse: true } as const;
+const ODD = [1, 3, 5, 7, 9, 11];
+const EVEN = [2, 4, 6, 8, 10, 12];
+
+const OHP = ['barbell-overhead-press', 'seated-db-overhead-press', 'machine-shoulder-press'];
+const DEADLIFT = ['conventional-deadlift', 'trap-bar-deadlift', 'romanian-deadlifts', 'dumbbell-rdl'];
+const CURL = ['dumbbell-curl', 'ez-bar-curls'];
+
+const squat = (dose: Range, extra: Partial<Slot>) => slot('Quads', ['Squat', 'Leg Press'], SQUAT, dose, extra);
+const bench = (dose: Range, extra: Partial<Slot>) => slot('Chest', ['Horizontal Press'], BENCH, dose, extra);
+const press = (dose: Range, extra: Partial<Slot>) => slot('Delts', ['Vertical Press'], OHP, dose, extra);
+const deadlift = (dose: Range, extra: Partial<Slot>) => slot('Hamstrings', ['Hip Hinge'], DEADLIFT, dose, extra);
+const barRow = (dose: Range, extra: Partial<Slot>) => slot('Upper Back', ['Row'], ROW, dose, extra);
+
+// ── Barbell Basics — StrongLifts 5×5 ──────────────────────────────────────────
+
+const basicsSquat = squat([3, 5, 8], run('fives'));
+const barbellBasics: DayTemplate[] = [
+  {
+    title: 'Full Body A — Squat, Bench, Row',
+    slots: [basicsSquat, bench([3, 5, 8], run('fives')), barRow([3, 5, 8], run('fives'))],
+  },
+  {
+    title: 'Full Body B — Squat, Press, Deadlift',
+    slots: [basicsSquat, press([3, 5, 8], run('fives')), deadlift([2, 5, 8], run('fives-deadlift'))],
+  },
+  {
+    title: 'Full Body A or B — they take turns',
+    slots: [
+      basicsSquat,
+      bench([3, 5, 8], run('fives', { weeks: ODD })),
+      barRow([3, 5, 8], run('fives', { weeks: ODD })),
+      press([3, 5, 8], run('fives', { weeks: EVEN })),
+      deadlift([2, 5, 8], run('fives-deadlift', { weeks: EVEN })),
+    ],
+  },
+];
+
+// ── Tiered Strength — GZCLP ───────────────────────────────────────────────────
+
+const T1: Range = [5, 3, 5];
+const T2: Range = [3, 6, 10];
+const tierPulldown = (extra: Partial<Slot> = {}) =>
+  slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, [3, 12, 15], { ...more, loading: 'tier3', ...extra });
+const tierRow = (extra: Partial<Slot> = {}) =>
+  slot('Upper Back', ['Row'], ['bent-over-db-row', 'seated-cable-row', 'chest-supported-row'], [3, 12, 15], { ...more, loading: 'tier3', ...extra });
+const tierC = (weeks?: number[]) => [
+  bench(T1, run('tier1-upper', { ...(weeks ? { weeks } : {}) })),
+  squat(T2, run('tier2-lower', { ...(weeks ? { weeks } : {}) })),
+  tierPulldown(weeks ? { weeks } : {}),
+];
+const tierD = (weeks?: number[]) => [
+  deadlift(T1, run('tier1-lower', { ...(weeks ? { weeks } : {}) })),
+  press(T2, run('tier2-upper', { ...(weeks ? { weeks } : {}) })),
+  tierRow(weeks ? { weeks } : {}),
+];
+const tierDays: DayTemplate[] = [
+  { title: 'Heavy Squat — with Bench, Lats', slots: [squat(T1, run('tier1-lower')), bench(T2, run('tier2-upper')), tierPulldown()] },
+  { title: 'Heavy Press — with Deadlift, Back', slots: [press(T1, run('tier1-upper')), deadlift(T2, run('tier2-lower')), tierRow()] },
+];
+
+// ── Two-Day Strength — Tactical Barbell Fighter ───────────────────────────────
+
+const pullUp = slot('Lats', ['Pull Up', 'Pull Down'], ['weighted-pull-ups', 'chin-ups', 'lat-pull-down'], [3, 3, 5], { ...heavy, reuse: true });
+const fighterDays: DayTemplate[] = [
+  { title: 'Strength A — Squat, Bench, Pull', slots: [squat([3, 3, 5], run('fighter-lower')), bench([3, 3, 5], run('fighter-upper')), pullUp] },
+  { title: 'Strength B — Squat, Bench, Pull, Deadlift', slots: [
+    squat([3, 3, 5], run('fighter-lower')), bench([3, 3, 5], run('fighter-upper')), pullUp, deadlift([3, 3, 5], run('fighter-lower')),
+  ] },
+];
+
+// ── Heavy + Volume — 5/3/1 Boring But Big ─────────────────────────────────────
+
+const BIG_DOSE: Range = [5, 5, 8];
+const TENS: Range = [5, 8, 10];
+const bigDays: DayTemplate[] = [
+  { title: 'Press — Shoulders, Lats', slots: [press(BIG_DOSE, run('531-upper')), slot('Lats', ['Pull Up', 'Pull Down'], ['chin-ups', 'lat-pull-down', 'dumbbell-pullover'], TENS)] },
+  { title: 'Deadlift — Glutes, Hamstrings, Abs', slots: [deadlift(BIG_DOSE, run('531-lower')), slot('Abs', ['Crunch'], ['hanging-leg-raise', 'cable-crunch', 'hanging-knee-raise'], TENS)] },
+  { title: 'Bench — Chest, Back', slots: [bench(BIG_DOSE, run('531-upper')), slot('Upper Back', ['Row'], ['bent-over-db-row', 'chest-supported-db-row'], TENS)] },
+  { title: 'Squat — Quads, Hamstrings', slots: [squat(BIG_DOSE, run('531-lower')), slot('Hamstrings', ['Leg Curl'], LYING_CURL, TENS)] },
+];
+
+// ── Advanced Power + Size — PHAT ──────────────────────────────────────────────
+
+const POWER: Range = [3, 3, 5];
+const speed = { loading: 'speed', reuse: true } as const;
+const SPEED_DOSE: Range = [6, 3, 5];
+const DB_BENCH = ['dumbbell-bench-press', 'flat-barbell-bench-press'];
+const phat: DayTemplate[] = [
+  {
+    title: 'Upper Power — Back, Chest, Shoulders, Arms',
+    slots: [
+      barRow(POWER, { main: true, reuse: true }),
+      slot('Lats', ['Pull Up', 'Pull Down'], ['weighted-pull-ups', 'lat-pull-down'], [2, 6, 10]),
+      slot('Lats', ['Pull Up', 'Pull Down'], ['chin-ups', 'lat-pull-down'], [2, 6, 10], { original: 'Rack Chins' }),
+      slot('Chest', ['Horizontal Press'], DB_BENCH, POWER, { main: true, reuse: true }),
+      slot('Chest', ['Dip', 'Horizontal Press'], ['weighted-dips', 'machine-chest-press'], [2, 6, 10]),
+      slot('Delts', ['Vertical Press'], ['seated-db-overhead-press', 'machine-shoulder-press'], [3, 6, 10], more),
+      slot('Biceps', ['Curl'], ['ez-bar-curls', 'barbell-curl'], [3, 6, 10]),
+      slot('Triceps', ['Tricep Extension'], ['skull-crushers', 'dumbbell-skull-crushers'], [3, 6, 10]),
+    ],
+  },
+  {
+    title: 'Lower Power — Quads, Hamstrings, Calves',
+    slots: [
+      squat(POWER, { ...heavy, reuse: true }),
+      slot('Quads', ['Squat', 'Leg Press'], ['hack-squat', 'leg-press'], [2, 6, 10], more),
+      slot('Quads', ['Leg Extension'], ['leg-extension'], [2, 6, 10], more),
+      slot('Hamstrings', ['Hip Hinge'], ['stiff-leg-deadlift', 'romanian-deadlifts'], [3, 5, 8], heavy),
+      slot('Hamstrings', ['Leg Curl'], LYING_CURL, [2, 6, 10], more),
+      slot('Calves', ['Calf Raise'], STANDING_CALF, [3, 6, 10], more),
+      slot('Calves', ['Calf Raise'], SEATED_CALF, [2, 6, 10], more),
+    ],
+  },
+  {
+    title: 'Back & Shoulders — Size',
+    slots: [
+      barRow(SPEED_DOSE, speed),
+      slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, [3, 8, 12], { ...more, original: 'Rack Chins' }),
+      slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row'], [3, 8, 12]),
+      slot('Upper Back', ['Row'], ['bent-over-db-row', 'chest-supported-db-row'], [2, 12, 15]),
+      slot('Lats', ['Pull Down'], ['straight-arm-pulldowns', 'dumbbell-pullover'], [2, 15, 20], { original: 'Close-Grip Pulldown' }),
+      slot('Delts', ['Vertical Press'], ['seated-db-overhead-press', 'machine-shoulder-press'], [3, 8, 12], more),
+      slot('Delts', ['Lateral Raise'], ['cable-lateral-raises', 'machine-lateral-raise'], [2, 12, 15], { original: 'Upright Row' }),
+      slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'machine-lateral-raise'], [3, 12, 20]),
+    ],
+  },
+  {
+    title: 'Legs — Size',
+    slots: [
+      squat(SPEED_DOSE, { ...speed, heavy: true }),
+      slot('Quads', ['Squat', 'Leg Press'], ['hack-squat', 'leg-press'], [3, 8, 12], more),
+      slot('Quads', ['Leg Press', 'Squat'], ['leg-press', 'smith-machine-squat'], [2, 12, 15], more),
+      slot('Quads', ['Leg Extension'], ['leg-extension'], [3, 15, 20], more),
+      slot('Hamstrings', ['Hip Hinge'], ['romanian-deadlifts', 'dumbbell-rdl'], [3, 8, 12], heavy),
+      slot('Hamstrings', ['Leg Curl'], LYING_CURL, [2, 12, 15], more),
+      slot('Hamstrings', ['Leg Curl'], ['seated-leg-curl', 'standing-leg-curl'], [2, 15, 20]),
+      slot('Calves', ['Calf Raise'], ['leg-press-calf-raise', 'donkey-calf-raise', 'standing-calf-raises'], [4, 10, 15], { original: 'Donkey Calf Raise' }),
+      slot('Calves', ['Calf Raise'], SEATED_CALF, [3, 15, 20], more),
+    ],
+  },
+  {
+    title: 'Chest & Arms — Size',
+    slots: [
+      slot('Chest', ['Horizontal Press'], DB_BENCH, SPEED_DOSE, speed),
+      slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press'], [3, 8, 12]),
+      slot('Chest', ['Horizontal Press'], ['machine-chest-press', 'incline-machine-chest-press'], [3, 12, 15], more),
+      slot('Chest', ['Fly'], ['low-to-high-cable-fly', 'incline-dumbbell-fly', 'cable-fly'], [2, 15, 20], { original: 'Incline Cable Fly' }),
+      slot('Biceps', ['Curl'], ['preacher-curls', 'machine-preacher-curl'], [3, 8, 12]),
+      slot('Biceps', ['Curl'], ['concentration-curl', 'dumbbell-curl'], [2, 12, 15]),
+      slot('Biceps', ['Curl'], ['incline-db-curls', 'cable-curls'], [2, 15, 20], { original: 'Spider Curl' }),
+      slot('Triceps', ['Tricep Extension'], ['seated-ez-bar-overhead-ext', 'overhead-tricep-ext'], [3, 8, 12], { original: 'Seated Tricep Extension' }),
+      slot('Triceps', ['Tricep Extension'], ['cable-pushdown', 'tricep-cable-pushdown'], [2, 12, 15]),
+      slot('Triceps', ['Tricep Extension'], ['cable-kick-backs', 'dumbbell-kickbacks'], [2, 15, 20]),
+    ],
+  },
+];
+
+// ── Push / Pull / Legs — Reddit PPL ───────────────────────────────────────────
+
+const pplPull = (lead: Slot): DayTemplate => ({
+  title: 'Pull — Back, Rear Delts, Biceps',
+  slots: [
+    lead,
+    slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, [3, 8, 12], more),
+    slot('Upper Back', ['Row'], ['seated-cable-row', 'chest-supported-row'], [3, 8, 12], more),
+    slot('Delts', ['Face Pull', 'Reverse Fly'], ['face-pulls', 'reverse-pec-deck'], [5, 15, 20], more),
+    slot('Biceps', ['Curl'], ['hammer-curls'], [4, 8, 12], more),
+    slot('Biceps', ['Curl'], CURL, [4, 8, 12], more),
+  ],
+});
+const pplPush = (lead: Slot, second: Slot): DayTemplate => ({
+  title: 'Push — Chest, Shoulders, Triceps',
+  slots: [
+    lead, second,
+    slot('Chest', ['Horizontal Press'], ['incline-dumbbell-press', 'incline-machine-chest-press'], [3, 8, 12], more),
+    slot('Triceps', ['Tricep Extension'], ['cable-pushdown', 'tricep-cable-pushdown'], [3, 8, 12], more),
+    slot('Triceps', ['Tricep Extension'], ['overhead-tricep-ext', 'overhead-db-tricep-ext'], [3, 8, 12], more),
+    slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'cable-lateral-raises'], [6, 15, 20], more),
+  ],
+});
+const pplLegs: DayTemplate = {
+  title: 'Legs — Quads, Hamstrings, Calves',
+  slots: [
+    squat([3, 5, 8], run('ppl-squat')),
+    slot('Hamstrings', ['Hip Hinge'], ['romanian-deadlifts', 'dumbbell-rdl'], [3, 8, 12], { ...heavy, reuse: true }),
+    slot('Quads', ['Leg Press', 'Squat'], LEG_PRESS, [3, 8, 12], more),
+    slot('Hamstrings', ['Leg Curl'], LEG_CURL, [3, 8, 12], more),
+    slot('Calves', ['Calf Raise'], STANDING_CALF, [5, 8, 12], more),
+  ],
+};
+const TOP_SETS: Range = [4, 5, 8];
+const pplDays: DayTemplate[] = [
+  pplPull(deadlift([3, 5, 8], run('ppl-deadlift'))),
+  pplPush(bench(TOP_SETS, run('ppl-upper')), press([3, 8, 12], more)),
+  pplLegs,
+  pplPull(barRow(TOP_SETS, run('ppl-upper'))),
+  pplPush(press(TOP_SETS, run('ppl-upper')), bench([3, 8, 12], more)),
+  pplLegs,
+];
+
+// ── Powerlifting Base — nSuns 5/3/1 LP ────────────────────────────────────────
+
+const LEAD: Range = [5, 3, 5];
+const SECOND: Range = [4, 5, 8];
+const ASSIST: Range = [3, 8, 12];
+const nsunsBenchVolume: DayTemplate = {
+  title: 'Bench Volume — with Press, Lats, Biceps',
+  slots: [
+    bench([5, 4, 6], run('nsuns-volume')), press(SECOND, run('nsuns-second-upper')),
+    slot('Lats', ['Pull Down', 'Pull Up'], PULLDOWN, ASSIST),
+    slot('Biceps', ['Curl'], CURL, ASSIST),
+  ],
+};
+const nsunsSquat: DayTemplate = {
+  title: 'Squat — with Sumo Deadlift, Abs',
+  slots: [
+    squat(LEAD, run('nsuns-main')),
+    slot('Glutes', ['Hip Hinge', 'Hip Thrust'], ['sumo-deadlift', 'hip-thrusts'], SECOND, run('nsuns-second-lower')),
+    slot('Abs', ['Crunch'], ['hanging-leg-raise', 'cable-crunch'], ASSIST),
+    slot('Quads', ['Leg Extension'], ['leg-extension', 'bulgarian-split-squat'], ASSIST),
+  ],
+};
+const nsunsPress: DayTemplate = {
+  title: 'Overhead Press — with Incline, Delts',
+  slots: [
+    press(LEAD, run('nsuns-main')),
+    slot('Chest', ['Horizontal Press'], ['incline-barbell-press', 'incline-dumbbell-press'], SECOND, run('nsuns-second-upper')),
+    slot('Delts', ['Lateral Raise'], ['dumbbell-lateral-raises', 'cable-lateral-raises'], [3, 12, 15]),
+    slot('Delts', ['Face Pull', 'Reverse Fly'], ['face-pulls', 'dumbbell-rear-delt-fly'], [3, 12, 15]),
+  ],
+};
+const nsunsDeadlift: DayTemplate = {
+  title: 'Deadlift — with Front Squat, Lats, Abs',
+  slots: [
+    deadlift(LEAD, run('nsuns-deadlift')),
+    slot('Quads', ['Squat', 'Leg Press'], ['front-squat', 'hack-squat', 'leg-press'], SECOND, run('nsuns-second-lower')),
+    slot('Lats', ['Pull Up', 'Pull Down'], ['chin-ups', 'lat-pull-down', 'dumbbell-pullover'], ASSIST),
+    slot('Abs', ['Plank', 'Crunch'], ['ab-wheel-rollout', 'cable-crunch', 'machine-crunch'], ASSIST),
+  ],
+};
+const nsunsBench: DayTemplate = {
+  title: 'Heavy Bench — with Close Grip, Arms',
+  slots: [
+    bench(LEAD, run('nsuns-bench')),
+    slot('Triceps', ['Horizontal Press', 'Tricep Extension'], ['close-grip-bench-press', 'skull-crushers'], SECOND, run('nsuns-second-upper')),
+    slot('Upper Back', ['Row'], ['bent-over-db-row', 'seated-cable-row'], ASSIST),
+    slot('Biceps', ['Curl'], ['hammer-curls', 'cable-curls'], ASSIST),
+  ],
+};
+
+// ── Powerlifting Peak — Candito 6 Week Strength ───────────────────────────────
+
+const PEAK_DOSE: Range = [4, 3, 6];
+const stiffLeg = (sets: number, weeks: number[]) =>
+  slot('Hamstrings', ['Hip Hinge'], ['stiff-leg-deadlift', 'romanian-deadlifts'], [sets, 6, 8], { ...heavy, reuse: true, weeks });
+const canditoUpper = (title: string, loading: string, phases?: DayTemplate['phases']): DayTemplate => ({
+  title,
+  slots: [
+    bench(PEAK_DOSE, run(loading)),
+    slot('Upper Back', ['Row'], ['bent-over-db-row', 'chest-supported-row'], [4, 8, 12], more),
+    slot('Delts', ['Vertical Press'], ['seated-db-overhead-press', 'machine-shoulder-press'], [4, 8, 12], more),
+    slot('Lats', ['Pull Up', 'Pull Down'], ['weighted-pull-ups', 'lat-pull-down', 'chin-ups'], [4, 6, 10], more),
+  ],
+  ...(phases ? { phases } : {}),
+});
+const canditoDays: DayTemplate[] = [
+  { title: 'Lower A — Squat, Deadlift', slots: [squat(PEAK_DOSE, run('candito-squat-a')), deadlift([2, 3, 6], run('candito-deadlift-a')), stiffLeg(3, [2, 4])] },
+  canditoUpper('Upper A — Bench, Back, Shoulders', 'candito-bench-a'),
+  { title: 'Lower B — Squat, Deadlift', slots: [squat(PEAK_DOSE, run('candito-squat-b')), deadlift([2, 3, 6], run('candito-deadlift-b')), stiffLeg(2, [2, 3])] },
+  canditoUpper('Upper B — Bench, Back, Shoulders', 'candito-bench-b', ['accumulation', 'intensification', 'deload']),
+];
+
 // ── The registry ──────────────────────────────────────────────────────────────
 // Order breaks ties, so the more specific plan comes first.
 
@@ -492,6 +786,140 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     sessionMinutes: 80,
     layouts: { 5: pplul },
   },
+  {
+    id: 'barbell-basics',
+    name: 'Barbell Basics',
+    source: 'StrongLifts 5×5 by Mehdi',
+    sourceShort: 'StrongLifts 5×5',
+    blurb: 'Five barbell lifts, three full-body days, five sets of five. You start light and add 5 lbs every session, which is the fastest way to get strong while everything is still new.',
+    goals: { strength: 5, general: 4 },
+    levels: { beginner: 1 },
+    equipment: ['full-gym', 'home-rack'],
+    barbell: true,
+    asWritten: true,
+    lightStart: true,
+    progression: 'For the first four weeks, every session you finish adds 5 lbs to the lift (10 on the deadlift). The deadlift is one hard set of five, because the squats already train the same muscles three times a week.',
+    sessionMinutes: 55,
+    layouts: { 3: barbellBasics },
+  },
+  {
+    id: 'tiered-strength',
+    name: 'Tiered Strength',
+    source: 'GZCLP by Cody Lefever',
+    sourceShort: 'GZCLP',
+    blurb: 'Each day has one lift heavy, one at medium weight and one light for high reps. Weight goes up every session, and when you miss, the sets get shorter so the weight can stay.',
+    goals: { strength: 5 },
+    levels: { beginner: 1, intermediate: 1 },
+    equipment: ['full-gym', 'home-rack'],
+    barbell: true,
+    asWritten: true,
+    lightStart: true,
+    progression: 'For the first four weeks, every session you finish adds 5 lbs to an upper-body lift and 10 to a lower-body one. Miss reps on the heavy lift and 5 sets of 3 becomes 6 of 2, then 10 of 1, at the same weight. The light lift goes up once its last set reaches 25 reps.',
+    sessionMinutes: 45,
+    layouts: {
+      3: [...tierDays, { title: 'Heavy Bench or Heavy Deadlift — they take turns', slots: [...tierC(ODD), ...tierD(EVEN)] }],
+      4: [
+        ...tierDays,
+        { title: 'Heavy Bench — with Squat, Lats', slots: tierC() },
+        { title: 'Heavy Deadlift — with Press, Back', slots: tierD() },
+      ],
+    },
+  },
+  {
+    id: 'two-day-strength',
+    name: 'Two-Day Strength',
+    source: 'the Fighter plan in Tactical Barbell by K. Black',
+    sourceShort: 'Tactical Barbell Fighter',
+    blurb: 'Two short, heavy days for people with other things going on. A few hard sets on the lifts that matter, well short of failure, with a weekly wave that takes the weight up as the reps come down.',
+    goals: { strength: 5, general: 3 },
+    levels: { intermediate: 2, advanced: 1 },
+    equipment: ['full-gym', 'home-rack'],
+    asWritten: true,
+    phases: ['accumulation', 'accumulation', 'intensification', 'accumulation', 'accumulation', 'intensification'],
+    progression: 'The weights follow a three-week wave you run twice: sets of 5 at 75%, then 80%, then sets of 3 at 90% of your training max, which is 90% of your one-rep max. Get the reps every week and the training max goes up 5 lbs for the bench and 10 for the squat and deadlift in the next block. The coach runs the pull-ups.',
+    sessionMinutes: 50,
+    layouts: { 2: fighterDays },
+  },
+  {
+    id: 'heavy-volume',
+    name: 'Heavy + Volume',
+    source: '5/3/1 Boring But Big by Jim Wendler',
+    sourceShort: '5/3/1 Boring But Big',
+    blurb: 'One big lift a day. Three heavy sets for strength, the last for as many reps as you have, then five sets of ten at half the weight for size.',
+    goals: { strength: 5, hypertrophy: 3 },
+    levels: { intermediate: 2, advanced: 1 },
+    equipment: ['full-gym', 'home-rack'],
+    asWritten: true,
+    phases: ['accumulation', 'accumulation', 'intensification', 'accumulation', 'accumulation', 'intensification', 'deload'],
+    progression: 'The heavy sets move in three-week waves: fives, then threes, then up to a single, all from a training max set at 90% of your one-rep max. Finish a wave with every rep and the training max goes up 5 lbs for the bench and press, 10 for the squat and deadlift. Week 7 is the light one. The coach runs the assistance lift.',
+    sessionMinutes: 50,
+    layouts: { 4: bigDays },
+  },
+  {
+    id: 'advanced-power-size',
+    name: 'Advanced Power + Size',
+    source: 'PHAT by Layne Norton',
+    sourceShort: 'PHAT',
+    blurb: 'Two heavy days, then three high-volume days that open with fast, light work on the same lifts. It is a lot of training on purpose, and only worth it once four days has stopped being enough.',
+    goals: { hypertrophy: 4, strength: 3 },
+    levels: { advanced: 2 },
+    equipment: ['full-gym'],
+    asWritten: true,
+    progression: 'The heavy and high-volume sets run on the coach: reach the top of the rep range and the weight goes up. The speed sets are always 65% of your heavy-day weight, moved fast, and follow it up.',
+    sessionMinutes: 95,
+    layouts: { 5: phat },
+  },
+  {
+    id: 'push-pull-legs',
+    name: 'Push / Pull / Legs',
+    source: 'the Reddit PPL by Metallicadpa',
+    sourceShort: 'the Reddit PPL',
+    blurb: 'Six days, every muscle twice a week. Each day opens with one heavy barbell lift that goes up every session, then higher-rep work for size.',
+    goals: { hypertrophy: 4, general: 3 },
+    levels: { intermediate: 2, advanced: 1 },
+    equipment: ['full-gym'],
+    asWritten: true,
+    lightStart: true,
+    progression: 'For the first four weeks, the opening lift of each day goes up 5 lbs every session you finish (10 on the deadlift), and its last set is for as many reps as you have. The coach runs everything after it.',
+    sessionMinutes: 85,
+    layouts: { 6: pplDays },
+  },
+  {
+    id: 'powerlifting-base',
+    name: 'Powerlifting Base',
+    source: 'nSuns 5/3/1 LP',
+    sourceShort: 'nSuns',
+    blurb: 'Nine sets of a competition lift, then eight of its closest relative. High volume at real weights, with one all-out set a week that decides how fast you go up.',
+    goals: { strength: 4 },
+    levels: { intermediate: 2, advanced: 1 },
+    equipment: ['full-gym', 'home-rack'],
+    asWritten: true,
+    lightStart: true,
+    progression: 'For the first four weeks, the heaviest set of each main lift is for as many reps as you have, and it sets the next week: 2 or 3 reps adds 5 lbs to your training max, 4 or 5 adds 10, and 6 or more adds 15. The second lift goes up 5 lbs (10 for the lower body) each week you get every rep.',
+    sessionMinutes: 85,
+    layouts: {
+      4: [nsunsBenchVolume, nsunsSquat, nsunsDeadlift, nsunsBench],
+      5: [nsunsBenchVolume, nsunsSquat, nsunsPress, nsunsDeadlift, nsunsBench],
+    },
+  },
+  {
+    id: 'powerlifting-peak',
+    name: 'Powerlifting Peak',
+    source: 'the 6 Week Strength Program by Jonnie Candito',
+    sourceShort: 'Candito\'s 6 Week Strength Program',
+    blurb: 'Six weeks that build to a new best on the squat, bench and deadlift. The weights climb as the sets drop away, and week 5 is one all-out set of each.',
+    goals: { strength: 5 },
+    levels: { intermediate: 1, advanced: 2 },
+    equipment: ['full-gym', 'home-rack'],
+    asWritten: true,
+    phases: ['accumulation', 'accumulation', 'intensification', 'intensification', 'peak', 'deload'],
+    progression: 'Every weight is a percentage of your one-rep max, laid out week by week: sets of 6 to 8 at 70–80%, then 85%, then triples at 90%. In week 5 you take 97.5% for up to 4 reps, which shows your new max. Week 6 is the light one: the opening weights for half the sets. Miss reps and the weeks after it come down a little.',
+    sessionMinutes: 60,
+    layouts: {
+      4: canditoDays,
+      5: [...canditoDays, canditoUpper('Upper C — Bench, Back, Shoulders', 'candito-bench-c', ['accumulation'])],
+    },
+  },
 ];
 
 export function planTemplate(id: string | null | undefined): PlanTemplate | null {
@@ -518,10 +946,16 @@ export interface TemplateQuery {
   experience: ExperienceLevel;
   equipmentAccess?: EquipmentAccess;
   priorityMuscles?: MuscleGroup[];
+  /** a beginner who already knows the barbell lifts */
+  barbell?: boolean;
 }
 
 /** Flagging more muscles than this is asking for balance, not for a specialization. */
 const MAX_FOCUS_MUSCLES = 2;
+
+/** Barbell plans are for beginners who said they know the lifts; anyone else can run them. */
+const knowsTheLifts = (t: PlanTemplate, q: TemplateQuery) =>
+  !t.barbell || q.experience !== 'beginner' || q.barbell === true;
 
 /**
  * The published plans that suit this athlete, best first. Empty when none does,
@@ -533,7 +967,7 @@ export function matchTemplates(q: TemplateQuery): PlanTemplate[] {
   const fit = (t: PlanTemplate): number => {
     const goal = t.goals[q.goal] ?? 0;
     const level = t.levels[q.experience] ?? 0;
-    if (!goal || !level || !templateLayout(t, q.daysPerWeek, q.experience) || !t.equipment.includes(access)) return 0;
+    if (!goal || !level || !templateLayout(t, q.daysPerWeek, q.experience) || !t.equipment.includes(access) || !knowsTheLifts(t, q)) return 0;
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) return 0;
     return goal + level;
   };
@@ -569,6 +1003,9 @@ const MAX_MORE_DAYS = 1;
 // What each compromise costs in the ranking. Giving up the athlete's own number
 // of days matters most, and asking for a day more matters more than a day less.
 const GOAL_COST = 1;
+// A plan built only to move the squat, bench and deadlift is a bigger ask of
+// someone who wants something else than one day less is
+const LIFTING_ONLY_COST = 4;
 const DUMBBELL_COST = 1;
 const BODYWEIGHT_COST = 2;
 const OWN_LAYOUT_COST = 2;
@@ -605,7 +1042,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
   }));
 
   for (const t of PLAN_TEMPLATES) {
-    if (exact.includes(t) || !t.levels[q.experience]) continue;
+    if (exact.includes(t) || !t.levels[q.experience] || !knowsTheLifts(t, q)) continue;
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) continue;
     // A rack or a gym also has everything a dumbbell or bodyweight plan needs
     const lighterGear = !t.equipment.includes(access);
@@ -626,7 +1063,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
           lighterGear ? 'Uses less equipment than you have.' : '',
         ].filter(Boolean).join(' '),
       },
-      cost: dayCost(d - days) + (nearGoal ? GOAL_COST : 0) + (!lighterGear ? 0 : t.equipment.includes('dumbbells-only') ? DUMBBELL_COST : BODYWEIGHT_COST),
+      cost: dayCost(d - days) + (!nearGoal ? 0 : nearGoal === 'strength' && Object.keys(t.goals).length === 1 ? LIFTING_ONLY_COST : GOAL_COST) + (!lighterGear ? 0 : t.equipment.includes('dumbbells-only') ? DUMBBELL_COST : BODYWEIGHT_COST),
     });
   }
 

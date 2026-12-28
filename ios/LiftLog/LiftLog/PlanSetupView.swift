@@ -15,10 +15,10 @@ struct PlanSetupView: View {
 
     // ── The question flow ──
     enum Question: Hashable {
-        case goal, experience, trainingAge, days, equipment, injuries, priority, schedule, startDate
+        case goal, experience, trainingAge, days, equipment, barbell, injuries, priority, schedule, startDate
         case sport, sportEvent, raceProximity, sportLoad, weakLink, niggles, sportWeeks
     }
-    private static let baseOrder: [Question] = [.goal, .experience, .trainingAge, .days, .equipment, .injuries, .priority, .schedule, .startDate]
+    private static let baseOrder: [Question] = [.goal, .experience, .trainingAge, .days, .equipment, .barbell, .injuries, .priority, .schedule, .startDate]
     // Supporting another sport asks a different set of questions (see the web
     // wizard): the sport and its hours set the ceiling, the distance sets the
     // rep ranges, race proximity sets how much of the block builds vs holds.
@@ -53,6 +53,8 @@ struct PlanSetupView: View {
     @State private var trainingAgeMonths: Double?
     @State private var daysPerWeek = 3
     @State private var equipment: EquipmentAccess = .fullGym
+    /// A beginner who already knows the barbell lifts; nil = not asked yet
+    @State private var barbell: Bool?
     @State private var injuries = ""
     @State private var injuryAreas: [InjuryArea] = []
     @State private var priorityMuscles: [MuscleGroup] = []
@@ -81,7 +83,15 @@ struct PlanSetupView: View {
     struct AddTarget: Identifiable { let dayId: Int; let replacing: String?; var id: String { "\(dayId):\(replacing ?? "+")" } }
 
     private var order: [Question] {
-        guard goal == .sportSupport else { return Self.baseOrder }
+        guard goal == .sportSupport else {
+            // Beginners start on machines and dumbbells. One who already knows the
+            // barbell lifts has other plans open to them, so they are asked, but
+            // only when one of those plans fits the rest of their answers.
+            let ask = experience == .beginner && PlanTemplates.all.contains {
+                $0.barbell == true && $0.goals[goal.rawValue] != nil && $0.levels[ExperienceLevel.beginner.rawValue] != nil && $0.equipment.contains(equipment)
+            }
+            return ask ? Self.baseOrder : Self.baseOrder.filter { $0 != .barbell }
+        }
         // Triathlon is the only multi-sport event, so the only one with a weak link.
         return Self.sportOrder.filter { $0 != .weakLink || sport.sport == .triathlon }
     }
@@ -115,6 +125,7 @@ struct PlanSetupView: View {
         trainingAgeMonths = saved.trainingAgeMonths
         daysPerWeek = saved.daysPerWeek
         equipment = saved.equipment
+        barbell = saved.barbell
         injuries = saved.injuries
         injuryAreas = saved.injuryAreas ?? []
         priorityMuscles = saved.priorityMuscles
@@ -151,6 +162,7 @@ struct PlanSetupView: View {
         p.injuries = injuries.trimmingCharacters(in: .whitespacesAndNewlines)
         p.injuryAreas = injuryAreas
         p.equipment = equipment
+        p.barbell = barbell
         p.daysPerWeek = daysPerWeek
         p.experience = experience
         p.trainingAgeMonths = trainingAgeMonths
@@ -191,7 +203,8 @@ struct PlanSetupView: View {
             includeDeload: includeDeload, openWithRecovery: openWithRecovery, startDate: startDateValue,
             experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
             injuries: injuries.trimmingCharacters(in: .whitespacesAndNewlines), injuryAreas: injuryAreas,
-            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal)
+            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal,
+            previousTemplateId: PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil)
         let retro = plannerRetro, phaseOf = PlanStore.getPhaseResolver()
         func build(_ i: PlannerInput) -> PlanProposal {
             Planner.buildPlanProposal(i, model.program, snapshot, retro, phaseOf: phaseOf)
@@ -199,7 +212,7 @@ struct PlanSetupView: View {
         // The recommended plan and the two others, built up front so choosing
         // between them is instant. A sport-support block has only the one.
         options = PlanTemplates.choices(TemplateQuery(
-            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles
+            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles, barbell: barbell
         )).map { c in
             var i = input
             i.daysPerWeek = c.daysPerWeek
@@ -318,6 +331,14 @@ struct PlanSetupView: View {
                 option(e.label, e.blurb, active: equipment.rawValue == e.id) {
                     pick { if let v = EquipmentAccess(rawValue: e.id) { equipment = v } }
                 }
+            }
+        case .barbell:
+            header("Are you comfortable with barbell lifts?", "The squat, bench press, overhead press and deadlift.")
+            option("Not yet", "Start on machines and dumbbells, which build the same muscle and are easier to learn", active: barbell == false) {
+                pick { barbell = false }
+            }
+            option("Yes, I know the lifts", "Opens up plans built on the barbell from day one", active: barbell == true) {
+                pick { barbell = true }
             }
         case .injuries:
             header("Any injuries or movements to avoid?", "Tap what's bothering you — each one routes the plan around it. Add detail below if it helps.", optional: true)
@@ -597,7 +618,7 @@ struct PlanSetupView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ProgramMath.slotDisplayName(ex)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
                         .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
-                    Text(ProgramMath.prescriptionLabel(ex) + (ex.repLow != nil && Catalog.isTimedExercise(ex.id) ? "s" : ""))
+                    Text((Loading.openingLabel(ex) ?? ProgramMath.prescriptionLabel(ex)) + (ex.weeks.map { " · \(ProgramMath.weeksLabel($0))" } ?? "") + (ex.repLow != nil && Catalog.isTimedExercise(ex.id) ? "s" : ""))
                         .font(.caption).monospacedDigit().foregroundStyle(Theme.muted)
                 }
                 Spacer()

@@ -126,10 +126,13 @@ public struct DraftSet: Codable, Hashable, Sendable {
     public var limb: Limb?
     /// When the set was logged (epoch ms); survives an app kill with the rest of the draft.
     public var at: Double?
+    /// The set's own target, when a published plan's loading rule set one.
+    public var repLow: Int?
+    public var repHigh: Int?
 
     public init(weight: Double, reps: Double, warmup: Bool? = nil, technique: SetTechnique? = nil, grip: Grip? = nil,
-                limb: Limb? = nil, at: Double? = nil) {
-        self.at = at
+                limb: Limb? = nil, at: Double? = nil, repLow: Int? = nil, repHigh: Int? = nil) {
+        self.at = at; self.repLow = repLow; self.repHigh = repHigh
         self.weight = weight; self.reps = reps; self.warmup = warmup == true ? true : nil; self.technique = technique; self.grip = grip
         self.limb = limb
     }

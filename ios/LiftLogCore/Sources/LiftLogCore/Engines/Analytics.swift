@@ -211,4 +211,32 @@ public enum Analytics {
         }
         return MuscleHeadTotals(byHead: byHead, unspecified: unspecified)
     }
+
+    // MARK: A lift with a heavy day and a light day
+
+    static let sameWeekMs = 10 * 86_400_000.0
+    /// a day whose strength estimate is under this share of the best day's is a lighter dose
+    static let sameDoseShare = 0.95
+
+    public struct DoseSession: Codable, Hashable, Sendable {
+        public var ts: Double
+        public var dayId: Int
+        public var e1rm: Double
+        public var exact: Bool
+    }
+
+    /// The workout days that train a lift at a published plan's lighter dose, so
+    /// a trend can follow the heavy one — see lighterDays in analytics.ts.
+    public static func lighterDays(_ sessions: [DoseSession]) -> Set<Int> {
+        let latest = JS.max(sessions.map(\.ts))
+        let recent = sessions.filter { latest - $0.ts < sameWeekMs }.jsSorted { $0.ts - $1.ts }
+        if !recent.contains(where: \.exact) { return [] }
+        var byDay: [Int: Double] = [:] // the day's latest session wins
+        for s in recent { byDay[s.dayId] = s.e1rm }
+        let best = JS.max(Array(byDay.values))
+        return Set(byDay.filter { $0.value < best * sameDoseShare }.keys)
+    }
+
+    /// Was any set done to an exact target, the way a published plan's rules log it?
+    public static func hasExactTarget(_ sets: [SetLog]) -> Bool { sets.contains { $0.repLow != nil && $0.repLow == $0.repHigh } }
 }

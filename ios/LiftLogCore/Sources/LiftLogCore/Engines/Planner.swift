@@ -21,16 +21,22 @@ public struct PlannerInput: Codable, Hashable, Sendable {
     public var focusExerciseIds: [String]?
     /// build the block from this published plan (PlanTemplates) instead of a generated split
     public var templateId: String?
+    /// The plan the running (or last) block was built from. Repeating it keeps the
+    /// coach on the lifts it had already taken over.
+    public var previousTemplateId: String?
+    /// a beginner who already knows the barbell lifts
+    public var barbell: Bool?
 
     public init(goal: Goal, daysPerWeek: Int, weeks: Double, includeDeload: Bool, openWithRecovery: Bool, startDate: String,
                 notes: String = "", experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
                 priorityMuscles: [MuscleGroup]? = nil, injuries: String? = nil, injuryAreas: [InjuryArea]? = nil,
-                sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil, templateId: String? = nil) {
+                sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil, templateId: String? = nil,
+                previousTemplateId: String? = nil, barbell: Bool? = nil) {
         self.goal = goal; self.daysPerWeek = daysPerWeek; self.weeks = weeks; self.includeDeload = includeDeload
         self.openWithRecovery = openWithRecovery; self.startDate = startDate; self.notes = notes; self.experience = experience
         self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.injuries = injuries
         self.injuryAreas = injuryAreas; self.sport = sport; self.previousGoal = previousGoal; self.focusExerciseIds = focusExerciseIds
-        self.templateId = templateId
+        self.templateId = templateId; self.previousTemplateId = previousTemplateId; self.barbell = barbell
     }
 }
 
@@ -334,7 +340,7 @@ public enum Planner {
         let days = (PlanTemplates.layout(t, input.daysPerWeek, input.experience) ?? []).map { day -> DayTemplate in
             var day = day
             day.slots = day.slots.map { slot in
-                if slot.heavy == true { return slot }
+                if slot.heavy == true || slot.loading != nil { return slot }
                 var s = slot
                 s.preferIds = slot.preferIds?.filter { Catalog.withinLevel($0, input.experience) }
                 return s
@@ -350,7 +356,13 @@ public enum Planner {
         // reps, or the other way round; and slow negatives keep their own range.
         var written = p.unit
         if slot.original != nil, let first = slot.preferIds?.first { written = Catalog.unitFor(first) }
-        if let d = slot.dose, written == p.unit, !(Dosage.isNegativeOnly(p.id) && d.repHigh > Dosage.negativeReps.high) { return RepPrescription(sets: d.sets, repLow: d.repLow, repHigh: d.repHigh) }
+        if let d = slot.dose, written == p.unit, !(Dosage.isNegativeOnly(p.id) && d.repHigh > Dosage.negativeReps.high) {
+            // The plan's own loading may open on triples; what the coach takes over
+            // with keeps a beginner's floor
+            let low = experience == .beginner && written == .reps && d.repLow < Dosage.beginnerRepFloor
+            return RepPrescription(sets: d.sets, repLow: low ? Dosage.beginnerRepFloor : d.repLow,
+                                   repHigh: low ? max(d.repHigh, Dosage.beginnerRepFloor + 3) : d.repHigh)
+        }
         return Dosage.dosage(goal, DosageSlot(main: slot.main), p, experience)
     }
 
@@ -390,8 +402,16 @@ public enum Planner {
     }
 
     public static func buildPhases(_ input: PlannerInput, _ previousRetro: BlockRetrospective? = nil,
-                                   _ change: StimulusChange = StimulusChange()) -> SportPhases {
-        let intro = introWeeksFor(input.experience, input.weeks, change, input.openWithRecovery)
+                                   _ change: StimulusChange = StimulusChange(), _ template: PlanTemplate? = nil) -> SportPhases {
+        // A published cycle is its own schedule, week for week
+        if let template, let phases = template.phases {
+            let n = phases.count
+            let rather = Double(n) == input.weeks ? "" : " rather than the \(JS.string(input.weeks)) you picked"
+            return SportPhases(phases: phases, notes: ["\(template.name) is a fixed \(n)-week cycle, so the block runs \(n) weeks\(rather)."], warnings: [])
+        }
+        let lightStart = template?.lightStart == true
+        let intro = lightStart ? IntroWeeks(weeks: 0, reason: nil)
+            : introWeeksFor(input.experience, input.weeks, change, input.openWithRecovery)
         if input.goal == .sportSupport, let sport = input.sport {
             var out = Sports.buildSportPhases(input.weeks, sport.proximity, sport.sport, intro.weeks)
             if intro.weeks > 0, let r = intro.reason { out.notes.insert(r, at: 0) }
@@ -400,7 +420,7 @@ public enum Planner {
         var notes: [String] = [], warnings: [String] = []
         let weeks = min(12, max(3, Int(JS.round(input.weeks))))
         let introWeeks = min(intro.weeks, PlanMath.maxOpenerWeeks, max(0, weeks - 2))
-        let recovery = input.openWithRecovery ? 1 : 0
+        let recovery = input.openWithRecovery && !lightStart ? 1 : 0
         var deload = input.includeDeload ? 1 : 0
         var productive = weeks - recovery - introWeeks - deload
         if deload > 0 && productive < PlanMath.minProductiveWeeksBeforeDeload {
@@ -427,6 +447,7 @@ public enum Planner {
             notes.append("Week 1 is a recovery week — you just closed out a block, and easing back in beats grinding back in.")
         }
         if introWeeks > 0, let r = intro.reason { notes.append(r) }
+        if lightStart { notes.append("There is no easy opening week, because this plan starts light by design and climbs from there.") }
         if deload > 0 {
             let stalls = previousRetro?.carryover.reviewExerciseIds.count ?? 0
             notes.append("The deload lands in week \(phases.count) — after \(productive) hard weeks, fatigue starts masking fitness; one planned easy week lets it show."
@@ -456,12 +477,16 @@ public enum Planner {
         var focus = Set<String>()
         /// the ready-made plan this block follows
         var template: PlanTemplate?
+        /// a beginner who already knows the barbell lifts
+        var barbell = false
         init(goal: Goal, experience: ExperienceLevel) { self.goal = goal; self.experience = experience }
     }
 
     static func meetsSkillGate(_ p: ExerciseProfile, _ slot: Slot, _ ctx: SelectCtx) -> Bool {
         if ctx.focus.contains(p.id) || ctx.loggedIds.contains(p.id) || ctx.currentIds.contains(p.id) { return true }
         if Catalog.withinLevel(p.id, ctx.experience) { return true }
+        // A barbell plan is only built for a beginner who said they know the lifts
+        if ctx.template?.barbell == true && ctx.barbell && slot.loading != nil && slot.preferIds?.contains(p.id) == true { return true }
         let earned = p.prerequisites.contains { ctx.loggedIds.contains($0) }
         if ctx.experience == .beginner { return p.weightType != .barbell && earned }
         return (slot.preferIds?.contains(p.id) ?? false) || earned
@@ -605,7 +630,10 @@ public enum Planner {
             if !unloaded.isEmpty { pool = unloaded }
         }
         let patternPool = slot.patterns.map { pats in pool.filter { $0.workoutType != nil && pats.contains($0.workoutType!) } } ?? pool
-        let candidates = patternPool.isEmpty ? pool : patternPool
+        // A lift the plan has its own loading for is that plan's own lift: it
+        // stays wherever the athlete can do it.
+        let own = slot.loading == nil ? nil : pool.first { $0.id == slot.preferIds?.first }
+        let candidates = own.map { [$0] } ?? (patternPool.isEmpty ? pool : patternPool)
         var scores: [String: Int] = [:]
         // Starters lead, unless the program already trains this slot with
         // something that isn't stalling: consistency beats a fresh start.
@@ -684,6 +712,7 @@ public enum Planner {
 
         let ctx = SelectCtx(goal: input.goal, experience: input.experience)
         ctx.template = template
+        ctx.barbell = input.barbell == true
         if let snapshot {
             for logs in snapshot.setsBySession.values { for l in logs { ctx.loggedIds.insert(l.exerciseId) } }
             let directions = Progress.progressDirections(Progress.assessSnapshot(snapshot, input.goal, include: { _ in true }, phaseOf: phaseOf))
@@ -732,6 +761,7 @@ public enum Planner {
             }
         }
 
+        let repeating = template != nil && input.previousTemplateId == template?.id
         var days: [WorkoutDay] = []
         var decisions: [ExerciseDecision] = []
         for (i, template) in dayTemplates.enumerated() {
@@ -746,8 +776,14 @@ public enum Planner {
                 ctx.used.insert(picked.profile.id)
                 ctx.dayUsed.append(picked.profile.id)
                 let dose = doseFor(input.goal, slot, picked.profile, input.experience)
+                // The plan's own loading belongs to the plan's own lift, and its
+                // opening weeks are run once
+                let ownLoading = slot.loading.flatMap { id in
+                    slot.original == picked.profile.name && !(repeating && Loading.rules[id]!.weeks != nil) ? id : nil
+                }
                 exercises.append(Exercise(id: picked.profile.id, name: picked.profile.name, sets: dose.sets, repLow: dose.repLow,
-                                          repHigh: dose.repHigh, main: slot.isMain ? true : nil, rangeSource: .plan))
+                                          repHigh: dose.repHigh, main: slot.isMain ? true : nil, rangeSource: .plan,
+                                          loading: ownLoading, weeks: slot.weeks))
                 decisions.append(ExerciseDecision(exerciseId: picked.profile.id, name: picked.profile.name, dayId: dayId,
                                                   status: ctx.currentIds.contains(picked.profile.id) ? .kept : .new, reason: picked.reason))
             }
@@ -767,7 +803,8 @@ public enum Planner {
         }
 
         var bumped: [(Int, Int)] = []
-        if let retro = previousRetro, sportPlan == nil {
+        let asWritten = template?.asWritten == true
+        if let retro = previousRetro, sportPlan == nil, !asWritten {
             for muscle in retro.carryover.underMuscles.prefix(maxRetroBumps) {
                 if let p = bumpSets(&days, &decisions, muscle, +1, "+1 set — \(muscle.rawValue) finished last block under its weekly volume target.") { bumped.append(p) }
             }
@@ -775,7 +812,10 @@ public enum Planner {
                 _ = bumpSets(&days, &decisions, muscle, -1, "−1 set — \(muscle.rawValue) ran past the weekly ceiling last block; trimming protects recovery.")
             }
         }
-        if sportPlan == nil {
+        if asWritten, let muscles = input.priorityMuscles, !muscles.isEmpty {
+            guidance.notes.append("\(template!.name) runs at its author's own set counts, so \(muscles.map(\.rawValue).joined(separator: ", ")) \(muscles.count == 1 ? "gets" : "get") no extra sets here. Add one in the review if you want it.")
+        }
+        if sportPlan == nil && !asWritten {
             // A plan built around a muscle is that bias already
             for muscle in input.priorityMuscles ?? [] where template == nil || muscle != template?.focusMuscle {
                 if let p = bumpSets(&days, &decisions, muscle, +1, "+1 set — you flagged \(muscle.rawValue) as a priority, so it gets extra volume.") { bumped.append(p) }
@@ -783,7 +823,7 @@ public enum Planner {
         }
 
         let currentSets = currentProgram.reduce(0) { $0 + $1.exercises.reduce(0) { $0 + $1.sets } }
-        func totalSets() -> Int { days.reduce(0) { $0 + $1.exercises.reduce(0) { $0 + $1.sets } } }
+        func totalSets() -> Int { days.reduce(0) { $0 + Loading.sizedDayForWeek($1, 0).exercises.reduce(0) { $0 + $1.sets } } }
         if currentSets > 0 && sportPlan == nil {
             let ceiling = Double(currentSets) * (1 + maxBlockGrowth)
             var undone = 0
@@ -799,18 +839,21 @@ public enum Planner {
         }
 
         let change = stimulusChange(days, currentProgram, input.goal, input.previousGoal)
-        let phasePlan = buildPhases(input, previousRetro, change)
+        let phasePlan = buildPhases(input, previousRetro, change, template)
         warnings += phasePlan.warnings
 
         // A ready-made plan is held to its author's sets as far as the in-block
         // coach would let them stand, so the two never disagree about the same week.
         var band = Analytics.volumeTargetFor(input.goal, input.experience)
         if template != nil { band.high += Coach.highVolumeBuffer }
-        capWeeklyVolume(&days, &decisions, band)
+        if !asWritten { capWeeklyVolume(&days, &decisions, band) }
 
-        let weekly = projectWeeklySets(days)
+        let weekly = asWritten ? averageWeeklySets(days, phasePlan.phases) : projectWeeklySets(days)
+        let rulesKeepBlock = days.contains { $0.exercises.contains { ex in Loading.ruleFor(ex).map { $0.kind == .wave && $0.weeks == nil } ?? false } }
         let stillOver = weekly.entries.filter { $0.value > band.high }.map(\.key.rawValue)
-        if !stillOver.isEmpty {
+        if !stillOver.isEmpty && asWritten {
+            guidance.notes.append("\(listOf(stillOver)) \(stillOver.count == 1 ? "goes" : "go") past \(JS.string(band.high)) weekly sets. That is how \(template!.name) is written, so it stays\(rulesKeepBlock ? "" : ", though the coach can trim a set or two from week 5").")
+        } else if !stillOver.isEmpty {
             warnings.append("\(stillOver.joined(separator: ", ")) still projects past the \(JS.string(band.high))-set weekly ceiling and can't be trimmed further without dropping an exercise — remove one below if that worries you.")
         }
         let muscleWeeklySets = weekly.entries
@@ -819,18 +862,29 @@ public enum Planner {
 
         let sessionCap = template?.sessionMinutes ?? sessionBudgetFor(split.name, input.goal, sportPlan != nil)
         for day in days {
-            let setCount = day.exercises.reduce(0) { $0 + $1.sets }
+            let setCount = phasePlan.phases.indices.map { w in Loading.sizedDayForWeek(day, w).exercises.reduce(0) { $0 + $1.sets } }.max() ?? 0
             let est = sessionOverheadMin + setCount * minutesPerSet
             if est > sessionCap {
                 warnings.append("Day \(day.id) projects ~\(est) minutes against the ~\(sessionCap) this split promises — trim a set or drop an exercise if that doesn't fit your schedule.")
             }
         }
 
+        // Percentages need something to be a percentage of
+        var onMax: [String] = []
+        for ex in days.flatMap(\.exercises) where Loading.ruleFor(ex)?.kind == .wave && !onMax.contains(ex.name) { onMax.append(ex.name) }
+        if !onMax.isEmpty {
+            guidance.notes.append("\(listOf(onMax)) \(onMax.count == 1 ? "runs" : "run") on percentages of your one-rep max. Enter yours under 1RMs & goals before you start; without one, the coach uses your logged sets, or your first session.")
+        }
+
         return PlanProposal(input: input, confidence: confidence, splitName: split.name, splitReason: split.reason,
                             phases: phasePlan.phases, phaseNotes: phasePlan.notes, days: days, decisions: decisions,
                             guidanceNotes: guidance.notes, muscleWeeklySets: muscleWeeklySets,
-                            intent: intentFor(input, split.name, phasePlan.phases),
-                            progression: progressionFor(input.goal, phasePlan.phases, input.experience, input.sport),
+                            intent: asWritten
+                                ? "\(phasePlan.phases.count) weeks of \(template!.name), run close to the way it was written."
+                                : intentFor(input, split.name, phasePlan.phases),
+                            progression: template?.progression != nil
+                                ? planProgression(template!, days, phasePlan.phases, repeating)
+                                : progressionFor(input.goal, phasePlan.phases, input.experience, input.sport),
                             warnings: warnings)
     }
 
@@ -886,6 +940,37 @@ public enum Planner {
         let id = days[bd].exercises[be].id
         if let i = decisions.firstIndex(where: { $0.exerciseId == id }) { decisions[i].reason = "\(decisions[i].reason) \(note)" }
         return (bd, be)
+    }
+
+    /// "Chest, Lats and Delts"
+    static func listOf(_ names: [String]) -> String {
+        names.count < 2 ? names.joined() : "\(names.dropLast().joined(separator: ", ")) and \(names[names.count - 1])"
+    }
+
+    /// Weekly sets for a plan whose lifts or set counts change from week to week: its hard weeks, averaged.
+    static func averageWeeklySets(_ days: [WorkoutDay], _ phases: [PhaseKind]) -> OrderedDict<MuscleGroup, Double> {
+        let hard = phases.indices.filter { !PlanMath.isEasyPhase(phases[$0]) }
+        var total = OrderedDict<MuscleGroup, Double>()
+        for w in hard {
+            let week = projectWeeklySets(days.filter { ProgramMath.dayInPhase($0, phases[w]) }.map { Loading.sizedDayForWeek($0, w) })
+            for (m, sets) in week.entries { total[m] = total[m, default: 0] + sets / Double(hard.count) }
+        }
+        return total
+    }
+
+    /// How a published plan's weights go up, and when the coach takes them over.
+    static func planProgression(_ template: PlanTemplate, _ days: [WorkoutDay], _ phases: [PhaseKind], _ repeating: Bool) -> String {
+        let rules = days.flatMap(\.exercises).compactMap { Loading.ruleFor($0) }
+        let how = template.progression ?? ""
+        let rest = phases.firstIndex(of: .deload).map { " Week \($0 + 1) is a planned easy week." } ?? ""
+        if rules.contains(where: { $0.weeks != nil }) {
+            return "\(how) From week 5 the coach sets the weights from what you've logged, and it steps in sooner on any lift that misses its reps twice in a row.\(rest)"
+        }
+        if rules.contains(where: { $0.kind == .wave }) { return "\(how) The weekly wave is the program, so it runs the whole block." }
+        if !rules.isEmpty { return "\(how)\(rest)" }
+        // Nothing left for its rules to run: a repeat, or its lifts were all replaced
+        let why = repeating ? "You have already run the opening weeks of \(template.name)" : "The lifts \(template.name) loads its own way were swapped for you"
+        return "\(why), so the coach sets the weights from the start: reach the top of the rep range and the weight goes up.\(rest)"
     }
 
     static func projectWeeklySets(_ days: [WorkoutDay]) -> OrderedDict<MuscleGroup, Double> {

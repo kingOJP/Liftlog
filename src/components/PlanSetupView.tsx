@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { WorkoutDay, Exercise } from '../data/program';
-import { prescriptionLabel, slotDisplayName } from '../data/program';
+import { prescriptionLabel, slotDisplayName, weeksLabel } from '../data/program';
+import { openingLabel } from '../data/loading';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import type { MuscleGroup } from '../data/taxonomy';
@@ -16,11 +17,12 @@ import type {
 import { SPORTS, sportLabel, eventsFor, defaultEventFor, nigglesFor } from '../data/sports';
 import { buildPlanProposal, defaultBlockWeeks } from '../data/planner';
 import type { PlannerInput, PlanProposal, ExerciseDecision } from '../data/planner';
-import { planChoices } from '../data/planTemplates';
+import { PLAN_TEMPLATES, planChoices } from '../data/planTemplates';
 import type { PlanChoice } from '../data/planTemplates';
 import {
   activateProposal, getActiveBlockInfo, getLatestRetrospective,
   getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
+  getLatestTemplateId,
 } from '../data/planStore';
 import { effectiveExperience, inferExperience } from '../data/experience';
 import { unitFor } from '../data/exercises';
@@ -59,14 +61,14 @@ interface Props {
 // answers a short series of quick taps.
 type QId =
   | 'goal' | 'experience' | 'trainingAge' | 'days'
-  | 'equipment' | 'injuries' | 'priority' | 'schedule' | 'startDate'
+  | 'equipment' | 'barbell' | 'injuries' | 'priority' | 'schedule' | 'startDate'
   // sport-support only
   | 'sport' | 'sportEvent' | 'raceProximity' | 'sportLoad' | 'weakLink'
   | 'niggles' | 'sportWeeks';
 
 const BASE_ORDER: QId[] = [
   'goal', 'experience', 'trainingAge', 'days',
-  'equipment', 'injuries', 'priority', 'schedule', 'startDate',
+  'equipment', 'barbell', 'injuries', 'priority', 'schedule', 'startDate',
 ];
 
 // Supporting another sport asks a different set of questions, because the
@@ -86,8 +88,15 @@ const SPORT_ONLY_QUESTIONS: Partial<Record<QId, SportId[]>> = {
   weakLink: ['triathlon'],
 };
 
-function orderFor(goal: Goal, sport: SportId): QId[] {
-  if (goal !== 'sport-support') return BASE_ORDER;
+// Beginners start on machines and dumbbells. One who already knows the barbell
+// lifts has other plans open to them, so they are asked, but only when one of
+// those plans fits the rest of their answers.
+function orderFor(goal: Goal, sport: SportId, experience: ExperienceLevel, equipment: EquipmentAccess): QId[] {
+  if (goal !== 'sport-support') {
+    const ask = experience === 'beginner' && PLAN_TEMPLATES.some(t =>
+      t.barbell && t.goals[goal] && t.levels.beginner && t.equipment.includes(equipment));
+    return ask ? BASE_ORDER : BASE_ORDER.filter(q => q !== 'barbell');
+  }
   return SPORT_ORDER.filter(q => {
     const limited = SPORT_ONLY_QUESTIONS[q];
     return !limited || limited.includes(sport);
@@ -153,6 +162,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
   const [trainingAgeMonths, setTrainingAgeMonths] = useState<number | undefined>(saved.trainingAgeMonths);
   const [daysPerWeek, setDaysPerWeek] = useState(saved.daysPerWeek);
   const [equipment, setEquipment] = useState<EquipmentAccess>(saved.equipment);
+  const [barbell, setBarbell] = useState<boolean | undefined>(saved.barbell);
   const [injuries, setInjuries] = useState(saved.injuries);
   const [injuryAreas, setInjuryAreas] = useState<InjuryArea[]>(saved.injuryAreas ?? []);
   const [priorityMuscles, setPriorityMuscles] = useState<MuscleGroup[]>(saved.priorityMuscles);
@@ -235,7 +245,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
   const startDateValid = parsePlanDate(startDate) != null;
   const cutWeeks = startDateValid ? weeksCutShort(activeInfo?.block ?? null, startDate, now) : 0;
   const startsLater = startDateValid && blockAnchor({ startDate }).getTime() > now;
-  const order = orderFor(goal, sportId);
+  const order = orderFor(goal, sportId, experience, equipment);
   // Switching goal can shorten the flow underneath us; clamp rather than crash.
   const qId = order[Math.min(qIndex, order.length - 1)];
 
@@ -298,6 +308,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       experience,
       trainingAgeMonths,
       priorityMuscles,
+      ...(barbell != null ? { barbell } : {}),
       // Kept once set, even if the athlete plans a lifting block next: the sport
       // doesn't stop existing, and a later sport block pre-fills from it.
       ...(goal === 'sport-support' || saved.sport ? { sport: goal === 'sport-support' ? sportContext() : saved.sport } : {}),
@@ -323,13 +334,15 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
       injuryAreas,
       // A goal change is one of the things that earns an introductory week.
       previousGoal: activeGoal ?? null,
+      previousTemplateId: getLatestTemplateId(),
+      ...(barbell ? { barbell } : {}),
       ...(goal === 'sport-support' ? { sport: sportContext() } : {}),
       ...(focusExerciseIds.length > 0 ? { focusExerciseIds } : {}),
     };
     const phaseOf = getPhaseResolver();
     // The recommended plan and the two others, built up front so choosing
     // between them is instant. A sport-support block has only the one.
-    const choices = planChoices({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles });
+    const choices = planChoices({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles, barbell });
     const build = (c: PlanChoice) => buildPlanProposal(
       { ...input, daysPerWeek: c.daysPerWeek, ...(c.templateId ? { templateId: c.templateId } : {}) },
       program, snapshot, plannerRetro, phaseOf,
@@ -625,7 +638,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
                         <div className="review-ex-main">
                           <span className="review-ex-name">{slotDisplayName(ex)}</span>
                           <span className="review-ex-dose">
-                            {prescriptionLabel(ex)}{ex.repLow != null && unitFor(ex.id) === 'seconds' ? 's' : ''}
+                            {openingLabel(ex) ?? prescriptionLabel(ex)}{ex.weeks ? ` · ${weeksLabel(ex.weeks)}` : ''}{ex.repLow != null && unitFor(ex.id) === 'seconds' ? 's' : ''}
                           </span>
                         </div>
                         <div className="review-ex-actions">
@@ -817,6 +830,18 @@ export default function PlanSetupView({ program, seed, replaceCurrent, onBack, o
                 <OptionCard key={e.id} active={equipment === e.id} label={e.label} blurb={e.blurb}
                   onClick={() => pick(setEquipment, e.id)} />
               ))}
+            </div>
+          </Question>
+        );
+
+      case 'barbell':
+        return (
+          <Question title="Are you comfortable with barbell lifts?" subtitle="The squat, bench press, overhead press and deadlift.">
+            <div className="opt-list">
+              <OptionCard active={barbell === false} label="Not yet" blurb="Start on machines and dumbbells, which build the same muscle and are easier to learn"
+                onClick={() => pick(setBarbell, false)} />
+              <OptionCard active={barbell === true} label="Yes, I know the lifts" blurb="Opens up plans built on the barbell from day one"
+                onClick={() => pick(setBarbell, true)} />
             </div>
           </Question>
         );

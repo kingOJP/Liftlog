@@ -21,6 +21,47 @@ weekly volume ceiling says otherwise.
 | Bodyweight Full Body | [Recommended Routine, r/bodyweightfitness](https://www.liftosaur.com/programs/recommended-routine) | minimal equipment | 3 |
 | First Steps | designed here | beginners on two days | 2 |
 
+Eight more bring their own way of loading the bar (see the next section):
+
+| Plan | Based on | Matched to | Days | Who loads it |
+|---|---|---|---|---|
+| Barbell Basics | StrongLifts 5×5, Mehdi | strength or general; beginners who say they know the lifts | 3 | +5 lbs a session (deadlift +10) for 4 weeks, then the coach |
+| Tiered Strength | GZCLP, Cody Lefever | strength; beginners who know the lifts, intermediates | 3, 4 | +5/+10 a session; a miss shortens the sets, not the weight. 4 weeks, then the coach |
+| Two-Day Strength | Fighter, [Tactical Barbell](https://liftvault.com/programs/strength/tactical-barbell/), K. Black | strength or general, intermediate and up | 2 | 75/80/90% wave, the whole block |
+| Heavy + Volume | 5/3/1 Boring But Big, Jim Wendler | strength or muscle growth, intermediate and up | 4 | 5/3/1 wave plus 5×10, the whole block |
+| Advanced Power + Size | PHAT, Layne Norton | muscle growth or strength, advanced | 5 | the coach; speed sets stay at 65% of the heavy day |
+| Push / Pull / Legs | the Reddit PPL, Metallicadpa | muscle growth or general, intermediate and up | 6 | opening lift +5 a session (deadlift +10) for 4 weeks, then the coach |
+| Powerlifting Base | nSuns 5/3/1 LP | strength, intermediate and up | 4, 5 | nine-set waves; the all-out set decides the raise. 4 weeks, then the coach |
+| Powerlifting Peak | Candito 6 Week Strength Program | strength, intermediate and up | 4, 5 | percentages week by week, the whole six weeks |
+
+## Loading rules
+
+`src/data/loading.ts` holds the authors' progressions as data (`LOADING_RULES`). A template slot
+names its rule (`run('fives')`), and the program slot carries it (`Exercise.loading`).
+
+- **The rule comes first, then the coach.** Most rules run for four weeks and hand the lift over.
+  Two sessions in a row with missed reps hand it over early. Plans whose weekly wave *is* the
+  program keep it all block and lower the training max instead.
+- **The coach leaves set counts alone until week 7** of a plan like that (`rulesInForce`). It
+  judges volume over 28 days, and just after the handover those days are mostly the plan's own
+  sets.
+- **Nothing extra is stored.** Every workout replays the block's log, so an edited or synced
+  session changes the next prescription. Each set records its own target (`repLow`/`repHigh`).
+- **Changing the dose by hand, or choosing manual progression, turns the rule off** for that lift.
+- **Starting weights**: an entered 1RM, else the log, else a close relative (`RELATED_LIFTS`),
+  else a light default. Running the same plan again carries the max over.
+- A slot can train only some weeks (`Exercise.weeks`), which is how Day 3 alternates A and B.
+- A heavy day and a light day of one lift are judged against themselves, not each other
+  (`lighterDays`, `otherDose`).
+
+**Our own numbers, not the authors':** the starting percentages for the plans that only say
+"start light", the related-lift ratios, and Candito's light week at half the opening sets.
+Not confirmed: published versions of Fighter differ on a 95% week, so the three-week wave repeats.
+
+A beginner is asked whether they are comfortable with barbell lifts (`TrainingProfile.barbell`),
+and only when one of those plans fits their other answers. Tiered Strength then opens on sets of
+three, below the app's usual beginner floor of five, because that is the plan.
+
 ## What was changed from the originals
 
 - **Classic Upper/Lower** — Romanian deadlift in place of the stiff-legged deadlift, which the
@@ -39,6 +80,11 @@ weekly volume ceiling says otherwise.
   spread the same lifts out.
 - **Dumbbell Full Body** — the original alternates workouts A and B; the app runs a fixed week,
   so there is a third day (C) made of the same lifts.
+- **Tiered Strength** — on three days the third alternates between the original's days 3 and 4.
+- **Advanced Power + Size** — the catalog has no upright row or close-grip pulldown, so both slots
+  take the nearest lift.
+- **Plans with advanced-rated lifts** (hanging leg raise, ab wheel, weighted pull-ups) give an
+  intermediate an easier version, and the review says so.
 - **Bodyweight Full Body** — doesn't move you to a harder variation on its own. Squats, hinges,
   rows and push-ups run to 12 reps, and core work is two sets.
 
@@ -76,6 +122,4 @@ athlete's own answer. Sport-support blocks have one plan and no button.
 
 ## Not built yet
 
-- Plans with their own loading rules (Barbell Basics, GZCLP, 5/3/1 BBB, Tactical Barbell, PHAT,
-  Reddit PPL, nSuns, Candito): those rules have to be built first.
 - "Shake it up": a deliberate change of plan and main lifts.

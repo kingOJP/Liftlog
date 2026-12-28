@@ -107,9 +107,11 @@ export function computeCoaching(
   experience: ExperienceLevel | null = null,
   /** the user's answers to this block's coach adjustments */
   decisions: CoachDecision[] = [],
+  /** a published plan's own rules are running this week (loading.rulesInForce) */
+  rulesRun = false,
 ): Coaching {
   const { sessions, setsBySession } = snapshot;
-  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions);
+  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun);
   const currentWeekStart = startOfWeek(now);
   // The weekly set band is a property of the goal and the athlete, not a
   // constant: a sport-support athlete measured against a hypertrophy dose

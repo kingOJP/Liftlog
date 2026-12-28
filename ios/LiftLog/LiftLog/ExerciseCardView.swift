@@ -26,6 +26,8 @@ struct ExerciseCardView: View {
     @State private var stickyApplied: String?
     /// Today's chosen load: once set 1 is logged at a weight of the lifter's own, later rows follow it.
     @State private var workingWeight: String?
+    /// The same choice when the sets have different weights: today's share of the plan.
+    @State private var loadScale = 1.0
     @State private var prefilledFor: String?
     @State private var showWhy = false
     @State private var editing: Int?
@@ -54,7 +56,17 @@ struct ExerciseCardView: View {
     private var lastWork: SetEntry? { entries.last { !$0.warmup } }
     /// The variations this exercise offers — grips by implement, a side where one arm or leg can work alone.
     private var options: VariationOptions { Variations.options(for: exercise.id, name: exercise.name, current: sticky) }
-    private var targetLabel: String { ProgramMath.prescriptionLabel(exercise) + (timed ? "s" : "") }
+    private var targetLabel: String {
+        if let plan, plan.byRule == true { return Loading.rowsLabel(plan.sets) }
+        return ProgramMath.prescriptionLabel(exercise) + (timed ? "s" : "")
+    }
+    /// Sets of different weights (a wave, a top set and its back-offs) keep their
+    /// spread: a lifter who goes 10% lighter today goes 10% lighter on each.
+    private func prescribedText(_ w: Double?) -> String? {
+        let uneven = Set(plan?.sets.map(\.weight) ?? []).count > 1
+        guard uneven, let w else { return workingWeight ?? w.map(boxText) }
+        return boxText(loadScale == 1 ? w : JS.round(w * loadScale / 5) * 5)
+    }
     /// Hide the input row when the plan is done until the lifter asks for an extra set.
     private var showInput: Bool { plan == nil || !planComplete || extraSet || rowKind != .work }
 
@@ -67,7 +79,7 @@ struct ExerciseCardView: View {
         .opacity(!expanded && done ? 0.85 : 1)
         .onAppear { prefill(force: true) }
         .onChange(of: entries.count) { _, _ in prefill(force: true); extraSet = false; rowKind = .work }
-        .onChange(of: planSignature) { _, _ in workingWeight = nil; prefill(force: true) }
+        .onChange(of: planSignature) { _, _ in workingWeight = nil; loadScale = 1; prefill(force: true) }
         .onChange(of: expanded) { _, open in if open { prefill(force: false) } else { focus = nil } }
         .sheet(item: Binding(get: { editing.map { EditTarget(index: $0) } }, set: { editing = $0?.index })) { t in
             EditSetSheet(entry: entries[t.index], timed: timed, label: label(for: t.index), exerciseId: exercise.id, exerciseName: exercise.name, assisted: assisted,
@@ -85,13 +97,13 @@ struct ExerciseCardView: View {
 
     /// Fill the input row from the next prescribed set (or the chosen working weight).
     private func prefill(force: Bool) {
-        let key = "\(workingSoFar)|\(planSignature)|\(workingWeight ?? "")"
+        let key = "\(workingSoFar)|\(planSignature)|\(workingWeight ?? "")|\(loadScale)"
         if !force && prefilledFor == key { return }
         prefilledFor = key
         if let p = activePrescription {
             // No prescription yet (a first session): follow what the lifter just did.
             let lastWorking = entries.last { $0.isWorking }
-            weightText = workingWeight ?? p.weight.map(boxText) ?? lastWorking.map { boxText($0.weight) } ?? ""
+            weightText = prescribedText(p.weight) ?? lastWorking.map { boxText($0.weight) } ?? ""
             repsText = p.targetReps.map { JS.string(JS.round($0)) } ?? lastWorking.map { JS.string(JS.round($0.reps)) } ?? ""
         } else {
             weightText = workingWeight ?? (lastWork.map { boxText($0.weight) } ?? "")
@@ -150,6 +162,8 @@ struct ExerciseCardView: View {
         var counts: [Double: Int] = [:]
         for s in sets { counts[s.weight, default: 0] += 1 }
         let top = counts.max { a, b in a.value != b.value ? a.value < b.value : a.key < b.key }?.key ?? 0
+        // A wave's sets differ by design, so its heaviest says more than its most common
+        if plan?.byRule == true, counts.count > 1, let heaviest = counts.keys.max() { return "\(Fmt.plural(n, "set")) · up to \(Units.fmtWeight(heaviest))" }
         return "\(n) set\(n == 1 ? "" : "s")" + (top != 0 ? " · \(Units.fmtWeight(top))" : "")
     }
 
@@ -326,9 +340,16 @@ struct ExerciseCardView: View {
                         }
                     } label: { chipLabel("＋ Drop set", active: { if case .extended = rowKind { return true }; return false }()) }
                 }
-                if let (lo, hi) = exercise.repLow.flatMap({ lo in exercise.repHigh.map { (lo, $0) } }), rowKind == .work {
+                if plan?.byRule != true, let (lo, hi) = exercise.repLow.flatMap({ lo in exercise.repHigh.map { (lo, $0) } }), rowKind == .work {
                     Spacer()
                     Text("target \(lo)–\(hi)").font(.caption2).foregroundStyle(Theme.faint)
+                }
+            }
+            if let p = activePrescription, let least = p.targetReps {
+                if p.amrap == true {
+                    Text("As many good reps as you can, at least \(JS.string(least)).").font(.caption).foregroundStyle(Theme.accentBright)
+                } else if let cap = p.repCap {
+                    Text("Anywhere from \(JS.string(least)) to \(JS.string(cap)) reps.").font(.caption).foregroundStyle(Theme.accentBright)
                 }
             }
             if !upcoming.isEmpty, rowKind == .work, let line = formatUpcoming(upcoming) {
@@ -408,14 +429,18 @@ struct ExerciseCardView: View {
     }
 
     private func formatUpcoming(_ sets: [PrescribedSet]) -> String? {
-        func count(_ n: Double?) -> String { n == nil ? "—" : timed ? "\(JS.string(n!))s" : JS.string(n!) }
-        let counts = sets.map { count($0.targetReps) }.joined(separator: ", ")
+        func count(_ s: PrescribedSet) -> String {
+            guard let n = s.targetReps else { return "—" }
+            if timed { return "\(JS.string(n))s" }
+            return s.repCap.map { "\(JS.string(n))–\(JS.string($0))" } ?? JS.string(n) + (s.amrap == true ? "+" : "")
+        }
+        let counts = sets.map(count).joined(separator: ", ")
         let hasTargets = sets.contains { $0.targetReps != nil }
         if timed { return hasTargets ? counts : nil }
-        let loads = sets.map { s in workingWeight ?? s.weight.map(boxText) }
+        let loads = sets.map { prescribedText($0.weight) }
         if loads.allSatisfy({ $0 == nil }) { return hasTargets ? "\(counts) \(countLabel)" : nil }
         if Set(loads.map { $0 ?? "—" }).count == 1 { return "\(loads[0] ?? "—") \(weightUnit) × \(counts)" }
-        return zip(loads, sets).map { "\($0 ?? "—")×\(count($1.targetReps))" }.joined(separator: ", ")
+        return zip(loads, sets).map { "\($0 ?? "—")×\(count($1))" }.joined(separator: ", ")
     }
 
     @ViewBuilder private var footerActions: some View {
@@ -441,7 +466,10 @@ struct ExerciseCardView: View {
         case .work:
             entry = SetEntry(weight: weight, reps: reps, warmup: false, technique: sticky.technique, grip: sticky.grip, limb: sticky.limb)
             // A load of the lifter's own becomes today's working weight for the rows that follow.
-            if !timed, let p = activePrescription, p.weight.map(boxText) != weightText { workingWeight = weightText }
+            if !timed, let p = activePrescription, p.weight.map(boxText) != weightText {
+                workingWeight = weightText
+                if let asked = p.weight, asked != 0 { loadScale = weight / asked }
+            } else { loadScale = 1 }
         }
         Haptics.tap()
         onLog(entry)

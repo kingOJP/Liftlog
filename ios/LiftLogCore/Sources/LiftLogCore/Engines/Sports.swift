@@ -23,11 +23,17 @@ public struct Slot: Codable, Hashable, Sendable {
     public var why: String?
     /// the exercise a published plan uses here (PlanTemplates), by name
     public var original: String?
+    /// the plan's own loading rule for that lift (Loading); dropped if another lift fills the slot
+    public var loading: String?
+    /// the block weeks (1-based) the slot is trained in; nil = every week
+    public var weeks: [Int]?
 
     public init(muscle: MuscleGroup, patterns: [MovementPattern]? = nil, mechanics: Mechanics? = nil, main: Bool? = nil,
-                heavy: Bool? = nil, reuse: Bool? = nil, preferIds: [String]? = nil, dose: SlotDose? = nil, why: String? = nil, original: String? = nil) {
+                heavy: Bool? = nil, reuse: Bool? = nil, preferIds: [String]? = nil, dose: SlotDose? = nil, why: String? = nil, original: String? = nil,
+                loading: String? = nil, weeks: [Int]? = nil) {
         self.muscle = muscle; self.patterns = patterns; self.mechanics = mechanics; self.main = main; self.heavy = heavy
         self.reuse = reuse; self.preferIds = preferIds; self.dose = dose; self.why = why; self.original = original
+        self.loading = loading; self.weeks = weeks
     }
 
     var isMain: Bool { main == true }

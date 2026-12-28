@@ -12,6 +12,7 @@ import {
 import type { SetTechnique, SetVariation } from '../data/variations';
 import { variationOptionsFor } from '../data/variationOptions';
 import type { VariationOptions } from '../data/variationOptions';
+import { rowsLabel } from '../data/loading';
 import { InfoButton } from './InstructionSheet';
 import Icon from './Icon';
 import { fmtWeight, fromDisplay, shortWeight, toDisplay, unitLabelFor } from '../data/units';
@@ -91,29 +92,32 @@ const inputWeight = (w: number): string => String(toDisplay(Math.abs(w)));
 
 // The sets still to come, in the same compressed shape as "last time":
 // "190 lbs × 10, 9" — or "45s, 40s" for a hold. Loads the lifter has chosen
-// today (`workingWeight`) replace the prescribed ones, in the display unit.
+// today (`weightText`) replace the prescribed ones, in the display unit.
 // Returns null when there's nothing to say (no load and no targets).
 function formatUpcoming(
-  sets: SetPlan['sets'], unit: MeasureUnit, weightUnit: string, workingWeight: string | null,
+  sets: SetPlan['sets'], unit: MeasureUnit, weightUnit: string, weightText: (w: number | null) => string,
 ): string | null {
-  const count = (n: number | null) => (n == null ? '—' : unit === 'seconds' ? `${n}s` : String(n));
-  const counts = sets.map(s => count(s.targetReps)).join(', ');
+  const count = (s: SetPlan['sets'][number]) => (s.targetReps == null ? '—' : unit === 'seconds' ? `${s.targetReps}s`
+    : s.repCap ? `${s.targetReps}–${s.repCap}` : `${s.targetReps}${s.amrap ? '+' : ''}`);
+  const counts = sets.map(count).join(', ');
   const hasTargets = sets.some(s => s.targetReps != null);
   if (unit === 'seconds') return hasTargets ? counts : null;
-  const loads = sets.map(s => workingWeight ?? (s.weight == null ? null : inputWeight(s.weight)));
+  const loads = sets.map(s => weightText(s.weight) || null);
   // No load known yet (a first session): just the rep targets.
   if (loads.every(l => l == null)) return hasTargets ? `${counts} ${unitLabel(unit)}` : null;
   if (new Set(loads).size === 1) return `${loads[0]} ${weightUnit} × ${counts}`;
-  return sets.map((s, i) => `${loads[i] ?? '—'}×${count(s.targetReps)}`).join(', ');
+  return sets.map((s, i) => `${loads[i] ?? '—'}×${count(s)}`).join(', ');
 }
 
 // A finished exercise, in a collapsed row: "3 sets · 190 lbs" (the day's
 // working weight — most used, heaviest on a tie), "3 holds" for a timed one.
-function doneLabel(sets: Array<{ weight: number; reps: number }>, timed: boolean): string {
+function doneLabel(sets: Array<{ weight: number; reps: number }>, timed: boolean, byRule: boolean): string {
   const n = sets.length;
   if (timed) return `${n} hold${n === 1 ? '' : 's'}`;
   const counts = new Map<number, number>();
   for (const s of sets) counts.set(s.weight, (counts.get(s.weight) ?? 0) + 1);
+  // A wave's sets differ by design, so its heaviest says more than its most common
+  if (byRule && counts.size > 1) return `${n} sets · up to ${fmtWeight(Math.max(...counts.keys()))}`;
   const [top] = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
   return `${n} set${n === 1 ? '' : 's'}${top !== 0 ? ` · ${fmtWeight(top)}` : ''}`;
 }
@@ -253,6 +257,8 @@ export default function ExerciseCard({
   // of their own, the remaining prescribed sets follow them there rather than
   // snapping back to the recommendation.
   const [workingWeight, setWorkingWeight] = useState<string | null>(null);
+  // The same choice when the sets have different weights: today's share of the plan
+  const [loadScale, setLoadScale] = useState(1);
   // The technique/grip in force for the numbered sets — pre-selected from the
   // expected variation, then whatever the lifter last chose. One tap to
   // change, and it stays changed for the rest of the exercise.
@@ -280,6 +286,7 @@ export default function ExerciseCard({
   if (signature !== appliedSignature) {
     setAppliedSignature(signature);
     setWorkingWeight(null);
+    setLoadScale(1);
   }
   // Same pattern for the expected variation, which arrives with the plan.
   // Only adopted while nothing has been logged — once the lifter has chosen a
@@ -297,7 +304,9 @@ export default function ExerciseCard({
   const unit = unitFor(exercise.id);
   const timed = unit === 'seconds';
   const countLabel = unitLabel(unit);
-  const targetLabel = timed
+  const targetLabel = plan?.byRule
+    ? rowsLabel(plan.sets.map(s => ({ reps: s.targetReps!, cap: s.repCap, amrap: s.amrap })))
+    : timed
     ? `${prescriptionLabel(exercise)}s`
     : prescriptionLabel(exercise);
   // Which variations make sense for this exercise — grips only where the
@@ -328,8 +337,13 @@ export default function ExerciseCard({
   const upcoming = activePrescription ? remaining.slice(1) : remaining;
 
   // Prescribed loads are stored in lbs; the inputs show the user's unit.
-  const prescribedWeight = (w: number | null) =>
-    workingWeight ?? (w == null ? '' : inputWeight(w));
+  // Sets of different weights (a wave, a top set and its back-offs) keep their
+  // spread: a lifter who goes 10% lighter today goes 10% lighter on each.
+  const uneven = new Set(plan?.sets.map(s => s.weight)).size > 1;
+  const prescribedWeight = (w: number | null): string => {
+    if (!uneven || w == null) return workingWeight ?? (w == null ? '' : inputWeight(w));
+    return inputWeight(loadScale === 1 ? w : Math.round((w * loadScale) / 5) * 5);
+  };
   // On an assisted machine the number is help, not load: label it so, and store
   // it negative (see WeightType in taxonomy.ts).
   const assisted = getExerciseMeta(exercise.id).weightType === 'Assisted Machine'
@@ -409,7 +423,12 @@ export default function ExerciseCard({
       ...(!warmup && row.limb ? { limb: row.limb } : {}),
     });
     // Working sets set the day's load; warm-ups and drops deliberately don't.
-    if (row.kind === 'work') setWorkingWeight(row.weight);
+    if (row.kind === 'work') {
+      setWorkingWeight(row.weight);
+      const asked = remaining[0]?.weight;
+      if (asked && row.weight !== inputWeight(asked)) setLoadScale(w / asked);
+      else if (asked && row.weight === inputWeight(asked)) setLoadScale(1);
+    }
     setDraft(null);
     setShowVariation(null);
   }
@@ -503,7 +522,7 @@ export default function ExerciseCard({
   const offerMax = !!onSetMax && !!plan && plan.rec == null && !lastSession && !timed && !assisted
     && exercise.repLow != null && sets.length === 0;
 
-  const upcomingLabel = upcoming.length > 0 ? formatUpcoming(upcoming, unit, weightUnit, workingWeight) : null;
+  const upcomingLabel = upcoming.length > 0 ? formatUpcoming(upcoming, unit, weightUnit, prescribedWeight) : null;
 
   const recLabel = recommendation
     // Less help is progress, so on an assisted machine the arrow follows the
@@ -525,7 +544,7 @@ export default function ExerciseCard({
   const summary = done ? (
     <span className="ex-summary ex-summary--done">
       <Icon name="check" size={14} strokeWidth={2.5} />
-      {doneLabel(workingSets.length > 0 ? workingSets : sets, timed)}
+      {doneLabel(workingSets.length > 0 ? workingSets : sets, timed, plan?.byRule === true)}
     </span>
   ) : started ? (
     <span className="ex-summary">
@@ -767,6 +786,12 @@ export default function ExerciseCard({
                   onOpen={setShowVariation}
                   onChange={setRowVariation}
                 />
+              )}
+              {row.kind === 'work' && remaining[0]?.amrap && (
+                <p className="ex-open-set">As many good reps as you can, at least {remaining[0].targetReps}.</p>
+              )}
+              {row.kind === 'work' && remaining[0]?.repCap && (
+                <p className="ex-open-set">Anywhere from {remaining[0].targetReps} to {remaining[0].repCap} reps.</p>
               )}
               <div className="log-actions">
                 {draft !== null && (

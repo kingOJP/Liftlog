@@ -18,7 +18,9 @@ import { isExtension, variationLabel } from '../data/variations';
 import { buildSetPlan, historyDepthFor, needsRegression } from '../data/recommendations';
 import type { WeightRec, ExerciseSession, SetPlan, PrescriptionContext } from '../data/recommendations';
 import { getExerciseMeta, unitFor } from '../data/exercises';
-import { getActivePhase, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax } from '../data/planStore';
+import { getActivePhase, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getLoadingContext } from '../data/planStore';
+import { dayForWeek, heavySets, loadingPlan, otherDose, rulesInForce, targetRange } from '../data/loading';
+import type { LoadingContext } from '../data/loading';
 import { effectiveExperience } from '../data/experience';
 import { PHASE_INFO, isEasyPhase } from '../data/plan';
 import { snapshotPositions } from '../data/progress';
@@ -54,8 +56,9 @@ interface Props {
 }
 
 /** One row of the in-progress log — what ExerciseCard emits and the draft stores. */
+/** `repLow`/`repHigh` are the set's own target, when a published plan's loading rule set one. */
 /** `at` is when the set was logged (epoch ms) — stamped by WorkoutView, never by the card. */
-export type SetEntry = { weight: number; reps: number; warmup?: boolean; at?: number } & SetVariation;
+export type SetEntry = { weight: number; reps: number; warmup?: boolean; at?: number; repLow?: number; repHigh?: number } & SetVariation;
 
 /** How many NUMBERED working sets a list holds — warm-ups and extension rows (drops etc.) don't count toward the plan. */
 function numberedSets(list: SetEntry[] | undefined): number {
@@ -71,6 +74,7 @@ function compactEntry(e: SetEntry): SetEntry {
     ...(e.grip ? { grip: e.grip } : {}),
     ...(e.limb ? { limb: e.limb } : {}),
     ...(e.at ? { at: e.at } : {}),
+    ...(e.repLow != null && e.repHigh != null ? { repLow: e.repLow, repHigh: e.repHigh } : {}),
   };
 }
 
@@ -108,6 +112,7 @@ function contextForExercise(
   snapshot: TrainingSnapshot,
   positions: ReturnType<typeof snapshotPositions>,
   ctx: PrescriptionContext,
+  loading: LoadingContext | null,
 ): { plan: SetPlan; rec?: WeightRec; last?: ExerciseSession; history: ExerciseSession[]; oneRepMax?: number; variation: SetVariation } {
   // Enough sessions for the athlete's stall window plus a dropped late-slot
   // one — a flat cap of four switched stall detection off for advanced lifters.
@@ -117,11 +122,18 @@ function contextForExercise(
   // with like, and extension rows (drops, partials) never reach it.
   const variation = expectedVariation(ex, snapshot);
   const weightType = getExerciseMeta(ex.id).weightType;
-  const { history, borrowed, shaded } = exerciseHistory(snapshot, ex.id, depth, positions, variation, weightType);
+  const { history, borrowed, shaded } = exerciseHistory(
+    snapshot, ex.id, depth, positions, variation, weightType, loading ? otherDose(loading, ex) : undefined);
   // A known 1RM anchors the load where the log can't: a first session, or a
   // max entered since the last one.
   const max = getOneRepMax(ex.id);
-  const plan = buildSetPlan(history, ex, {
+  // A published plan's own loading comes first; the coach has everything else,
+  // and the lift itself once the plan hands it over.
+  const ruled = loading ? loadingPlan(ex, loading) : null;
+  if (ruled && 'plan' in ruled) {
+    return { plan: ruled.plan, last: shaded ? undefined : history[0], rec: ruled.plan.rec ?? undefined, history, oneRepMax: max?.weight, variation };
+  }
+  const plan = buildSetPlan(history.map(h => ({ ...h, sets: heavySets(h.sets) })), ex, {
     ...ctx,
     weightType,
     // Timed holds are prescribed and progressed in seconds, not reps.
@@ -130,6 +142,11 @@ function contextForExercise(
     scheme: topSetScheme(ex, ctx.goal, ctx.experience, weightType) ? 'top-set' : 'straight',
     oneRepMax: max ? { weight: max.weight, updatedAt: max.updatedAt } : null,
   });
+  if (ruled) {
+    plan.goal = `${ruled.handover === 'weeks'
+      ? 'The plan\'s opening weeks are done, so the coach sets this lift now.'
+      : 'You missed reps twice in a row, so the coach sets this lift now.'} ${plan.goal}`;
+  }
   if (shaded) {
     // A side switch for the first time: the load is a deliberately light cut of
     // the usual one, and the lifter's own sets take over next time.
@@ -159,6 +176,9 @@ export default function WorkoutView({
   // The training-block phase governing this week — planned deload/recovery
   // weeks flip the engines into back-off mode. Editing history ignores phase.
   const [phase] = useState(() => (existingSessionId !== undefined ? null : getActivePhase()));
+  // The block week, and the day as it is trained in it (a plan can alternate lifts)
+  const [week] = useState(() => (existingSessionId !== undefined || origin !== 'program' ? null : getActiveWeek()));
+  const [thisWeek] = useState(() => dayForWeek(dayProp, week));
   // A draft with logged sets for a DIFFERENT day would be overwritten by this
   // workout's first draft save. Hold everything until the user decides.
   const [conflict, setConflict] = useState<DraftSession | null>(() =>
@@ -195,8 +215,8 @@ export default function WorkoutView({
   // it left off).
   const [activeId, setActiveId] = useState<string | null>(() => {
     const logged = restoredDraft?.sets ?? {};
-    const open = day.exercises.find(e => numberedSets(logged[e.id]) < e.sets);
-    return (open ?? day.exercises[0])?.id ?? null;
+    const open = thisWeek.exercises.find(e => numberedSets(logged[e.id]) < e.sets);
+    return (open ?? thisWeek.exercises[0])?.id ?? null;
   });
   // The note field is out of the way until there's something to say.
   const [noteOpen, setNoteOpen] = useState(() => !!restoredDraft?.note);
@@ -204,7 +224,7 @@ export default function WorkoutView({
   // computed without another IndexedDB read.
   const [snapshot, setSnapshot] = useState<TrainingSnapshot | null>(null);
   // The day as the coach adjusted it (set counts), plus what changed and why
-  const [effectiveDay, setEffectiveDay] = useState<WorkoutDay>(day);
+  const [effectiveDay, setEffectiveDay] = useState<WorkoutDay>(thisWeek);
   const [planChanges, setPlanChanges] = useState<PlanChange[]>([]);
   const [planDismissed, setPlanDismissed] = useState(false);
   // The user's standing answers to this block's coach adjustments. Accepted
@@ -281,16 +301,16 @@ export default function WorkoutView({
       setSnapshot(snap);
       const plan = computeProgramPlan(
         program, snap, Date.now(), phase, getTrainingGoal(), getPhaseResolver(),
-        getProfileOrDefault().experience, coachDecisions,
+        getProfileOrDefault().experience, coachDecisions, rulesInForce(program, getActiveWeek()),
       );
       // The coach's set counts, then this week's rep ranges: a strength
       // block's main lifts tighten as the block advances (dosage.phaseRange).
-      const adjusted = applyPhaseRanges(applyPlanToDay(day, plan), getTrainingGoal(), phase);
+      const adjusted = applyPhaseRanges(applyPlanToDay(thisWeek, plan), getTrainingGoal(), phase);
       setEffectiveDay(adjusted);
       setPlanChanges(plan.days.get(day.id)?.changes ?? []);
     });
     return () => { cancelled = true; };
-  }, [day, program, isEditMode, phase, coachDecisions]);
+  }, [day, thisWeek, program, isEditMode, phase, coachDecisions]);
 
   function decideCoachChange(key: string, accepted: boolean) {
     recordCoachDecision(key, accepted);
@@ -320,9 +340,10 @@ export default function WorkoutView({
         experience: effectiveExperience(getProfileOrDefault(), snapshot),
         phaseOf: getPhaseResolver(),
       };
+      const loading = week == null ? null : getLoadingContext(snapshot, program, day.id);
       const present = new Set([...effectiveDay.exercises, ...addedExercises].map(e => e.id));
       for (const ex of [...effectiveDay.exercises, ...addedExercises]) {
-        const { plan, rec, last, history, oneRepMax, variation } = contextForExercise(ex, snapshot, positions, ctx);
+        const { plan, rec, last, history, oneRepMax, variation } = contextForExercise(ex, snapshot, positions, ctx, loading);
         plans[ex.id] = plan;
         variations[ex.id] = variation;
         if (last) lasts[ex.id] = last;
@@ -337,7 +358,7 @@ export default function WorkoutView({
       }
     }
     return { recommendations: recs, lastSessions: lasts, setPlans: plans, regressions: easier, maxes, variations };
-  }, [snapshot, effectiveDay, addedExercises, phase, isEditMode, sessionStart]);
+  }, [snapshot, effectiveDay, addedExercises, phase, isEditMode, sessionStart, week, program, day.id]);
 
   useEffect(() => {
     if (!existingSessionId) return;
@@ -353,6 +374,7 @@ export default function WorkoutView({
       for (const sl of setLogs) {
         (groupedSets[sl.exerciseId] ??= []).push(compactEntry({
           weight: sl.weight, reps: sl.reps, warmup: sl.warmup, technique: sl.technique, grip: sl.grip, limb: sl.limb, at: sl.at,
+          repLow: sl.repLow, repHigh: sl.repHigh,
         }));
       }
       setSets(groupedSets);
@@ -377,7 +399,11 @@ export default function WorkoutView({
     // Stamp the moment the set was logged (Stage 0: rest intervals and pacing
     // can only be captured now). A set added while editing a past session has
     // no known time, so it carries none.
-    const stamped = isEditMode ? entry : stampLogged(entry);
+    // Under a plan's own loading each set has its own target, recorded with it.
+    const plan = setPlans[exerciseId];
+    const counts = !entry.warmup && !isExtension(entry.technique);
+    const target = plan?.byRule && counts ? targetRange(plan, numberedSets(sets[exerciseId])) : {};
+    const stamped = isEditMode ? entry : stampLogged({ ...entry, ...target });
     setSets(prev => ({
       ...prev,
       [exerciseId]: [...(prev[exerciseId] ?? []), compactEntry(stamped)],
@@ -390,8 +416,6 @@ export default function WorkoutView({
     // The finished card stays a tap away for an extra set, a drop or an edit.
     // Only a NUMBERED working set counts toward the plan — a warm-up or an
     // extension row (drop / rest-pause / partials) never advances.
-    const counts = !entry.warmup && !isExtension(entry.technique);
-    const plan = setPlans[exerciseId];
     const working = numberedSets(sets[exerciseId]) + (counts ? 1 : 0);
     if (counts && plan && working >= plan.sets.length) advanceFrom(exerciseId);
   }
@@ -420,7 +444,7 @@ export default function WorkoutView({
     setSets(prev => ({
       ...prev,
       // Correcting a set's numbers doesn't change when it was done.
-      [exerciseId]: (prev[exerciseId] ?? []).map((s, i) => (i === index ? compactEntry({ ...entry, at: s.at }) : s)),
+      [exerciseId]: (prev[exerciseId] ?? []).map((s, i) => (i === index ? compactEntry({ ...entry, at: s.at, repLow: s.repLow, repHigh: s.repHigh }) : s)),
     }));
   }
 
@@ -470,8 +494,10 @@ export default function WorkoutView({
       const orderIdx = exerciseOrderRef.current.indexOf(exerciseId);
       const order = orderIdx >= 0 ? orderIdx : undefined;
       const slot = slots.get(exerciseId);
-      const range = slot?.repLow != null && slot.repHigh != null ? { repLow: slot.repLow, repHigh: slot.repHigh } : {};
+      const slotRange = slot?.repLow != null && slot.repHigh != null ? { repLow: slot.repLow, repHigh: slot.repHigh } : {};
+      const byRule = setPlans[exerciseId]?.byRule;
       exerciseSets.forEach((set, i) => {
+        const range = set.repLow != null && set.repHigh != null ? { repLow: set.repLow, repHigh: set.repHigh } : byRule ? {} : slotRange;
         setInputs.push({
           exerciseId, setNumber: i + 1, weight: set.weight, reps: set.reps, order,
           ...(set.warmup ? { warmup: true } : {}),
@@ -579,7 +605,7 @@ export default function WorkoutView({
         )}
       </header>
 
-      {sharing && <ShareWorkoutModal day={day} onClose={() => setSharing(false)} />}
+      {sharing && <ShareWorkoutModal day={thisWeek} onClose={() => setSharing(false)} />}
 
       <div
         className="exercise-list"

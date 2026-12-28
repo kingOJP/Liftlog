@@ -114,6 +114,10 @@ export interface PrescribedSet {
   weight: number | null;
   /** null when nothing has been prescribed — free logging, no target to chase */
   targetReps: number | null;
+  /** as many good reps as possible, with targetReps the least (a published plan's "5+") */
+  amrap?: boolean;
+  /** the top of this set's own range, when it isn't exactly targetReps ("4–6") */
+  repCap?: number;
 }
 
 /** The full next-session prescription for one exercise. */
@@ -124,6 +128,8 @@ export interface SetPlan {
   sets: PrescribedSet[];
   /** What has to happen this session to earn the next load increase */
   goal: string;
+  /** the sets come from a published plan's own loading rule (loading.ts), not the coach */
+  byRule?: true;
 }
 
 /**

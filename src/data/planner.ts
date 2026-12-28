@@ -21,6 +21,7 @@
 
 import type { MuscleGroup, MovementPattern, Equipment, WeightType } from './taxonomy';
 import type { Exercise, WorkoutDay } from './program';
+import { dayInPhase } from './program';
 import type { TrainingSnapshot, VolumeTarget } from './analytics';
 import { volumeTargetFor } from './analytics';
 import { HIGH_VOLUME_BUFFER } from './coach';
@@ -32,11 +33,12 @@ import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
 import { goalLabel, experienceLabel, validatePhases, MIN_PRODUCTIVE_WEEKS_BEFORE_DELOAD, MAX_OPENER_WEEKS, isEasyPhase } from './plan';
-import { dosage, isHeavyAxial, isNegativeOnly, NEGATIVE_REPS } from './dosage';
+import { BEGINNER_REP_FLOOR, dosage, isHeavyAxial, isNegativeOnly, NEGATIVE_REPS } from './dosage';
 import { fmtWeight } from './units';
 import type { Slot, DayTemplate } from './sports';
 import { planTemplate, templateLayout } from './planTemplates';
 import type { PlanTemplate, PlanTemplateId } from './planTemplates';
+import { LOADING_RULES, ruleFor, sizedDayForWeek } from './loading';
 import { buildSportPlan, buildSportPhases, sportLabel, sportMeta } from './sports';
 
 // ── Input / output ────────────────────────────────────────────────────────────
@@ -79,6 +81,14 @@ export interface PlannerInput {
    * plan, is ignored. The wizard passes the best match (matchTemplates).
    */
   templateId?: PlanTemplateId;
+  /**
+   * The plan the running (or last) block was built from. Repeating it keeps the
+   * coach on the lifts it had already taken over, instead of dropping them back
+   * to an opening weight.
+   */
+  previousTemplateId?: string;
+  /** a beginner who already knows the barbell lifts */
+  barbell?: boolean;
 }
 
 export interface PlannerConfidence {
@@ -446,7 +456,7 @@ function templateSplit(t: PlanTemplate, input: PlannerInput): { name: string; re
     reason: t.source ? `${t.blurb} Based on ${t.source}.` : t.blurb,
     days: templateLayout(t, input.daysPerWeek, input.experience)!.map(day => ({
       ...day,
-      slots: day.slots.map(s => (s.heavy
+      slots: day.slots.map(s => (s.heavy || s.loading
         ? s
         : { ...s, preferIds: s.preferIds?.filter(id => withinLevel(id, input.experience)) })),
     })),
@@ -474,7 +484,11 @@ function doseFor(
   const written = slot.original != null && slot.preferIds?.length ? unitFor(slot.preferIds[0]) : profile.unit;
   const fits = slot.dose && written === profile.unit &&
     !(isNegativeOnly(profile.id) && slot.dose.repHigh > NEGATIVE_REPS.repHigh);
-  return fits ? { ...slot.dose! } : dosage(goal, slot, profile, experience);
+  if (!fits) return dosage(goal, slot, profile, experience);
+  // The plan's own loading may open on triples; what the coach takes over with
+  // keeps a beginner's floor
+  const low = experience === 'beginner' && written === 'reps' && slot.dose!.repLow < BEGINNER_REP_FLOOR;
+  return low ? { ...slot.dose!, repLow: BEGINNER_REP_FLOOR, repHigh: Math.max(slot.dose!.repHigh, BEGINNER_REP_FLOOR + 3) } : { ...slot.dose! };
 }
 
 // ── Phase layout ──────────────────────────────────────────────────────────────
@@ -571,10 +585,20 @@ export function buildPhases(
   input: Pick<PlannerInput, 'goal' | 'weeks' | 'includeDeload' | 'openWithRecovery' | 'experience' | 'sport'>,
   previousRetro?: BlockRetrospective | null,
   change: StimulusChange = { newExerciseShare: 0, goalChanged: false },
+  template: PlanTemplate | null = null,
 ): { phases: PhaseKind[]; notes: string[]; warnings: string[] } {
-  const intro = introWeeksFor(
-    input.experience, input.weeks, change, input.openWithRecovery,
-  );
+  // A published cycle is its own schedule, week for week
+  if (template?.phases) {
+    const n = template.phases.length;
+    return {
+      phases: [...template.phases],
+      notes: [`${template.name} is a fixed ${n}-week cycle, so the block runs ${n} weeks${n === input.weeks ? '' : ` rather than the ${input.weeks} you picked`}.`],
+      warnings: [],
+    };
+  }
+  const intro = template?.lightStart
+    ? { weeks: 0, reason: null }
+    : introWeeksFor(input.experience, input.weeks, change, input.openWithRecovery);
 
   // Sport-support periodization is driven by how close the race is, not by a
   // generic build-to-peak arc.
@@ -593,7 +617,7 @@ export function buildPhases(
   // A 3-week block still opens with its intro week (one intro + two hard);
   // the previous `weeks - 3` floor silently dropped it for the shortest blocks.
   const introWeeks = Math.min(intro.weeks, MAX_OPENER_WEEKS, Math.max(0, weeks - 2));
-  const recovery = input.openWithRecovery ? 1 : 0;
+  const recovery = input.openWithRecovery && !template?.lightStart ? 1 : 0;
   let deload = input.includeDeload ? 1 : 0;
   let productive = weeks - recovery - introWeeks - deload;
   if (deload && productive < MIN_PRODUCTIVE_WEEKS_BEFORE_DELOAD) {
@@ -625,6 +649,9 @@ export function buildPhases(
   }
   if (introWeeks > 0 && intro.reason) {
     notes.push(intro.reason);
+  }
+  if (template?.lightStart) {
+    notes.push('There is no easy opening week, because this plan starts light by design and climbs from there.');
   }
   if (deload) {
     const stalls = previousRetro?.carryover.reviewExerciseIds.length ?? 0;
@@ -664,6 +691,8 @@ interface SelectCtx {
   focus: Set<string>;
   /** the ready-made plan this block follows */
   template: PlanTemplate | null;
+  /** a beginner who already knows the barbell lifts */
+  barbell: boolean;
 }
 
 // Can this athlete be programmed this exercise right now? The exercise's level
@@ -676,6 +705,8 @@ function meetsSkillGate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): boolean
   // Chin-ups are rated intermediate, but any lift with prerequisites is still
   // earned by a beginner; none of them is rated beginner, so the level covers it.
   if (withinLevel(p.id, ctx.experience)) return true;
+  // A barbell plan is only built for a beginner who said they know the lifts
+  if (ctx.template?.barbell && ctx.barbell && slot.loading && slot.preferIds?.includes(p.id)) return true;
   if (ctx.experience === 'beginner') {
     return p.weightType !== 'Barbell' && p.prerequisites.some(id => ctx.loggedIds.has(id));
   }
@@ -890,7 +921,10 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   const patternPool = slot.patterns
     ? pool.filter(p => p.workoutType != null && slot.patterns!.includes(p.workoutType))
     : pool;
-  const candidates = patternPool.length > 0 ? patternPool : pool;
+  // A lift the plan has its own loading for is that plan's own lift: it stays
+  // wherever the athlete can do it.
+  const own = slot.loading ? pool.find(p => p.id === slot.preferIds?.[0]) : undefined;
+  const candidates = own ? [own] : patternPool.length > 0 ? patternPool : pool;
 
   // Starters lead, unless the program already trains this slot with something
   // that isn't stalling: consistency beats a fresh start.
@@ -1045,6 +1079,7 @@ export function buildPlanProposal(
   const ctx: SelectCtx = {
     focus,
     template,
+    barbell: input.barbell === true,
     goal: input.goal,
     experience: input.experience,
     byMuscle,
@@ -1074,6 +1109,7 @@ export function buildPlanProposal(
     }
   }
 
+  const repeating = template != null && input.previousTemplateId === template.id;
   const days: WorkoutDay[] = [];
   const decisions: ExerciseDecision[] = [];
 
@@ -1093,6 +1129,11 @@ export function buildPlanProposal(
       exercises.push({
         id: picked.profile.id, name: picked.profile.name, ...dose, rangeSource: 'plan',
         ...(slot.main ? { main: true } : {}),
+        // The plan's own loading belongs to the plan's own lift, and its
+        // opening weeks are run once
+        ...(slot.loading && slot.original === picked.profile.name && !(repeating && LOADING_RULES[slot.loading].weeks != null)
+          ? { loading: slot.loading } : {}),
+        ...(slot.weeks ? { weeks: [...slot.weeks] } : {}),
       });
       decisions.push({
         exerciseId: picked.profile.id,
@@ -1138,7 +1179,8 @@ export function buildPlanProposal(
   // The retro's +1 is capped at MAX_RETRO_BUMPS muscles per block: "0 of 12
   // muscles in band" used to add a set to every one of them at once.
   const bumped: Exercise[] = [];
-  if (previousRetro && !sportPlan) {
+  const asWritten = template?.asWritten === true;
+  if (previousRetro && !sportPlan && !asWritten) {
     for (const muscle of previousRetro.carryover.underMuscles.slice(0, MAX_RETRO_BUMPS)) {
       const ex = bumpSets(days, decisions, muscle, +1, `+1 set — ${muscle} finished last block under its weekly volume target.`);
       if (ex) bumped.push(ex);
@@ -1150,7 +1192,10 @@ export function buildPlanProposal(
 
   // Priority muscles (weak points the athlete flagged) get an extra set each,
   // within the same guardrails — a targeted bias toward what they care about.
-  if (!sportPlan) {
+  if (asWritten && (input.priorityMuscles?.length ?? 0) > 0) {
+    guidance.notes.push(`${template!.name} runs at its author's own set counts, so ${input.priorityMuscles!.join(', ')} ${input.priorityMuscles!.length === 1 ? 'gets' : 'get'} no extra sets here. Add one in the review if you want it.`);
+  }
+  if (!sportPlan && !asWritten) {
     for (const muscle of input.priorityMuscles ?? []) {
       if (muscle === template?.focusMuscle) continue; // the whole plan is that bias
       const ex = bumpSets(days, decisions, muscle, +1, `+1 set — you flagged ${muscle} as a priority, so it gets extra volume.`);
@@ -1163,7 +1208,7 @@ export function buildPlanProposal(
   // first) until weekly sets sit within MAX_BLOCK_GROWTH of the current
   // program. A first plan has nothing to compare against.
   const currentSets = currentProgram.reduce((n, d) => n + d.exercises.reduce((m, e) => m + e.sets, 0), 0);
-  const totalSets = () => days.reduce((n, d) => n + d.exercises.reduce((m, e) => m + e.sets, 0), 0);
+  const totalSets = () => days.reduce((n, d) => n + sizedDayForWeek(d, 0).exercises.reduce((m, e) => m + e.sets, 0), 0);
   if (currentSets > 0 && !sportPlan) {
     let undone = 0;
     while (totalSets() > currentSets * (1 + MAX_BLOCK_GROWTH) && bumped.length > 0) {
@@ -1182,7 +1227,7 @@ export function buildPlanProposal(
   // Now that the workouts exist we can tell how much of this block is new to the
   // athlete, which is what decides whether it opens with an introductory week.
   const change = stimulusChange(days, currentProgram, input.goal, input.previousGoal ?? null);
-  const { phases, notes: phaseNotes, warnings: phaseWarnings } = buildPhases(input, previousRetro, change);
+  const { phases, notes: phaseNotes, warnings: phaseWarnings } = buildPhases(input, previousRetro, change, template);
   warnings.push(...phaseWarnings);
 
   // Ceiling pass — last, so it sees every bump the retro and priority passes
@@ -1192,11 +1237,14 @@ export function buildPlanProposal(
   // would let them stand, so the two never disagree about the same week.
   const target = volumeTargetFor(input.goal, input.experience);
   const band = template ? { ...target, high: target.high + HIGH_VOLUME_BUFFER } : target;
-  capWeeklyVolume(days, decisions, band);
+  if (!asWritten) capWeeklyVolume(days, decisions, band);
 
-  const weekly = projectWeeklySets(days);
+  const weekly = asWritten ? averageWeeklySets(days, phases) : projectWeeklySets(days);
+  const rulesKeepBlock = days.some(d => d.exercises.some(e => { const r = ruleFor(e); return r?.kind === 'wave' && r.weeks == null; }));
   const stillOver = [...weekly].filter(([, sets]) => sets > band.high).map(([m]) => m);
-  if (stillOver.length > 0) {
+  if (stillOver.length > 0 && asWritten) {
+    guidance.notes.push(`${listOf(stillOver)} ${stillOver.length === 1 ? 'goes' : 'go'} past ${band.high} weekly sets. That is how ${template!.name} is written, so it stays${rulesKeepBlock ? '' : ', though the coach can trim a set or two from week 5'}.`);
+  } else if (stillOver.length > 0) {
     warnings.push(
       `${stillOver.join(', ')} still projects past the ${band.high}-set weekly ceiling and can't be trimmed further without dropping an exercise — remove one below if that worries you.`,
     );
@@ -1213,11 +1261,17 @@ export function buildPlanProposal(
   // day through without a word.
   const sessionCap = template?.sessionMinutes ?? sessionBudgetFor(split.name, input.goal, sportPlan != null);
   for (const day of days) {
-    const setCount = day.exercises.reduce((s, e) => s + e.sets, 0);
+    const setCount = Math.max(...phases.map((_, w) => sizedDayForWeek(day, w).exercises.reduce((s, e) => s + e.sets, 0)));
     const est = SESSION_OVERHEAD_MIN + setCount * MINUTES_PER_SET;
     if (est > sessionCap) {
       warnings.push(`Day ${day.id} projects ~${est} minutes against the ~${sessionCap} this split promises — trim a set or drop an exercise if that doesn't fit your schedule.`);
     }
+  }
+
+  // Percentages need something to be a percentage of
+  const onMax = [...new Set(days.flatMap(d => d.exercises).filter(e => ruleFor(e)?.kind === 'wave').map(e => e.name))];
+  if (onMax.length > 0) {
+    guidance.notes.push(`${listOf(onMax)} ${onMax.length === 1 ? 'runs' : 'run'} on percentages of your one-rep max. Enter yours under 1RMs & goals before you start; without one, the coach uses your logged sets, or your first session.`);
   }
 
   return {
@@ -1231,8 +1285,12 @@ export function buildPlanProposal(
     decisions,
     guidanceNotes: guidance.notes,
     muscleWeeklySets,
-    intent: intentFor(input, split.name, phases),
-    progression: progressionFor(input.goal, phases, input.experience, input.sport),
+    intent: asWritten
+      ? `${phases.length} weeks of ${template!.name}, run close to the way it was written.`
+      : intentFor(input, split.name, phases),
+    progression: template?.progression
+      ? planProgression(template, days, phases, repeating)
+      : progressionFor(input.goal, phases, input.experience, input.sport),
     warnings,
   };
 }
@@ -1310,6 +1368,36 @@ function bumpSets(
   const d = decisions.find(dec => dec.exerciseId === best!.id);
   if (d) d.reason = `${d.reason} ${note}`;
   return best;
+}
+
+/** "Chest, Lats and Delts" */
+const listOf = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+
+/** Weekly sets for a plan whose lifts or set counts change from week to week: its hard weeks, averaged. */
+function averageWeeklySets(days: WorkoutDay[], phases: PhaseKind[]): Map<MuscleGroup, number> {
+  const hard = phases.flatMap((p, w) => (isEasyPhase(p) ? [] : [w]));
+  const total = new Map<MuscleGroup, number>();
+  for (const w of hard) {
+    const week = projectWeeklySets(days.filter(d => dayInPhase(d, phases[w])).map(d => sizedDayForWeek(d, w)));
+    for (const [m, sets] of week) total.set(m, (total.get(m) ?? 0) + sets / hard.length);
+  }
+  return total;
+}
+
+/** How a published plan's weights go up, and when the coach takes them over. */
+function planProgression(template: PlanTemplate, days: WorkoutDay[], phases: PhaseKind[], repeating: boolean): string {
+  const rules = days.flatMap(d => d.exercises).map(e => ruleFor(e)).filter(r => r != null);
+  const deload = phases.indexOf('deload') + 1;
+  const rest = deload > 0 ? ` Week ${deload} is a planned easy week.` : '';
+  if (rules.some(r => r.weeks != null)) {
+    return `${template.progression} From week 5 the coach sets the weights from what you've logged, and it steps in sooner on any lift that misses its reps twice in a row.${rest}`;
+  }
+  if (rules.some(r => r.kind === 'wave')) return `${template.progression} The weekly wave is the program, so it runs the whole block.`;
+  if (rules.length > 0) return `${template.progression}${rest}`;
+  // Nothing left for its rules to run: a repeat, or its lifts were all replaced
+  const why = repeating ? `You have already run the opening weeks of ${template.name}` : `The lifts ${template.name} loads its own way were swapped for you`;
+  return `${why}, so the coach sets the weights from the start: reach the top of the rep range and the weight goes up.${rest}`;
 }
 
 /** Weekly hard sets per muscle for a program (primary 1, secondary 0.5). */

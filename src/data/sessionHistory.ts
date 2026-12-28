@@ -31,9 +31,10 @@
 
 import type { Exercise } from './program';
 import type { TrainingSnapshot } from './analytics';
-import { sessionTimestamp } from './analytics';
+import { epley1RM, hasExactTarget, lighterDays, sessionTimestamp } from './analytics';
 import type { ExerciseSession } from './recommendations';
-import type { SetLog } from '../db/database';
+import { E1RM_VALID_REPS } from './recommendations';
+import type { Session, SetLog } from '../db/database';
 import type { WeightType } from './taxonomy';
 import type { SetVariation } from './variations';
 import { hasVariation, isExtension, isLimb, oneSidedLoad, sameVariation, styleOf, variationKey } from './variations';
@@ -93,18 +94,20 @@ export function exerciseHistory(
   variation: SetVariation,
   /** the exercise's implement — decides how a two-sided load is cut for a one-sided start */
   weightType: WeightType | null = null,
+  /** sessions that trained this lift at another dose (loading.otherDose) */
+  skip: (s: Session) => boolean = lightSessions(snapshot, exerciseId),
 ): ExerciseHistory {
-  const matched = collect(snapshot, exerciseId, depth, positions, s => sameVariation(s, variation));
+  const matched = collect(snapshot, exerciseId, depth, positions, skip, s => sameVariation(s, variation));
   if (matched.length > 0 || !hasVariation(variation)) return { history: matched, borrowed: false, shaded: false };
   const limb = variation.limb;
   if (limb) {
     // One side at a time: sets done one-sided another way come first — the
     // load is already the one-sided load, only the style differs.
-    const sameSide = collect(snapshot, exerciseId, depth, positions, s => s.limb === limb);
+    const sameSide = collect(snapshot, exerciseId, depth, positions, skip, s => s.limb === limb);
     if (sameSide.length > 0) return { history: sameSide, borrowed: true, shaded: false };
     // Then sets done the exercise's usual way (both sides, or one arm for a
     // one-arm-by-default lift), cut to a safe starting load.
-    const twoSided = collect(snapshot, exerciseId, depth, positions, s => !isLimb(s.limb),
+    const twoSided = collect(snapshot, exerciseId, depth, positions, skip, s => !isLimb(s.limb),
       w => oneSidedLoad(w, weightType));
     return { history: twoSided, borrowed: twoSided.length > 0, shaded: twoSided.length > 0 };
   }
@@ -112,8 +115,25 @@ export function exerciseHistory(
   // (With nothing to borrow either, it is simply a first session.) A
   // one-sided load read as a two-sided one is lighter, never heavier, so
   // borrowing it unchanged is the safe direction.
-  const plain = collect(snapshot, exerciseId, depth, positions, () => true);
+  const plain = collect(snapshot, exerciseId, depth, positions, skip, () => true);
   return { history: plain, borrowed: plain.length > 0, shaded: false };
+}
+
+/**
+ * The light days of a published plan that trains the lift twice (speed work, or
+ * sets of ten behind the heavy triples): not what the next heavy session should
+ * be read from.
+ */
+function lightSessions(snapshot: TrainingSnapshot, exerciseId: string): (s: Session) => boolean {
+  const rows = snapshot.sessions.flatMap(s => {
+    const sets = (snapshot.setsBySession.get(s.id!) ?? []).filter(l => l.exerciseId === exerciseId && !isExtension(l.technique));
+    return sets.length === 0 ? [] : [{
+      ts: sessionTimestamp(s), dayId: s.dayId, exact: hasExactTarget(sets),
+      e1rm: Math.max(...sets.map(l => (l.reps <= E1RM_VALID_REPS ? epley1RM(l.weight, l.reps) : 0))),
+    }];
+  });
+  const light = rows.length > 0 ? lighterDays(rows) : new Set<number>();
+  return s => light.has(s.dayId);
 }
 
 function collect(
@@ -121,11 +141,13 @@ function collect(
   exerciseId: string,
   depth: number,
   positions: Map<number, Map<string, number>>,
+  skip: (s: Session) => boolean,
   keep: (s: SetLog) => boolean,
   load: (weight: number) => number = w => w,
 ): ExerciseSession[] {
   const history: ExerciseSession[] = [];
   for (const session of snapshot.sessions) { // newest first
+    if (skip(session)) continue;
     const exSets = (snapshot.setsBySession.get(session.id!) ?? [])
       .filter(s => s.exerciseId === exerciseId && !isExtension(s.technique) && keep(s))
       .sort((a, b) => a.setNumber - b.setNumber)

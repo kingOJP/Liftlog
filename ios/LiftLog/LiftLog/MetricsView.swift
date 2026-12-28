@@ -59,7 +59,8 @@ struct MetricsView: View {
         metrics = Metrics.computeMetrics(snap)
         coaching = Insights.computeCoaching(model.program, snap, phase: PlanStore.getActivePhase(), goal: PlanStore.getTrainingGoal(),
                                             phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getProfileOrDefault().experience,
-                                            decisions: PlanStore.getCoachDecisions())
+                                            decisions: PlanStore.getCoachDecisions(),
+                                            rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()))
         reloadRange(snap)
     }
 

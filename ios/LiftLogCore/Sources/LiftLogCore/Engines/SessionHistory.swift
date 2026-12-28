@@ -39,26 +39,42 @@ public enum SessionHistory {
 
     public static func exerciseHistory(_ snap: TrainingSnapshot, _ exerciseId: String, _ depth: Int,
                                        _ positions: [Int: [String: Int]], _ variation: SetVariation,
-                                       weightType: WeightType? = nil) -> ExerciseHistory {
-        let matched = collect(snap, exerciseId, depth, positions) {
+                                       weightType: WeightType? = nil, skip: ((Session) -> Bool)? = nil) -> ExerciseHistory {
+        // Sessions that trained this lift at another dose (Loading.otherDose)
+        let skip = skip ?? lightSessions(snap, exerciseId)
+        let matched = collect(snap, exerciseId, depth, positions, skip) {
             Variations.sameVariation(SetVariation(technique: $0.technique, grip: $0.grip, limb: $0.limb), variation)
         }
         if !matched.isEmpty || !Variations.hasVariation(variation) { return ExerciseHistory(history: matched, borrowed: false) }
         if let limb = variation.limb {
-            let sameSide = collect(snap, exerciseId, depth, positions) { $0.limb == limb }
+            let sameSide = collect(snap, exerciseId, depth, positions, skip) { $0.limb == limb }
             if !sameSide.isEmpty { return ExerciseHistory(history: sameSide, borrowed: true) }
-            let twoSided = collect(snap, exerciseId, depth, positions, { $0.limb == nil }) { Variations.oneSidedLoad($0, weightType) }
+            let twoSided = collect(snap, exerciseId, depth, positions, skip, { $0.limb == nil }) { Variations.oneSidedLoad($0, weightType) }
             return ExerciseHistory(history: twoSided, borrowed: !twoSided.isEmpty, shaded: !twoSided.isEmpty)
         }
-        let plain = collect(snap, exerciseId, depth, positions) { _ in true }
+        let plain = collect(snap, exerciseId, depth, positions, skip) { _ in true }
         return ExerciseHistory(history: plain, borrowed: !plain.isEmpty)
     }
 
+    /// The light days of a published plan that trains the lift twice: not what
+    /// the next heavy session should be read from.
+    static func lightSessions(_ snap: TrainingSnapshot, _ exerciseId: String) -> (Session) -> Bool {
+        let rows: [Analytics.DoseSession] = snap.sessions.compactMap { s in
+            let sets = (snap.setsBySession[s.id ?? -1] ?? []).filter { $0.exerciseId == exerciseId && !Variations.isExtension($0.technique) }
+            if sets.isEmpty { return nil }
+            return .init(ts: Analytics.sessionTimestamp(s), dayId: s.dayId,
+                         e1rm: JS.max(sets.map { $0.reps <= Recommendations.e1rmValidReps ? Analytics.epley1RM($0.weight, $0.reps) : 0 }),
+                         exact: Analytics.hasExactTarget(sets))
+        }
+        let light = Analytics.lighterDays(rows)
+        return { light.contains($0.dayId) }
+    }
+
     static func collect(_ snap: TrainingSnapshot, _ exerciseId: String, _ depth: Int,
-                        _ positions: [Int: [String: Int]], _ keep: (SetLog) -> Bool,
+                        _ positions: [Int: [String: Int]], _ skip: (Session) -> Bool, _ keep: (SetLog) -> Bool,
                         load: (Double) -> Double = { $0 }) -> [ExerciseSession] {
         var history: [ExerciseSession] = []
-        for session in snap.sessions {
+        for session in snap.sessions where !skip(session) {
             let sets = (snap.setsBySession[session.id ?? -1] ?? [])
                 .filter { $0.exerciseId == exerciseId && !Variations.isExtension($0.technique) && keep($0) }
                 .jsSorted { Double($0.setNumber - $1.setNumber) }
