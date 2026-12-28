@@ -339,6 +339,7 @@
 }
 
 .review-ex-name {
+  overflow-wrap: anywhere;
   font-size: 14px;
   font-weight: 700;
   color: var(--text);

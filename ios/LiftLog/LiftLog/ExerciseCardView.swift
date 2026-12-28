@@ -104,12 +104,17 @@ struct ExerciseCardView: View {
         Button(action: onToggle) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 // Titled by what is being done: "Single Arm Close Grip Seated Cable Row".
-                Text(Variations.variationName(exercise.name, sticky)).font(.headline).foregroundStyle(Theme.text).multilineTextAlignment(.leading)
+                // Wraps over as many lines as it needs (never "…"): the variation is
+                // the part a truncation would cut, and the part that matters.
+                Text(Variations.variationName(exercise.name, sticky)).font(.headline).foregroundStyle(Theme.text)
+                    .multilineTextAlignment(.leading).lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
+                // The numbers stay whole on one line; the name gives way by wrapping.
                 if expanded {
-                    Text(targetLabel).font(.footnote).foregroundStyle(Theme.muted)
+                    Text(targetLabel).font(.footnote).foregroundStyle(Theme.muted).fixedSize()
                 } else {
-                    summary
+                    summary.fixedSize()
                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.faint)
                 }
             }

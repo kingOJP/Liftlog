@@ -113,10 +113,10 @@
 .exercise-edit-name {
   font-size: 15px;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Wraps: a pinned variation is part of the name and must stay readable */
+  overflow-wrap: anywhere;
 }
 
 .exercise-edit-meta {

@@ -68,11 +68,13 @@
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--text);
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* A pinned variation names the lift ("Single Arm Close Grip Lat Pull Down -
+     Paused"), so the name wraps instead of truncating: the variation is the
+     part that would be cut off, and it is the part that matters. */
+  overflow-wrap: anywhere;
 }
 
 .ex-chevron {
@@ -115,7 +117,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   white-space: nowrap;
-  /* The numbers stay whole; a long name gives way (it reads in full once open) */
+  /* The numbers stay whole; a long name wraps beside them */
   flex-shrink: 0;
 }
 
