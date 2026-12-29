@@ -8,6 +8,7 @@ import { buildSnapshot, volumeTargetFor } from './analytics';
 import type { Session, SetLog } from '../db/database';
 import { addToExerciseLibrary } from './programStore';
 import { EXERCISE_MAP, difficultyFor, unitFor } from './exercises';
+import { limbOptionsFor } from './variations';
 import type { EquipmentAccess, ExperienceLevel, Goal } from './plan';
 
 beforeEach(() => localStorage.clear());
@@ -302,6 +303,70 @@ describe('the plan is the bounds', () => {
       expect(planChoices({ goal: 'hypertrophy', daysPerWeek, experience, equipmentAccess }).map(c => c.templateId)).not.toContain('bodyweight-full-body');
     }
     expect(planChoices({ goal: 'hypertrophy', daysPerWeek: 3, experience: 'beginner', equipmentAccess: 'minimal' })[0].templateId).toBe('bodyweight-full-body');
+  });
+});
+
+describe('the functional strength plans', () => {
+  const FUNCTIONAL = ['every-direction', 'kettlebell-strength'] as const;
+  const built = (id: (typeof FUNCTIONAL)[number], d: number, x: ExperienceLevel, e: EquipmentAccess = 'full-gym') =>
+    buildPlanProposal(inputFor(planTemplate(id)!, d, x, e), [], null, null);
+  const patterns = (p: ReturnType<typeof built>) =>
+    new Set(p.days.flatMap(d => d.exercises.map(ex => EXERCISE_MAP.get(ex.id)!.workoutType)));
+
+  it('are what someone asking for functional strength gets, whatever they have to train with', () => {
+    for (const experience of LEVELS) for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+      const first = (equipmentAccess: EquipmentAccess) => planChoices({ goal: 'athletic', daysPerWeek, experience, equipmentAccess })[0].templateId;
+      expect([first('full-gym'), first('home-rack')]).toEqual(['every-direction', 'every-direction']);
+      expect([first('dumbbells-only'), first('minimal')]).toEqual(['kettlebell-strength', 'kettlebell-strength']);
+    }
+  });
+
+  it('trains every movement the goal is about each week: two legs, one leg, sideways, turning and carrying', () => {
+    const SIDEWAYS = ['cossack-squat', 'lateral-lunges', 'lateral-step-up'];
+    for (const id of FUNCTIONAL) for (const x of LEVELS) for (const d of [2, 3, 4, 5, 6]) {
+      const p = built(id, d, x);
+      const seen = patterns(p);
+      for (const pattern of ['Squat', 'Hip Hinge', 'Row', 'Carry'] as const) expect(seen, `${id} ${d}d ${x}`).toContain(pattern);
+      expect(seen.has('Rotation') || seen.has('Anti-Rotation')).toBe(true);
+      expect(p.days.flatMap(day => day.exercises).some(e => SIDEWAYS.includes(e.id)), `${id} ${d}d ${x} sideways`).toBe(true);
+    }
+  });
+
+  it('opens a workout with something explosive from the intermediate level, and never for a beginner', () => {
+    for (const id of FUNCTIONAL) {
+      for (const x of ['intermediate', 'advanced'] as const) for (const day of built(id, 3, x).days) {
+        expect(['Olympic Lift', 'Jump'], day.exercises[0].id).toContain(EXERCISE_MAP.get(day.exercises[0].id)!.workoutType);
+      }
+      expect(patterns(built(id, 4, 'beginner'))).not.toContain('Olympic Lift');
+      expect(patterns(built(id, 4, 'beginner'))).not.toContain('Jump');
+    }
+  });
+
+  it('doses a stand-in the way it is counted: a carry in seconds, a march in steps', () => {
+    const march = (x: ExperienceLevel) => built('every-direction', 3, x).days[1].exercises.at(-1)!;
+    expect(march('intermediate')).toMatchObject({ id: 'kettlebell-overhead-march', repLow: 10, repHigh: 16 });
+    expect(march('beginner').id).toBe('farmer-carry');
+    expect(march('beginner').repLow).toBeGreaterThanOrEqual(20);
+  });
+
+  it('only says "one side at a time" about an exercise done that way', () => {
+    for (const id of FUNCTIONAL) for (const x of LEVELS) for (const d of [2, 3, 4, 5, 6]) for (const e of planTemplate(id)!.equipment) {
+      const p = built(id, d, x, e);
+      const oneSided = p.days.flatMap(day => day.exercises).filter(ex => p.decisions.some(dec => dec.exerciseId === ex.id && /^One side at a time/.test(dec.reason)));
+      expect(oneSided.length).toBeGreaterThan(0);
+      for (const ex of oneSided) {
+        const def = EXERCISE_MAP.get(ex.id)!;
+        const always = limbOptionsFor(def.workoutType, def.weightType, def.name, ex.id);
+        expect(ex.limb === 'single-arm' || !always.includes('single-arm'), `${id} ${d}d ${x} ${e} ${ex.id}`).toBe(true);
+      }
+    }
+  });
+
+  it('are not offered to someone who asked for muscle or strength', () => {
+    for (const goal of ['hypertrophy', 'strength', 'fat-loss'] as const) for (const experience of LEVELS) for (const daysPerWeek of [2, 3, 4, 5, 6]) {
+      const ids = planChoices({ goal, daysPerWeek, experience, equipmentAccess: 'full-gym' }).map(c => c.templateId);
+      for (const id of FUNCTIONAL) expect(ids).not.toContain(id);
+    }
   });
 });
 

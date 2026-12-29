@@ -32,6 +32,12 @@ describe('isHeavyAxial', () => {
     expect(isHeavyAxial(hipThrust)).toBe(false);
     expect(isHeavyAxial(benchPress)).toBe(false);
   });
+
+  it('leaves out a landmine, where the floor holds the far end of the bar', () => {
+    expect(isHeavyAxial(profileFor('landmine-squat'))).toBe(false);
+    expect(isHeavyAxial(profileFor('landmine-single-leg-rdl'))).toBe(false);
+    expect(isHeavyAxial(profileFor('zercher-squat'))).toBe(true);
+  });
 });
 
 describe('dosage', () => {

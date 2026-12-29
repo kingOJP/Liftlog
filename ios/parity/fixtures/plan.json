@@ -18,6 +18,11 @@
       "blurb": "Move more weight on the big lifts — lower reps, longer rests"
      },
      {
+      "id": "athletic",
+      "label": "Functional Strength",
+      "blurb": "Strong in every direction: one side at a time, sideways, turning and carrying"
+     },
+     {
       "id": "fat-loss",
       "label": "Fat Loss",
       "blurb": "Hold onto muscle while dieting — training defends what you built"
@@ -244,7 +249,7 @@
    "args": [
     "athletic"
    ],
-   "output": "athletic",
+   "output": "Functional Strength",
    "now": 1773846000000
   },
   {

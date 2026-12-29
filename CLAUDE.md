@@ -119,7 +119,7 @@ Long-term milestones (roughly):
     generation in `buildPlanProposal` so `stimulusChange()` can compare the
     proposal against the current program. Also: the vague 'Athletic Performance'
     goal was removed from `GOALS` (the `Goal` type keeps the member so stored
-    plans still resolve).
+    plans still resolve). It came back as "Functional Strength" with real plans behind it: see 36.
 
 24. ✅ October 2026 audit action plan (`docs/action-plan-2026-10.md`, eight phases, all
     landed): atomic session writes + serialized, visible sync + protected drafts; honest
@@ -228,7 +228,7 @@ Long-term milestones (roughly):
     Press, Kettlebell Row (renamed; ids and history kept, old names updated on read via
     `RENAMED_EXERCISES`).
 
-32. ✅ Published plans (`docs/plan-templates.md`) — nineteen plans, most of them known programs (PHUL, Lyle McDonald's
+32. ✅ Published plans (`docs/plan-templates.md`) — twenty-one plans, most of them known programs (PHUL, Lyle McDonald's
     upper/lower, PPLUL, Strong Curves, …) as pure data in `planTemplates.ts`. The wizard picks
     the best match for the answers (`matchTemplates`) and passes `PlannerInput.templateId`; the
     planner keeps the author's days, lifts, sets and reps and fits them to level, equipment,
@@ -276,6 +276,17 @@ Long-term milestones (roughly):
     `fitToTime` cuts the smaller lifts; a plan on its author's own set counts (`asWritten`) can't be cut,
     so it is only offered when it fits. Intermediate weekly band 8–16. `minutesFor(sets)` = 10 + 3 × sets
     is THE session-length estimate (day cards included).
+
+36. ✅ Functional strength (`docs/plan-templates.md`, "Functional strength") — 37 exercises (216 total)
+    for turning, sideways, one-side, split-stance, landmine, Zercher and explosive kettlebell work, and
+    two plans: **Strong in Every Direction** (gym or rack) and **Kettlebell Strength**
+    (`only: 'kettlebells'`). The hidden `athletic` goal id is on the wizard again as "Functional
+    Strength"; never add a new goal id for it, old clients can read this one. Its weekly floor is 4 sets
+    a muscle with the athlete's own ceiling, or the coach adds curls to a movement plan. Slot lists run
+    hardest to easiest; `slotAtLevel` drops a slot's dose when the level gate changes how the exercise is
+    counted. `slot.why` is shown for whichever exercise fills the slot, so it must be true of every one
+    on the list. In "Find replacement" these exercises give way on a tie (`selectionTier` 2).
+    `kettlebell-suitcase-carry` is now shown as Single Arm Farmer Carry (Suitcase).
 
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
@@ -614,7 +625,7 @@ src/
     settings.ts                — device-local settings (localStorage): the week-numbering
                                   anchor (managed automatically — first-use stamp, then the
                                   journey via planStore.ensureWeekAnchor) + rest-timer default
-    exercises.ts               — Single source of truth for the ~179 built-in exercises
+    exercises.ts               — Single source of truth for the ~216 built-in exercises
                                   (ExerciseDef), EXERCISES array, EXERCISE_MAP, getExerciseMeta(),
                                   saveExerciseMeta() — metadata overrides in localStorage.
                                   Includes the curated catalog expansion that feeds the
@@ -628,7 +639,8 @@ src/
                                   old -d1/-d2/-d4 → canonical exercise-ID remap (used by set-log
                                   migration in database.ts and program canonicalization here)
     analytics.ts               — shared analytics core + volumeTargetFor(goal) (THE weekly
-                                  set band; 4–10 for sport-support, 6–12 beginner,
+                                  set band; 4–10 for sport-support, a floor of 4
+                                  for functional strength, 6–12 beginner,
                                   8–16 intermediate, 10–20 otherwise):
                                   loadTrainingSnapshot() (ONE dumpIDB read
                                   powering every consumer), buildSnapshot() (pure, for tests),
@@ -1651,7 +1663,7 @@ storage writes, fully unit-tested (`substitution.test.ts`).
 
 The planning layer above individual workouts. Two domain levels, deliberately not more:
 
-- **`TrainingPlan`** — a "goal era" (Muscle Growth, Strength, Fat Loss, Athletic, General).
+- **`TrainingPlan`** — a "goal era" (Muscle Growth, Strength, Functional Strength, Fat Loss, General).
   Owns a sequence of blocks; at most one plan is active; history is unlimited. Activating a
   proposal with the *same* goal appends a block to the active plan; a *different* goal
   completes the plan and starts a new one (goal transition).
@@ -1828,7 +1840,7 @@ serves first-run onboarding and every replan; it saves the profile on activate.
 
 ## Exercise data architecture
 
-`src/data/exercises.ts` is the single source of truth for the ~179 built-in exercises
+`src/data/exercises.ts` is the single source of truth for the ~216 built-in exercises
 (the original 28 plus a curated catalog expansion that feeds the substitution engine's
 candidate pool — catalog-only exercises join the user's library when swapped into the
 program, not before):

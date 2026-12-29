@@ -80,6 +80,10 @@ const HIGH_REP_PATTERNS = new Set<MovementPattern>([
 // 12 deadlifts is not "a set of 12" in the way a set of 12 rows is.
 const HEAVY_AXIAL_PATTERNS = new Set<MovementPattern>(['Hip Hinge', 'Squat']);
 
+// A landmine is a barbell held at the chest or in one hand with its far end on
+// the floor, so there is no bar across the back and only part of its weight to hold.
+const LIGHT_BARBELL_LIFTS = new Set(['landmine-squat', 'landmine-single-leg-rdl']);
+
 /**
  * A barbell hinge or squat. The barbell condition matters: a cable pull-through
  * and a 45° hip extension are both Hip Hinge, but neither loads the spine the
@@ -87,6 +91,7 @@ const HEAVY_AXIAL_PATTERNS = new Set<MovementPattern>(['Hip Hinge', 'Squat']);
  */
 export function isHeavyAxial(profile: ExerciseProfile): boolean {
   return profile.weightType === 'Barbell' &&
+    !LIGHT_BARBELL_LIFTS.has(profile.id) &&
     profile.workoutType != null &&
     HEAVY_AXIAL_PATTERNS.has(profile.workoutType);
 }

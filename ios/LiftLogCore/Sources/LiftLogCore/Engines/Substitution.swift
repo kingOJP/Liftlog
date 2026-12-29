@@ -95,7 +95,10 @@ public enum Substitution {
         }
         suggestions = suggestions.jsSorted { a, b in
             let d = b.score - a.score
-            return d != 0 ? d : JS.localeCompare(a.exercise.name, b.exercise.name)
+            if d != 0 { return d }
+            // The functional strength additions give way on a tie — see substitution.ts
+            let later = (Catalog.selectionTier(a.exercise.id) == 2 ? 1 : 0) - (Catalog.selectionTier(b.exercise.id) == 2 ? 1 : 0)
+            return later != 0 ? Double(later) : JS.localeCompare(a.exercise.name, b.exercise.name)
         }
         var unique: [ReplacementSuggestion] = []
         for s in suggestions {

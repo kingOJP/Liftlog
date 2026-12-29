@@ -477,6 +477,10 @@ describe('block-over-block volume growth is capped (audit F6)', () => {
     expect(volumeTargetFor('hypertrophy', 'advanced')).toEqual({ low: 10, high: 20 });
     expect(volumeTargetFor('hypertrophy', null)).toEqual({ low: 10, high: 20 });
     expect(volumeTargetFor('sport-support', 'beginner')).toEqual({ low: 4, high: 10 });
+    // Functional strength keeps the athlete's own ceiling and lowers only the floor
+    expect(volumeTargetFor('athletic', 'beginner')).toEqual({ low: 4, high: 12 });
+    expect(volumeTargetFor('athletic', 'intermediate')).toEqual({ low: 4, high: 16 });
+    expect(volumeTargetFor('athletic', 'advanced')).toEqual({ low: 4, high: 20 });
   });
 });
 
@@ -594,7 +598,7 @@ describe('a block designed around a goal lift', () => {
 // over "Dumbbell Bench Press").
 describe('library expansion and the planner', () => {
   const expansionIds = (p: ReturnType<typeof buildPlanProposal>) =>
-    p.days.flatMap(d => d.exercises).map(e => e.id).filter(id => selectionTier(id) === 1);
+    p.days.flatMap(d => d.exercises).map(e => e.id).filter(id => selectionTier(id) > 0);
 
   it('never plans an expansion exercise where the established catalog has an answer', () => {
     for (const experience of ['beginner', 'intermediate', 'advanced'] as const) {

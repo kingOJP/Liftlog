@@ -229,18 +229,18 @@ export function applyInjuryArea(g: Guidance, area: InjuryArea): void {
   };
   switch (area) {
     case 'knee':
-      add(['Squat', 'Lunge', 'Leg Extension', 'Jump'], [],
+      add(['Squat', 'Lunge', 'Leg Extension', 'Jump'], ['squat clean', 'squat to press', 'thruster'],
         'Knee issue noted — squats, lunges, jumps and leg extensions are out; pressing and hinging carry the legs. Start lighter than feels necessary.');
       break;
     case 'shoulder':
       // Pattern-based, not name-based — catches every vertical press
       // regardless of naming (e.g. "Machine Shoulder Press" has no "overhead"
       // in its name, so a name-substring filter alone would miss it).
-      add(['Dip', 'Vertical Press'], [],
+      add(['Dip', 'Vertical Press'], ['overhead carry', 'overhead march', 'halo', 'windmill', 'snatch', 'clean and press', 'jerk', 'thruster', 'squat to press', 'rotational press', 'get-up'],
         'Shoulder issue noted — no overhead pressing or dips; horizontal pressing and raises stay.');
       break;
     case 'lower-back':
-      add(['Hip Hinge', 'Squat'], ['good morning'],
+      add(['Hip Hinge', 'Squat'], ['good morning', 'zercher', 'clean', 'snatch', 'high pull'],
         'Lower-back issue noted — barbell hinges and squats are out; supported machine work covers the posterior chain.');
       break;
     case 'hip':
@@ -270,7 +270,9 @@ function applyGear(g: Guidance, gear: Gear): void {
   g.gear = gear;
   const note = gear.only === 'bodyweight'
     ? 'Bodyweight plan — nothing in it uses a dumbbell, a barbell or a machine. You need a bar to hang from and a low one to row under.'
-    : ACCESS_NOTES[gear.access ?? 'full-gym'];
+    : gear.only === 'kettlebells' && gear.access !== 'dumbbells-only'
+      ? 'Kettlebell plan — one or two kettlebells cover it, and nothing in it needs a barbell or a machine. A kettlebell and a dumbbell can stand in for each other in most of these lifts.'
+      : ACCESS_NOTES[gear.access ?? 'full-gym'];
   if (note) g.notes.push(note);
 }
 
@@ -457,6 +459,17 @@ function beginnerDaysWarning(daysPerWeek: number): string | undefined {
     : undefined;
 }
 
+/**
+ * A plan's slot with only the exercises this level gets. The dose was written for
+ * the first one, so it goes too when what is left is counted another way: 10
+ * steps of an overhead march is not 10 seconds of a farmer carry.
+ */
+function slotAtLevel(s: Slot, experience: ExperienceLevel): Slot {
+  const preferIds = s.preferIds?.filter(id => withinLevel(id, experience));
+  const recounted = !!s.preferIds?.length && !!preferIds?.length && unitFor(s.preferIds[0]) !== unitFor(preferIds[0]);
+  return { ...s, preferIds, ...(recounted ? { dose: undefined } : {}) };
+}
+
 // A published plan as a split. Its main slots may use an advanced barbell lift
 // for an intermediate (the squat is the plan); its accessory slots may not, so
 // those lifts are dropped there and the slot falls to the next on its list.
@@ -466,9 +479,7 @@ function templateSplit(t: PlanTemplate, input: PlannerInput): { name: string; re
     reason: t.source ? `${t.blurb} Based on ${t.source}.` : t.blurb,
     days: templateLayout(t, input.daysPerWeek, input.experience)!.map(day => ({
       ...day,
-      slots: day.slots.map(s => (s.heavy || s.loading
-        ? s
-        : { ...s, preferIds: s.preferIds?.filter(id => withinLevel(id, input.experience)) })),
+      slots: day.slots.map(s => (s.heavy || s.loading ? s : slotAtLevel(s, input.experience))),
     })),
     warning: input.experience === 'beginner' ? beginnerDaysWarning(input.daysPerWeek) : undefined,
   };
@@ -1646,7 +1657,7 @@ function intentFor(input: PlannerInput, splitName: string, phases: PhaseKind[]):
     case 'fat-loss':
       return `${weeks} weeks of muscle insurance while you diet: ${splitName} holds every muscle at an effective weekly dose, because training intensity — not extra gym cardio — is what protects lean mass in a deficit. The plan is to ${arc}.`;
     case 'athletic':
-      return `${weeks} weeks of strength with carryover: ${splitName} anchors each session on a big compound movement and backs it with balanced volume across the whole body. The plan is to ${arc}.`;
+      return `${weeks} weeks of strength you can use in any direction: ${splitName} trains squatting, hinging, pushing and pulling, then adds sideways, turning and carrying work, much of it one side at a time. The plan is to ${arc}.`;
     case 'general':
       return `${weeks} weeks of balanced, sustainable training: ${splitName} covers every muscle at an effective dose without any marathon sessions. The plan is to ${arc}.`;
     default:

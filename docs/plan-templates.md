@@ -20,7 +20,7 @@ For what each plan is, how it progresses and when it is chosen, see
 | Plan | Based on | Matched to | Days |
 |---|---|---|---|
 | Classic Upper/Lower | [Generic Bulking Routine, Lyle McDonald](https://www.liftosaur.com/programs/lylegenericbulking) | muscle growth or general, intermediate first | 4 |
-| Power + Size | [PHUL, Brandon Campbell](https://www.liftosaur.com/programs/phul) | strength, athletic, or muscle growth when advanced | 4 |
+| Power + Size | [PHUL, Brandon Campbell](https://www.liftosaur.com/programs/phul) | strength, or muscle growth when advanced | 4 |
 | Five-Day Hybrid | [PPLUL, Dr. Swole](https://liftvault.com/programs/bodybuilding/dr-swoles-pplul-push-pull-legs-upper-lower-program-spreadsheet/) | muscle growth or general, intermediate and up | 5 |
 | Glute Focus | [Strong Curves, Bret Contreras](https://www.liftosaur.com/programs/strongcurves) | glutes flagged as one of at most two priority muscles | 3, 4 (beginners 3) |
 | Lean & Strong | [Minimalist plan, Jeff Nippard](https://jeffnippard.com/blogs/news/the-best-science-based-minimalist-workout-plan-under-45-mins) | fat loss, any level and equipment | 2–5 |
@@ -30,6 +30,8 @@ For what each plan is, how it progresses and when it is chosen, see
 | Starter Push / Pull / Legs | designed here | full-gym beginners, muscle growth or general | 3 |
 | Upper / Lower A/B | designed here | full-gym beginners, muscle growth or general | 4 |
 | Minimalist Upper / Lower | the same Nippard plan as Lean & Strong | full-gym beginners, muscle growth or general | 4 |
+| Strong in Every Direction | designed here | functional strength, gym or rack, any level | 2–6 |
+| Kettlebell Strength | designed here | functional strength, any level and equipment; first without a gym or rack | 2–6 |
 
 Eight more bring their own way of loading the bar (see the next section):
 
@@ -150,6 +152,45 @@ three, below the app's usual beginner floor of five, because that is the plan.
   hang from and a low one to row under. Doesn't move you to a harder variation on its own. Squats,
   hinges, rows and push-ups run to 12 reps. Dips and the extra core work start at advanced.
 
+## Functional strength (December 2026)
+
+The `athletic` goal is on the wizard again, as **Functional Strength**, now that there are plans
+behind it. It was removed because it promised something the app couldn't deliver: the same split as
+General Fitness under another name. The stored value is unchanged, so every client can read it.
+
+**How a workout is built.** Something explosive while fresh (from intermediate), then the big lifts,
+then turning or resisting a turn, then a loaded carry. That order, and training movements instead of
+muscles, is common practice among coaches in this field. Neither plan copies a published program.
+
+**What the research says, and what the plans do about it.**
+
+- **Mobility: lift through a full range.** Resistance training improves range of motion about as much
+  as stretching does ([Alizadeh 2023](https://pubmed.ncbi.nlm.nih.gov/36622555/),
+  [Afonso 2021](https://pubmed.ncbi.nlm.nih.gov/33917036/)). The effect came from loaded work, not from
+  bodyweight-only training. So the plans use deep, loaded positions (Cossack squats, lateral and
+  rotational lunges, windmills in the catalog) and have no separate stretching block.
+- **One leg at a time, but not only.** Strength is specific: one-side training improves one-side
+  strength more, and two-side training two-side strength
+  ([Zhang 2023](https://pubmed.ncbi.nlm.nih.gov/37123275/),
+  [Liao 2021](https://doaj.org/article/dc3aec8ce1134f86a7dc466076653230)). Most of the work is one side
+  at a time, with a two-leg squat and a two-leg hinge kept in every week.
+- **Rotation: thinner evidence.** Studies of rotational power mostly use thrown medicine balls. We
+  found no outcome study of cable or kettlebell chops. They are in the plans as controlled trunk
+  work, and nothing in the app promises a harder swing or throw.
+
+**Volume.** `volumeTargetFor('athletic')` keeps the athlete's own weekly ceiling and lowers the floor
+to 4 sets. These plans spread the week over movements, so calves and biceps get little direct work on
+purpose. With the usual floor the coach would add curls and calf raises to every workout.
+
+**Level.** Every slot runs from the hardest version to the easiest, so one plan serves every level: a
+Zercher squat for an advanced lifter is a goblet squat for a beginner. A dose written in seconds is
+dropped when the level gate leaves an exercise counted in reps, or the reverse (`slotAtLevel`).
+
+**Kettlebells.** The kettlebell plan's `only: 'kettlebells'` allows kettlebells, dumbbells, bands and
+bodyweight, so a gym member on it is never handed a machine. Every list ends on a dumbbell or
+bodyweight version. The two-hand swing stays rated advanced, so an intermediate is given the
+kettlebell deadlift and can swap the swing in on the review.
+
 ## The other plans
 
 The review shows one plan with its reasons and a button for two others. A beginner whose
@@ -214,7 +255,7 @@ lift on the way it was mostly trained, so switching to one arm halfway doesn't r
   the athlete's equipment, injuries or level. Within the list, an exercise from the current program or
   the log moves up about one place and a stalled one moves down. A `heavy` slot (5 reps or fewer)
   ignores the log.
-- **`only` holds for the whole block.** Bodyweight Full Body and Dumbbell Full Body say what they may
+- **`only` holds for the whole block.** Bodyweight Full Body, Dumbbell Full Body and Kettlebell Strength say what they may
   use (`PlanGear`, `src/data/gear.ts`). The planner, "Find replacement", the coach's "add an exercise"
   suggestions and the easier version offered mid-workout all keep to it, and to the athlete's own
   equipment. The search in the pickers shows everything, because that choice is the athlete's.

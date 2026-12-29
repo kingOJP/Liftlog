@@ -191,7 +191,7 @@ export const EXERCISES: ExerciseDef[] = [
   // Anti-lateral-flexion loading, carried on one side only — a genuinely
   // different Obliques stimulus from the isometric holds (Pallof press, side
   // plank) that are otherwise the muscle's only coverage.
-  { id: 'kettlebell-suitcase-carry',         name: 'Kettlebell Suitcase Carry',            primaryMuscle: 'Obliques', secondaryMuscles: ['Traps', 'Forearms', null],  workoutType: 'Carry',          equipment: 'None', weightType: 'Kettlebell', unit: 'seconds' },
+  { id: 'kettlebell-suitcase-carry',         name: 'Single Arm Farmer Carry (Suitcase)',   primaryMuscle: 'Obliques', secondaryMuscles: ['Traps', 'Forearms', null],  workoutType: 'Carry',          equipment: 'None', weightType: 'Kettlebell', unit: 'seconds' },
   { id: 'kettlebell-front-rack-lunge',       name: 'Kettlebell Front-Rack Reverse Lunge',  primaryMuscle: 'Quads',  secondaryMuscles: ['Glutes', 'Hamstrings', null],     workoutType: 'Lunge',          equipment: 'None', weightType: 'Kettlebell' },
   // Floor-to-standing sequence pressing the bell overhead throughout — no
   // single prime mover, but the limiting factor start to finish is resisting
@@ -354,6 +354,57 @@ export const EXERCISES: ExerciseDef[] = [
   { id: 'negative-pull-ups',        name: 'Negative Pull Ups',                primaryMuscle: 'Lats',        secondaryMuscles: ['Upper Back', 'Biceps', null],   workoutType: 'Pull Up',          equipment: 'Pull Up Bar',       weightType: 'Bodyweight' },
   { id: 'bodyweight-squat',         name: 'Bodyweight Squat',                 primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', null, null],           workoutType: 'Squat',            equipment: 'None',              weightType: 'Bodyweight' },
   { id: 'bodyweight-split-squat',   name: 'Bodyweight Split Squat',           primaryMuscle: 'Quads',       secondaryMuscles: ['Glutes', 'Hamstrings', null],   workoutType: 'Lunge',            equipment: 'None',              weightType: 'Bodyweight' },
+  // ── Functional strength (December 2026) ─────────────────────────────────────
+  // Weighted work in the directions a gym program tends to skip: turning, going
+  // sideways, one side at a time, carrying. Loaded movements only — a stretch or
+  // a drill with no weight would be counted as a hard set for its muscle. These
+  // are what the functional plans in planTemplates.ts are built from. A landmine
+  // is a barbell anchored at one end, as on the half-kneeling press above.
+  // Turning, and resisting a turn
+  { id: 'kettlebell-around-the-world',               name: 'Kettlebell Around the World',                 primaryMuscle: 'Obliques',   secondaryMuscles: ['Abs', 'Forearms', null],                 workoutType: 'Anti-Rotation',    equipment: 'None',           weightType: 'Kettlebell' },
+  // Its own exercise rather than a one-side variation: the bell still travels all
+  // the way round, and balancing on the standing leg is what makes it hard.
+  { id: 'single-leg-kettlebell-around-the-world',    name: 'Single Leg Kettlebell Around the World',      primaryMuscle: 'Obliques',   secondaryMuscles: ['Abductors', 'Abs', 'Forearms'],          workoutType: 'Anti-Rotation',    equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'kettlebell-halo',                           name: 'Kettlebell Halo',                             primaryMuscle: 'Delts',      secondaryMuscles: ['Obliques', 'Triceps', 'Traps'],          workoutType: 'Rotation',         equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'kettlebell-figure-eight',                   name: 'Kettlebell Figure 8',                         primaryMuscle: 'Obliques',   secondaryMuscles: ['Glutes', 'Hamstrings', 'Forearms'],      workoutType: 'Rotation',         equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'kettlebell-wood-chop',                      name: 'Kettlebell Wood Chop',                        primaryMuscle: 'Obliques',   secondaryMuscles: ['Abs', 'Delts', null],                    workoutType: 'Rotation',         equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'half-kneeling-cable-chop',                  name: 'Half-Kneeling Cable Chop',                    primaryMuscle: 'Obliques',   secondaryMuscles: ['Abs', 'Lats', null],                     workoutType: 'Rotation',         equipment: 'Cable Machine',  weightType: 'Machine' },
+  { id: 'half-kneeling-cable-lift',                  name: 'Half-Kneeling Cable Lift',                    primaryMuscle: 'Obliques',   secondaryMuscles: ['Abs', 'Delts', null],                    workoutType: 'Rotation',         equipment: 'Cable Machine',  weightType: 'Machine' },
+  { id: 'landmine-rotation',                         name: 'Landmine Rotation',                           primaryMuscle: 'Obliques',   secondaryMuscles: ['Abs', 'Delts', null],                    workoutType: 'Rotation',         equipment: 'None',           weightType: 'Barbell' },
+  { id: 'plank-pull-through',                        name: 'Plank Pull Through',                          primaryMuscle: 'Obliques',   secondaryMuscles: ['Abs', 'Delts', null],                    workoutType: 'Anti-Rotation',    equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'kettlebell-windmill',                       name: 'Kettlebell Windmill',                         primaryMuscle: 'Obliques',   secondaryMuscles: ['Delts', 'Hamstrings', 'Glutes'],         workoutType: 'Rotation',         equipment: 'None',           weightType: 'Kettlebell' },
+  // Marched on the spot and counted in steps, so unlike the timed carries it logs
+  // its weight.
+  { id: 'kettlebell-overhead-march',                 name: 'Kettlebell Overhead March',                   primaryMuscle: 'Obliques',   secondaryMuscles: ['Delts', 'Abs', 'Traps'],                 workoutType: 'Carry',            equipment: 'None',           weightType: 'Kettlebell' },
+  // Pulling and pressing one side at a time
+  { id: 'renegade-row',                              name: 'Renegade Row',                                primaryMuscle: 'Upper Back', secondaryMuscles: ['Lats', 'Obliques', 'Abs'],               workoutType: 'Row',              equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'single-arm-landmine-row',                   name: 'Single Arm Landmine Row',                     primaryMuscle: 'Upper Back', secondaryMuscles: ['Lats', 'Biceps', null],                  workoutType: 'Row',              equipment: 'None',           weightType: 'Barbell' },
+  { id: 'split-stance-cable-row',                    name: 'Split Stance Single Arm Cable Row',           primaryMuscle: 'Upper Back', secondaryMuscles: ['Lats', 'Biceps', null],                  workoutType: 'Row',              equipment: 'Cable Machine',  weightType: 'Machine' },
+  { id: 'kettlebell-bottoms-up-press',               name: 'Kettlebell Bottoms-Up Press',                 primaryMuscle: 'Delts',      secondaryMuscles: ['Triceps', 'Forearms', 'Obliques'],       workoutType: 'Vertical Press',   equipment: 'None',           weightType: 'Kettlebell' },
+  // Sideways, split stance and single leg
+  { id: 'cossack-squat',                             name: 'Cossack Squat',                               primaryMuscle: 'Adductors',  secondaryMuscles: ['Quads', 'Glutes', null],                 workoutType: 'Lunge',            equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'lateral-step-up',                           name: 'Lateral Step Up',                             primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Abductors', null],             workoutType: 'Lunge',            equipment: 'Bench',          weightType: 'Dumbbell' },
+  { id: 'curtsy-lunge',                              name: 'Curtsy Lunge',                                primaryMuscle: 'Glutes',     secondaryMuscles: ['Quads', 'Abductors', null],              workoutType: 'Lunge',            equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'rotational-lunge',                          name: 'Rotational Lunge',                            primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Obliques', null],              workoutType: 'Lunge',            equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'skater-squat',                              name: 'Skater Squat',                                primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Hamstrings', null],            workoutType: 'Squat',            equipment: 'None',           weightType: 'Bodyweight' },
+  { id: 'split-stance-rdl',                          name: 'Split Stance Romanian Deadlift',              primaryMuscle: 'Hamstrings', secondaryMuscles: ['Glutes', 'Lower Back', null],            workoutType: 'Hip Hinge',        equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'landmine-squat',                            name: 'Landmine Squat',                              primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Upper Back', null],            workoutType: 'Squat',            equipment: 'None',           weightType: 'Barbell' },
+  { id: 'landmine-reverse-lunge',                    name: 'Landmine Reverse Lunge',                      primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Hamstrings', null],            workoutType: 'Lunge',            equipment: 'None',           weightType: 'Barbell' },
+  { id: 'landmine-lateral-lunge',                    name: 'Landmine Lateral Lunge',                      primaryMuscle: 'Adductors',  secondaryMuscles: ['Quads', 'Glutes', null],                 workoutType: 'Lunge',            equipment: 'None',           weightType: 'Barbell' },
+  { id: 'landmine-single-leg-rdl',                   name: 'Landmine Single Leg Romanian Deadlift',       primaryMuscle: 'Hamstrings', secondaryMuscles: ['Glutes', 'Lower Back', null],            workoutType: 'Hip Hinge',        equipment: 'None',           weightType: 'Barbell' },
+  { id: 'zercher-lunge',                             name: 'Zercher Lunge',                               primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Upper Back', 'Abs'],           workoutType: 'Lunge',            equipment: 'Squat Rack',     weightType: 'Barbell' },
+  { id: 'zercher-rotational-lunge',                  name: 'Zercher Rotational Lunge',                    primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Obliques', 'Upper Back'],      workoutType: 'Lunge',            equipment: 'Squat Rack',     weightType: 'Barbell' },
+  { id: 'zercher-carry',                             name: 'Zercher Carry',                               primaryMuscle: 'Abs',        secondaryMuscles: ['Upper Back', 'Quads', 'Biceps'],         workoutType: 'Carry',            equipment: 'Squat Rack',     weightType: 'Barbell', unit: 'seconds' },
+  // Explosive
+  { id: 'kettlebell-clean',                          name: 'Kettlebell Clean',                            primaryMuscle: 'Glutes',     secondaryMuscles: ['Hamstrings', 'Traps', 'Forearms'],       workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'kettlebell-swing-squat-clean',              name: 'Kettlebell Swing Squat Clean',                primaryMuscle: 'Glutes',     secondaryMuscles: ['Quads', 'Hamstrings', 'Traps'],          workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'kettlebell-high-pull',                      name: 'Kettlebell High Pull',                        primaryMuscle: 'Glutes',     secondaryMuscles: ['Traps', 'Delts', 'Hamstrings'],          workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'kettlebell-snatch',                         name: 'Kettlebell Snatch',                           primaryMuscle: 'Glutes',     secondaryMuscles: ['Delts', 'Hamstrings', 'Traps'],          workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Kettlebell' },
+  { id: 'dumbbell-snatch',                           name: 'Dumbbell Snatch',                             primaryMuscle: 'Glutes',     secondaryMuscles: ['Delts', 'Quads', 'Traps'],               workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Dumbbell' },
+  { id: 'landmine-squat-to-press',                   name: 'Landmine Squat to Press',                     primaryMuscle: 'Quads',      secondaryMuscles: ['Delts', 'Glutes', 'Triceps'],            workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Barbell' },
+  { id: 'landmine-rotational-press',                 name: 'Landmine Rotational Press',                   primaryMuscle: 'Delts',      secondaryMuscles: ['Obliques', 'Glutes', 'Triceps'],         workoutType: 'Olympic Lift',     equipment: 'None',           weightType: 'Barbell' },
+  { id: 'lateral-bound',                             name: 'Lateral Bound',                               primaryMuscle: 'Glutes',     secondaryMuscles: ['Abductors', 'Quads', 'Calves'],          workoutType: 'Jump',             equipment: 'None',           weightType: 'Bodyweight' },
+  { id: 'split-squat-jump',                          name: 'Split Squat Jump',                            primaryMuscle: 'Quads',      secondaryMuscles: ['Glutes', 'Hamstrings', 'Calves'],        workoutType: 'Jump',             equipment: 'None',           weightType: 'Bodyweight' },
 ];
 
 export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.id, e]));
@@ -367,6 +418,11 @@ export const EXERCISE_MAP = new Map<string, ExerciseDef>(EXERCISES.map(e => [e.i
 // the planner prefer the established entry on a tie; a newcomer still wins
 // whenever it scores higher on the planner's own criteria.
 const LIBRARY_EXPANSION_START = EXERCISES.findIndex(e => e.id === 'decline-barbell-bench-press');
+// The functional strength exercises that came after it. Many are a one-sided or
+// landmine version of a basic lift and score the same as it, so they also stand
+// back on a tie in "Find replacement": the swap for good mornings is a Romanian
+// deadlift before it is a one-leg landmine one.
+const FUNCTIONAL_START = EXERCISES.findIndex(e => e.id === 'kettlebell-around-the-world');
 
 /**
  * Exercises the planner never chooses on its own: the Olympic lifts and
@@ -380,10 +436,11 @@ export function onlyPlannedOnRequest(id: string): boolean {
   return def != null && (def.workoutType === 'Olympic Lift' || def.id === 'sled-push' || def.id === 'sled-pull');
 }
 
-/** 0 for the established catalog and for custom exercises, 1 for the library expansion. */
+/** 0 for the established catalog and for custom exercises, 1 for the library expansion, 2 for the functional strength additions. */
 export function selectionTier(id: string): number {
   const def = catalogDefFor(id);
-  return def != null && EXERCISES.indexOf(def) >= LIBRARY_EXPANSION_START ? 1 : 0;
+  const at = def ? EXERCISES.indexOf(def) : -1;
+  return at >= FUNCTIONAL_START ? 2 : at >= LIBRARY_EXPANSION_START ? 1 : 0;
 }
 
 // `generateExerciseId(name)` stamps a custom ID as `${slug}-${Date.now()}`.
@@ -500,6 +557,18 @@ export const DIFFICULTY: Record<string, ExerciseDifficulty> = {
   'barbell-snatch': 'advanced', 'kettlebell-clean-and-press': 'advanced',
   'barbell-thruster': 'advanced',
   'sled-push': 'beginner', 'sled-pull': 'beginner',
+  // Functional strength (December 2026). Beginner: light or supported, with
+  // nothing thrown and nothing on the back. A one-hand farmer carry is as simple
+  // as the two-hand one.
+  'kettlebell-around-the-world': 'beginner', 'kettlebell-halo': 'beginner',
+  'half-kneeling-cable-chop': 'beginner', 'half-kneeling-cable-lift': 'beginner',
+  'split-stance-cable-row': 'beginner', 'lateral-step-up': 'beginner',
+  'split-stance-rdl': 'beginner', 'kettlebell-suitcase-carry': 'beginner',
+  // Advanced: a swing's timing plus a catch, a loaded turn at the bottom of a
+  // lunge, or a long lever overhead.
+  'kettlebell-windmill': 'advanced', 'skater-squat': 'advanced', 'zercher-rotational-lunge': 'advanced',
+  'kettlebell-clean': 'advanced', 'kettlebell-swing-squat-clean': 'advanced',
+  'kettlebell-high-pull': 'advanced', 'kettlebell-snatch': 'advanced', 'landmine-rotational-press': 'advanced',
   // A chin-up is intermediate skill but a hard STRENGTH floor: a beginner who
   // can manage five is told to build to eight forever (audit F11). Listing it
   // here with a prerequisite is what lets the planner hold it back until the
@@ -541,6 +610,19 @@ export const PREREQUISITES: Record<string, string[]> = {
   'barbell-snatch':        ['romanian-deadlifts', 'barbell-overhead-press'],
   'kettlebell-clean-and-press': ['kettlebell-deadlift', 'kettlebell-single-arm-press'],
   'barbell-thruster':      ['goblet-squat', 'barbell-overhead-press', 'dumbbell-thruster'],
+  // Functional strength. The intermediate ones are here so a beginner who has
+  // trained the easier version is offered the harder one next.
+  'single-leg-kettlebell-around-the-world': ['kettlebell-around-the-world'],
+  'plank-pull-through':    ['plank', 'dead-bug'],
+  'cossack-squat':         ['lateral-step-up'],
+  'kettlebell-windmill':   ['kettlebell-halo', 'side-plank'],
+  'skater-squat':          ['bulgarian-split-squat', 'dumbbell-step-up'],
+  'zercher-rotational-lunge': ['zercher-lunge', 'rotational-lunge'],
+  'kettlebell-clean':      ['kettlebell-deadlift', 'dumbbell-rdl'],
+  'kettlebell-swing-squat-clean': ['kettlebell-deadlift', 'kettlebell-goblet-squat'],
+  'kettlebell-high-pull':  ['kettlebell-deadlift', 'dumbbell-rdl'],
+  'kettlebell-snatch':     ['kettlebell-deadlift', 'dumbbell-snatch'],
+  'landmine-rotational-press': ['landmine-press', 'landmine-rotation'],
 };
 
 export function difficultyFor(id: string): ExerciseDifficulty {
@@ -661,6 +743,7 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'db-external-rotation': ['Rear Delt'],
   'standing-db-shoulder-press': ['Front Delt'], 'arnold-press': ['Front Delt'],
   'landmine-press': ['Front Delt'], 'push-press': ['Front Delt'],
+  'kettlebell-bottoms-up-press': ['Front Delt'], 'landmine-rotational-press': ['Front Delt'],
   'cable-rear-delt-fly': ['Rear Delt'], 'band-pull-apart': ['Rear Delt'],
 
   // Traps — shrugs are pure elevation (upper traps); carries hold that same
@@ -702,6 +785,7 @@ export const PRIMARY_HEADS: Record<string, MuscleHead[]> = {
   'romanian-deadlifts': ['Medial Hamstrings'], 'dumbbell-rdl': ['Medial Hamstrings'],
   'single-leg-rdl': ['Medial Hamstrings'], 'good-mornings': ['Medial Hamstrings'],
   'stiff-leg-deadlift': ['Medial Hamstrings'],
+  'split-stance-rdl': ['Medial Hamstrings'], 'landmine-single-leg-rdl': ['Medial Hamstrings'],
   'standing-leg-curl': ['Biceps Femoris'], 'nordic-hamstring-curl': ['Biceps Femoris'],
   'glute-ham-raise': ['Biceps Femoris'], 'sliding-leg-curl': ['Biceps Femoris'],
 
