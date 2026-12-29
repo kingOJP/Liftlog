@@ -6,6 +6,7 @@ import type { SessionDoc } from '../../../src/data/syncMerge';
 import { mergePlanDocs, planDocClock } from '../../../worker/planMerge';
 import { defaultTrainingProfile } from '../../../src/data/plan';
 import type { PlanState } from '../../../src/data/planStore';
+import type { SideProgram } from '../../../src/data/sidePrograms';
 import type { Session } from '../../../src/db/database';
 
 let seed = 7;
@@ -28,6 +29,10 @@ function doc(guid: string, start: number, updatedAt: number, sets: number): Sess
     sets: Array.from({ length: sets }, (_, i) => ({ exerciseId: 'leg-press', setNumber: i + 1, weight: 100 + i * 5, reps: 8, order: 0 })),
   };
 }
+
+const side = (id: string, updatedAt: number, name: string, createdAt = 10): SideProgram => ({
+  id, name, goal: 'general', days: [], status: 'active', createdAt, updatedAt,
+});
 
 const plan = (updatedAt: number, profileAt: number | null, tag: string): PlanState => ({
   version: 1, plans: [], updatedAt,
@@ -73,6 +78,15 @@ it('sync fixture', () => {
   for (const cu of clocks) for (const iu of clocks) for (const cp of profiles) for (const ip of profiles) {
     f.record(`plan c${cu}/${cp} i${iu}/${ip}`, 'mergePlanDocs', [plan(cu, cp, 'cur'), plan(iu, ip, 'in')],
       (c: PlanState | null, i: PlanState) => ({ ...mergePlanDocs(c, i), clock: planDocClock(i) }));
+  }
+  // Programs beside the main one: the newer copy of each, whatever the rest of the document does.
+  const sides: Record<string, SideProgram[] | undefined> = {
+    absent: undefined, a100: [side('a', 100, 'old')], a300: [side('a', 300, 'new')], b: [side('b', 50, 'other', 5)],
+    ab: [side('a', 200, 'mid'), side('b', 60, 'other 2', 5), side('c', 1, 'tie', 10)],
+  };
+  for (const [cn, c] of Object.entries(sides)) for (const [n, i] of Object.entries(sides)) for (const clock of [90, 110]) {
+    f.record(`side ${cn} ${n} ${clock}`, 'mergePlanDocs', [{ ...plan(100, null, 'cur'), sidePrograms: c }, { ...plan(clock, null, 'in'), sidePrograms: i }],
+      (cur: PlanState | null, inc: PlanState) => ({ ...mergePlanDocs(cur, inc), clock: planDocClock(inc) }));
   }
   f.write();
 });

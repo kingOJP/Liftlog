@@ -13,6 +13,7 @@ import {
 import { computeBlockRetrospective } from '../data/retrospective';
 import { effectiveExperience, experienceSuggestion, experienceSuggestionText } from '../data/experience';
 import { bestLoggedMax, currentMax, etaLabel, goalProgress, projectGoal, strengthTrend } from '../data/strength';
+import { getSidePrograms } from '../data/sidePrograms';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { fmtWeight, toDisplay } from '../data/units';
 import './JourneyView.css';
@@ -23,6 +24,8 @@ interface Props {
   onPlanNew: (replaceCurrent?: boolean) => void;
   /** open the Strength screen (1RMs + goals), optionally on one lift */
   onViewStrength: (exerciseId?: string) => void;
+  /** open a program running beside the main one; null starts a new one */
+  onOpenSideProgram: (id: string | null) => void;
   /** called after any stored change (so the app can push a sync) */
   onChanged: () => void;
 }
@@ -78,7 +81,7 @@ function Retro({ retro }: { retro: BlockRetrospective }) {
   );
 }
 
-export default function JourneyView({ onBack, onPlanNew, onViewStrength, onChanged }: Props) {
+export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenSideProgram, onChanged }: Props) {
   const [refresh, setRefresh] = useState(0);
   const [snapshot, setSnapshot] = useState<TrainingSnapshot | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -160,6 +163,8 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onChang
   const ended = activeBlock ? blockEnded(activeBlock) : false;
   const phase = activeBlock ? currentPhase(activeBlock) : null;
   const week = activeBlock ? Math.max(0, blockWeekIndex(activeBlock)) + 1 : 0;
+
+  const sidePrograms = getSidePrograms().filter(p => p.status !== 'removed');
 
   // Strength targets: every 1RM goal with where the lifter stands against it.
   const strength = useMemo(() => getStrengthState(), [refresh]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -333,6 +338,32 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onChang
             </button>
           </section>
         )}
+
+        <section className="journey-section">
+          <span className="journey-label">Running alongside</span>
+          {sidePrograms.length > 0 ? (
+            <div className="journey-targets">
+              {sidePrograms.map(p => (
+                <button className="journey-target" key={p.id} onClick={() => onOpenSideProgram(p.id)}>
+                  <div className="journey-target-head">
+                    <span className="journey-target-name">{p.name}</span>
+                    <span className="journey-target-nums">
+                      {p.status === 'active' ? `${p.days.length} day${p.days.length === 1 ? '' : 's'} a week` : 'Stopped'}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="journey-hint">
+              Run a second program next to this one, with its own days, for example mobility beside strength.
+              It keeps going when a block ends.
+            </p>
+          )}
+          <button className="journey-secondary-btn" onClick={() => onOpenSideProgram(null)}>
+            Add a program
+          </button>
+        </section>
 
         <section className="journey-section">
           <span className="journey-label">Strength targets</span>

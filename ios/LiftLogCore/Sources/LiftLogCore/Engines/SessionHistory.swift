@@ -50,6 +50,20 @@ public enum SessionHistory {
         return best?.v ?? SetVariation()
     }
 
+    /// The log as one program sees it: each program's sets are prescribed from its own
+    /// sessions (`side` nil = the main program and one-off workouts). A lift this
+    /// program has never trained is read from the whole log.
+    public static func programSnapshot(_ snap: TrainingSnapshot, _ exerciseId: String, _ side: SideProgram?) -> TrainingSnapshot {
+        let days = side.map(SidePrograms.dayIds)
+        let own = snap.sessions.filter { s in days.map { $0.contains(s.dayId) } ?? !SidePrograms.isSideDay(s.dayId) }
+        if own.count == snap.sessions.count { return snap }
+        let trained = own.contains { s in (snap.setsBySession[s.id ?? -1] ?? []).contains { $0.exerciseId == exerciseId } }
+        if !trained { return snap }
+        var out = snap
+        out.sessions = own
+        return out
+    }
+
     public static func exerciseHistory(_ snap: TrainingSnapshot, _ exerciseId: String, _ depth: Int,
                                        _ positions: [Int: [String: Int]], _ variation: SetVariation,
                                        weightType: WeightType? = nil, skip: ((Session) -> Bool)? = nil) -> ExerciseHistory {

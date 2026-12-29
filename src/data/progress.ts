@@ -25,6 +25,7 @@ import type { TrainingSnapshot } from './analytics';
 import { epley1RM, hasExactTarget, lighterDays, sessionTimestamp, setTonnage, movementPatternFor } from './analytics';
 import { isExtension, styleOf, variationKey, variationLabel } from './variations';
 import { getExerciseName } from './programStore';
+import { isSideDay } from './sidePrograms';
 import type { Goal, PhaseResolver } from './plan';
 import { isEasyPhase } from './plan';
 import type { MovementCategory } from './taxonomy';
@@ -155,7 +156,8 @@ export function exercisePointSeries(
     if (logs.length === 0) continue;
     const ts = sessionTimestamp(session);
     const posMap = positions.get(session.id!);
-    const easy = isEasyPhase(phaseOf?.(ts) ?? null);
+    // The block's easy weeks are its own: a program beside it doesn't deload with it.
+    const easy = !isSideDay(session.dayId) && isEasyPhase(phaseOf?.(ts) ?? null);
 
     const byExercise = new Map<string, SetLog[]>();
     for (const log of logs) {
@@ -314,13 +316,29 @@ function styleLabel(style: string): string {
   return variationLabel(styleOf({ technique, grip, limb })) ?? 'straight sets';
 }
 
+/** How long the main program can go without a lift before the program beside it speaks for the lift. */
+const SAME_LIFT_MS = 21 * 86_400_000;
+
+/**
+ * A lift trained in the main program and in one beside it is two jobs at two
+ * doses. Side by side they read as strength lost and found twice a week, so the
+ * lift is judged on the main program's while that still trains it.
+ */
+function oneProgram(points: ExercisePoint[]): ExercisePoint[] {
+  const main = points.filter(p => !isSideDay(p.dayId));
+  if (main.length === 0 || main.length === points.length) return points;
+  const current = points[points.length - 1].ts - main[main.length - 1].ts < SAME_LIFT_MS;
+  return current ? main : points.filter(p => isSideDay(p.dayId));
+}
+
 export function assessExercise(
   exerciseId: string,
-  allPoints: ExercisePoint[],
+  loggedPoints: ExercisePoint[],
   goal: Goal,
   name = getExerciseName(exerciseId),
   windowSize = TREND_WINDOW_SESSIONS, // Infinity → judge the whole series (block retros)
 ): ExerciseProgress {
+  const allPoints = oneProgram(loggedPoints);
   // A plan that trains the lift heavy one day and light another is judged on the
   // heavy day; next to each other they read as a lift falling and recovering.
   const light = lighterDays(allPoints.map(p => ({ ts: p.ts, dayId: p.dayId, e1rm: p.validE1rm, exact: p.exact })));

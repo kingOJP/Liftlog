@@ -638,6 +638,94 @@
        }
       ]
      },
+     "sidePrograms": [
+      {
+       "id": "side-1",
+       "name": "Mobility",
+       "goal": "general",
+       "days": [
+        {
+         "id": 1773800000000,
+         "label": "Day 1",
+         "muscleGroups": "Chest · Triceps",
+         "exercises": [
+          {
+           "id": "bench-press",
+           "name": "Bench Press",
+           "sets": 4,
+           "repLow": 5,
+           "repHigh": 8,
+           "main": true,
+           "rangeSource": "plan"
+          },
+          {
+           "id": "incline-db-press",
+           "name": "Incline DB Press",
+           "sets": 3,
+           "repLow": 8,
+           "repHigh": 12,
+           "technique": "paused",
+           "grip": "neutral",
+           "limb": "single-arm",
+           "progression": "manual"
+          },
+          {
+           "id": "tricep-pushdown",
+           "name": "Tricep Pushdown",
+           "sets": 3,
+           "archived": true
+          },
+          {
+           "id": "squat",
+           "name": "Squat",
+           "sets": 5,
+           "repLow": 5,
+           "repHigh": 8,
+           "main": true,
+           "rangeSource": "plan",
+           "loading": "fives",
+           "weeks": [
+            1,
+            3,
+            5
+           ]
+          },
+          {
+           "id": "leg-extension",
+           "name": "Leg Extension",
+           "sets": 3,
+           "repLow": 10,
+           "repHigh": 15,
+           "later": {
+            "week": 4,
+            "limb": "single-leg"
+           }
+          }
+         ]
+        }
+       ],
+       "light": true,
+       "status": "active",
+       "templateId": "x",
+       "createdAt": 1773800000000,
+       "updatedAt": 1773849600000
+      },
+      {
+       "id": "side-2",
+       "name": "Rehab",
+       "goal": "strength",
+       "days": [],
+       "status": "removed",
+       "pastDays": [
+        {
+         "id": 1773800000001,
+         "label": "Day 1"
+        }
+       ],
+       "createdAt": 1773800000000,
+       "updatedAt": 1773849600000
+      }
+     ],
      "plans": [
       {
        "id": "plan-1",
@@ -954,6 +1042,94 @@
       }
      ]
     },
+    "sidePrograms": [
+     {
+      "id": "side-1",
+      "name": "Mobility",
+      "goal": "general",
+      "days": [
+       {
+        "id": 1773800000000,
+        "label": "Day 1",
+        "muscleGroups": "Chest · Triceps",
+        "exercises": [
+         {
+          "id": "bench-press",
+          "name": "Bench Press",
+          "sets": 4,
+          "repLow": 5,
+          "repHigh": 8,
+          "main": true,
+          "rangeSource": "plan"
+         },
+         {
+          "id": "incline-db-press",
+          "name": "Incline DB Press",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12,
+          "technique": "paused",
+          "grip": "neutral",
+          "limb": "single-arm",
+          "progression": "manual"
+         },
+         {
+          "id": "tricep-pushdown",
+          "name": "Tricep Pushdown",
+          "sets": 3,
+          "archived": true
+         },
+         {
+          "id": "squat",
+          "name": "Squat",
+          "sets": 5,
+          "repLow": 5,
+          "repHigh": 8,
+          "main": true,
+          "rangeSource": "plan",
+          "loading": "fives",
+          "weeks": [
+           1,
+           3,
+           5
+          ]
+         },
+         {
+          "id": "leg-extension",
+          "name": "Leg Extension",
+          "sets": 3,
+          "repLow": 10,
+          "repHigh": 15,
+          "later": {
+           "week": 4,
+           "limb": "single-leg"
+          }
+         }
+        ]
+       }
+      ],
+      "light": true,
+      "status": "active",
+      "templateId": "x",
+      "createdAt": 1773800000000,
+      "updatedAt": 1773849600000
+     },
+     {
+      "id": "side-2",
+      "name": "Rehab",
+      "goal": "strength",
+      "days": [],
+      "status": "removed",
+      "pastDays": [
+       {
+        "id": 1773800000001,
+        "label": "Day 1"
+       }
+      ],
+      "createdAt": 1773800000000,
+      "updatedAt": 1773849600000
+     }
+    ],
     "plans": [
      {
       "id": "plan-1",

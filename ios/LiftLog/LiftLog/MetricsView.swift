@@ -60,7 +60,8 @@ struct MetricsView: View {
         coaching = Insights.computeCoaching(model.program, snap, phase: PlanStore.getActivePhase(), goal: PlanStore.getTrainingGoal(),
                                             phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getProfileOrDefault().experience,
                                             decisions: PlanStore.getCoachDecisions(),
-                                            rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
+                                            rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear(),
+                                            side: SidePrograms.running())
         reloadRange(snap)
     }
 
@@ -225,7 +226,7 @@ struct MetricsView: View {
     // MARK: Progress
 
     private var progressPanel: some View {
-        let programIds = Set(model.program.flatMap { $0.exercises.map(\.id) })
+        let programIds = Set((model.program + SidePrograms.running().flatMap(\.days)).flatMap { $0.exercises.map(\.id) })
         let now = LiftLogEnv.now()
         let rank: [ProgressStatus: Int] = [.declining: 0, .stalled: 1, .progressing: 2, .steady: 3]
         let all = (coaching?.progress ?? [])

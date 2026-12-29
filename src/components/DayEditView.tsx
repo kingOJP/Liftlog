@@ -10,6 +10,7 @@ import { prescribeFor } from '../data/prescribe';
 import { getGear, getProfileOrDefault, getTrainingGoal } from '../data/planStore';
 import { effectiveExperience } from '../data/experience';
 import type { ReplacementSuggestion } from '../data/substitution';
+import type { SideProgram } from '../data/sidePrograms';
 import AddExercisePanel from './AddExercisePanel';
 import SlotDoseEditor from './SlotDoseEditor';
 import { InfoButton } from './InstructionSheet';
@@ -20,6 +21,8 @@ interface Props {
   day: WorkoutDay;
   /** a day being created — nothing exists until Save */
   isNew?: boolean;
+  /** the program beside the main one this day belongs to, when it isn't the main one's */
+  side?: SideProgram | null;
   /** position controls, when the day is part of a program with neighbours */
   canMoveUp?: boolean;
   canMoveDown?: boolean;
@@ -44,7 +47,7 @@ function slotDetail(ex: Exercise): string {
 }
 
 export default function DayEditView({
-  day, isNew = false, canMoveUp = false, canMoveDown = false, onMove, onDelete, onBack, onSave,
+  day, isNew = false, side = null, canMoveUp = false, canMoveDown = false, onMove, onDelete, onBack, onSave,
 }: Props) {
   const [label, setLabel] = useState(day.label);
   const [muscleGroups, setMuscleGroups] = useState(day.muscleGroups);
@@ -71,9 +74,9 @@ export default function DayEditView({
   const swapTarget = exercises.find(e => e.id === swapTargetId) ?? null;
   const suggestions = useMemo<ReplacementSuggestion[]>(() => {
     if (!swapTarget) return [];
-    return suggestReplacements(swapTarget, { ...day, exercises }, snapshot, 3, now, getTrainingGoal(),
-      { experience: effectiveExperience(getProfileOrDefault(), snapshot), gear: getGear() });
-  }, [swapTarget, exercises, snapshot, day, now]);
+    return suggestReplacements(swapTarget, { ...day, exercises }, snapshot, 3, now, side?.goal ?? getTrainingGoal(),
+      { experience: effectiveExperience(getProfileOrDefault(), snapshot), gear: getGear(side) });
+  }, [swapTarget, exercises, snapshot, day, now, side]);
   const swapTargetHasMeta =
     swapTarget != null && profileFor(swapTarget.id, swapTarget.name).primaryMuscle != null;
 
@@ -140,7 +143,7 @@ export default function DayEditView({
 
   function handleDelete() {
     if (!onDelete) return;
-    if (!window.confirm(`Remove ${day.label} from your program? Logged workouts are kept.`)) return;
+    if (!window.confirm(`Remove ${day.label} from ${side ? side.name : 'your program'}? Logged workouts are kept.`)) return;
     onDelete();
   }
 
@@ -237,7 +240,7 @@ export default function DayEditView({
                   <SlotDoseEditor
                     key={ex.id}
                     exercise={ex}
-                    suggested={prescribeFor(ex.id, { name: ex.name, snapshot })}
+                    suggested={prescribeFor(ex.id, { name: ex.name, snapshot, goal: side?.goal })}
                     onChange={patch => handlePatch(ex.id, patch)}
                   />
                 )}
@@ -289,6 +292,7 @@ export default function DayEditView({
                     title={`Replace ${ex.name} with…`}
                     excludeIds={dayExerciseIds}
                     snapshot={snapshot}
+                    goal={side?.goal}
                     initialMuscle={profileFor(ex.id, ex.name).primaryMuscle}
                     onAdd={slot => handleReplaceWithPick(ex, slot)}
                     onClose={() => setPickTargetId(null)}
@@ -313,6 +317,7 @@ export default function DayEditView({
             <AddExercisePanel
               excludeIds={dayExerciseIds}
               snapshot={snapshot}
+              goal={side?.goal}
               onAdd={handleAdd}
               onClose={() => setShowAdd(false)}
               addLabel="Add to Day"

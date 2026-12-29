@@ -277,6 +277,21 @@ Long-term milestones (roughly):
     so it is only offered when it fits. Intermediate weekly band 8–16. `minutesFor(sets)` = 10 + 3 × sets
     is THE session-length estimate (day cards included).
 
+36. ✅ Programs side by side, the infrastructure (`sidePrograms.ts`, `docs/side-programs.md`) — any
+    number of side programs run next to the main one (mobility days beside a strength block). The
+    main program kept every rule: `liftlog_program` is still the active block's program. A side
+    program is its own record on the journey document (`PlanState.sidePrograms`) with its own clock;
+    it has no weeks, phases or review and runs until stopped. **The day id tells them apart**: a side
+    day's id is its creation time in epoch ms, so `isSideDay(dayId)` works on any logged session.
+    Never number a side day by hand. `startSideProgram({ name, days, goal, light, templateId })` is
+    THE way in for a designed plan (Swift `SidePrograms.start`). `light` keeps its sets out of muscle
+    volume (`TrainingSnapshot.lightDays`). Side days are prescribed from their own program's
+    sessions (`programSnapshot`), skip the block's phases, loading rules and coach overlay, and stay
+    out of the block review. Screens: a section per program on the dashboard, "Running alongside" on
+    Journey, `SideProgramView` to create and edit. Not built: mobility plans themselves, and a "run
+    beside my current program" choice in the wizard. The iPhone app trains, stops and restarts side
+    programs; creating and editing days is web only (no native day editor yet).
+
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
 - Adaptive engine v2 (`docs/adaptive-engine-roadmap.md`) — staged evolution from hand-tuned
@@ -565,8 +580,9 @@ type View =
   | { screen: 'workout'; day: WorkoutDay }        // the day is SNAPSHOTTED into the view
   | { screen: 'history' }
   | { screen: 'edit-session'; sessionId: number; dayId: number }
-  | { screen: 'edit-day'; dayId: number }
-  | { screen: 'new-day'; day: WorkoutDay }
+  | { screen: 'edit-day'; dayId: number; back?: View }
+  | { screen: 'new-day'; day: WorkoutDay; side?: SideProgram; back?: View }
+  | { screen: 'side-program'; id: string | null; back: View }  // null = start a new one
   | { screen: 'exercise-list' }
   | { screen: 'exercise-meta'; exerciseId: string; exerciseName: string }
   | { screen: 'metrics' }
@@ -586,7 +602,8 @@ not routes: they open over a workout without unmounting it.
 
 Day-scoped views (`workout`, `edit-session`, `edit-day`) look the day up with a fallback:
 if the `dayId` no longer exists (program replaced by a sync), the app renders the
-dashboard instead of crashing.
+dashboard instead of crashing. `findDay()` resolves the days of side programs too; `program` itself
+only ever holds the main one's.
 
 `program: WorkoutDay[]` state lives in `App.tsx`, initialized from `getStoredProgram()` (localStorage). On day edits it's updated and saved back.
 
@@ -733,6 +750,12 @@ src/
     retrospective.ts           — computeBlockRetrospective(block, snapshot) → adherence,
                                   per-lift e1RM change, muscle volume, coach-voice summary,
                                   carryover signals the next planner run consumes
+    planDoc.ts                 — the stored journey document: PlanState, getPlanState()/
+                                  savePlanState(). Apart from planStore so sidePrograms.ts can
+                                  read it without an import cycle
+    sidePrograms.ts            — programs beside the main one: SideProgram, isSideDay(),
+                                  startSideProgram(), day edits, sideProgramOf(), lightDayIds(),
+                                  namedSideDays() (what a past side workout was called)
     planStore.ts               — journey persistence (localStorage `liftlog_plan`):
                                   activateProposal(), completeActiveBlock(), getActivePhase(),
                                   getTrainingProfile()/saveTrainingProfile()/getProfileOrDefault(),
@@ -782,7 +805,8 @@ src/
     sessionHistory.ts          — expectedVariation(ex, snapshot) + exerciseHistory(): the
                                   like-for-like per-exercise history the prescription engine
                                   reads (extension rows out, same style/grip only, borrowed
-                                  plain sets flagged the first time a variation is logged)
+                                  plain sets flagged the first time a variation is logged).
+                                  programSnapshot(): the log as one program sees it
     sessionTombstones.ts       — deleted-session tombstone set (localStorage, user-scoped, synced)
     draftSession.ts            — in-progress workout draft (localStorage): saveDraftSession(),
                                   getResumableDraft(), clearDraftSession()
@@ -855,6 +879,8 @@ src/
     JourneyView.tsx/css        — training journey: active block (phase timeline, intent,
                                   progression), wrap-up/end-early with retrospective, past
                                   blocks with expandable reviews
+    SideProgramView.tsx/css    — create or manage a program beside the main one: name, "Easy or
+                                  mobility work" (light), days, stop / start again / remove
     PlanSetupView.tsx/css      — collaborative plan wizard: goal + schedule + open notes →
                                   proposed structure (confidence, split, phases, reasons) →
                                   workout review (kept/new/replacement badges, swap ⇄ with the
@@ -901,7 +927,7 @@ src/
 | `liftlog_role` | `sync.ts` | Signed-in account's role (`user`/`admin`/`tester`) from the server — UI hint only |
 | `liftlog_deleted_sessions` | `sessionTombstones.ts` | Deleted-session tombstones (GUIDs; user-scoped, synced) |
 | `liftlog_draft_session` | `draftSession.ts` | In-progress workout draft — written on every set change, cleared at Finish |
-| `liftlog_plan` | `planStore.ts` | Training journey document (all plans + blocks + retrospectives + athlete `profile` + `strength` 1RMs/goals; user-scoped, synced LWW) |
+| `liftlog_plan` | `planStore.ts` | Training journey document (all plans + blocks + retrospectives + athlete `profile` + `strength` 1RMs/goals + `sidePrograms`; user-scoped, synced LWW) |
 | `liftlog_data_owner` | `sync.ts` | Email of the account the local data belongs to — a mismatch at startup wipes user-scoped local data |
 | `liftlog_program_updated` | `programStore.ts` | Clock of the program's last local edit (0 = unstamped); compared on both ends of sync |
 | `liftlog_restored_exercises` | `programStore.ts` | Tombstones this device knowingly lifted (re-added by hand / merge survivor), pushed as `restoredExerciseIds` until the server stops reporting them deleted |
@@ -1024,13 +1050,16 @@ carries); an **unstamped empty** server program is still the wipe guard and is n
 while a **stamped empty** one is the user deleting their last day — so the last day is
 deletable now (the worker stores a stamped empty program).
 
-**The journey document merges in two parts** (`worker/planMerge.ts`, shared by the worker's
+**The journey document merges in parts** (`worker/planMerge.ts`, shared by the worker's
 push and the client's `mergeServerPlanState`): plans/blocks/pending activation LWW by
 `updatedAt`, the athlete `profile` LWW by **its own** `profile.updatedAt` — independently.
 `saveTrainingProfile` no longer bumps the document clock; before, a "level up" tap on an
 offline device outranked a newer block activation made elsewhere while the program store
-still adopted that block's program. The worker reads the current row and writes the merged
-document (`updated_at = max(both clocks)`).
+still adopted that block's program. **Side programs** merge per program id by their own
+`updatedAt`; one that only one side has always survives, and a client that leaves the field out
+erases nothing. The worker reads the current row and writes the merged document. The row's
+`updated_at` is the newest clock in it, and always higher than before: an offline edit can carry an
+older clock than the row, and the ETag has to change or other devices would get a 304 and miss it.
 
 **Deletions are permanent until explicitly restored.** The server keeps a user's tombstones
 forever (so no stale device resurrects a deletion), which also means lifting a tombstone
@@ -1668,7 +1697,8 @@ The planning layer above individual workouts. Two domain levels, deliberately no
 - **The active block's program IS `liftlog_program`.** Activation copies the block's
   program into the program store and re-anchors the week-numbering start date
   (`saveProgramStart`). Nothing else in the app needs to know blocks exist — coach,
-  recommendations, metrics keep reading (program, history).
+  recommendations, metrics keep reading (program, history). Programs beside it live in
+  `PlanState.sidePrograms` and never enter `liftlog_program`.
 - **Scheduled activation (deferred install).** `activateProposal()` returns
   `{ started, plan }`. If a block is approved for a *future* start Monday while a block is
   still running, it's stored as a `pendingActivation` (block `status: 'pending'`) instead of

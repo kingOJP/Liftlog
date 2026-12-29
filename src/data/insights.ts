@@ -11,6 +11,7 @@
 //                     redistributes volume across future workouts instead, and
 //                     the plan's changes carry their own plain-language reasons.
 
+import type { Session } from '../db/database';
 import type { MuscleGroup } from './taxonomy';
 import type { Goal, PhaseKind, PhaseResolver, ExperienceLevel, CoachDecision } from './plan';
 import { addWeeks, startOfWeek, weekStartLabel, dayInPhase } from './program';
@@ -32,6 +33,8 @@ import type { ExerciseProgress } from './progress';
 import type { Gear } from './gear';
 import { computeProgramPlan } from './coach';
 import type { ProgramPlan } from './coach';
+import { sideDayLabel } from './sidePrograms';
+import type { SideProgram } from './sidePrograms';
 
 // Re-exported for existing consumers (MetricsView renders the target range)
 export { SETS_TARGET_LOW, SETS_TARGET_HIGH };
@@ -112,6 +115,8 @@ export function computeCoaching(
   rulesRun = false,
   /** what they can train with (planStore.getGear) */
   gear: Gear | null = null,
+  /** programs running beside the main one: they share "Next up" and the insights, never the set planner */
+  side: Array<Pick<SideProgram, 'name' | 'days'>> = [],
 ): Coaching {
   const { sessions, setsBySession } = snapshot;
   const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun, gear);
@@ -123,11 +128,13 @@ export function computeCoaching(
   const band = volumeTargetFor(goal, experience);
   // Only the days this phase actually schedules can be "next up"
   const scheduled = program.filter(d => dayInPhase(d, phase));
+  const nextDay = nextUp(
+    [scheduled, ...side.map(p => p.days.map(d => ({ ...d, label: sideDayLabel(p, d.label) })))], sessions, currentWeekStart);
 
   const empty: Coaching = {
     hasData: false,
     weekLabel: '',
-    nextDay: nextDayFromProgram(scheduled, sessions),
+    nextDay,
     muscleVolume: [],
     progress: [],
     highlights: [],
@@ -168,7 +175,8 @@ export function computeCoaching(
   const progress = [...assessments.values()]
     .sort((a, b) => b.totalSessions - a.totalSessions || a.name.localeCompare(b.name));
 
-  const programExerciseIds = new Set(program.flatMap(d => d.exercises.map(e => e.id)));
+  const programExerciseIds = new Set(
+    [...program, ...side.flatMap(p => p.days)].flatMap(d => d.exercises.map(e => e.id)));
 
   // ── Highlights: the strongest recent improvements ──
   const highlights: Insight[] = [];
@@ -286,7 +294,7 @@ export function computeCoaching(
   return {
     hasData: true,
     weekLabel,
-    nextDay: nextDayFromProgram(scheduled, sessions),
+    nextDay,
     muscleVolume,
     progress,
     highlights: highlights.slice(0, MAX_HIGHLIGHTS),
@@ -297,6 +305,21 @@ export function computeCoaching(
 
 function capitalize(s: string): string {
   return s.length > 0 ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+// With programs side by side, the one furthest behind on its week goes next, and
+// the main one on a tie. Two strength and two mobility days alternate; four and
+// two come out strength, mobility, strength, strength, mobility, strength.
+function nextUp(programs: WorkoutDay[][], completed: Session[], weekStart: number): NextDay | null {
+  const doneThisWeek = new Set(completed.filter(s => sessionWeekStart(s) === weekStart).map(s => s.dayId));
+  let next: WorkoutDay[] | null = null;
+  let least = Infinity;
+  for (const days of programs) {
+    if (days.length === 0) continue;
+    const share = days.filter(d => doneThisWeek.has(d.id)).length / days.length;
+    if (share < least) { least = share; next = days; }
+  }
+  return next && nextDayFromProgram(next, completed);
 }
 
 // Suggest the next day in program order: the one after the most recently

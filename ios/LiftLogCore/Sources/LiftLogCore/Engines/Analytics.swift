@@ -16,6 +16,8 @@ public struct TrainingSnapshot: Sendable {
     public var setsBySession: [Int: [SetLog]]
     /// sessionId → every logged set, including warm-ups. Display only.
     public var allSetsBySession: [Int: [SetLog]]
+    /// Workout days whose sets are easy work and stay out of muscle volume (SidePrograms). Everything else still reads them.
+    public var lightDays: Set<Int> = []
 }
 
 public struct E1rmPoint: Codable, Hashable, Sendable { public var ts: Double; public var value: Double }
@@ -56,7 +58,7 @@ public enum Analytics {
         return defaultVolumeTarget
     }
 
-    public static func buildSnapshot(_ sessions: [Session], _ setLogs: [SetLog]) -> TrainingSnapshot {
+    public static func buildSnapshot(_ sessions: [Session], _ setLogs: [SetLog], lightDays: Set<Int> = []) -> TrainingSnapshot {
         let completed = sessions.filter { $0.completedAt != nil }
             .jsSorted { ($1.completedAt ?? 0) - ($0.completedAt ?? 0) }
         var working: [Int: [SetLog]] = [:], all: [Int: [SetLog]] = [:]
@@ -65,7 +67,7 @@ public enum Analytics {
             if log.warmup == true { continue }
             working[log.sessionId, default: []].append(log)
         }
-        return TrainingSnapshot(sessions: completed, setsBySession: working, allSetsBySession: all)
+        return TrainingSnapshot(sessions: completed, setsBySession: working, allSetsBySession: all, lightDays: lightDays)
     }
 
     public static func sessionTimestamp(_ s: Session) -> Double { s.completedAt ?? s.startedAt }
@@ -179,7 +181,7 @@ public enum Analytics {
         var unmapped = 0, unmappedIds = Set<String>()
         var order: [MuscleGroup] = []
         var cache: [String: [Involvement]] = [:]
-        for session in snap.sessions where include(session) {
+        for session in snap.sessions where include(session) && !snap.lightDays.contains(session.dayId) {
             for log in snap.setsBySession[session.id ?? -1] ?? [] {
                 let variation = SetVariation(technique: log.technique, grip: log.grip, limb: log.limb)
                 let key = "\(log.exerciseId)|\(Variations.variationKey(variation))"
@@ -201,7 +203,7 @@ public enum Analytics {
     public static func headSetTotals(_ snap: TrainingSnapshot, include: (Session) -> Bool = { _ in true }) -> MuscleHeadTotals {
         var byHead: [String: Double] = [:], unspecified: [MuscleGroup: Double] = [:]
         var resolved: [String: (MuscleGroup?, [String])] = [:]
-        for session in snap.sessions where include(session) {
+        for session in snap.sessions where include(session) && !snap.lightDays.contains(session.dayId) {
             for log in snap.setsBySession[session.id ?? -1] ?? [] {
                 let r = resolved[log.exerciseId] ?? (primaryMuscleFor(log.exerciseId), Catalog.headsFor(log.exerciseId))
                 resolved[log.exerciseId] = r

@@ -36,6 +36,8 @@ import type { ExerciseSession } from './recommendations';
 import { E1RM_VALID_REPS } from './recommendations';
 import type { Session, SetLog } from '../db/database';
 import type { WeightType } from './taxonomy';
+import { dayIdsOf, isSideDay } from './sidePrograms';
+import type { SideProgram } from './sidePrograms';
 import type { SetVariation } from './variations';
 import { hasVariation, isExtension, isLimb, oneSidedLoad, sameVariation, styleOf, variationKey } from './variations';
 
@@ -86,6 +88,24 @@ function dominantVariation(sets: SetLog[]): SetVariation {
   let best: { n: number; v: SetVariation } | null = null;
   for (const entry of counts.values()) if (!best || entry.n > best.n) best = entry;
   return best?.v ?? {};
+}
+
+/**
+ * The log as one program sees it. A goblet squat for sets of 15 on a mobility
+ * day and one for sets of 6 on a strength day are different jobs, so each is
+ * prescribed from its own program's sessions: `side` is the side program the
+ * workout belongs to, null for the main program and one-off workouts. A lift
+ * this program has never trained is read from the whole log, so its first
+ * session still starts from what the lifter can do.
+ */
+export function programSnapshot(
+  snapshot: TrainingSnapshot, exerciseId: string, side: Pick<SideProgram, 'days' | 'pastDays'> | null,
+): TrainingSnapshot {
+  const days = side ? dayIdsOf(side) : null;
+  const own = snapshot.sessions.filter(s => (days ? days.has(s.dayId) : !isSideDay(s.dayId)));
+  if (own.length === snapshot.sessions.length) return snapshot;
+  const trained = own.some(s => (snapshot.setsBySession.get(s.id!) ?? []).some(l => l.exerciseId === exerciseId));
+  return trained ? { ...snapshot, sessions: own } : snapshot;
 }
 
 export interface ExerciseHistory {

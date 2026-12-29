@@ -12,7 +12,8 @@ import {
 import type { SetInput } from '../db/database';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
-import { expectedVariation, exerciseHistory } from '../data/sessionHistory';
+import { expectedVariation, exerciseHistory, programSnapshot } from '../data/sessionHistory';
+import { sideProgramOf } from '../data/sidePrograms';
 import type { SetVariation } from '../data/variations';
 import { isExtension, sameVariation, variationHowTo, variationLabel } from '../data/variations';
 import { buildSetPlan, historyDepthFor, needsRegression } from '../data/recommendations';
@@ -109,6 +110,7 @@ function exerciseFromId(id: string, snapshot: TrainingSnapshot | null): Exercise
 // range, it just leaves the load for the lifter to pick.
 function contextForExercise(
   ex: Exercise,
+  /** the log as this workout's own program sees it (programSnapshot) */
   snapshot: TrainingSnapshot,
   positions: ReturnType<typeof snapshotPositions>,
   ctx: PrescriptionContext,
@@ -181,11 +183,14 @@ export default function WorkoutView({
   // are built from these snapshots too.
   const [day] = useState(dayProp);
   const [program] = useState(programProp);
+  // A day of a program running beside the main one answers to that program: the
+  // block's phases, weeks, loading rules and coach adjustments aren't about it.
+  const [side] = useState(() => sideProgramOf(dayProp.id));
   // The training-block phase governing this week — planned deload/recovery
   // weeks flip the engines into back-off mode. Editing history ignores phase.
-  const [phase] = useState(() => (existingSessionId !== undefined ? null : getActivePhase()));
+  const [phase] = useState(() => (existingSessionId !== undefined || side ? null : getActivePhase()));
   // The block week, and the day as it is trained in it (a plan can alternate lifts)
-  const [week] = useState(() => (existingSessionId !== undefined || origin !== 'program' ? null : getActiveWeek()));
+  const [week] = useState(() => (existingSessionId !== undefined || side || origin !== 'program' ? null : getActiveWeek()));
   const [thisWeek] = useState(() => dayForWeek(dayProp, week));
   // A draft with logged sets for a DIFFERENT day would be overwritten by this
   // workout's first draft save. Hold everything until the user decides.
@@ -307,6 +312,7 @@ export default function WorkoutView({
     loadTrainingSnapshot().then(snap => {
       if (cancelled) return;
       setSnapshot(snap);
+      if (side) return;
       const plan = computeProgramPlan(
         program, snap, Date.now(), phase, getTrainingGoal(), getPhaseResolver(),
         getProfileOrDefault().experience, coachDecisions, rulesInForce(program, getActiveWeek()), getGear(),
@@ -318,7 +324,7 @@ export default function WorkoutView({
       setPlanChanges(plan.days.get(day.id)?.changes ?? []);
     });
     return () => { cancelled = true; };
-  }, [day, thisWeek, program, isEditMode, phase, coachDecisions]);
+  }, [day, side, thisWeek, program, isEditMode, phase, coachDecisions]);
 
   function decideCoachChange(key: string, accepted: boolean) {
     recordCoachDecision(key, accepted);
@@ -345,14 +351,16 @@ export default function WorkoutView({
       // age (self-report vs what the log shows) sets the weekly climb rate.
       const ctx: PrescriptionContext = {
         phase,
-        goal: getTrainingGoal(),
+        goal: side?.goal ?? getTrainingGoal(),
         experience: effectiveExperience(getProfileOrDefault(), snapshot),
-        phaseOf: getPhaseResolver(),
+        phaseOf: side ? null : getPhaseResolver(),
       };
       const loading = week == null ? null : getLoadingContext(snapshot, program, day.id);
       const present = new Set([...effectiveDay.exercises, ...addedExercises].map(e => e.id));
       for (const ex of [...effectiveDay.exercises, ...addedExercises]) {
-        const { plan, rec, last, history, oneRepMax, variation } = contextForExercise(ex, snapshot, positions, ctx, loading, followed);
+        const log = programSnapshot(snapshot, ex.id, side);
+        const { plan, rec, last, history, oneRepMax, variation } = contextForExercise(
+          ex, log, positions, ctx, loading && { ...loading, snapshot: log }, followed);
         plans[ex.id] = plan;
         variations[ex.id] = variation;
         if (last) lasts[ex.id] = last;
@@ -361,13 +369,13 @@ export default function WorkoutView({
         // Three sessions under the range on unloaded work: offer an easier
         // way to train the same muscle (audit F11) — unless it's already here.
         if (!isEditMode && needsRegression(history, ex)) {
-          const [best] = suggestReplacements(ex, effectiveDay, snapshot, 1, sessionStart, ctx.goal, { regression: true, gear: getGear() });
+          const [best] = suggestReplacements(ex, effectiveDay, snapshot, 1, sessionStart, ctx.goal, { regression: true, gear: getGear(side) });
           if (best && !present.has(best.exercise.id)) easier[ex.id] = best;
         }
       }
     }
     return { recommendations: recs, lastSessions: lasts, setPlans: plans, regressions: easier, maxes, variations };
-  }, [snapshot, effectiveDay, addedExercises, phase, isEditMode, sessionStart, week, program, day.id]);
+  }, [snapshot, effectiveDay, addedExercises, phase, isEditMode, sessionStart, week, program, day.id, side]);
 
   useEffect(() => {
     if (!existingSessionId) return;
@@ -695,7 +703,7 @@ export default function WorkoutView({
             expanded={activeId === ex.id}
             onToggle={() => setActiveId(prev => (prev === ex.id ? null : ex.id))}
             regression={regressions[ex.id]}
-            onRegress={s => handleAddExercise(slotFor(s.exercise.id, s.exercise.name, { snapshot }))}
+            onRegress={s => handleAddExercise(slotFor(s.exercise.id, s.exercise.name, { snapshot, goal: side?.goal }))}
             onViewHistory={(id, name) => setHistoryFor({ id, name })}
             oneRepMax={maxes[ex.id]}
             onSetMax={onSetMax && !isEditMode ? () => onSetMax(ex.id) : undefined}
@@ -730,6 +738,7 @@ export default function WorkoutView({
           <AddExercisePanel
             excludeIds={new Set([...effectiveDay.exercises, ...addedExercises].map(e => e.id))}
             snapshot={snapshot}
+            goal={side?.goal}
             onAdd={handleAddExercise}
             onClose={() => setShowAddPanel(false)}
           />

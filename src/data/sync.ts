@@ -17,6 +17,7 @@ import {
 } from './exercises';
 import type { ExerciseMetaOverride } from './exercises';
 import type { WorkoutDay, LibraryExercise } from './program';
+import { getSidePrograms } from './sidePrograms';
 import { getPlanState, mergeServerPlanState, clearPlanState, planStateHasContent } from './planStore';
 import { saveExerciseMerges, applyExerciseMerges } from './merges';
 import type { MergeMap } from './merges';
@@ -347,8 +348,9 @@ async function pullSyncUnlocked(): Promise<boolean | 'unauthorized'> {
   let changed = await mergeServerSessions(docs, getSessionTombstones());
   if (await purgeEmptySessions() > 0) changed = true;
 
-  // Training journey: the newer plans document wins and the newer profile
-  // wins, independently (planMerge.ts — the worker applies the same rule).
+  // Training journey: the newer plans document wins, the newer profile wins and
+  // the newer copy of each program beside the main one wins, independently
+  // (planMerge.ts — the worker applies the same rule).
   if (mergeServerPlanState(data.plan ?? null)) changed = true;
 
   // The program: adopt the server's copy when its clock is newer than this
@@ -409,7 +411,7 @@ async function pullSyncUnlocked(): Promise<boolean | 'unauthorized'> {
   // Repair pass: an exercise the program references but the library lost (the
   // old replace-on-pull sync could gut it) is rebuilt from the program slot so
   // history and the Exercises screen resolve its name again.
-  ensureProgramExercisesInLibrary(getStoredProgram());
+  ensureProgramExercisesInLibrary([...getStoredProgram(), ...getSidePrograms().flatMap(p => p.days)]);
 
   // Remember what we merged — but only once every part of it was taken. A
   // pull that held the program back (unpushed local state) must come back

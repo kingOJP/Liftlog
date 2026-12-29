@@ -83,7 +83,8 @@ public enum Progress {
             if logs.isEmpty { continue }
             let ts = Analytics.sessionTimestamp(session)
             let posMap = session.id.flatMap { positions[$0] }
-            let easy = PlanMath.isEasyPhase(phaseOf?(ts) ?? nil)
+            // The block's easy weeks are its own: a program beside it doesn't deload with it.
+            let easy = !SidePrograms.isSideDay(session.dayId) && PlanMath.isEasyPhase(phaseOf?(ts) ?? nil)
             var exOrder: [String] = [], byExercise: [String: [SetLog]] = [:]
             for log in logs where !Variations.isExtension(log.technique) {
                 if byExercise[log.exerciseId] == nil { exOrder.append(log.exerciseId) }
@@ -182,8 +183,20 @@ public enum Progress {
         return Variations.variationLabel(v) ?? "straight sets"
     }
 
-    public static func assessExercise(_ exerciseId: String, _ allPoints: [ExercisePoint], _ goal: Goal,
+    /// How long the main program can go without a lift before the program beside it speaks for the lift.
+    static let sameLiftMs = 21 * 86_400_000.0
+
+    /// A lift trained in the main program and in one beside it is two jobs at two
+    /// doses: judged on the main program's while that still trains it.
+    static func oneProgram(_ points: [ExercisePoint]) -> [ExercisePoint] {
+        let main = points.filter { !SidePrograms.isSideDay($0.dayId) }
+        guard let lastMain = main.last, main.count < points.count, let last = points.last else { return points }
+        return last.ts - lastMain.ts < sameLiftMs ? main : points.filter { SidePrograms.isSideDay($0.dayId) }
+    }
+
+    public static func assessExercise(_ exerciseId: String, _ loggedPoints: [ExercisePoint], _ goal: Goal,
                                       name: String? = nil, windowSize: Int? = trendWindowSessions) -> ExerciseProgress {
+        let allPoints = oneProgram(loggedPoints)
         // A plan that trains the lift heavy one day and light another is judged on the heavy day
         let light = Analytics.lighterDays(allPoints.map { .init(ts: $0.ts, dayId: $0.dayId, e1rm: $0.validE1rm, exact: $0.exact) })
         let points = light.isEmpty ? allPoints : allPoints.filter { !light.contains($0.dayId) }

@@ -61,13 +61,16 @@ struct WorkoutView: View {
             Text("Your \(Fmt.plural(session.totalSets, "logged set")) \(session.totalSets == 1 ? "stays" : "stay") in the draft — resume from Today any time.")
         }
         .sheet(isPresented: $showAdd) {
-            AddExerciseSheet(exclude: Set(session.allExercises.map(\.id)), snapshot: session.snapshot) { ex in
+            AddExerciseSheet(exclude: Set(session.allExercises.map(\.id)), snapshot: session.snapshot, goal: sideGoal) { ex in
                 showAdd = false
                 session.addExercise(ex)
             }
         }
         .sheet(item: $historyFor) { ex in ExerciseHistorySheet(exerciseId: ex.id, name: ex.name) }
     }
+
+    /// A side program's own goal, or unset for the active plan's.
+    private var sideGoal: Goal?? { session.side.map { Optional($0.goal) } }
 
     private func back() {
         if !session.isEditMode && session.totalSets > 0 { confirmLeave = true } else { dismiss() }
@@ -113,7 +116,7 @@ struct WorkoutView: View {
                             onEdit: { session.editSet(ex.id, $0, $1) },
                             onDelete: { session.deleteSet(ex.id, $0) },
                             onRemove: isAdded ? { session.removeAdded(ex.id) } : nil,
-                            onRegress: { s in session.addExercise(Prescribe.slotFor(s.exercise.id, s.exercise.name, PrescribeOptions(snapshot: session.snapshot))) },
+                            onRegress: { s in session.addExercise(Prescribe.slotFor(s.exercise.id, s.exercise.name, PrescribeOptions(snapshot: session.snapshot, goal: sideGoal))) },
                             onHistory: { historyFor = ex })
                         .id(ex.id)
                     }

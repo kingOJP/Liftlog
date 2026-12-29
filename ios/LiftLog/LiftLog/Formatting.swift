@@ -61,10 +61,12 @@ enum Fmt {
 
     /// Day label for a session whose day the program may no longer have (HistoryView.tsx).
     static func dayTitle(_ session: Session, program: [WorkoutDay]) -> String {
-        if let day = program.first(where: { $0.id == session.dayId }) { return "\(day.label) — \(day.muscleGroups)" }
+        if let day = program.first(where: { $0.id == session.dayId }) {
+            return [day.label, day.muscleGroups].filter { !$0.isEmpty }.joined(separator: " — ")
+        }
         if session.dayId == QuickWorkout.dayId { return "Quick workout" }
         if session.dayId == -1 { return "Shared workout" }
-        return "Day \(session.dayId)"
+        return SidePrograms.isSideDay(session.dayId) ? "Workout" : "Day \(session.dayId)"
     }
 }
 

@@ -28,61 +28,18 @@ import { loadingWeek } from './loading';
 import { planTemplate } from './planTemplates';
 import type { Gear } from './gear';
 import type { LoadingContext } from './loading';
+import { clearPlanState, getPlanState, savePlanState } from './planDoc';
+import type { PendingActivation, PlanState } from './planDoc';
+import { getSidePrograms } from './sidePrograms';
+import type { SideProgram } from './sidePrograms';
 
-const PLAN_KEY = 'liftlog_plan';
-
-// An approved block that hasn't reached its start date yet. The current block
-// keeps running (this week's workouts stay put); the new program installs on
-// the pending block's start Monday.
-export interface PendingActivation {
-  goal: Goal;
-  goalNotes?: string;
-  block: TrainingBlock; // status 'pending'
-  createdAt: number;
-}
-
-export interface PlanState {
-  version: 1;
-  /** every plan, oldest first; at most one with status 'active' */
-  plans: TrainingPlan[];
-  pendingActivation?: PendingActivation;
-  /** the athlete profile (Tier 1/2 onboarding inputs) — rides the same LWW sync */
-  profile?: TrainingProfile;
-  /** one-rep maxes + 1RM goals (strength.ts) — rides the same LWW sync */
-  strength?: StrengthState;
-  updatedAt: number;
-}
+export { clearPlanState, getPlanState };
+export type { PendingActivation, PlanState };
 
 /** True when the document carries anything worth syncing. */
 export function planStateHasContent(state: PlanState): boolean {
-  return state.plans.length > 0 || state.profile != null
+  return state.plans.length > 0 || state.profile != null || (state.sidePrograms?.length ?? 0) > 0
     || (state.strength != null && (state.strength.maxes.length > 0 || state.strength.goals.length > 0));
-}
-
-// Always a fresh object — callers (activateProposal etc.) mutate the returned
-// document before saving it back.
-function emptyState(): PlanState {
-  return { version: 1, plans: [], updatedAt: 0 };
-}
-
-export function getPlanState(): PlanState {
-  try {
-    const raw = localStorage.getItem(PLAN_KEY);
-    if (!raw) return emptyState();
-    const parsed = JSON.parse(raw) as PlanState;
-    if (parsed?.version !== 1 || !Array.isArray(parsed.plans)) return emptyState();
-    return parsed;
-  } catch {
-    return emptyState();
-  }
-}
-
-function savePlanState(state: PlanState): void {
-  localStorage.setItem(PLAN_KEY, JSON.stringify(state));
-}
-
-export function clearPlanState(): void {
-  localStorage.removeItem(PLAN_KEY);
 }
 
 // ── Training profile ──────────────────────────────────────────────────────────
@@ -193,9 +150,13 @@ export function getLoadingContext(
   return { snapshot, blocks: [...earlier, active], program, dayId, now, maxOf: getOneRepMax };
 }
 
-/** The live program and every program the journey has run, for telling a plan's way of doing a lift from a habit. */
+/** The live program, every program the journey has run and those beside it, for telling a plan's way of doing a lift from a habit. */
 export function getFollowedPrograms(program: WorkoutDay[]): WorkoutDay[][] {
-  return [program, ...getPlanState().plans.flatMap(p => p.blocks).filter(b => b.status !== 'pending').map(b => b.program)];
+  return [
+    program,
+    ...getPlanState().plans.flatMap(p => p.blocks).filter(b => b.status !== 'pending').map(b => b.program),
+    ...getSidePrograms().map(p => p.days),
+  ];
 }
 
 /** The running block's 0-based week, or null when no scheduled block is running. */
@@ -208,9 +169,13 @@ export function getLatestTemplateId(): string | undefined {
   return (getActiveBlockInfo()?.block ?? getLatestCompletedBlock())?.templateId;
 }
 
-/** What the coach may suggest training with: their equipment, inside the plan they are running. */
-export function getGear(): Gear {
-  const only = planTemplate(getActiveBlockInfo()?.block.templateId)?.only;
+/**
+ * What the coach may suggest training with: their equipment, inside the plan
+ * they are running. A workout from a program beside the main one answers to
+ * that program's plan, not the block's.
+ */
+export function getGear(side: SideProgram | null = null): Gear {
+  const only = planTemplate(side ? side.templateId : getActiveBlockInfo()?.block.templateId)?.only;
   return { access: getProfileOrDefault().equipment, ...(only ? { only } : {}) };
 }
 
@@ -707,11 +672,10 @@ export function recordCoachDecision(key: string, accepted: boolean, now = Date.n
 }
 
 // ── Sync merge ────────────────────────────────────────────────────────────────
-// Whole-document last-write-wins, same as the program. Returns true when the
-// server copy replaced local state (caller refreshes UI).
-
 // The same merge the worker applies on push (worker/planMerge.ts): the newer
-// plans document wins, the newer profile wins, independently.
+// plans document wins, the newer profile wins and the newer copy of each side
+// program wins, independently. Returns true when local state changed (caller
+// refreshes UI).
 export function mergeServerPlanState(server: unknown): boolean {
   if (!isPlanDoc(server)) return false;
   const { doc, changed } = mergePlanDocs<PlanState>(getPlanState(), server as unknown as PlanState);

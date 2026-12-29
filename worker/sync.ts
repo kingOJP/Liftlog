@@ -499,8 +499,8 @@ async function push(request: Request, userId: string, env: Env): Promise<Respons
   const [existingUser, existingLegacy, existingPlan] = await Promise.all([
     env.DB.prepare('SELECT exercise_id FROM user_deleted_exercises WHERE user_id = ?').bind(userId).all(),
     env.DB.prepare('SELECT exercise_id FROM deleted_exercises').all(),
-    env.DB.prepare('SELECT plan_json FROM training_plans WHERE user_id = ?').bind(userId)
-      .first<{ plan_json: string }>(),
+    env.DB.prepare('SELECT plan_json, updated_at FROM training_plans WHERE user_id = ?').bind(userId)
+      .first<{ plan_json: string; updated_at: number }>(),
   ]);
   const clientDeleted = new Set(data.deletedExerciseIds ?? []);
   const restored = new Set((data.restoredExerciseIds ?? []).filter(id => !clientDeleted.has(id)));
@@ -696,8 +696,8 @@ async function push(request: Request, userId: string, env: Env): Promise<Respons
   }
 
   // Training journey: the same merge the client applies on pull (planMerge.ts)
-  // — the newer plans document wins, the newer profile wins — then the merged
-  // document is stored. Reading the current row first means the decision is
+  // — the newer plans document wins, the newer profile wins, the newer copy of
+  // each side program wins — then the merged document is stored. Reading the current row first means the decision is
   // made in one place rather than approximated with a WHERE clause.
   if (data.plan) {
     let current: PlanDocLike | null = null;
@@ -709,12 +709,17 @@ async function push(request: Request, userId: string, env: Env): Promise<Respons
     }
     const { doc, changed } = mergePlanDocs(current, data.plan);
     if (changed) {
+      // The row's clock is what tells other devices there is something to pull
+      // (computeEtag), so it always moves. A part that won with an OLDER clock
+      // than the document's newest (a mobility day edited offline, pushed after
+      // a block started elsewhere) used to leave it where it was, unseen.
+      const rowClock = Math.max(planDocClock(doc), (existingPlan?.updated_at ?? 0) + 1);
       upserts.push(env.DB.prepare(
         `INSERT INTO training_plans (user_id, plan_json, updated_at) VALUES (?, ?, ?)
          ON CONFLICT(user_id) DO UPDATE SET
            plan_json  = excluded.plan_json,
            updated_at = excluded.updated_at`,
-      ).bind(userId, JSON.stringify(doc), planDocClock(doc)));
+      ).bind(userId, JSON.stringify(doc), rowClock));
     }
   }
 

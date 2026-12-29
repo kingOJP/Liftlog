@@ -57,6 +57,14 @@ final class PlanStoreWriteTests: XCTestCase {
         XCTAssertEqual(PlanStore.getActivePhase(now), .accumulation)
     }
 
+    func testABlockNeverTouchesAProgramRunningBesideIt() throws {
+        let side = SidePrograms.start(name: "Mobility", days: [day(1)], light: true, now: now)
+        PlanStore.activateProposal(proposal(goal: .strength, startDate: PlanMath.toPlanDate(PlanMath.mondayOf(now))), now: now)
+        PlanStore.completeActiveBlock(Retrospective.computeBlockRetrospective(PlanStore.getActiveBlockInfo()!.block, try store.loadSnapshot(), now: now))
+        XCTAssertEqual(SidePrograms.running(), [side])
+        XCTAssertFalse(ProgramStore.getStoredProgram().contains { SidePrograms.isSideDay($0.id) })
+    }
+
     func testFutureActivationWaitsThenCommitsWithTheOutgoingRetrospective() throws {
         let thisMonday = PlanMath.toPlanDate(PlanMath.mondayOf(now))
         _ = PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: thisMonday), now: now)

@@ -620,3 +620,39 @@
 .day-list-actions .quick-workout-btn--inline {
   flex: 1;
 }
+
+/* ── Programs running beside the main one ── */
+.side-program {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-program-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.side-program-head .dash-section-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.side-program-edit,
+.side-program-add {
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: var(--purple-bright);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.side-program-edit {
+  margin-bottom: -10px;
+  padding: 0 6px;
+}

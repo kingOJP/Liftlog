@@ -206,6 +206,49 @@ public struct PlanState: Codable, Hashable, Sendable {
     public var pendingActivation: PendingActivation?
     public var profile: TrainingProfile?
     public var strength: StrengthState?
+    /// Programs running beside the main one, each with its own clock (SidePrograms).
+    public var sidePrograms: [SideProgram]?
+    public var updatedAt: Double
+}
+
+extension PlanState {
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decode(Int.self, forKey: .version)
+        plans = try c.decode([TrainingPlan].self, forKey: .plans)
+        pendingActivation = try c.decodeIfPresent(PendingActivation.self, forKey: .pendingActivation)
+        profile = try c.decodeIfPresent(TrainingProfile.self, forKey: .profile)
+        strength = try c.decodeIfPresent(StrengthState.self, forKey: .strength)
+        // One this build can't read (a goal added since) is skipped rather than
+        // taking the journey with it. The server still has it: merging keeps
+        // every program only one side knows (SyncMerge.mergePlanDocs).
+        sidePrograms = (try? c.decodeIfPresent([Readable<SideProgram>].self, forKey: .sidePrograms))?.compactMap(\.value)
+        updatedAt = try c.decode(Double.self, forKey: .updatedAt)
+    }
+
+    private struct Readable<T: Decodable>: Decodable {
+        let value: T?
+        init(from decoder: Decoder) { value = try? T(from: decoder) }
+    }
+}
+
+/// `SideProgram` (sidePrograms.ts).
+public enum SideProgramStatus: String, Codable, Hashable, Sendable { case active, stopped, removed }
+
+public struct SideProgram: Codable, Hashable, Sendable {
+    public struct PastDay: Codable, Hashable, Sendable { public var id: Int; public var label: String }
+    public var id: String
+    public var name: String
+    /// What its exercises are dosed and judged for.
+    public var goal: Goal
+    public var days: [WorkoutDay]
+    /// Easy work such as mobility: its sets are left out of weekly muscle volume.
+    public var light: Bool?
+    public var status: SideProgramStatus
+    public var templateId: String?
+    /// Days taken out of the program, kept so their workouts still have a name.
+    public var pastDays: [PastDay]?
+    public var createdAt: Double
     public var updatedAt: Double
 }
 

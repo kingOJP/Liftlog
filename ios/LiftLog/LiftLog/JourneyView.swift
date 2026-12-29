@@ -51,6 +51,7 @@ struct JourneyView: View {
                         .card()
                     }
                     strengthCard
+                    alongsideCard
                     completedCard
                 }
                 .padding(16)
@@ -212,6 +213,34 @@ struct JourneyView: View {
             Button(strength.goals.isEmpty && strength.maxes.isEmpty ? "Enter a 1RM or set a goal" : "1RMs & goals") { strengthSheet = true }.buttonStyle(SecondaryButtonStyle())
         }
         .card()
+    }
+
+    /// Programs beside the main one. Their days are edited in the web app: the phone has no day editor yet.
+    @ViewBuilder private var alongsideCard: some View {
+        let programs = SidePrograms.all().filter { $0.status != .removed }
+        if !programs.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Eyebrow("Running alongside", tone: Theme.muted)
+                ForEach(programs, id: \.id) { p in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(p.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+                            Text(p.status == .active ? "\(Fmt.plural(p.days.count, "day")) a week" : "Stopped").font(.caption).foregroundStyle(Theme.faint)
+                        }
+                        Spacer()
+                        Button(p.status == .active ? "Stop" : "Start again") {
+                            SidePrograms.setStatus(p.id, p.status == .active ? .stopped : .active)
+                            model.localChanged()
+                        }
+                        .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentBright)
+                        .accessibilityLabel("\(p.status == .active ? "Stop" : "Start again"): \(p.name)")
+                    }
+                }
+                Text("They keep going when a block ends. Change their days in the web app.").font(.caption).foregroundStyle(Theme.faint)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
+        }
     }
 
     @ViewBuilder private var completedCard: some View {

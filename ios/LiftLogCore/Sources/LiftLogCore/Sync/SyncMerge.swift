@@ -73,17 +73,36 @@ public enum SyncMerge {
 
     static func profileClock(_ doc: PlanState?) -> Double { doc?.profile?.updatedAt ?? -1 }
 
-    /// The clock the whole document sorts by: the newer of its two parts.
-    public static func planDocClock(_ doc: PlanState) -> Double { max(doc.updatedAt, doc.profile?.updatedAt ?? 0) }
+    /// The clock the whole document sorts by: the newest of its parts.
+    public static func planDocClock(_ doc: PlanState) -> Double {
+        ([doc.updatedAt, doc.profile?.updatedAt ?? 0] + (doc.sidePrograms ?? []).map(\.updatedAt)).max()!
+    }
 
-    /// The newer plans and the newer profile win independently; equal clocks keep the current copy.
+    /// Union by id, newer copy per program, oldest first. A program only one side has is always kept.
+    static func mergeSidePrograms(_ current: [SideProgram], _ incoming: [SideProgram]) -> (programs: [SideProgram], changed: Bool) {
+        var byId: [String: SideProgram] = [:]
+        for p in current { byId[p.id] = p }
+        var changed = false
+        for p in incoming {
+            if let mine = byId[p.id], mine.updatedAt >= p.updatedAt { continue }
+            byId[p.id] = p
+            changed = true
+        }
+        if !changed { return (current, false) }
+        return (byId.values.sorted { $0.createdAt != $1.createdAt ? $0.createdAt < $1.createdAt : $0.id < $1.id }, true)
+    }
+
+    /// The newer plans, the newer profile and the newer copy of each side program win
+    /// independently; equal clocks keep the current copy.
     public static func mergePlanDocs(current: PlanState?, incoming: PlanState) -> (doc: PlanState, changed: Bool) {
         guard let current else { return (incoming, true) }
         let takePlans = incoming.updatedAt > current.updatedAt
         let takeProfile = profileClock(incoming) > profileClock(current)
-        if !takePlans && !takeProfile { return (current, false) }
+        let side = mergeSidePrograms(current.sidePrograms ?? [], incoming.sidePrograms ?? [])
+        if !takePlans && !takeProfile && !side.changed { return (current, false) }
         var doc = takePlans ? incoming : current
         doc.profile = takeProfile ? incoming.profile : current.profile
+        doc.sidePrograms = side.programs.isEmpty ? nil : side.programs
         return (doc, true)
     }
 

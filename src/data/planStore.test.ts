@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { getRunningSidePrograms, isSideDay, startSideProgram } from './sidePrograms';
 import { getStoredProgram, saveStoredProgram } from './programStore';
 import { getProgramStartValue, saveProgramStart } from './settings';
 import { buildSnapshot } from './analytics';
@@ -112,6 +113,15 @@ describe('activateProposal (immediate — start date is today or nothing running
     expect(state.plans[0].status).toBe('completed');
     expect(state.plans[0].blocks[0].status).toBe('completed');
     expect(getActivePlan()?.goal).toBe('strength');
+  });
+
+  it('never touches a program running beside the main one, whatever happens to the block', () => {
+    const side = startSideProgram({ name: 'Mobility', days: makeProposal().days, light: true }, JUN1);
+    activateProposal(makeProposal(), null, JUN1);
+    activateProposal(makeProposal({ goal: 'strength', startDate: '2026-07-06' }), null, JUL6);
+    completeActiveBlock(makeRetro(getActiveBlockInfo()!.block.id), JUL6);
+    expect(getRunningSidePrograms()).toEqual([side]);
+    expect(getStoredProgram().some(d => isSideDay(d.id))).toBe(false);
   });
 });
 

@@ -28,6 +28,7 @@ import {
 import { getPlanState, saveTrainingProfile, getTrainingProfile } from '../src/data/planStore';
 import { defaultTrainingProfile } from '../src/data/plan';
 import { saveExerciseMeta, getExerciseMeta } from '../src/data/exercises';
+import { getSidePrograms, saveSideDay, startSideProgram, updateSideProgram } from '../src/data/sidePrograms';
 import type { WorkoutDay } from '../src/data/program';
 import { accountNotLoaded, clearSyncStatus, getSyncStatus } from '../src/data/syncStatus';
 
@@ -397,6 +398,59 @@ describe('conditional pull', () => {
     ).run(JSON.stringify([{ exerciseId: 'bench-press', setNumber: 1, weight: 100, reps: 5 }]));
     expect(await pullSync()).toBe(true);
     expect((await dumpIDB()).sessions).toHaveLength(1);
+  });
+});
+
+describe('programs running beside the main one', () => {
+  beforeEach(() => signInBrowser('a@example.com'));
+
+  /** Swap this browser's local data for another device's, handing back what was there. */
+  function switchDevice(to: Record<string, string> = {}): Record<string, string> {
+    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)!);
+    const from = Object.fromEntries(keys.map(k => [k, localStorage.getItem(k)!]));
+    localStorage.clear();
+    for (const [k, v] of Object.entries(to)) localStorage.setItem(k, v);
+    return from;
+  }
+
+  it('reach another device with their days, and their workouts with them', async () => {
+    const p = startSideProgram({ name: 'Mobility', light: true, days: [day(1)] });
+    await saveWorkout({
+      dayId: p.days[0].id, weekNumber: 1, startedAt: 1_000, completedAt: 61_000,
+      sets: [{ exerciseId: 'bench-press', setNumber: 1, weight: 0, reps: 10 }],
+    });
+    await pushSync();
+
+    switchDevice();
+    await clearIDB();
+    await pullSync();
+    expect(getSidePrograms()).toEqual([p]);
+    expect((await dumpIDB()).sessions[0].dayId).toBe(p.days[0].id);
+    expect(getExerciseLibrary().some(e => e.id === 'bench-press')).toBe(true);
+  });
+
+  it('keep both devices\' edits, and an edit made offline before a newer one still arrives', async () => {
+    const T = Date.now();
+    const mobility = startSideProgram({ name: 'Mobility', days: [day(1)] }, T);
+    const arms = startSideProgram({ name: 'Arms', days: [day(1)] }, T + 1);
+    await pushSync();
+    const phone = switchDevice();
+    await pullSync();
+
+    // The tablet edits one program and pushes; the phone, offline, had edited the other a moment before.
+    updateSideProgram(arms.id, { name: 'Arms and shoulders' }, T + 2_000);
+    await pushSync();
+    await pullSync();
+    const tablet = switchDevice(phone);
+    saveSideDay(mobility.id, { ...mobility.days[0], label: 'Hips' }, T + 1_000);
+    await pushSync();
+
+    // The tablet's conditional pull has to notice, though the newest clock is its own.
+    switchDevice(tablet);
+    expect(await pullSync()).toBe(true);
+    expect(getSidePrograms().map(p => [p.name, p.days[0].label])).toEqual([
+      ['Mobility', 'Hips'], ['Arms and shoulders', 'Day 1'],
+    ]);
   });
 });
 

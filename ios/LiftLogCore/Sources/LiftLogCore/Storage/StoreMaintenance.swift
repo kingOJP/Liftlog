@@ -208,6 +208,6 @@ extension LiftLogStore {
 
     /// The analytics snapshot every screen reads (analytics.ts `loadTrainingSnapshot`).
     public func loadSnapshot() throws -> TrainingSnapshot {
-        Analytics.buildSnapshot(try allSessions(), try allSetLogs())
+        Analytics.buildSnapshot(try allSessions(), try allSetLogs(), lightDays: SidePrograms.lightDayIds())
     }
 }

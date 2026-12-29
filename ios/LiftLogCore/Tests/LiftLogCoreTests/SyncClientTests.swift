@@ -202,6 +202,51 @@ final class SyncClientTests: XCTestCase {
         } }
     }
 
+    /// A program beside the main one: started on one phone, it reaches the other with its lifts in the
+    /// library, and a block started meanwhile on the second phone doesn't cost it anything.
+    func testSideProgramsMergeOnTheirOwnClock() async throws {
+        let server = seededServer()
+        let a = try Device(server), b = try Device(server)
+        _ = try await a.sync(); _ = try await b.sync()
+        let mobility = a.act { () -> SideProgram in
+            let day = WorkoutDay(id: 1, label: "Day 1", muscleGroups: "Hips", exercises: [Exercise(id: "hip-circle-1790000000000", name: "Hip Circle", sets: 2)])
+            let p = SidePrograms.start(name: "Mobility", days: [day], light: true)
+            a.client.markLocalChange()
+            return p
+        }
+        b.act {
+            var state = PlanStore.getPlanState()
+            state.updatedAt = 1_774_999_999_999
+            state.strength = StrengthState(maxes: [], goals: [])
+            PlanStore.savePlanState(state)
+            b.client.markLocalChange()
+        }
+        _ = try await a.sync(); _ = try await b.sync(); _ = try await a.sync()
+        for d in [a, b] { d.act {
+            XCTAssertEqual(SidePrograms.running(), [mobility])
+            XCTAssertEqual(PlanStore.getPlanState().updatedAt, 1_774_999_999_999)
+            XCTAssertEqual(ProgramStore.getStoredProgram().map(\.id), [1], "the main program is untouched")
+            XCTAssertEqual(SidePrograms.lightDayIds(), [mobility.days[0].id])
+        } }
+        b.act { XCTAssertTrue(ProgramStore.getExerciseLibrary().contains { $0.id == "hip-circle-1790000000000" }) }
+        // Stopped on one phone, it stops on the other and keeps its days for history
+        b.act { SidePrograms.setStatus(mobility.id, .stopped, now: mobility.updatedAt + 1); b.client.markLocalChange() }
+        _ = try await b.sync(); _ = try await a.sync()
+        a.act {
+            XCTAssertTrue(SidePrograms.running().isEmpty)
+            XCTAssertEqual(SidePrograms.of(mobility.days[0].id)?.name, "Mobility")
+        }
+    }
+
+    /// A side program this build can't read (a goal added since) is skipped, and never costs the journey or the others.
+    func testUnreadableSideProgramIsSkipped() throws {
+        let ok = #"{"id":"a","name":"Mobility","goal":"general","days":[],"status":"active","createdAt":1,"updatedAt":1}"#
+        let new = ok.replacingOccurrences(of: "general", with: "mobility")
+        let state = try JSONDecoder().decode(PlanState.self, from: Data(#"{"version":1,"plans":[],"updatedAt":5,"sidePrograms":[\#(new),\#(ok)]}"#.utf8))
+        XCTAssertEqual(state.sidePrograms?.map(\.id), ["a"])
+        XCTAssertEqual(state.updatedAt, 5)
+    }
+
     /// A custom exercise classified on the web must arrive classified on the phone —
     /// otherwise every analytic that reads muscles sees it as "Other" — and an
     /// override edited on the phone must upload in the server's two-row shape.
