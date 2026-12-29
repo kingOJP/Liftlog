@@ -484,8 +484,16 @@
      "name": "Copenhagen Plank"
     },
     {
+     "id": "cossack-squat",
+     "name": "Cossack Squat"
+    },
+    {
      "id": "crunches",
      "name": "Crunches"
+    },
+    {
+     "id": "curtsy-lunge",
+     "name": "Curtsy Lunge"
     },
     {
      "id": "dead-bug",
@@ -564,6 +572,10 @@
      "name": "Dumbbell Skull Crushers"
     },
     {
+     "id": "dumbbell-snatch",
+     "name": "Dumbbell Snatch"
+    },
+    {
      "id": "dumbbell-squat",
      "name": "Dumbbell Squat"
     },
@@ -622,6 +634,14 @@
     {
      "id": "hack-squat",
      "name": "Hack Squat"
+    },
+    {
+     "id": "half-kneeling-cable-chop",
+     "name": "Half-Kneeling Cable Chop"
+    },
+    {
+     "id": "half-kneeling-cable-lift",
+     "name": "Half-Kneeling Cable Lift"
     },
     {
      "id": "landmine-press",
@@ -700,12 +720,28 @@
      "name": "Jump Squat"
     },
     {
+     "id": "kettlebell-around-the-world",
+     "name": "Kettlebell Around the World"
+    },
+    {
+     "id": "kettlebell-bottoms-up-press",
+     "name": "Kettlebell Bottoms-Up Press"
+    },
+    {
+     "id": "kettlebell-clean",
+     "name": "Kettlebell Clean"
+    },
+    {
      "id": "kettlebell-clean-and-press",
      "name": "Kettlebell Clean and Press"
     },
     {
      "id": "kettlebell-deadlift",
      "name": "Kettlebell Deadlift"
+    },
+    {
+     "id": "kettlebell-figure-eight",
+     "name": "Kettlebell Figure 8"
     },
     {
      "id": "kettlebell-front-rack-carry",
@@ -720,6 +756,18 @@
      "name": "Kettlebell Goblet Squat"
     },
     {
+     "id": "kettlebell-halo",
+     "name": "Kettlebell Halo"
+    },
+    {
+     "id": "kettlebell-high-pull",
+     "name": "Kettlebell High Pull"
+    },
+    {
+     "id": "kettlebell-overhead-march",
+     "name": "Kettlebell Overhead March"
+    },
+    {
      "id": "kettlebell-single-arm-press",
      "name": "Kettlebell Overhead Press"
     },
@@ -728,16 +776,56 @@
      "name": "Kettlebell Row"
     },
     {
-     "id": "kettlebell-suitcase-carry",
-     "name": "Kettlebell Suitcase Carry"
+     "id": "kettlebell-snatch",
+     "name": "Kettlebell Snatch"
     },
     {
      "id": "kettlebell-swing",
      "name": "Kettlebell Swing"
     },
     {
+     "id": "kettlebell-swing-squat-clean",
+     "name": "Kettlebell Swing Squat Clean"
+    },
+    {
      "id": "kettlebell-turkish-get-up",
      "name": "Kettlebell Turkish Get-Up"
+    },
+    {
+     "id": "kettlebell-windmill",
+     "name": "Kettlebell Windmill"
+    },
+    {
+     "id": "kettlebell-wood-chop",
+     "name": "Kettlebell Wood Chop"
+    },
+    {
+     "id": "landmine-lateral-lunge",
+     "name": "Landmine Lateral Lunge"
+    },
+    {
+     "id": "landmine-reverse-lunge",
+     "name": "Landmine Reverse Lunge"
+    },
+    {
+     "id": "landmine-rotation",
+     "name": "Landmine Rotation"
+    },
+    {
+     "id": "landmine-rotational-press",
+     "name": "Landmine Rotational Press"
+    },
+    {
+     "id": "landmine-single-leg-rdl",
+     "name": "Landmine Single Leg Romanian Deadlift"
+    },
+    {
+     "id": "landmine-squat",
+     "name": "Landmine Squat"
+    },
+    {
+     "id": "landmine-squat-to-press",
+     "name": "Landmine Squat to Press"
     },
     {
      "id": "lat-pull-down",
@@ -748,8 +836,16 @@
      "name": "Lateral Band Walk"
     },
     {
+     "id": "lateral-bound",
+     "name": "Lateral Bound"
+    },
+    {
      "id": "lateral-lunges",
      "name": "Lateral Lunges"
+    },
+    {
+     "id": "lateral-step-up",
+     "name": "Lateral Step Up"
     },
     {
      "id": "leg-extension",
@@ -836,6 +932,10 @@
      "name": "Plank"
     },
     {
+     "id": "plank-pull-through",
+     "name": "Plank Pull Through"
+    },
+    {
      "id": "pogo-hops",
      "name": "Pogo Hops"
     },
@@ -858,6 +958,10 @@
     {
      "id": "push-ups",
      "name": "Push Ups"
+    },
+    {
+     "id": "renegade-row",
+     "name": "Renegade Row"
     },
     {
      "id": "reverse-crunches",
@@ -886,6 +990,10 @@
     {
      "id": "romanian-deadlifts",
      "name": "Romanian Deadlifts"
+    },
+    {
+     "id": "rotational-lunge",
+     "name": "Rotational Lunge"
     },
     {
      "id": "bent-over-db-row",
@@ -924,8 +1032,20 @@
      "name": "Side Plank"
     },
     {
+     "id": "kettlebell-suitcase-carry",
+     "name": "Single Arm Farmer Carry (Suitcase)"
+    },
+    {
+     "id": "single-arm-landmine-row",
+     "name": "Single Arm Landmine Row"
+    },
+    {
      "id": "single-leg-calf-raise",
      "name": "Single Leg Calf Raise"
+    },
+    {
+     "id": "single-leg-kettlebell-around-the-world",
+     "name": "Single Leg Kettlebell Around the World"
     },
     {
      "id": "single-leg-rdl",
@@ -934,6 +1054,10 @@
     {
      "id": "sissy-squat",
      "name": "Sissy Squat"
+    },
+    {
+     "id": "skater-squat",
+     "name": "Skater Squat"
     },
     {
      "id": "skull-crushers",
@@ -958,6 +1082,18 @@
     {
      "id": "smith-machine-squat",
      "name": "Smith Machine Squat"
+    },
+    {
+     "id": "split-squat-jump",
+     "name": "Split Squat Jump"
+    },
+    {
+     "id": "split-stance-rdl",
+     "name": "Split Stance Romanian Deadlift"
+    },
+    {
+     "id": "split-stance-cable-row",
+     "name": "Split Stance Single Arm Cable Row"
     },
     {
      "id": "standing-cable-chest-press",
@@ -1014,6 +1150,18 @@
     {
      "id": "wrist-curls",
      "name": "Wrist Curls"
+    },
+    {
+     "id": "zercher-carry",
+     "name": "Zercher Carry"
+    },
+    {
+     "id": "zercher-lunge",
+     "name": "Zercher Lunge"
+    },
+    {
+     "id": "zercher-rotational-lunge",
+     "name": "Zercher Rotational Lunge"
     },
     {
      "id": "zercher-squat",
@@ -1380,7 +1528,7 @@
      },
      {
       "id": "kettlebell-suitcase-carry",
-      "name": "Kettlebell Suitcase Carry"
+      "name": "Single Arm Farmer Carry (Suitcase)"
      },
      {
       "id": "kettlebell-front-rack-lunge",
@@ -1749,6 +1897,154 @@
      {
       "id": "bodyweight-split-squat",
       "name": "Bodyweight Split Squat"
+     },
+     {
+      "id": "kettlebell-around-the-world",
+      "name": "Kettlebell Around the World"
+     },
+     {
+      "id": "single-leg-kettlebell-around-the-world",
+      "name": "Single Leg Kettlebell Around the World"
+     },
+     {
+      "id": "kettlebell-halo",
+      "name": "Kettlebell Halo"
+     },
+     {
+      "id": "kettlebell-figure-eight",
+      "name": "Kettlebell Figure 8"
+     },
+     {
+      "id": "kettlebell-wood-chop",
+      "name": "Kettlebell Wood Chop"
+     },
+     {
+      "id": "half-kneeling-cable-chop",
+      "name": "Half-Kneeling Cable Chop"
+     },
+     {
+      "id": "half-kneeling-cable-lift",
+      "name": "Half-Kneeling Cable Lift"
+     },
+     {
+      "id": "landmine-rotation",
+      "name": "Landmine Rotation"
+     },
+     {
+      "id": "plank-pull-through",
+      "name": "Plank Pull Through"
+     },
+     {
+      "id": "kettlebell-windmill",
+      "name": "Kettlebell Windmill"
+     },
+     {
+      "id": "kettlebell-overhead-march",
+      "name": "Kettlebell Overhead March"
+     },
+     {
+      "id": "renegade-row",
+      "name": "Renegade Row"
+     },
+     {
+      "id": "single-arm-landmine-row",
+      "name": "Single Arm Landmine Row"
+     },
+     {
+      "id": "split-stance-cable-row",
+      "name": "Split Stance Single Arm Cable Row"
+     },
+     {
+      "id": "kettlebell-bottoms-up-press",
+      "name": "Kettlebell Bottoms-Up Press"
+     },
+     {
+      "id": "cossack-squat",
+      "name": "Cossack Squat"
+     },
+     {
+      "id": "lateral-step-up",
+      "name": "Lateral Step Up"
+     },
+     {
+      "id": "curtsy-lunge",
+      "name": "Curtsy Lunge"
+     },
+     {
+      "id": "rotational-lunge",
+      "name": "Rotational Lunge"
+     },
+     {
+      "id": "skater-squat",
+      "name": "Skater Squat"
+     },
+     {
+      "id": "split-stance-rdl",
+      "name": "Split Stance Romanian Deadlift"
+     },
+     {
+      "id": "landmine-squat",
+      "name": "Landmine Squat"
+     },
+     {
+      "id": "landmine-reverse-lunge",
+      "name": "Landmine Reverse Lunge"
+     },
+     {
+      "id": "landmine-lateral-lunge",
+      "name": "Landmine Lateral Lunge"
+     },
+     {
+      "id": "landmine-single-leg-rdl",
+      "name": "Landmine Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "zercher-lunge",
+      "name": "Zercher Lunge"
+     },
+     {
+      "id": "zercher-rotational-lunge",
+      "name": "Zercher Rotational Lunge"
+     },
+     {
+      "id": "zercher-carry",
+      "name": "Zercher Carry"
+     },
+     {
+      "id": "kettlebell-clean",
+      "name": "Kettlebell Clean"
+     },
+     {
+      "id": "kettlebell-swing-squat-clean",
+      "name": "Kettlebell Swing Squat Clean"
+     },
+     {
+      "id": "kettlebell-high-pull",
+      "name": "Kettlebell High Pull"
+     },
+     {
+      "id": "kettlebell-snatch",
+      "name": "Kettlebell Snatch"
+     },
+     {
+      "id": "dumbbell-snatch",
+      "name": "Dumbbell Snatch"
+     },
+     {
+      "id": "landmine-squat-to-press",
+      "name": "Landmine Squat to Press"
+     },
+     {
+      "id": "landmine-rotational-press",
+      "name": "Landmine Rotational Press"
+     },
+     {
+      "id": "lateral-bound",
+      "name": "Lateral Bound"
+     },
+     {
+      "id": "split-squat-jump",
+      "name": "Split Squat Jump"
      }
     ],
     "deleted": [],
@@ -2102,7 +2398,7 @@
       },
       {
        "id": "kettlebell-suitcase-carry",
-       "name": "Kettlebell Suitcase Carry"
+       "name": "Single Arm Farmer Carry (Suitcase)"
       },
       {
        "id": "kettlebell-front-rack-lunge",
@@ -2471,6 +2767,154 @@
       {
        "id": "bodyweight-split-squat",
        "name": "Bodyweight Split Squat"
+      },
+      {
+       "id": "kettlebell-around-the-world",
+       "name": "Kettlebell Around the World"
+      },
+      {
+       "id": "single-leg-kettlebell-around-the-world",
+       "name": "Single Leg Kettlebell Around the World"
+      },
+      {
+       "id": "kettlebell-halo",
+       "name": "Kettlebell Halo"
+      },
+      {
+       "id": "kettlebell-figure-eight",
+       "name": "Kettlebell Figure 8"
+      },
+      {
+       "id": "kettlebell-wood-chop",
+       "name": "Kettlebell Wood Chop"
+      },
+      {
+       "id": "half-kneeling-cable-chop",
+       "name": "Half-Kneeling Cable Chop"
+      },
+      {
+       "id": "half-kneeling-cable-lift",
+       "name": "Half-Kneeling Cable Lift"
+      },
+      {
+       "id": "landmine-rotation",
+       "name": "Landmine Rotation"
+      },
+      {
+       "id": "plank-pull-through",
+       "name": "Plank Pull Through"
+      },
+      {
+       "id": "kettlebell-windmill",
+       "name": "Kettlebell Windmill"
+      },
+      {
+       "id": "kettlebell-overhead-march",
+       "name": "Kettlebell Overhead March"
+      },
+      {
+       "id": "renegade-row",
+       "name": "Renegade Row"
+      },
+      {
+       "id": "single-arm-landmine-row",
+       "name": "Single Arm Landmine Row"
+      },
+      {
+       "id": "split-stance-cable-row",
+       "name": "Split Stance Single Arm Cable Row"
+      },
+      {
+       "id": "kettlebell-bottoms-up-press",
+       "name": "Kettlebell Bottoms-Up Press"
+      },
+      {
+       "id": "cossack-squat",
+       "name": "Cossack Squat"
+      },
+      {
+       "id": "lateral-step-up",
+       "name": "Lateral Step Up"
+      },
+      {
+       "id": "curtsy-lunge",
+       "name": "Curtsy Lunge"
+      },
+      {
+       "id": "rotational-lunge",
+       "name": "Rotational Lunge"
+      },
+      {
+       "id": "skater-squat",
+       "name": "Skater Squat"
+      },
+      {
+       "id": "split-stance-rdl",
+       "name": "Split Stance Romanian Deadlift"
+      },
+      {
+       "id": "landmine-squat",
+       "name": "Landmine Squat"
+      },
+      {
+       "id": "landmine-reverse-lunge",
+       "name": "Landmine Reverse Lunge"
+      },
+      {
+       "id": "landmine-lateral-lunge",
+       "name": "Landmine Lateral Lunge"
+      },
+      {
+       "id": "landmine-single-leg-rdl",
+       "name": "Landmine Single Leg Romanian Deadlift"
+      },
+      {
+       "id": "zercher-lunge",
+       "name": "Zercher Lunge"
+      },
+      {
+       "id": "zercher-rotational-lunge",
+       "name": "Zercher Rotational Lunge"
+      },
+      {
+       "id": "zercher-carry",
+       "name": "Zercher Carry"
+      },
+      {
+       "id": "kettlebell-clean",
+       "name": "Kettlebell Clean"
+      },
+      {
+       "id": "kettlebell-swing-squat-clean",
+       "name": "Kettlebell Swing Squat Clean"
+      },
+      {
+       "id": "kettlebell-high-pull",
+       "name": "Kettlebell High Pull"
+      },
+      {
+       "id": "kettlebell-snatch",
+       "name": "Kettlebell Snatch"
+      },
+      {
+       "id": "dumbbell-snatch",
+       "name": "Dumbbell Snatch"
+      },
+      {
+       "id": "landmine-squat-to-press",
+       "name": "Landmine Squat to Press"
+      },
+      {
+       "id": "landmine-rotational-press",
+       "name": "Landmine Rotational Press"
+      },
+      {
+       "id": "lateral-bound",
+       "name": "Lateral Bound"
+      },
+      {
+       "id": "split-squat-jump",
+       "name": "Split Squat Jump"
       }
      ],
      "liftlog_deleted_exercises": null,
@@ -2832,7 +3276,7 @@
      },
      {
       "id": "kettlebell-suitcase-carry",
-      "name": "Kettlebell Suitcase Carry"
+      "name": "Single Arm Farmer Carry (Suitcase)"
      },
      {
       "id": "kettlebell-front-rack-lunge",
@@ -3201,6 +3645,154 @@
      {
       "id": "bodyweight-split-squat",
       "name": "Bodyweight Split Squat"
+     },
+     {
+      "id": "kettlebell-around-the-world",
+      "name": "Kettlebell Around the World"
+     },
+     {
+      "id": "single-leg-kettlebell-around-the-world",
+      "name": "Single Leg Kettlebell Around the World"
+     },
+     {
+      "id": "kettlebell-halo",
+      "name": "Kettlebell Halo"
+     },
+     {
+      "id": "kettlebell-figure-eight",
+      "name": "Kettlebell Figure 8"
+     },
+     {
+      "id": "kettlebell-wood-chop",
+      "name": "Kettlebell Wood Chop"
+     },
+     {
+      "id": "half-kneeling-cable-chop",
+      "name": "Half-Kneeling Cable Chop"
+     },
+     {
+      "id": "half-kneeling-cable-lift",
+      "name": "Half-Kneeling Cable Lift"
+     },
+     {
+      "id": "landmine-rotation",
+      "name": "Landmine Rotation"
+     },
+     {
+      "id": "plank-pull-through",
+      "name": "Plank Pull Through"
+     },
+     {
+      "id": "kettlebell-windmill",
+      "name": "Kettlebell Windmill"
+     },
+     {
+      "id": "kettlebell-overhead-march",
+      "name": "Kettlebell Overhead March"
+     },
+     {
+      "id": "renegade-row",
+      "name": "Renegade Row"
+     },
+     {
+      "id": "single-arm-landmine-row",
+      "name": "Single Arm Landmine Row"
+     },
+     {
+      "id": "split-stance-cable-row",
+      "name": "Split Stance Single Arm Cable Row"
+     },
+     {
+      "id": "kettlebell-bottoms-up-press",
+      "name": "Kettlebell Bottoms-Up Press"
+     },
+     {
+      "id": "cossack-squat",
+      "name": "Cossack Squat"
+     },
+     {
+      "id": "lateral-step-up",
+      "name": "Lateral Step Up"
+     },
+     {
+      "id": "curtsy-lunge",
+      "name": "Curtsy Lunge"
+     },
+     {
+      "id": "rotational-lunge",
+      "name": "Rotational Lunge"
+     },
+     {
+      "id": "skater-squat",
+      "name": "Skater Squat"
+     },
+     {
+      "id": "split-stance-rdl",
+      "name": "Split Stance Romanian Deadlift"
+     },
+     {
+      "id": "landmine-squat",
+      "name": "Landmine Squat"
+     },
+     {
+      "id": "landmine-reverse-lunge",
+      "name": "Landmine Reverse Lunge"
+     },
+     {
+      "id": "landmine-lateral-lunge",
+      "name": "Landmine Lateral Lunge"
+     },
+     {
+      "id": "landmine-single-leg-rdl",
+      "name": "Landmine Single Leg Romanian Deadlift"
+     },
+     {
+      "id": "zercher-lunge",
+      "name": "Zercher Lunge"
+     },
+     {
+      "id": "zercher-rotational-lunge",
+      "name": "Zercher Rotational Lunge"
+     },
+     {
+      "id": "zercher-carry",
+      "name": "Zercher Carry"
+     },
+     {
+      "id": "kettlebell-clean",
+      "name": "Kettlebell Clean"
+     },
+     {
+      "id": "kettlebell-swing-squat-clean",
+      "name": "Kettlebell Swing Squat Clean"
+     },
+     {
+      "id": "kettlebell-high-pull",
+      "name": "Kettlebell High Pull"
+     },
+     {
+      "id": "kettlebell-snatch",
+      "name": "Kettlebell Snatch"
+     },
+     {
+      "id": "dumbbell-snatch",
+      "name": "Dumbbell Snatch"
+     },
+     {
+      "id": "landmine-squat-to-press",
+      "name": "Landmine Squat to Press"
+     },
+     {
+      "id": "landmine-rotational-press",
+      "name": "Landmine Rotational Press"
+     },
+     {
+      "id": "lateral-bound",
+      "name": "Lateral Bound"
+     },
+     {
+      "id": "split-squat-jump",
+      "name": "Split Squat Jump"
      },
      {
       "id": "my-thing-1782325116469",
@@ -3567,7 +4159,7 @@
       },
       {
        "id": "kettlebell-suitcase-carry",
-       "name": "Kettlebell Suitcase Carry"
+       "name": "Single Arm Farmer Carry (Suitcase)"
       },
       {
        "id": "kettlebell-front-rack-lunge",
@@ -3936,6 +4528,154 @@
       {
        "id": "bodyweight-split-squat",
        "name": "Bodyweight Split Squat"
+      },
+      {
+       "id": "kettlebell-around-the-world",
+       "name": "Kettlebell Around the World"
+      },
+      {
+       "id": "single-leg-kettlebell-around-the-world",
+       "name": "Single Leg Kettlebell Around the World"
+      },
+      {
+       "id": "kettlebell-halo",
+       "name": "Kettlebell Halo"
+      },
+      {
+       "id": "kettlebell-figure-eight",
+       "name": "Kettlebell Figure 8"
+      },
+      {
+       "id": "kettlebell-wood-chop",
+       "name": "Kettlebell Wood Chop"
+      },
+      {
+       "id": "half-kneeling-cable-chop",
+       "name": "Half-Kneeling Cable Chop"
+      },
+      {
+       "id": "half-kneeling-cable-lift",
+       "name": "Half-Kneeling Cable Lift"
+      },
+      {
+       "id": "landmine-rotation",
+       "name": "Landmine Rotation"
+      },
+      {
+       "id": "plank-pull-through",
+       "name": "Plank Pull Through"
+      },
+      {
+       "id": "kettlebell-windmill",
+       "name": "Kettlebell Windmill"
+      },
+      {
+       "id": "kettlebell-overhead-march",
+       "name": "Kettlebell Overhead March"
+      },
+      {
+       "id": "renegade-row",
+       "name": "Renegade Row"
+      },
+      {
+       "id": "single-arm-landmine-row",
+       "name": "Single Arm Landmine Row"
+      },
+      {
+       "id": "split-stance-cable-row",
+       "name": "Split Stance Single Arm Cable Row"
+      },
+      {
+       "id": "kettlebell-bottoms-up-press",
+       "name": "Kettlebell Bottoms-Up Press"
+      },
+      {
+       "id": "cossack-squat",
+       "name": "Cossack Squat"
+      },
+      {
+       "id": "lateral-step-up",
+       "name": "Lateral Step Up"
+      },
+      {
+       "id": "curtsy-lunge",
+       "name": "Curtsy Lunge"
+      },
+      {
+       "id": "rotational-lunge",
+       "name": "Rotational Lunge"
+      },
+      {
+       "id": "skater-squat",
+       "name": "Skater Squat"
+      },
+      {
+       "id": "split-stance-rdl",
+       "name": "Split Stance Romanian Deadlift"
+      },
+      {
+       "id": "landmine-squat",
+       "name": "Landmine Squat"
+      },
+      {
+       "id": "landmine-reverse-lunge",
+       "name": "Landmine Reverse Lunge"
+      },
+      {
+       "id": "landmine-lateral-lunge",
+       "name": "Landmine Lateral Lunge"
+      },
+      {
+       "id": "landmine-single-leg-rdl",
+       "name": "Landmine Single Leg Romanian Deadlift"
+      },
+      {
+       "id": "zercher-lunge",
+       "name": "Zercher Lunge"
+      },
+      {
+       "id": "zercher-rotational-lunge",
+       "name": "Zercher Rotational Lunge"
+      },
+      {
+       "id": "zercher-carry",
+       "name": "Zercher Carry"
+      },
+      {
+       "id": "kettlebell-clean",
+       "name": "Kettlebell Clean"
+      },
+      {
+       "id": "kettlebell-swing-squat-clean",
+       "name": "Kettlebell Swing Squat Clean"
+      },
+      {
+       "id": "kettlebell-high-pull",
+       "name": "Kettlebell High Pull"
+      },
+      {
+       "id": "kettlebell-snatch",
+       "name": "Kettlebell Snatch"
+      },
+      {
+       "id": "dumbbell-snatch",
+       "name": "Dumbbell Snatch"
+      },
+      {
+       "id": "landmine-squat-to-press",
+       "name": "Landmine Squat to Press"
+      },
+      {
+       "id": "landmine-rotational-press",
+       "name": "Landmine Rotational Press"
+      },
+      {
+       "id": "lateral-bound",
+       "name": "Lateral Bound"
+      },
+      {
+       "id": "split-squat-jump",
+       "name": "Split Squat Jump"
       },
       {
        "id": "bench-press",
@@ -4328,8 +5068,16 @@
      "name": "Copenhagen Plank"
     },
     {
+     "id": "cossack-squat",
+     "name": "Cossack Squat"
+    },
+    {
      "id": "crunches",
      "name": "Crunches"
+    },
+    {
+     "id": "curtsy-lunge",
+     "name": "Curtsy Lunge"
     },
     {
      "id": "dead-bug",
@@ -4408,6 +5156,10 @@
      "name": "Dumbbell Skull Crushers"
     },
     {
+     "id": "dumbbell-snatch",
+     "name": "Dumbbell Snatch"
+    },
+    {
      "id": "dumbbell-squat",
      "name": "Dumbbell Squat"
     },
@@ -4470,6 +5222,14 @@
     {
      "id": "hack-squat",
      "name": "Hack Squat"
+    },
+    {
+     "id": "half-kneeling-cable-chop",
+     "name": "Half-Kneeling Cable Chop"
+    },
+    {
+     "id": "half-kneeling-cable-lift",
+     "name": "Half-Kneeling Cable Lift"
     },
     {
      "id": "landmine-press",
@@ -4548,12 +5308,28 @@
      "name": "Jump Squat"
     },
     {
+     "id": "kettlebell-around-the-world",
+     "name": "Kettlebell Around the World"
+    },
+    {
+     "id": "kettlebell-bottoms-up-press",
+     "name": "Kettlebell Bottoms-Up Press"
+    },
+    {
+     "id": "kettlebell-clean",
+     "name": "Kettlebell Clean"
+    },
+    {
      "id": "kettlebell-clean-and-press",
      "name": "Kettlebell Clean and Press"
     },
     {
      "id": "kettlebell-deadlift",
      "name": "Kettlebell Deadlift"
+    },
+    {
+     "id": "kettlebell-figure-eight",
+     "name": "Kettlebell Figure 8"
     },
     {
      "id": "kettlebell-front-rack-carry",
@@ -4568,6 +5344,18 @@
      "name": "Kettlebell Goblet Squat"
     },
     {
+     "id": "kettlebell-halo",
+     "name": "Kettlebell Halo"
+    },
+    {
+     "id": "kettlebell-high-pull",
+     "name": "Kettlebell High Pull"
+    },
+    {
+     "id": "kettlebell-overhead-march",
+     "name": "Kettlebell Overhead March"
+    },
+    {
      "id": "kettlebell-single-arm-press",
      "name": "Kettlebell Overhead Press"
     },
@@ -4576,16 +5364,56 @@
      "name": "Kettlebell Row"
     },
     {
-     "id": "kettlebell-suitcase-carry",
-     "name": "Kettlebell Suitcase Carry"
+     "id": "kettlebell-snatch",
+     "name": "Kettlebell Snatch"
     },
     {
      "id": "kettlebell-swing",
      "name": "Kettlebell Swing"
     },
     {
+     "id": "kettlebell-swing-squat-clean",
+     "name": "Kettlebell Swing Squat Clean"
+    },
+    {
      "id": "kettlebell-turkish-get-up",
      "name": "Kettlebell Turkish Get-Up"
+    },
+    {
+     "id": "kettlebell-windmill",
+     "name": "Kettlebell Windmill"
+    },
+    {
+     "id": "kettlebell-wood-chop",
+     "name": "Kettlebell Wood Chop"
+    },
+    {
+     "id": "landmine-lateral-lunge",
+     "name": "Landmine Lateral Lunge"
+    },
+    {
+     "id": "landmine-reverse-lunge",
+     "name": "Landmine Reverse Lunge"
+    },
+    {
+     "id": "landmine-rotation",
+     "name": "Landmine Rotation"
+    },
+    {
+     "id": "landmine-rotational-press",
+     "name": "Landmine Rotational Press"
+    },
+    {
+     "id": "landmine-single-leg-rdl",
+     "name": "Landmine Single Leg Romanian Deadlift"
+    },
+    {
+     "id": "landmine-squat",
+     "name": "Landmine Squat"
+    },
+    {
+     "id": "landmine-squat-to-press",
+     "name": "Landmine Squat to Press"
     },
     {
      "id": "lat-pull-down",
@@ -4596,8 +5424,16 @@
      "name": "Lateral Band Walk"
     },
     {
+     "id": "lateral-bound",
+     "name": "Lateral Bound"
+    },
+    {
      "id": "lateral-lunges",
      "name": "Lateral Lunges"
+    },
+    {
+     "id": "lateral-step-up",
+     "name": "Lateral Step Up"
     },
     {
      "id": "leg-extension",
@@ -4688,6 +5524,10 @@
      "name": "Plank"
     },
     {
+     "id": "plank-pull-through",
+     "name": "Plank Pull Through"
+    },
+    {
      "id": "pogo-hops",
      "name": "Pogo Hops"
     },
@@ -4710,6 +5550,10 @@
     {
      "id": "push-ups",
      "name": "Push Ups"
+    },
+    {
+     "id": "renegade-row",
+     "name": "Renegade Row"
     },
     {
      "id": "reverse-crunches",
@@ -4738,6 +5582,10 @@
     {
      "id": "romanian-deadlifts",
      "name": "Romanian Deadlifts"
+    },
+    {
+     "id": "rotational-lunge",
+     "name": "Rotational Lunge"
     },
     {
      "id": "russian-twist",
@@ -4772,8 +5620,20 @@
      "name": "Side Plank"
     },
     {
+     "id": "kettlebell-suitcase-carry",
+     "name": "Single Arm Farmer Carry (Suitcase)"
+    },
+    {
+     "id": "single-arm-landmine-row",
+     "name": "Single Arm Landmine Row"
+    },
+    {
      "id": "single-leg-calf-raise",
      "name": "Single Leg Calf Raise"
+    },
+    {
+     "id": "single-leg-kettlebell-around-the-world",
+     "name": "Single Leg Kettlebell Around the World"
     },
     {
      "id": "single-leg-rdl",
@@ -4782,6 +5642,10 @@
     {
      "id": "sissy-squat",
      "name": "Sissy Squat"
+    },
+    {
+     "id": "skater-squat",
+     "name": "Skater Squat"
     },
     {
      "id": "skull-crushers",
@@ -4806,6 +5670,18 @@
     {
      "id": "smith-machine-squat",
      "name": "Smith Machine Squat"
+    },
+    {
+     "id": "split-squat-jump",
+     "name": "Split Squat Jump"
+    },
+    {
+     "id": "split-stance-rdl",
+     "name": "Split Stance Romanian Deadlift"
+    },
+    {
+     "id": "split-stance-cable-row",
+     "name": "Split Stance Single Arm Cable Row"
     },
     {
      "id": "standing-cable-chest-press",
@@ -4862,6 +5738,18 @@
     {
      "id": "wrist-curls",
      "name": "Wrist Curls"
+    },
+    {
+     "id": "zercher-carry",
+     "name": "Zercher Carry"
+    },
+    {
+     "id": "zercher-lunge",
+     "name": "Zercher Lunge"
+    },
+    {
+     "id": "zercher-rotational-lunge",
+     "name": "Zercher Rotational Lunge"
     },
     {
      "id": "zercher-squat",

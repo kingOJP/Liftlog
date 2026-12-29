@@ -1,7 +1,7 @@
 # Every plan template at a glance
 
-All nineteen training plans the app can build a block from (updated December 2026, after workouts
-were sized to the athlete's level and time). Sources, what was changed from each original and the
+All twenty-one training plans the app can build a block from (updated December 2026, after the two
+Functional Strength plans were added). Sources, what was changed from each original and the
 rules behind them are in [`plan-templates.md`](plan-templates.md).
 
 **"The coach" under progression** means double progression: work up to the top of the rep range,
@@ -30,11 +30,25 @@ gym; "rack" is a home rack with a barbell.
 
 | Plan | What it is | How it progresses | Chosen first when |
 |---|---|---|---|
-| **First Steps** (designed here) | 2 full-body days on machines and dumbbells, 2 sets each | The coach | Beginner, 2 days, any goal but fat loss, any equipment |
+| **First Steps** (designed here) | 2 full-body days on machines and dumbbells, 2 sets each | The coach | Beginner, 2 days, any goal but fat loss and functional strength, any equipment |
 | **Starter Push / Pull / Legs** (designed here) | 3 days: one push, one pull, one legs, on machines and dumbbells | The coach | Beginner, 3 days, gym, muscle or general |
 | **Upper / Lower A/B** (designed here) | 4 days: the same upper workout (A) and lower workout (B), taking turns | The coach | Beginner, 4+ days, gym, muscle or general |
 | **Minimalist Upper / Lower** (Jeff Nippard's minimalist plan) | 4 short days, all different, mostly machines, 8–12 reps on the main lifts | The coach | Never first; the second choice beside Upper / Lower A/B |
 | **Barbell Basics** † (StrongLifts 5×5) | 3 full-body barbell days, squatting every time | +5 lbs a session (deadlift +10) for 4 weeks, then the coach | Beginner (barbell), 3 days, gym or rack, strength or general |
+
+## Functional strength plans
+
+Both are for the **Functional Strength** goal, at every level, on 2–6 days. Each week trains two legs,
+one leg, sideways, turning and carrying. From intermediate, the three main workouts open with
+something explosive. Every cable exercise has a dumbbell or kettlebell stand-in.
+
+| Plan | What it is | How it progresses | Chosen first when |
+|---|---|---|---|
+| **Strong in Every Direction** (designed here) | Landmine, Zercher and trap-bar lifts, pull-ups, one-side work, chops and carries. A beginner gets the dumbbell, kettlebell and cable versions | The coach | Functional strength, gym or rack |
+| **Kettlebell Strength** (designed here) | Swings, cleans, presses, renegade rows, around the worlds, halos and carries, with a kettlebell or two. Dumbbell versions for someone without one | The coach | Functional strength, dumbbells only or minimal equipment |
+
+Five and six days are three full workouts with short, lighter ones in between. General Fitness can be
+offered these two as "other plans", never first.
 
 ## Plans for limited equipment or a specific aim
 
@@ -42,8 +56,8 @@ gym; "rack" is a home rack with a barbell.
 |---|---|---|---|
 | **Lean & Strong** (Jeff Nippard's minimalist plan) | 2–5 short days, dumbbell and bodyweight first, 10–15 reps | The coach; holding your weights while dieting counts as success | Fat loss, any level, any equipment, 2–5 days |
 | **Glute Focus** (Strong Curves) | 3–4 full-body days, each opening with a hip thrust or bridge | The coach | Glutes picked as one of at most two priority muscles; muscle, general or fat loss; 3–4 days (beginners 3) |
-| **Dumbbell Full Body** (the Dumbbell Stopgap) | 3 full-body days, about four lifts each | The coach | Dumbbells only, 3 days, beginner or intermediate, any goal but fat loss. A beginner in a gym or with a rack can always pick it from the other plans |
-| **Bodyweight Full Body** (r/bodyweightfitness Recommended Routine) | 3 full-body days: pull-up, squat, hinge, row, push-up, core (dips from advanced). No dumbbells, barbells or machines | The coach adds reps; you swap to a harder version at the top of the range | Minimal equipment, 3 days, any level, any goal but fat loss. Never offered to anyone with a gym, a rack or dumbbells |
+| **Dumbbell Full Body** (the Dumbbell Stopgap) | 3 full-body days, about four lifts each | The coach | Dumbbells only, 3 days, beginner or intermediate, any goal but fat loss and functional strength. A beginner in a gym or with a rack can always pick it from the other plans |
+| **Bodyweight Full Body** (r/bodyweightfitness Recommended Routine) | 3 full-body days: pull-up, squat, hinge, row, push-up, core (dips from advanced). No dumbbells, barbells or machines | The coach adds reps; you swap to a harder version at the top of the range | Minimal equipment, 3 days, any level, any goal but fat loss and functional strength. Never offered to anyone with a gym, a rack or dumbbells |
 
 ## Intermediate and advanced plans
 
@@ -52,7 +66,7 @@ All need a gym or a rack unless noted.
 | Plan | What it is | How it progresses | Chosen first when |
 |---|---|---|---|
 | **Classic Upper / Lower** (Lyle McDonald's Generic Bulking Routine) | 4 days: 6–8s on the big lifts, then 10–12s | The coach | 4 days: intermediate for muscle, intermediate or advanced for general |
-| **Power + Size** (PHUL) | 4 days: two heavy, two lighter | The coach | 4 days: advanced for muscle, either level for athletic |
+| **Power + Size** (PHUL) | 4 days: two heavy, two lighter | The coach | 4 days: advanced for muscle |
 | **Five-Day Hybrid** (Dr. Swole's PPLUL) | 5 days: pull, push, legs, upper, lower | The coach | 5 days, muscle or general (advanced for muscle only with a rack) |
 | **Push / Pull / Legs** † (Reddit PPL) | 6 days, each run twice; gym only | Opening lift +5 lbs a session (deadlift +10) for 4 weeks, then the coach; the coach runs the rest throughout | 6 days, muscle or general |
 | **Advanced Power + Size** † (PHAT) | 5 long days: heavy, then speed and high volume; gym only | The coach; speed sets stay at 65% of the heavy day | Advanced, 5 days, muscle |
@@ -86,6 +100,7 @@ intermediate strength on 5 days to Powerlifting Peak.
 | Intermediate or advanced, general | Two-Day Strength | Coach | Classic Upper / Lower | Five-Day Hybrid | Push / Pull / Legs |
 | Advanced, muscle | Coach | Coach | Power + Size | Advanced Power + Size | Push / Pull / Legs |
 | Advanced, strength | Two-Day Strength | Coach | Powerlifting Peak | Powerlifting Peak | Coach |
+| Anyone, functional strength | Strong in Every Direction | Strong in Every Direction | Strong in Every Direction | Strong in Every Direction | Strong in Every Direction |
 | Anyone, fat loss | Lean & Strong | Lean & Strong | Lean & Strong | Lean & Strong | Coach (beginners: as 4 days) |
 
 Beginners are planned at four days at most. Every plan review also has a button for two other

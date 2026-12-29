@@ -184,7 +184,44 @@
     "assisted-dips",
     "negative-pull-ups",
     "bodyweight-squat",
-    "bodyweight-split-squat"
+    "bodyweight-split-squat",
+    "kettlebell-around-the-world",
+    "single-leg-kettlebell-around-the-world",
+    "kettlebell-halo",
+    "kettlebell-figure-eight",
+    "kettlebell-wood-chop",
+    "half-kneeling-cable-chop",
+    "half-kneeling-cable-lift",
+    "landmine-rotation",
+    "plank-pull-through",
+    "kettlebell-windmill",
+    "kettlebell-overhead-march",
+    "renegade-row",
+    "single-arm-landmine-row",
+    "split-stance-cable-row",
+    "kettlebell-bottoms-up-press",
+    "cossack-squat",
+    "lateral-step-up",
+    "curtsy-lunge",
+    "rotational-lunge",
+    "skater-squat",
+    "split-stance-rdl",
+    "landmine-squat",
+    "landmine-reverse-lunge",
+    "landmine-lateral-lunge",
+    "landmine-single-leg-rdl",
+    "zercher-lunge",
+    "zercher-rotational-lunge",
+    "zercher-carry",
+    "kettlebell-clean",
+    "kettlebell-swing-squat-clean",
+    "kettlebell-high-pull",
+    "kettlebell-snatch",
+    "dumbbell-snatch",
+    "landmine-squat-to-press",
+    "landmine-rotational-press",
+    "lateral-bound",
+    "split-squat-jump"
    ],
    "now": 1773846000000
   },
@@ -3795,7 +3832,7 @@
    "output": {
     "def": {
      "id": "kettlebell-suitcase-carry",
-     "name": "Kettlebell Suitcase Carry",
+     "name": "Single Arm Farmer Carry (Suitcase)",
      "primaryMuscle": "Obliques",
      "secondaryMuscles": [
       "Traps",
@@ -3807,8 +3844,8 @@
      "weightType": "Kettlebell",
      "unit": "seconds"
     },
-    "difficulty": "intermediate",
-    "hasDifficulty": false,
+    "difficulty": "beginner",
+    "hasDifficulty": true,
     "unit": "seconds",
     "timed": true,
     "prereqs": [],
@@ -7466,6 +7503,1452 @@
    "now": 1773846000000
   },
   {
+   "name": "lookup kettlebell-around-the-world",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-around-the-world"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-around-the-world",
+     "name": "Kettlebell Around the World",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      "Forearms",
+      null
+     ],
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": "Forearms",
+     "secondaryMuscle3": null,
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup single-leg-kettlebell-around-the-world",
+   "fn": "lookup",
+   "args": [
+    "single-leg-kettlebell-around-the-world"
+   ],
+   "output": {
+    "def": {
+     "id": "single-leg-kettlebell-around-the-world",
+     "name": "Single Leg Kettlebell Around the World",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abductors",
+      "Abs",
+      "Forearms"
+     ],
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-around-the-world"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abductors",
+     "secondaryMuscle2": "Abs",
+     "secondaryMuscle3": "Forearms",
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-halo",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-halo"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-halo",
+     "name": "Kettlebell Halo",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Obliques",
+      "Triceps",
+      "Traps"
+     ],
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Obliques",
+     "secondaryMuscle2": "Triceps",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-figure-eight",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-figure-eight"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-figure-eight",
+     "name": "Kettlebell Figure 8",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Forearms"
+     ],
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Forearms",
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-wood-chop",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-wood-chop"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-wood-chop",
+     "name": "Kettlebell Wood Chop",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      "Delts",
+      null
+     ],
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup half-kneeling-cable-chop",
+   "fn": "lookup",
+   "args": [
+    "half-kneeling-cable-chop"
+   ],
+   "output": {
+    "def": {
+     "id": "half-kneeling-cable-chop",
+     "name": "Half-Kneeling Cable Chop",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      "Lats",
+      null
+     ],
+     "workoutType": "Rotation",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": "Lats",
+     "secondaryMuscle3": null,
+     "workoutType": "Rotation",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup half-kneeling-cable-lift",
+   "fn": "lookup",
+   "args": [
+    "half-kneeling-cable-lift"
+   ],
+   "output": {
+    "def": {
+     "id": "half-kneeling-cable-lift",
+     "name": "Half-Kneeling Cable Lift",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      "Delts",
+      null
+     ],
+     "workoutType": "Rotation",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Rotation",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-rotation",
+   "fn": "lookup",
+   "args": [
+    "landmine-rotation"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-rotation",
+     "name": "Landmine Rotation",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      "Delts",
+      null
+     ],
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup plank-pull-through",
+   "fn": "lookup",
+   "args": [
+    "plank-pull-through"
+   ],
+   "output": {
+    "def": {
+     "id": "plank-pull-through",
+     "name": "Plank Pull Through",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Abs",
+      "Delts",
+      null
+     ],
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "plank",
+     "dead-bug"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Abs",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": null,
+     "workoutType": "Anti-Rotation",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-windmill",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-windmill"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-windmill",
+     "name": "Kettlebell Windmill",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Delts",
+      "Hamstrings",
+      "Glutes"
+     ],
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-halo",
+     "side-plank"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Glutes",
+     "workoutType": "Rotation",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-overhead-march",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-overhead-march"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-overhead-march",
+     "name": "Kettlebell Overhead March",
+     "primaryMuscle": "Obliques",
+     "secondaryMuscles": [
+      "Delts",
+      "Abs",
+      "Traps"
+     ],
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Obliques",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Abs",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Carry",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup renegade-row",
+   "fn": "lookup",
+   "args": [
+    "renegade-row"
+   ],
+   "output": {
+    "def": {
+     "id": "renegade-row",
+     "name": "Renegade Row",
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Obliques",
+      "Abs"
+     ],
+     "workoutType": "Row",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": "Obliques",
+     "secondaryMuscle3": "Abs",
+     "workoutType": "Row",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup single-arm-landmine-row",
+   "fn": "lookup",
+   "args": [
+    "single-arm-landmine-row"
+   ],
+   "output": {
+    "def": {
+     "id": "single-arm-landmine-row",
+     "name": "Single Arm Landmine Row",
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      null
+     ],
+     "workoutType": "Row",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Row",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup split-stance-cable-row",
+   "fn": "lookup",
+   "args": [
+    "split-stance-cable-row"
+   ],
+   "output": {
+    "def": {
+     "id": "split-stance-cable-row",
+     "name": "Split Stance Single Arm Cable Row",
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscles": [
+      "Lats",
+      "Biceps",
+      null
+     ],
+     "workoutType": "Row",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Upper Back",
+     "secondaryMuscle1": "Lats",
+     "secondaryMuscle2": "Biceps",
+     "secondaryMuscle3": null,
+     "workoutType": "Row",
+     "equipment": "Cable Machine",
+     "weightType": "Machine"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-bottoms-up-press",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-bottoms-up-press"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-bottoms-up-press",
+     "name": "Kettlebell Bottoms-Up Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Triceps",
+      "Forearms",
+      "Obliques"
+     ],
+     "workoutType": "Vertical Press",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Front Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Triceps",
+     "secondaryMuscle2": "Forearms",
+     "secondaryMuscle3": "Obliques",
+     "workoutType": "Vertical Press",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup cossack-squat",
+   "fn": "lookup",
+   "args": [
+    "cossack-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "cossack-squat",
+     "name": "Cossack Squat",
+     "primaryMuscle": "Adductors",
+     "secondaryMuscles": [
+      "Quads",
+      "Glutes",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "lateral-step-up"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Adductors",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup lateral-step-up",
+   "fn": "lookup",
+   "args": [
+    "lateral-step-up"
+   ],
+   "output": {
+    "def": {
+     "id": "lateral-step-up",
+     "name": "Lateral Step Up",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Abductors",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Abductors",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "Bench",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup curtsy-lunge",
+   "fn": "lookup",
+   "args": [
+    "curtsy-lunge"
+   ],
+   "output": {
+    "def": {
+     "id": "curtsy-lunge",
+     "name": "Curtsy Lunge",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Abductors",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Abductors",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup rotational-lunge",
+   "fn": "lookup",
+   "args": [
+    "rotational-lunge"
+   ],
+   "output": {
+    "def": {
+     "id": "rotational-lunge",
+     "name": "Rotational Lunge",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Obliques",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Obliques",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup skater-squat",
+   "fn": "lookup",
+   "args": [
+    "skater-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "skater-squat",
+     "name": "Skater Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "bulgarian-split-squat",
+     "dumbbell-step-up"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup split-stance-rdl",
+   "fn": "lookup",
+   "args": [
+    "split-stance-rdl"
+   ],
+   "output": {
+    "def": {
+     "id": "split-stance-rdl",
+     "name": "Split Stance Romanian Deadlift",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      "Glutes",
+      "Lower Back",
+      null
+     ],
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "beginner",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Medial Hamstrings"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Lower Back",
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-squat",
+   "fn": "lookup",
+   "args": [
+    "landmine-squat"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-squat",
+     "name": "Landmine Squat",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Upper Back",
+      null
+     ],
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Upper Back",
+     "secondaryMuscle3": null,
+     "workoutType": "Squat",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-reverse-lunge",
+   "fn": "lookup",
+   "args": [
+    "landmine-reverse-lunge"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-reverse-lunge",
+     "name": "Landmine Reverse Lunge",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-lateral-lunge",
+   "fn": "lookup",
+   "args": [
+    "landmine-lateral-lunge"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-lateral-lunge",
+     "name": "Landmine Lateral Lunge",
+     "primaryMuscle": "Adductors",
+     "secondaryMuscles": [
+      "Quads",
+      "Glutes",
+      null
+     ],
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Adductors",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": null,
+     "workoutType": "Lunge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-single-leg-rdl",
+   "fn": "lookup",
+   "args": [
+    "landmine-single-leg-rdl"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-single-leg-rdl",
+     "name": "Landmine Single Leg Romanian Deadlift",
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscles": [
+      "Glutes",
+      "Lower Back",
+      null
+     ],
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [
+     "Medial Hamstrings"
+    ],
+    "meta": {
+     "primaryMuscle": "Hamstrings",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Lower Back",
+     "secondaryMuscle3": null,
+     "workoutType": "Hip Hinge",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup zercher-lunge",
+   "fn": "lookup",
+   "args": [
+    "zercher-lunge"
+   ],
+   "output": {
+    "def": {
+     "id": "zercher-lunge",
+     "name": "Zercher Lunge",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Upper Back",
+      "Abs"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Upper Back",
+     "secondaryMuscle3": "Abs",
+     "workoutType": "Lunge",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup zercher-rotational-lunge",
+   "fn": "lookup",
+   "args": [
+    "zercher-rotational-lunge"
+   ],
+   "output": {
+    "def": {
+     "id": "zercher-rotational-lunge",
+     "name": "Zercher Rotational Lunge",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Obliques",
+      "Upper Back"
+     ],
+     "workoutType": "Lunge",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "zercher-lunge",
+     "rotational-lunge"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Obliques",
+     "secondaryMuscle3": "Upper Back",
+     "workoutType": "Lunge",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup zercher-carry",
+   "fn": "lookup",
+   "args": [
+    "zercher-carry"
+   ],
+   "output": {
+    "def": {
+     "id": "zercher-carry",
+     "name": "Zercher Carry",
+     "primaryMuscle": "Abs",
+     "secondaryMuscles": [
+      "Upper Back",
+      "Quads",
+      "Biceps"
+     ],
+     "workoutType": "Carry",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell",
+     "unit": "seconds"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "seconds",
+    "timed": true,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Abs",
+     "secondaryMuscle1": "Upper Back",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Biceps",
+     "workoutType": "Carry",
+     "equipment": "Squat Rack",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-clean",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-clean"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-clean",
+     "name": "Kettlebell Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Hamstrings",
+      "Traps",
+      "Forearms"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-deadlift",
+     "dumbbell-rdl"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Hamstrings",
+     "secondaryMuscle2": "Traps",
+     "secondaryMuscle3": "Forearms",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-swing-squat-clean",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-swing-squat-clean"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-swing-squat-clean",
+     "name": "Kettlebell Swing Squat Clean",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Quads",
+      "Hamstrings",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-deadlift",
+     "kettlebell-goblet-squat"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Quads",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-high-pull",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-high-pull"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-high-pull",
+     "name": "Kettlebell High Pull",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Traps",
+      "Delts",
+      "Hamstrings"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-deadlift",
+     "dumbbell-rdl"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Traps",
+     "secondaryMuscle2": "Delts",
+     "secondaryMuscle3": "Hamstrings",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup kettlebell-snatch",
+   "fn": "lookup",
+   "args": [
+    "kettlebell-snatch"
+   ],
+   "output": {
+    "def": {
+     "id": "kettlebell-snatch",
+     "name": "Kettlebell Snatch",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Delts",
+      "Hamstrings",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "kettlebell-deadlift",
+     "dumbbell-snatch"
+    ],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Kettlebell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup dumbbell-snatch",
+   "fn": "lookup",
+   "args": [
+    "dumbbell-snatch"
+   ],
+   "output": {
+    "def": {
+     "id": "dumbbell-snatch",
+     "name": "Dumbbell Snatch",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Delts",
+      "Quads",
+      "Traps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Traps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Dumbbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-squat-to-press",
+   "fn": "lookup",
+   "args": [
+    "landmine-squat-to-press"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-squat-to-press",
+     "name": "Landmine Squat to Press",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Delts",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Delts",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": "Triceps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup landmine-rotational-press",
+   "fn": "lookup",
+   "args": [
+    "landmine-rotational-press"
+   ],
+   "output": {
+    "def": {
+     "id": "landmine-rotational-press",
+     "name": "Landmine Rotational Press",
+     "primaryMuscle": "Delts",
+     "secondaryMuscles": [
+      "Obliques",
+      "Glutes",
+      "Triceps"
+     ],
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    },
+    "difficulty": "advanced",
+    "hasDifficulty": true,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [
+     "landmine-press",
+     "landmine-rotation"
+    ],
+    "heads": [
+     "Front Delt"
+    ],
+    "meta": {
+     "primaryMuscle": "Delts",
+     "secondaryMuscle1": "Obliques",
+     "secondaryMuscle2": "Glutes",
+     "secondaryMuscle3": "Triceps",
+     "workoutType": "Olympic Lift",
+     "equipment": "None",
+     "weightType": "Barbell"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup lateral-bound",
+   "fn": "lookup",
+   "args": [
+    "lateral-bound"
+   ],
+   "output": {
+    "def": {
+     "id": "lateral-bound",
+     "name": "Lateral Bound",
+     "primaryMuscle": "Glutes",
+     "secondaryMuscles": [
+      "Abductors",
+      "Quads",
+      "Calves"
+     ],
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Glutes",
+     "secondaryMuscle1": "Abductors",
+     "secondaryMuscle2": "Quads",
+     "secondaryMuscle3": "Calves",
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "lookup split-squat-jump",
+   "fn": "lookup",
+   "args": [
+    "split-squat-jump"
+   ],
+   "output": {
+    "def": {
+     "id": "split-squat-jump",
+     "name": "Split Squat Jump",
+     "primaryMuscle": "Quads",
+     "secondaryMuscles": [
+      "Glutes",
+      "Hamstrings",
+      "Calves"
+     ],
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    },
+    "difficulty": "intermediate",
+    "hasDifficulty": false,
+    "unit": "reps",
+    "timed": false,
+    "prereqs": [],
+    "heads": [],
+    "meta": {
+     "primaryMuscle": "Quads",
+     "secondaryMuscle1": "Glutes",
+     "secondaryMuscle2": "Hamstrings",
+     "secondaryMuscle3": "Calves",
+     "workoutType": "Jump",
+     "equipment": "None",
+     "weightType": "Bodyweight"
+    }
+   },
+   "now": 1773846000000
+  },
+  {
    "name": "within level beginner",
    "fn": "withinLevel",
    "args": [
@@ -7527,6 +9010,7 @@
     "db-external-rotation",
     "db-y-raise",
     "kettlebell-goblet-squat",
+    "kettlebell-suitcase-carry",
     "dumbbell-floor-press",
     "smith-machine-bench-press",
     "incline-machine-chest-press",
@@ -7572,6 +9056,13 @@
     "negative-pull-ups",
     "bodyweight-squat",
     "bodyweight-split-squat",
+    "kettlebell-around-the-world",
+    "kettlebell-halo",
+    "half-kneeling-cable-chop",
+    "half-kneeling-cable-lift",
+    "split-stance-cable-row",
+    "lateral-step-up",
+    "split-stance-rdl",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7734,6 +9225,35 @@
     "negative-pull-ups",
     "bodyweight-squat",
     "bodyweight-split-squat",
+    "kettlebell-around-the-world",
+    "single-leg-kettlebell-around-the-world",
+    "kettlebell-halo",
+    "kettlebell-figure-eight",
+    "kettlebell-wood-chop",
+    "half-kneeling-cable-chop",
+    "half-kneeling-cable-lift",
+    "landmine-rotation",
+    "plank-pull-through",
+    "kettlebell-overhead-march",
+    "renegade-row",
+    "single-arm-landmine-row",
+    "split-stance-cable-row",
+    "kettlebell-bottoms-up-press",
+    "cossack-squat",
+    "lateral-step-up",
+    "curtsy-lunge",
+    "rotational-lunge",
+    "split-stance-rdl",
+    "landmine-squat",
+    "landmine-reverse-lunge",
+    "landmine-lateral-lunge",
+    "landmine-single-leg-rdl",
+    "zercher-lunge",
+    "zercher-carry",
+    "dumbbell-snatch",
+    "landmine-squat-to-press",
+    "lateral-bound",
+    "split-squat-jump",
     "my-own-lift"
    ],
    "now": 1773846000000
@@ -7924,6 +9444,43 @@
     "negative-pull-ups",
     "bodyweight-squat",
     "bodyweight-split-squat",
+    "kettlebell-around-the-world",
+    "single-leg-kettlebell-around-the-world",
+    "kettlebell-halo",
+    "kettlebell-figure-eight",
+    "kettlebell-wood-chop",
+    "half-kneeling-cable-chop",
+    "half-kneeling-cable-lift",
+    "landmine-rotation",
+    "plank-pull-through",
+    "kettlebell-windmill",
+    "kettlebell-overhead-march",
+    "renegade-row",
+    "single-arm-landmine-row",
+    "split-stance-cable-row",
+    "kettlebell-bottoms-up-press",
+    "cossack-squat",
+    "lateral-step-up",
+    "curtsy-lunge",
+    "rotational-lunge",
+    "skater-squat",
+    "split-stance-rdl",
+    "landmine-squat",
+    "landmine-reverse-lunge",
+    "landmine-lateral-lunge",
+    "landmine-single-leg-rdl",
+    "zercher-lunge",
+    "zercher-rotational-lunge",
+    "zercher-carry",
+    "kettlebell-clean",
+    "kettlebell-swing-squat-clean",
+    "kettlebell-high-pull",
+    "kettlebell-snatch",
+    "dumbbell-snatch",
+    "landmine-squat-to-press",
+    "landmine-rotational-press",
+    "lateral-bound",
+    "split-squat-jump",
     "my-own-lift"
    ],
    "now": 1773846000000

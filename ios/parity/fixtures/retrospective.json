@@ -110369,6 +110369,11 @@
       "status": "low"
      },
      {
+      "muscle": "Obliques",
+      "weeklySets": 2,
+      "status": "low"
+     },
+     {
       "muscle": "Calves",
       "weeklySets": 2,
       "status": "low"
@@ -110381,11 +110386,6 @@
      {
       "muscle": "Biceps",
       "weeklySets": 1.5,
-      "status": "low"
-     },
-     {
-      "muscle": "Obliques",
-      "weeklySets": 1,
       "status": "low"
      }
     ],

@@ -249,13 +249,16 @@ const GRIP_OPTIONS: Partial<Record<MovementPattern, Partial<Record<GripImplement
 
 /**
  * Exercises the implement rule gets wrong. A T-bar row is a barbell lift
- * pulled with handles; a landmine press, a trap-bar deadlift and good mornings
- * use a bar the hands don't choose a width on; a reverse-grip pushdown is the
+ * pulled with handles; the landmine lifts, a trap-bar deadlift and good mornings
+ * use a bar the hands don't choose a width on, and a one-hand cable row has none; a reverse-grip pushdown is the
  * one triceps grip worth telling apart.
  */
 const GRIP_OVERRIDES: Record<string, Grip[]> = {
   't-bar-row': ['close', 'wide', 'neutral'],
   'landmine-press': [],
+  'single-arm-landmine-row': [],
+  'landmine-single-leg-rdl': [],
+  'split-stance-cable-row': [],
   'trap-bar-deadlift': [],
   'good-mornings': [],
   'tricep-cable-pushdown': ['underhand'],
@@ -322,7 +325,16 @@ export const DEFAULT_LIMB: Record<string, Limb> = {
   'kettlebell-single-arm-row': 'single-arm',
 };
 /** One-sided by construction — there is no other way to do them. */
-const ONLY_ONE_SIDED = new Set(['concentration-curl']);
+const ONLY_ONE_SIDED = new Set(['concentration-curl', 'renegade-row', 'kettlebell-bottoms-up-press']);
+/**
+ * Lifts with a well-known one-sided version that the pattern rule misses: most
+ * hinges and hip thrusts are done on both legs or with a barbell.
+ */
+const ALSO_ONE_SIDED: Record<string, Limb> = {
+  'kettlebell-swing': 'single-arm',
+  'glute-bridge': 'single-leg',
+  'dumbbell-hip-thrust': 'single-leg',
+};
 
 /** The exercise's own side when a set carries no limb; null for both sides. */
 export function defaultLimbFor(id: string | null | undefined): Limb | null {
@@ -349,6 +361,7 @@ export function limbOptionsFor(
 ): Limb[] {
   if (id && DEFAULT_LIMB[id]) return ['two-arm'];
   if (id && ONLY_ONE_SIDED.has(id)) return [];
+  if (id && ALSO_ONE_SIDED[id]) return [ALSO_ONE_SIDED[id]];
   if (!pattern || !weightType || !LIMB_IMPLEMENTS.includes(weightType)) return [];
   if (name) {
     const lower = name.toLowerCase();
@@ -473,11 +486,13 @@ const TECHNIQUE_SHIFTS: Partial<Record<MovementPattern, Partial<Record<SetTechni
 // Pressing or rowing one side at a time asks the trunk to stop the body
 // twisting toward the loaded side — unilateral dumbbell pressing measurably
 // raises oblique activity over the bilateral press — so the obliques join in
-// at a quarter set. The prime mover is unchanged and nothing else moves.
+// at a quarter set. A one-arm swing asks the same of it (the only hinge that
+// offers one arm). The prime mover is unchanged and nothing else moves.
 const LIMB_SHIFTS: Partial<Record<MovementPattern, Partial<Record<Limb, Shift[]>>>> = {
   'Horizontal Press': { 'single-arm': [{ muscle: 'Obliques', delta: +0.25 }] },
   'Vertical Press':   { 'single-arm': [{ muscle: 'Obliques', delta: +0.25 }] },
   Row:                { 'single-arm': [{ muscle: 'Obliques', delta: +0.25 }] },
+  'Hip Hinge':        { 'single-arm': [{ muscle: 'Obliques', delta: +0.25 }] },
 };
 
 export interface Involvement { muscle: MuscleGroup; weight: number }

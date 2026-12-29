@@ -195,8 +195,8 @@ public enum PlanTemplates {
 
     /// Goals close enough that a plan written for one still serves the other, nearest first.
     static let nearGoals: [Goal: [Goal]] = [
-        .hypertrophy: [.general, .strength], .strength: [.hypertrophy, .general], .general: [.hypertrophy, .strength],
-        .athletic: [.strength, .hypertrophy], .fatLoss: [.general, .hypertrophy],
+        .hypertrophy: [.general, .strength], .strength: [.hypertrophy, .general], .general: [.hypertrophy, .strength, .athletic],
+        .athletic: [.general, .strength, .hypertrophy], .fatLoss: [.general, .hypertrophy],
     ]
     static let choiceCount = 3
     static let maxFewerDays = 2, maxMoreDays = 1

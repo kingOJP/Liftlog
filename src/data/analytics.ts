@@ -52,6 +52,11 @@ export function volumeTargetFor(
   experience: ExperienceLevel | null | undefined = null,
 ): VolumeTarget {
   if (goal === 'sport-support') return { low: 4, high: 10 };
+  // Functional strength is organised around movements, not muscles: arms, calves
+  // and chest are worked mostly as part of something bigger. Four sets is enough
+  // to keep them, so the coach doesn't spend the block adding curls. The ceiling
+  // is the athlete's usual one, because the trunk is trained in every workout.
+  if (goal === 'athletic') return { low: 4, high: volumeTargetFor('general', experience).high };
   // A novice's dose is lower by design — the beginner templates prescribe ~5–8
   // weekly sets per muscle because recovery, not stimulus, is the early
   // limiter. Judging that against 10–20 made the coach add a set at every

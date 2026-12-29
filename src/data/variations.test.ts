@@ -152,6 +152,7 @@ describe('which options a movement offers', () => {
     expect(gripOptionsFor('Hip Hinge', 'Barbell', 'None', 'trap-bar-deadlift')).toEqual([]);
     expect(gripOptionsFor('Tricep Extension', 'Machine', 'Cable Machine', 'tricep-cable-pushdown')).toEqual(['underhand']);
     expect(gripOptionsFor('Tricep Extension', 'Machine', 'Cable Machine', 'cable-kick-backs')).toEqual([]);
+    expect(gripOptionsFor('Row', 'Barbell', 'None', 'single-arm-landmine-row')).toEqual([]);
   });
 
   it('offers deficit only where a block changes the lift, and nothing for timed holds', () => {
@@ -191,6 +192,13 @@ describe('one side at a time (limb)', () => {
     expect(limbOptionsFor('Row', 'Dumbbell', 'Some One Arm Dumbbell Row')).toEqual([]);
     expect(limbOptionsFor('Curl', 'Dumbbell', 'Concentration Curl', 'concentration-curl')).toEqual([]);
     expect(limbOptionsFor(null, 'Dumbbell')).toEqual([]);
+    expect(limbOptionsFor('Row', 'Dumbbell', 'Renegade Row', 'renegade-row')).toEqual([]);
+  });
+
+  it('is offered on the swing and the hip bridges, but not on other hinges', () => {
+    expect(limbOptionsFor('Hip Hinge', 'Kettlebell', 'Kettlebell Swing', 'kettlebell-swing')).toEqual(['single-arm']);
+    expect(limbOptionsFor('Hip Thrust', 'Bodyweight', 'Glute Bridge', 'glute-bridge')).toEqual(['single-leg']);
+    expect(limbOptionsFor('Hip Hinge', 'Dumbbell', 'Dumbbell Romanian Deadlift', 'dumbbell-rdl')).toEqual([]);
   });
 
   it('brings the obliques in on a single-arm press or row, and leaves the prime mover alone', () => {

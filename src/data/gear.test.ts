@@ -46,6 +46,14 @@ describe('fitsGear', () => {
     }
   });
 
+  it('keeps a kettlebell plan to kettlebells, and to the dumbbells that can replace them', () => {
+    const inGym = fits({ access: 'full-gym', only: 'kettlebells' });
+    expect(new Set(inGym.map(e => e.weightType))).toEqual(new Set(['Kettlebell', 'Dumbbell', 'Bodyweight', 'Resistance Band']));
+    for (const e of inGym) expect(['Squat Rack', 'Machine', 'Cable Machine', 'Smith Machine'], e.id).not.toContain(e.equipment);
+    // Someone who said they only have dumbbells still gets no kettlebells
+    expect(fits({ access: 'dumbbells-only', only: 'kettlebells' }).map(e => e.weightType)).not.toContain('Kettlebell');
+  });
+
   it('does not assume an unclassified exercise needs nothing', () => {
     expect(fitsGear({ weightType: null, equipment: null }, { only: 'bodyweight' })).toBe(false);
     expect(fitsGear({ weightType: null, equipment: null }, { access: 'minimal' })).toBe(true);

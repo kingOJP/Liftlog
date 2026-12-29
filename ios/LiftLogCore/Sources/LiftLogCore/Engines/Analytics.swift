@@ -53,6 +53,8 @@ public enum Analytics {
 
     public static func volumeTargetFor(_ goal: Goal?, _ experience: ExperienceLevel? = nil) -> VolumeTarget {
         if goal == .sportSupport { return VolumeTarget(low: 4, high: 10) }
+        // Functional strength is organised around movements, not muscles — see analytics.ts.
+        if goal == .athletic { return VolumeTarget(low: 4, high: volumeTargetFor(.general, experience).high) }
         if experience == .beginner { return beginnerVolumeTarget }
         if experience == .intermediate { return intermediateVolumeTarget }
         return defaultVolumeTarget

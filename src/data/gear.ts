@@ -11,7 +11,7 @@ import type { Equipment, WeightType } from './taxonomy';
 import type { EquipmentAccess } from './plan';
 
 /** A plan that is one kind of training by definition (PlanTemplate.only). */
-export type PlanGear = 'bodyweight' | 'dumbbells';
+export type PlanGear = 'bodyweight' | 'dumbbells' | 'kettlebells';
 
 export interface Gear {
   /** the athlete's own answer; absent = a full gym */
@@ -36,12 +36,18 @@ const MISSING: Record<EquipmentAccess, { weightTypes: WeightType[]; equipment: E
 const PLAN_USES: Record<PlanGear, WeightType[]> = {
   bodyweight: ['Bodyweight', 'Resistance Band'],
   dumbbells: ['Dumbbell', 'Bodyweight'],
+  // A dumbbell stands in for a kettlebell in most of these lifts, so the plan
+  // works for someone who has either.
+  kettlebells: ['Kettlebell', 'Dumbbell', 'Bodyweight', 'Resistance Band'],
 };
+
+/** The rack and the machines around a gym are off a dumbbell or kettlebell plan too. */
+const PLAN_KIT: Partial<Record<PlanGear, EquipmentAccess>> = { dumbbells: 'dumbbells-only', kettlebells: 'minimal' };
 
 /** Can this exercise be done with that gear? */
 export function fitsGear(p: { weightType?: WeightType | null; equipment?: Equipment | null }, gear: Gear | null | undefined): boolean {
   if (!gear) return true;
-  const missing = [MISSING[gear.access ?? 'full-gym'], ...(gear.only === 'dumbbells' ? [MISSING['dumbbells-only']] : [])];
+  const missing = [MISSING[gear.access ?? 'full-gym'], MISSING[(gear.only && PLAN_KIT[gear.only]) ?? 'full-gym']];
   for (const m of missing) {
     if (p.weightType && m.weightTypes.includes(p.weightType)) return false;
     if (p.equipment && m.equipment.includes(p.equipment)) return false;

@@ -920,7 +920,7 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
     faults: ['Shoulders rolling forward', 'Leaning to one side or back'],
   },
   'kettlebell-suitcase-carry': {
-    setup: 'Deadlift one heavy kettlebell in one hand, like picking up a suitcase. Stand tall.',
+    setup: 'Deadlift one heavy kettlebell or dumbbell in one hand, like picking up a suitcase. Stand tall.',
     cues: [
       'Walk tall and level — the bell will try to pull you sideways; don’t let it.',
       'Brace your stomach and keep your shoulders square.',
@@ -1794,6 +1794,385 @@ const INSTRUCTIONS: Record<string, ExerciseInstructions> = {
       'Keep the arms long and the straps tight. The legs do the work.',
     ],
     faults: ['Standing up straight so the knees stop working', 'Pulling with the arms', 'Long, stumbling steps'],
+  },
+
+  // ── Functional strength ──────────────────────────────────────────────────
+  // Turning, and resisting a turn
+  'kettlebell-around-the-world': {
+    setup: 'Stand with feet hip width, holding a light kettlebell by the handle in front of your thighs.',
+    cues: [
+      'Pass the bell around your body, swapping hands in front and behind your back.',
+      'Keep your hips and shoulders still — only your arms move.',
+      'Brace as if someone might nudge you, and breathe as it goes round.',
+      'Do all your reps one way, then the same number the other way.',
+    ],
+    faults: ['Hips swaying to get out of the bell’s way', 'Leaning back as the bell passes behind you'],
+  },
+  'single-leg-kettlebell-around-the-world': {
+    setup: 'Hold a light kettlebell in front of you and lift one foot just off the floor, standing knee slightly bent.',
+    cues: [
+      'Grip the floor with your standing foot and keep that hip level.',
+      'Pass the bell slowly around your body, swapping hands in front and behind.',
+      'Look at one spot on the wall to help you balance.',
+      'Do half your reps each way, then change legs. Reps are for each leg.',
+    ],
+    faults: ['Dropping the hip on the lifted side', 'Rushing the bell round', 'Going as heavy as on two feet'],
+  },
+  'kettlebell-halo': {
+    setup: 'Hold a light kettlebell upside down by the sides of the handle, at your chest. Feet hip width, glutes squeezed.',
+    cues: [
+      'Circle the bell around your head, close to it, bending your elbows as it goes behind.',
+      'Keep your ribs down and your head still — the bell goes round you.',
+      'Bring it back to your chest, then circle the other way. Once round is one rep.',
+      'Go slowly; this one is for smooth shoulders, not heavy weight.',
+    ],
+    faults: ['Arching the lower back as the bell goes behind', 'Ducking the head under the bell'],
+  },
+  'kettlebell-figure-eight': {
+    setup: 'Feet wider than your shoulders. Hinge into a quarter squat with a flat back, a kettlebell in one hand between your legs.',
+    cues: [
+      'Pass the bell between your legs to the other hand, front to back.',
+      'Bring it around the outside of that leg and through the middle again.',
+      'Stay in the same half-squat with your back flat the whole time.',
+      'One full 8 is one rep. Change direction halfway through the set.',
+    ],
+    faults: ['Rounding the back to reach', 'Standing up and dropping down on each pass'],
+  },
+  'kettlebell-wood-chop': {
+    setup: 'Feet a little wider than your shoulders. Hold one kettlebell with both hands outside one hip, knees bent.',
+    cues: [
+      'Stand up and turn, sweeping the bell across your body to above the opposite shoulder.',
+      'Turn your hips and chest together, and let the back foot pivot.',
+      'Keep your arms long but not locked; your trunk does the work.',
+      'Lower it along the same line under control. Finish one side, then switch.',
+    ],
+    faults: ['Twisting only the lower back while the hips stay put', 'Lifting with the arms', 'Letting the bell pull you down'],
+  },
+  'half-kneeling-cable-chop': {
+    setup: 'Set the cable high. Kneel side-on to it with the knee nearest the machine up and the other knee down, both hands on a rope or handle.',
+    cues: [
+      'Squeeze the glute of the down leg and stay tall.',
+      'Pull the handle down and across to your far hip.',
+      'Turn your chest with your hands; your hips keep facing forward.',
+      'Let it back up slowly. Finish one side, then turn around.',
+    ],
+    faults: ['Leaning away from the machine', 'Pulling with only the arms', 'Hips turning with the cable'],
+  },
+  'half-kneeling-cable-lift': {
+    setup: 'Set the cable low. Kneel side-on to it with the knee nearest the machine down and the other knee up, both hands on a rope or handle.',
+    cues: [
+      'Squeeze the glute of the down leg and stay tall.',
+      'Pull the handle up and across to above your far shoulder.',
+      'Finish with straight arms and your chest turned slightly toward them.',
+      'Lower it slowly along the same line. Finish one side, then turn around.',
+    ],
+    faults: ['Arching the lower back at the top', 'Hips drifting toward the machine'],
+  },
+  'landmine-rotation': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Stand facing it, holding the free end with both hands at face height, arms nearly straight.',
+    cues: [
+      'Lower the bar in an arc to the outside of one hip.',
+      'Let that side’s hip turn and the opposite foot pivot, arms staying long.',
+      'Drive back up through the hips and over to the other side.',
+      'Start with the empty bar. Count each side as one rep.',
+    ],
+    faults: ['Bending the elbows and turning it into a curl', 'Twisting the lower back with both feet glued down'],
+  },
+  'plank-pull-through': {
+    setup: 'Hold a push-up position with feet wide, a dumbbell or kettlebell on the floor just outside one hand.',
+    cues: [
+      'Reach under your body with the opposite hand and grab the weight.',
+      'Drag it across the floor to the other side, hips square to the ground.',
+      'Put the hand down, then reach with the other one and drag it back.',
+      'Each drag is one rep. Wider feet make it easier.',
+    ],
+    faults: ['Hips swinging side to side', 'Hips sagging or lifting high', 'Lifting the weight instead of dragging it'],
+  },
+  'kettlebell-windmill': {
+    setup: 'Press a kettlebell overhead with one arm. Feet wide, both turned about 45° away from the bell.',
+    cues: [
+      'Keep your eyes on the bell and that arm locked straight up.',
+      'Push your hip out under the bell and slide your free hand down the front leg.',
+      'Go only as low as you can with a flat back, then stand back up.',
+      'Learn it with no weight first. Finish one side, then switch.',
+    ],
+    faults: ['Bending sideways instead of pushing the hip back', 'The top arm drifting forward', 'Looking at the floor'],
+  },
+  'kettlebell-overhead-march': {
+    setup: 'Press one kettlebell overhead and lock that arm out, biceps by your ear. Feet hip width.',
+    cues: [
+      'Squeeze your stomach so your ribs stay down.',
+      'Lift one knee to hip height, pause, and put it down softly.',
+      'Stay tall and level — the bell tries to tip you sideways.',
+      'Each step is one rep. Do a full set with one arm, then the other.',
+    ],
+    faults: ['Leaning to one side', 'Arching the lower back', 'Swinging the legs quickly'],
+  },
+  // Pulling and pressing one side at a time
+  'renegade-row': {
+    setup: 'Push-up position with each hand on a dumbbell, feet wider than your hips. Use dumbbells that won’t roll.',
+    cues: [
+      'Shift your weight onto one arm without letting your hips turn.',
+      'Row the other dumbbell to your hip, elbow close to your side.',
+      'Lower it quietly, then row the other side.',
+      'Reps are for each arm. Widen your feet if you wobble.',
+    ],
+    faults: ['Twisting the hips open to get the weight up', 'Hips sagging', 'Going too heavy to stay still'],
+  },
+  'single-arm-landmine-row': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Stand beside the loaded end in a split stance, hinge forward with a flat back and grab the bar’s sleeve with one hand.',
+    cues: [
+      'Brace, with your free hand on your front thigh.',
+      'Pull your elbow back toward your hip.',
+      'Pause at the top, then lower to a full stretch.',
+      'Keep your shoulders level with the floor. Finish one side, then switch.',
+    ],
+    faults: ['Jerking the weight with the back', 'Opening the chest to the side at the top'],
+  },
+  'split-stance-cable-row': {
+    setup: 'Set the cable at chest height. Hold the handle in one hand and stand facing the machine with the opposite foot forward.',
+    cues: [
+      'Bend your knees slightly and stand tall through the chest.',
+      'Row the handle to your ribs, elbow close.',
+      'Keep your hips and shoulders square as the cable tries to turn you.',
+      'Reach forward slowly until the arm is long. Finish one side, then switch.',
+    ],
+    faults: ['Leaning back to move the weight', 'Turning the whole body with the row'],
+  },
+  'kettlebell-bottoms-up-press': {
+    setup: 'Hold a light kettlebell upside down by the handle at shoulder height, bell straight up, elbow under your wrist.',
+    cues: [
+      'Squeeze the handle hard and brace your stomach.',
+      'Press up slowly, keeping the bell balanced over your forearm.',
+      'Lower it at the same speed to your shoulder.',
+      'Start with about half your normal press weight. If it tips, let it go to the outside.',
+    ],
+    faults: ['A loose grip', 'Pressing fast', 'Leaning away from the bell'],
+  },
+  // Sideways, split stance and single leg
+  'cossack-squat': {
+    setup: 'Stand with feet about twice shoulder width, toes slightly out, holding a dumbbell or kettlebell at your chest.',
+    cues: [
+      'Shift onto one leg and sit down over that heel.',
+      'Keep the other leg straight, letting its toes point up.',
+      'Go as low as you can with the heel down and chest up.',
+      'Push across to the other side without standing all the way up. Reps are for each leg.',
+    ],
+    faults: ['Heel of the bent leg lifting', 'Rounding forward to get lower', 'Bending both knees'],
+  },
+  'lateral-step-up': {
+    setup: 'Stand beside a low box or bench with the nearest foot flat on it, dumbbells at your sides.',
+    cues: [
+      'Lean slightly over the foot on the box.',
+      'Stand up through that whole foot without pushing off the floor.',
+      'Lower slowly until your other heel taps the floor.',
+      'Keep the knee in line with your toes. Finish one leg, then switch.',
+    ],
+    faults: ['Springing off the bottom foot', 'Knee caving inward', 'A box so high your back rounds'],
+  },
+  'curtsy-lunge': {
+    setup: 'Stand with feet hip width, a dumbbell in each hand or one at your chest.',
+    cues: [
+      'Step one foot back and across behind the other, like a curtsy.',
+      'Bend both knees and lower until the back knee nears the floor.',
+      'Keep your hips facing forward and the front knee over your toes.',
+      'Push through the front heel to stand. Reps are for each leg.',
+    ],
+    faults: ['Crossing so far the front knee twists', 'Hips turning toward the back leg'],
+  },
+  'rotational-lunge': {
+    setup: 'Stand with feet hip width, holding a dumbbell close to your chest with both hands.',
+    cues: [
+      'Step forward and lower until both knees are bent about 90°.',
+      'At the bottom, turn your chest over the front leg.',
+      'Turn back to the middle before you push up.',
+      'Keep the front knee pointing over your toes as you turn. Reps are for each leg.',
+    ],
+    faults: ['The front knee caving in with the turn', 'Swinging the weight with the arms', 'Turning and standing at the same time'],
+  },
+  'skater-squat': {
+    setup: 'Stand on one leg with a pad or folded mat behind you, the other knee bent back.',
+    cues: [
+      'Reach your arms forward and sit back over the standing heel.',
+      'Lower until the back knee lightly touches the pad.',
+      'Stand up without putting the back foot down.',
+      'Use a thicker pad to make it easier. Finish one leg, then switch.',
+    ],
+    faults: ['Dropping onto the back knee', 'Heel of the standing foot lifting', 'Knee caving inward'],
+  },
+  'split-stance-rdl': {
+    setup: 'Hold dumbbells in front of your thighs. Slide one foot back so its toes line up with your front heel, back heel up like a kickstand.',
+    cues: [
+      'Keep most of your weight on the front foot.',
+      'Push your hips straight back and slide the dumbbells down the front leg.',
+      'Stop when you feel a strong stretch behind that thigh, back flat.',
+      'Drive through the front heel to stand. Finish one side, then switch.',
+    ],
+    faults: ['Splitting the weight evenly between the feet', 'Squatting instead of hinging', 'Hips opening to the side'],
+  },
+  'landmine-squat': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Hold the other end in both hands at your chest, feet shoulder width.',
+    cues: [
+      'Lean very slightly into the bar.',
+      'Sit down between your knees with your elbows inside them.',
+      'Drive up through your whole foot, keeping the bar at your chest.',
+    ],
+    faults: ['Letting the bar drift away from the chest', 'Heels lifting'],
+  },
+  'landmine-reverse-lunge': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Hold the other end at one shoulder, feet hip width.',
+    cues: [
+      'Step back with the leg on the same side as the bar.',
+      'Lower until the back knee nears the floor, leaning slightly into the bar.',
+      'Push through the front heel to stand.',
+      'Stay square — the bar is only on one side. Finish one side, then switch.',
+    ],
+    faults: ['Tipping toward the loaded side', 'Pushing off the back foot'],
+  },
+  'landmine-lateral-lunge': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Face it and hold the other end in both hands at your chest, feet together.',
+    cues: [
+      'Take a wide step to the side.',
+      'Sit back into that hip, other leg straight, both feet flat.',
+      'Keep the bar at your chest and close to the middle.',
+      'Push off the bent leg to return. Reps are for each leg.',
+    ],
+    faults: ['Bending both knees', 'Chest dropping toward the bar'],
+  },
+  'landmine-single-leg-rdl': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Stand on one leg facing it, the bar’s end in the opposite hand.',
+    cues: [
+      'Soften the standing knee and push your hips back.',
+      'Let the free leg rise behind you as the bar goes down.',
+      'Stop when your back is about parallel to the floor, hips level.',
+      'Squeeze the glute to stand. The bar’s fixed end helps you balance.',
+    ],
+    faults: ['Hips opening to the side', 'Rounding the back to reach lower'],
+  },
+  'zercher-lunge': {
+    setup: 'Set the bar in a rack at about belly height. Hook it in the crooks of your elbows, hands together, and step back.',
+    cues: [
+      'Brace and hold the bar tight against your body.',
+      'Step one foot back and lower until that knee nears the floor.',
+      'Keep your chest up — the bar pulls you forward.',
+      'Push through the front heel to stand. A pad on the bar helps your elbows.',
+    ],
+    faults: ['Upper back rounding', 'The bar sliding down the forearms', 'Very short steps'],
+  },
+  'zercher-rotational-lunge': {
+    setup: 'Hook a light bar in the crooks of your elbows from a rack at belly height, hands together. Step back with space on both sides for the bar to turn.',
+    cues: [
+      'Step back into a lunge and get steady at the bottom.',
+      'Turn your chest and the bar together over the front leg.',
+      'Turn back to the middle, then stand.',
+      'Start with the empty bar and move slowly. Reps are for each leg.',
+    ],
+    faults: ['Turning before the lunge is steady', 'Letting the bar’s ends swing you round', 'The front knee caving in'],
+  },
+  'zercher-carry': {
+    setup: 'Set the bar in a rack at about belly height. Hook it in the crooks of your elbows, hands together, and step clear of the rack.',
+    cues: [
+      'Stand tall with the bar tight against your body.',
+      'Brace your stomach and take short, steady steps.',
+      'Keep breathing without letting your chest drop.',
+      'Leave room to turn, and finish back at the rack.',
+    ],
+    faults: ['Leaning back to hold the bar up', 'Upper back rounding'],
+  },
+  // Explosive
+  'kettlebell-clean': {
+    setup: 'Kettlebell a foot in front of you. Hinge with a flat back and grip it with one hand.',
+    cues: [
+      'Hike the bell back between your legs.',
+      'Snap your hips forward and keep the elbow close to your ribs.',
+      'Loosen your grip and let the bell roll around your wrist to your chest.',
+      'Finish with a straight wrist and the bell resting on your forearm.',
+      'Drop it back between your legs for the next rep. Reps are for each arm.',
+    ],
+    faults: ['The bell banging the forearm', 'Swinging it out away from the body', 'Curling it up with the arm'],
+  },
+  'kettlebell-swing-squat-clean': {
+    setup: 'Kettlebell a foot in front of you. Hinge with a flat back and grip it with both hands. Be comfortable with a swing and a goblet squat first.',
+    cues: [
+      'Hike the bell back and do one normal swing.',
+      'On the next swing, pull the bell in close as it floats to chest height.',
+      'Slide your hands to the sides of the handle and catch it at your chest as you drop into a squat.',
+      'Stand up tall, then let the bell fall straight into the next swing.',
+      'One swing plus one squat is one rep.',
+    ],
+    faults: ['Catching the bell far from the body', 'Knees caving in the catch', 'Rounding the back on the way into the next swing'],
+  },
+  'kettlebell-high-pull': {
+    setup: 'Kettlebell a foot in front of you. Hinge with a flat back and grip it with one hand or both.',
+    cues: [
+      'Hike the bell back and snap your hips forward.',
+      'As it floats up, pull your elbow back to bring the bell to chest height.',
+      'Keep the wrist straight and the elbow no higher than your shoulder.',
+      'Push the bell away and let it swing back down.',
+    ],
+    faults: ['Lifting with the arm before the hips finish', 'Elbow flying above the shoulder'],
+  },
+  'kettlebell-snatch': {
+    setup: 'Kettlebell a foot in front of you. Hinge with a flat back and grip it with one hand. Learn the clean and the high pull first.',
+    cues: [
+      'Hike the bell back and snap your hips forward.',
+      'Keep it close as it rises, elbow bending slightly.',
+      'Punch your hand up through the handle so the bell rolls over softly.',
+      'Finish with a locked arm, biceps by your ear.',
+      'Let it fall close to you and back between your legs. Reps are for each arm.',
+    ],
+    faults: ['The bell flipping over and banging the wrist', 'Swinging it in a wide arc', 'Pressing out the last part'],
+  },
+  'dumbbell-snatch': {
+    setup: 'Dumbbell on the floor between your feet, which are shoulder width. Squat down with a flat back and grip it with one hand.',
+    cues: [
+      'Push the floor away and pull the dumbbell up close to your body.',
+      'Jump your hips through hard and shrug.',
+      'Pull your elbow high, then punch your hand to the ceiling.',
+      'Catch it with a straight arm and soft knees, then stand tall.',
+      'Lower it to your shoulder first. Reps are for each arm.',
+    ],
+    faults: ['Swinging the dumbbell away from the body', 'Pressing it out slowly', 'Rounding the back off the floor'],
+  },
+  'landmine-squat-to-press': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Hold the other end in both hands at your chest, feet shoulder width.',
+    cues: [
+      'Squat down with your chest up.',
+      'Drive up hard and use that speed to press the bar up and forward.',
+      'Finish with straight arms, leaning slightly into the bar.',
+      'Bring it back to your chest before the next squat.',
+    ],
+    faults: ['Pressing before the legs have finished', 'Arching the lower back'],
+  },
+  'landmine-rotational-press': {
+    setup: 'Anchor one end of a barbell in a landmine or a corner. Stand side-on, the bar’s end in both hands by the hip that is farther from the anchor.',
+    cues: [
+      'Bend your knees and load the back hip.',
+      'Drive off the back leg, turn to face the anchor and bring the bar to your shoulder.',
+      'Let the turn carry on into a one-arm press, back foot pivoting.',
+      'Bring it back the same way. Finish one side, then switch.',
+    ],
+    faults: ['Muscling it with the arm', 'Back foot stuck to the floor', 'Turning from the lower back'],
+  },
+  'lateral-bound': {
+    setup: 'Stand on one leg with that knee and hip bent, with clear floor to the side.',
+    cues: [
+      'Swing your arms and jump sideways off that leg.',
+      'Land softly on the other foot, sitting back into the hip.',
+      'Hold the landing for a second before you jump back.',
+      'Only jump as far as you can land still. Reps are for each side.',
+    ],
+    faults: ['Knee caving in on landing', 'Bouncing straight into the next one', 'Landing stiff-legged'],
+  },
+  'split-squat-jump': {
+    setup: 'Start in a split stance, one foot in front, both knees bent and chest up.',
+    cues: [
+      'Drop a few inches, then jump straight up.',
+      'Switch legs in the air, or land the same way if that is too hard.',
+      'Land softly and sink back into the split stance.',
+      'Reset for a moment before the next jump. Reps are for each leg.',
+    ],
+    faults: ['Landing on straight legs', 'Front knee caving in', 'Chest falling forward'],
   },
 };
 

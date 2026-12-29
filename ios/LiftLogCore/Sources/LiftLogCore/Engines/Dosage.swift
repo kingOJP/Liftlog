@@ -71,8 +71,11 @@ public enum Dosage {
     static let highRepPatterns: Set<MovementPattern> = [.lateralRaise, .calfRaise, .facePull, .reverseFly, .crunch, .abduction, .adduction, .antiRotation, .rotation]
     static let heavyAxialPatterns: Set<MovementPattern> = [.hipHinge, .squat]
 
+    /// A landmine is a barbell with its far end on the floor — see dosage.ts.
+    static let lightBarbellLifts: Set<String> = ["landmine-squat", "landmine-single-leg-rdl"]
+
     public static func isHeavyAxial(_ p: ExerciseProfile) -> Bool {
-        p.weightType == .barbell && p.workoutType.map(heavyAxialPatterns.contains) == true
+        p.weightType == .barbell && !lightBarbellLifts.contains(p.id) && p.workoutType.map(heavyAxialPatterns.contains) == true
     }
 
     /// Lowering-only reps stay in short sets — see NEGATIVE_REPS in dosage.ts.

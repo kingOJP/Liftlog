@@ -4,7 +4,7 @@ import Foundation
 /// equipment they said they have, narrowed by the plan they are on. The planner,
 /// the replacement picks and the coach's "consider adding…" all stay inside it;
 /// the pickers never apply it. Parity: `fitsGear` in the `planTemplates` fixture.
-public enum PlanGear: String, Codable, Hashable, Sendable { case bodyweight, dumbbells }
+public enum PlanGear: String, Codable, Hashable, Sendable { case bodyweight, dumbbells, kettlebells }
 
 public struct Gear: Codable, Hashable, Sendable {
     /// the athlete's own answer; nil = a full gym
@@ -26,12 +26,25 @@ public struct Gear: Codable, Hashable, Sendable {
     }
 
     private static func uses(_ plan: PlanGear) -> Set<WeightType> {
-        plan == .bodyweight ? [.bodyweight, .resistanceBand] : [.dumbbell, .bodyweight]
+        switch plan {
+        case .bodyweight: return [.bodyweight, .resistanceBand]
+        case .dumbbells: return [.dumbbell, .bodyweight]
+        case .kettlebells: return [.kettlebell, .dumbbell, .bodyweight, .resistanceBand]
+        }
+    }
+
+    /// The rack and the machines around a gym are off a dumbbell or kettlebell plan too.
+    private static func kit(_ plan: PlanGear?) -> EquipmentAccess {
+        switch plan {
+        case .dumbbells: return .dumbbellsOnly
+        case .kettlebells: return .minimal
+        default: return .fullGym
+        }
     }
 
     /// Can this exercise be done with that gear?
     public func fits(_ weightType: WeightType?, _ equipment: Equipment?) -> Bool {
-        for m in [Self.missing(access ?? .fullGym)] + (only == .dumbbells ? [Self.missing(.dumbbellsOnly)] : []) {
+        for m in [Self.missing(access ?? .fullGym), Self.missing(Self.kit(only))] {
             if let weightType, m.weightTypes.contains(weightType) { return false }
             if let equipment, m.equipment.contains(equipment) { return false }
         }

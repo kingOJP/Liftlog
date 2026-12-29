@@ -27,13 +27,14 @@ import { startOfWeek, addWeeks, toLocalDateValue } from './program';
 
 export type Goal = 'hypertrophy' | 'strength' | 'fat-loss' | 'athletic' | 'general' | 'sport-support';
 
-// The goals offered in the wizard. 'athletic' is deliberately absent — it was
-// too vague to program differently from General Fitness, and anyone who wanted
-// sport carryover is better served by 'sport-support'. The Goal type keeps the
-// member so plans already stored under it still resolve their label and weights.
+// The goals offered in the wizard. 'athletic' was "Athletic Performance" and was
+// taken out because it built the same plans as General Fitness. It is back as
+// Functional Strength now that it has plans of its own (planTemplates.ts): the
+// id stays, because stored plans and every client already know it.
 export const GOALS: { id: Goal; label: string; blurb: string }[] = [
   { id: 'hypertrophy',   label: 'Muscle Growth',        blurb: 'Build size with high-quality volume and double progression' },
   { id: 'strength',      label: 'Strength',             blurb: 'Move more weight on the big lifts — lower reps, longer rests' },
+  { id: 'athletic',      label: 'Functional Strength',  blurb: 'Strong in every direction: one side at a time, sideways, turning and carrying' },
   { id: 'fat-loss',      label: 'Fat Loss',             blurb: 'Hold onto muscle while dieting — training defends what you built' },
   { id: 'sport-support', label: 'Support Another Sport', blurb: 'Lifting that makes you better at your sport — without stealing its recovery' },
   { id: 'general',       label: 'General Fitness',      blurb: 'Balanced full-body training you can sustain for years' },

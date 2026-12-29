@@ -150,6 +150,9 @@ public enum Variations {
     static let gripOverrides: [String: [Grip]] = [
         "t-bar-row": [.close, .wide, .neutral],
         "landmine-press": [],
+        "single-arm-landmine-row": [],
+        "landmine-single-leg-rdl": [],
+        "split-stance-cable-row": [],
         "trap-bar-deadlift": [],
         "good-mornings": [],
         "tricep-cable-pushdown": [.underhand],
@@ -198,7 +201,11 @@ public enum Variations {
         "bent-over-db-row": .singleArm, "kettlebell-single-arm-press": .singleArm, "kettlebell-single-arm-row": .singleArm,
     ]
     /// One-sided by construction — there is no other way to do them.
-    static let onlyOneSided: Set<String> = ["concentration-curl"]
+    static let onlyOneSided: Set<String> = ["concentration-curl", "renegade-row", "kettlebell-bottoms-up-press"]
+    /// Lifts with a well-known one-sided version that the pattern rule misses.
+    static let alsoOneSided: [String: Limb] = [
+        "kettlebell-swing": .singleArm, "glute-bridge": .singleLeg, "dumbbell-hip-thrust": .singleLeg,
+    ]
 
     public static func defaultLimbFor(_ id: String?) -> Limb? { id.flatMap { defaultLimb[$0] } }
 
@@ -212,6 +219,7 @@ public enum Variations {
     public static func limbOptionsFor(_ pattern: MovementPattern?, _ weightType: WeightType?, name: String? = nil, id: String? = nil) -> [Limb] {
         if let id, defaultLimb[id] != nil { return [.twoArm] }
         if let id, onlyOneSided.contains(id) { return [] }
+        if let id, let limb = alsoOneSided[id] { return [limb] }
         guard let pattern, let weightType, limbImplements.contains(weightType) else { return [] }
         if let name {
             let lower = name.lowercased()
@@ -265,7 +273,7 @@ public enum Variations {
 
     static func limbShifts(_ p: MovementPattern, _ l: Limb) -> [Shift] {
         switch (p, l) {
-        case (.horizontalPress, .singleArm), (.verticalPress, .singleArm), (.row, .singleArm): [(.obliques, 0.25)]
+        case (.horizontalPress, .singleArm), (.verticalPress, .singleArm), (.row, .singleArm), (.hipHinge, .singleArm): [(.obliques, 0.25)]
         default: []
         }
     }
