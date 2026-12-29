@@ -230,7 +230,7 @@ final class SyncClientTests: XCTestCase {
         } }
         b.act { XCTAssertTrue(ProgramStore.getExerciseLibrary().contains { $0.id == "hip-circle-1790000000000" }) }
         // Stopped on one phone, it stops on the other and keeps its days for history
-        b.act { SidePrograms.setStatus(mobility.id, .stopped, now: mobility.updatedAt + 1); b.client.markLocalChange() }
+        b.act { SidePrograms.update(mobility.id, status: .stopped, now: mobility.updatedAt + 1); b.client.markLocalChange() }
         _ = try await b.sync(); _ = try await a.sync()
         a.act {
             XCTAssertTrue(SidePrograms.running().isEmpty)

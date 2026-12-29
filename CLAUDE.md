@@ -300,8 +300,9 @@ Long-term milestones (roughly):
     sessions (`programSnapshot`), skip the block's phases, loading rules and coach overlay, and stay
     out of the block review. Screens: a section per program on the dashboard, "Running alongside" on
     Journey, `SideProgramView` to create and edit. Not built: mobility plans themselves, and a "run
-    beside my current program" choice in the wizard. The iPhone app trains, stops and restarts side
-    programs; creating and editing days is web only (no native day editor yet).
+    beside my current program" choice in the wizard. The iPhone app does the same from
+    Today and Journey (`SideProgramSheet.swift`); its day editor covers names, exercises, order, sets and
+    reps, and serves side days only — the main program's days are still edited on the web.
 
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
@@ -505,8 +506,8 @@ the target automatically. No UI dependency beyond SwiftUI + Swift Charts.
   review (replace via coach's picks or the full picker dosed for the goal being planned,
   remove, reorder, add) → `PlanStore.activateProposal`. Not ported: the `PlanSeed` focus-lift
   entry from the Strength screen, and instruction sheets in the review.
-- **Not native yet** (the app says so and points at the web app): the day
-  editor / exercise library + metadata screens, sharing by QR, the glossary and the
+- **Not native yet** (the app says so and points at the web app): the main program's day
+  editor (side programs have one, `SideDayEditor`) / exercise library + metadata screens, sharing by QR, the glossary and the
   instruction sheets, and a "finish the week on the previous workouts" button. These are
   **UI only** now — the engine side is in LiftLogCore and tested (`Catalog.saveExerciseMeta`
   + metadata sync, `WorkoutShare`, `Instructions`, `PlanStore.deferActiveBlockToNextWeek`).

@@ -79,6 +79,13 @@ describe('editing one', () => {
     expect(getSidePrograms()[0].days.map(d => d.label)).toEqual(['Day 1']);
   });
 
+  it('does not pass for a newer copy when nothing changed', () => {
+    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW);
+    moveSideDay(p.id, p.days[0].id, 1, NOW + 5);
+    removeSideDay(p.id, 1, NOW + 6);
+    expect(getSidePrograms()[0].updatedAt).toBe(NOW);
+  });
+
   it('keeps the name of every day there has been, for history', () => {
     const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW);
     removeSideDay(p.id, NOW);

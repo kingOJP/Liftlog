@@ -5,14 +5,17 @@ import Foundation
 // the journey document with its own clock, so nothing that happens to a block
 // touches it. A side day's id is the moment it was created (epoch ms), which is
 // how every engine tells a side workout from the main program's.
-//
-// Editing a side program's days is not here: the phone has no day editor yet.
 
 public enum SidePrograms {
     static let sideDayMin = 1_000_000_000_000
 
     /// Is this a day of a program running beside the main one?
     public static func isSideDay(_ dayId: Int) -> Bool { dayId >= sideDayMin }
+
+    static func nextDayId(_ now: Double) -> Int {
+        let used = (PlanStore.getPlanState().sidePrograms ?? []).flatMap(dayIds).max() ?? 0
+        return Swift.max(Int(now), sideDayMin, used + 1)
+    }
 
     /// Every day the program has now or ever had.
     public static func dayIds(_ p: SideProgram) -> Set<Int> { Set(p.days.map(\.id) + (p.pastDays ?? []).map(\.id)) }
@@ -76,8 +79,7 @@ public enum SidePrograms {
     @discardableResult
     public static func start(name: String, days: [WorkoutDay] = [], goal: Goal = .general, light: Bool = false,
                              templateId: String? = nil, now: Double = LiftLogEnv.now()) -> SideProgram {
-        let used = (PlanStore.getPlanState().sidePrograms ?? []).flatMap(dayIds).max() ?? 0
-        let first = Swift.max(Int(now), sideDayMin, used + 1)
+        let first = nextDayId(now)
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let program = SideProgram(
             id: UUID().uuidString.lowercased(), name: trimmed.isEmpty ? "Second program" : trimmed, goal: goal,
@@ -87,13 +89,58 @@ public enum SidePrograms {
         return program
     }
 
-    /// Stop a program, start it again, or remove it from every list (history keeps it).
-    public static func setStatus(_ id: String, _ status: SideProgramStatus, now: Double = LiftLogEnv.now()) {
+    /// Change a program's name or purpose, stop it, start it again, or remove it
+    /// from every list (history keeps it). What isn't given stays as it is.
+    public static func update(_ id: String, name: String? = nil, light: Bool? = nil, status: SideProgramStatus? = nil,
+                              now: Double = LiftLogEnv.now()) {
         write { $0.map { p in
             guard p.id == id else { return p }
-            var p = p; p.status = status; p.updatedAt = now
+            var p = p
+            if let name { p.name = name }
+            if let light { p.light = light }
+            if let status { p.status = status }
+            p.updatedAt = now
             return p
         } }
+    }
+
+    /// A blank day for the program, not stored until it is saved.
+    public static func newDay(_ p: SideProgram, now: Double = LiftLogEnv.now()) -> WorkoutDay {
+        WorkoutDay(id: nextDayId(now), label: "Day \(p.days.count + 1)", muscleGroups: "", exercises: [])
+    }
+
+    /// `edit` returns false when there is nothing to change: that must not look like a newer copy to sync.
+    private static func editDays(_ id: String, now: Double, _ edit: (inout SideProgram) -> Bool) {
+        guard var next = all().first(where: { $0.id == id }), edit(&next) else { return }
+        next.updatedAt = now
+        let edited = next
+        write { $0.map { $0.id == id ? edited : $0 } }
+    }
+
+    /// Save an edited day, or add a new one at the end.
+    public static func saveDay(_ id: String, _ day: WorkoutDay, now: Double = LiftLogEnv.now()) {
+        editDays(id, now: now) { p in
+            if let i = p.days.firstIndex(where: { $0.id == day.id }) { p.days[i] = day } else { p.days.append(day) }
+            return true
+        }
+    }
+
+    public static func moveDay(_ id: String, _ dayId: Int, by dir: Int, now: Double = LiftLogEnv.now()) {
+        editDays(id, now: now) { p in
+            guard let from = p.days.firstIndex(where: { $0.id == dayId }), p.days.indices.contains(from + dir) else { return false }
+            p.days.swapAt(from, from + dir)
+            return true
+        }
+    }
+
+    /// Take a day out of the program. Its workouts stay, and so does its name.
+    public static func removeDay(_ id: String, _ dayId: Int, now: Double = LiftLogEnv.now()) {
+        editDays(id, now: now) { p in
+            guard let i = p.days.firstIndex(where: { $0.id == dayId }) else { return false }
+            let day = p.days.remove(at: i)
+            p.pastDays = (p.pastDays ?? []) + [SideProgram.PastDay(id: day.id, label: day.label)]
+            return true
+        }
     }
 
     /// Rewrite the exercises of every side program (an admin merge). Stamps only what changed.

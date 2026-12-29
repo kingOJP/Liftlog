@@ -166,10 +166,11 @@ export function newSideDay(p: SideProgram, now = Date.now()): WorkoutDay {
   };
 }
 
-function editDays(id: string, edit: (p: SideProgram) => Partial<SideProgram>, now: number): void {
+/** `edit` returns null when there is nothing to change: that must not look like a newer copy to sync. */
+function editDays(id: string, edit: (p: SideProgram) => Partial<SideProgram> | null, now: number): void {
   const current = getSidePrograms().find(p => p.id === id);
-  if (!current) return;
-  const next = edit(current);
+  const next = current && edit(current);
+  if (!next) return;
   write(programs => programs.map(p => (p.id === id ? { ...p, ...next, updatedAt: now } : p)));
 }
 
@@ -184,7 +185,7 @@ export function moveSideDay(id: string, dayId: number, dir: -1 | 1, now = Date.n
   editDays(id, p => {
     const from = p.days.findIndex(d => d.id === dayId);
     const to = from + dir;
-    if (from < 0 || to < 0 || to >= p.days.length) return {};
+    if (from < 0 || to < 0 || to >= p.days.length) return null;
     const days = [...p.days];
     [days[from], days[to]] = [days[to], days[from]];
     return { days };
@@ -195,7 +196,7 @@ export function moveSideDay(id: string, dayId: number, dir: -1 | 1, now = Date.n
 export function removeSideDay(id: string, dayId: number, now = Date.now()): void {
   editDays(id, p => {
     const day = p.days.find(d => d.id === dayId);
-    if (!day) return {};
+    if (!day) return null;
     return {
       days: p.days.filter(d => d.id !== dayId),
       pastDays: [...(p.pastDays ?? []), { id: day.id, label: day.label }],

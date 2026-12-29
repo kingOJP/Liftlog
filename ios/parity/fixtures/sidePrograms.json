@@ -1822,11 +1822,13 @@
    }
   },
   {
-   "name": "status stopped",
-   "fn": "setStatus",
+   "name": "update side-a {\"status\":\"stopped\"}",
+   "fn": "update",
    "args": [
     "side-a",
-    "stopped"
+    {
+     "status": "stopped"
+    }
    ],
    "output": {
     "version": 1,
@@ -1998,11 +2000,13 @@
    }
   },
   {
-   "name": "status removed",
-   "fn": "setStatus",
+   "name": "update side-a {\"status\":\"removed\"}",
+   "fn": "update",
    "args": [
     "side-a",
-    "removed"
+    {
+     "status": "removed"
+    }
    ],
    "output": {
     "version": 1,
@@ -2174,11 +2178,1069 @@
    }
   },
   {
-   "name": "status active",
-   "fn": "setStatus",
+   "name": "update side-b {\"status\":\"active\"}",
+   "fn": "update",
+   "args": [
+    "side-b",
+    {
+     "status": "active"
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "active",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "update side-a {\"name\":\"Hips\"}",
+   "fn": "update",
    "args": [
     "side-a",
-    "active"
+    {
+     "name": "Hips"
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Hips",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "update side-a {\"light\":false}",
+   "fn": "update",
+   "args": [
+    "side-a",
+    {
+     "light": false
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": false,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "update side-b {\"light\":true}",
+   "fn": "update",
+   "args": [
+    "side-b",
+    {
+     "light": true
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "light": true
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "update nope {\"name\":\"x\"}",
+   "fn": "update",
+   "args": [
+    "nope",
+    {
+     "name": "x"
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "new day 1773846000000",
+   "fn": "newDay",
+   "args": [
+    {
+     "id": "side-a",
+     "name": "Mobility",
+     "goal": "general",
+     "light": true,
+     "status": "active",
+     "createdAt": 1770390000000,
+     "updatedAt": 1770390000000,
+     "days": [
+      {
+       "id": 1770390000000,
+       "label": "Day 1",
+       "muscleGroups": "Hips",
+       "exercises": [
+        {
+         "id": "goblet-squat",
+         "name": "goblet-squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "face-pulls-d2",
+         "name": "face-pulls-d2",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "gone-1782000000000",
+         "name": "gone-1782000000000",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      },
+      {
+       "id": 1770390000001,
+       "label": "Day 2",
+       "muscleGroups": "Hips",
+       "exercises": [
+        {
+         "id": "dead-bug",
+         "name": "dead-bug",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      }
+     ],
+     "pastDays": [
+      {
+       "id": 1770390000002,
+       "label": "Old day"
+      }
+     ]
+    },
+    1773846000000
+   ],
+   "output": {
+    "id": 1773846000000,
+    "label": "Day 3",
+    "muscleGroups": "",
+    "exercises": []
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "new day 1770390000000",
+   "fn": "newDay",
+   "args": [
+    {
+     "id": "side-a",
+     "name": "Mobility",
+     "goal": "general",
+     "light": true,
+     "status": "active",
+     "createdAt": 1770390000000,
+     "updatedAt": 1770390000000,
+     "days": [
+      {
+       "id": 1770390000000,
+       "label": "Day 1",
+       "muscleGroups": "Hips",
+       "exercises": [
+        {
+         "id": "goblet-squat",
+         "name": "goblet-squat",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "face-pulls-d2",
+         "name": "face-pulls-d2",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        },
+        {
+         "id": "gone-1782000000000",
+         "name": "gone-1782000000000",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      },
+      {
+       "id": 1770390000001,
+       "label": "Day 2",
+       "muscleGroups": "Hips",
+       "exercises": [
+        {
+         "id": "dead-bug",
+         "name": "dead-bug",
+         "sets": 3,
+         "repLow": 8,
+         "repHigh": 12
+        }
+       ]
+      }
+     ],
+     "pastDays": [
+      {
+       "id": 1770390000002,
+       "label": "Old day"
+      }
+     ]
+    },
+    1770390000000
+   ],
+   "output": {
+    "id": 1770390000004,
+    "label": "Day 3",
+    "muscleGroups": "",
+    "exercises": []
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "save day side-a 1770390000000",
+   "fn": "saveDay",
+   "args": [
+    "side-a",
+    {
+     "id": 1770390000000,
+     "label": "Hips",
+     "muscleGroups": "Hips",
+     "exercises": [
+      {
+       "id": "dead-bug",
+       "name": "dead-bug",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    }
    ],
    "output": {
     "version": 1,
@@ -2192,6 +3254,1922 @@
       "status": "active",
       "createdAt": 1770390000000,
       "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Hips",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "save day side-a 1770390000050",
+   "fn": "saveDay",
+   "args": [
+    "side-a",
+    {
+     "id": 1770390000050,
+     "label": "Day 3",
+     "muscleGroups": "Hips",
+     "exercises": [
+      {
+       "id": "face-pulls",
+       "name": "face-pulls",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls",
+          "name": "Face Pulls",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000050,
+        "label": "Day 3",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "face-pulls",
+          "name": "face-pulls",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "save day side-b 1770390000051",
+   "fn": "saveDay",
+   "args": [
+    "side-b",
+    {
+     "id": 1770390000051,
+     "label": "Day 2",
+     "muscleGroups": "Hips",
+     "exercises": []
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000051,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": []
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "save day nope 1770390000052",
+   "fn": "saveDay",
+   "args": [
+    "nope",
+    {
+     "id": 1770390000052,
+     "label": "x",
+     "muscleGroups": "Hips",
+     "exercises": []
+    }
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "move day 1770390000000 1",
+   "fn": "moveDay",
+   "args": [
+    "side-a",
+    1770390000000,
+    1
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls",
+          "name": "Face Pulls",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "move day 1770390000000 -1",
+   "fn": "moveDay",
+   "args": [
+    "side-a",
+    1770390000000,
+    -1
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "move day 1770390000001 -1",
+   "fn": "moveDay",
+   "args": [
+    "side-a",
+    1770390000001,
+    -1
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls",
+          "name": "Face Pulls",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "move day 1770390000001 1",
+   "fn": "moveDay",
+   "args": [
+    "side-a",
+    1770390000001,
+    1
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "move day 1770390000099 1",
+   "fn": "moveDay",
+   "args": [
+    "side-a",
+    1770390000099,
+    1
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "remove day side-a 1770390000000",
+   "fn": "removeDay",
+   "args": [
+    "side-a",
+    1770390000000
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1773846000000,
+      "days": [
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       },
+       {
+        "id": 1770390000000,
+        "label": "Day 1"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1770390000009,
+      "days": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "romanian-deadlifts",
+          "name": "romanian-deadlifts",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "remove day side-b 1770390000003",
+   "fn": "removeDay",
+   "args": [
+    "side-b",
+    1770390000003
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
+      "days": [
+       {
+        "id": 1770390000000,
+        "label": "Day 1",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "goblet-squat",
+          "name": "goblet-squat",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "face-pulls-d2",
+          "name": "face-pulls-d2",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         },
+         {
+          "id": "gone-1782000000000",
+          "name": "gone-1782000000000",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       },
+       {
+        "id": 1770390000001,
+        "label": "Day 2",
+        "muscleGroups": "Hips",
+        "exercises": [
+         {
+          "id": "dead-bug",
+          "name": "dead-bug",
+          "sets": 3,
+          "repLow": 8,
+          "repHigh": 12
+         }
+        ]
+       }
+      ],
+      "pastDays": [
+       {
+        "id": 1770390000002,
+        "label": "Old day"
+       }
+      ]
+     },
+     {
+      "id": "side-b",
+      "name": "Rehab",
+      "goal": "hypertrophy",
+      "status": "stopped",
+      "templateId": "bodyweight-full-body",
+      "createdAt": 1770390000009,
+      "updatedAt": 1773846000000,
+      "days": [],
+      "pastDays": [
+       {
+        "id": 1770390000003,
+        "label": "Day 1"
+       }
+      ]
+     }
+    ],
+    "plans": [
+     {
+      "id": "p",
+      "goal": "hypertrophy",
+      "origin": "planned",
+      "status": "active",
+      "createdAt": 1,
+      "blocks": [
+       {
+        "id": "b",
+        "name": "B",
+        "focus": "hypertrophy",
+        "startDate": "2026-02-09",
+        "program": [
+         {
+          "id": 1,
+          "label": "Day 1",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "barbell-back-squat",
+            "name": "barbell-back-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "flat-barbell-bench-press",
+            "name": "flat-barbell-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         },
+         {
+          "id": 2,
+          "label": "Day 2",
+          "muscleGroups": "Hips",
+          "exercises": [
+           {
+            "id": "romanian-deadlifts",
+            "name": "romanian-deadlifts",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           },
+           {
+            "id": "lat-pull-down",
+            "name": "lat-pull-down",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+           }
+          ]
+         }
+        ],
+        "intent": "",
+        "progression": "",
+        "status": "active",
+        "activatedAt": 1,
+        "phases": [
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "accumulation",
+         "deload",
+         "deload"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "now": 1773846000000,
+   "storage": {
+    "liftlog_plan": "{\"version\":1,\"updatedAt\":5,\"sidePrograms\":[{\"id\":\"side-a\",\"name\":\"Mobility\",\"goal\":\"general\",\"light\":true,\"status\":\"active\",\"createdAt\":1770390000000,\"updatedAt\":1770390000000,\"days\":[{\"id\":1770390000000,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"goblet-squat\",\"name\":\"goblet-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"face-pulls-d2\",\"name\":\"face-pulls-d2\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"gone-1782000000000\",\"name\":\"gone-1782000000000\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":1770390000001,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"dead-bug\",\"name\":\"dead-bug\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"pastDays\":[{\"id\":1770390000002,\"label\":\"Old day\"}]},{\"id\":\"side-b\",\"name\":\"Rehab\",\"goal\":\"hypertrophy\",\"status\":\"stopped\",\"templateId\":\"bodyweight-full-body\",\"createdAt\":1770390000009,\"updatedAt\":1770390000009,\"days\":[{\"id\":1770390000003,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}]}],\"plans\":[{\"id\":\"p\",\"goal\":\"hypertrophy\",\"origin\":\"planned\",\"status\":\"active\",\"createdAt\":1,\"blocks\":[{\"id\":\"b\",\"name\":\"B\",\"focus\":\"hypertrophy\",\"startDate\":\"2026-02-09\",\"program\":[{\"id\":1,\"label\":\"Day 1\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"barbell-back-squat\",\"name\":\"barbell-back-squat\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"flat-barbell-bench-press\",\"name\":\"flat-barbell-bench-press\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]},{\"id\":2,\"label\":\"Day 2\",\"muscleGroups\":\"Hips\",\"exercises\":[{\"id\":\"romanian-deadlifts\",\"name\":\"romanian-deadlifts\",\"sets\":3,\"repLow\":8,\"repHigh\":12},{\"id\":\"lat-pull-down\",\"name\":\"lat-pull-down\",\"sets\":3,\"repLow\":8,\"repHigh\":12}]}],\"intent\":\"\",\"progression\":\"\",\"status\":\"active\",\"activatedAt\":1,\"phases\":[\"accumulation\",\"accumulation\",\"accumulation\",\"accumulation\",\"deload\",\"deload\"]}]}]}",
+    "liftlog_deleted_exercises": "[\"gone-1782000000000\"]"
+   }
+  },
+  {
+   "name": "remove day side-a 1770390000099",
+   "fn": "removeDay",
+   "args": [
+    "side-a",
+    1770390000099
+   ],
+   "output": {
+    "version": 1,
+    "updatedAt": 5,
+    "sidePrograms": [
+     {
+      "id": "side-a",
+      "name": "Mobility",
+      "goal": "general",
+      "light": true,
+      "status": "active",
+      "createdAt": 1770390000000,
+      "updatedAt": 1770390000000,
       "days": [
        {
         "id": 1770390000000,

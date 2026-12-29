@@ -2,8 +2,8 @@
 import { it } from 'vitest';
 import { Fixture, DEFAULT_NOW } from '../harness';
 import {
-  getSidePrograms, getRunningSidePrograms, isSideDay, lightDayIds, mapSideProgramDays, namedSideDays, sideProgramOf,
-  startSideProgram, updateSideProgram,
+  getSidePrograms, getRunningSidePrograms, isSideDay, lightDayIds, mapSideProgramDays, moveSideDay, namedSideDays, newSideDay,
+  removeSideDay, saveSideDay, sideProgramOf, startSideProgram, updateSideProgram,
 } from '../../../src/data/sidePrograms';
 import type { NewSideProgram, SideProgram } from '../../../src/data/sidePrograms';
 import { flattenMerges, mergeProgramIds } from '../../../src/data/merges';
@@ -85,8 +85,21 @@ it('sidePrograms fixture', () => {
       startSideProgram(i, n);
       return { ...getPlanState(), sidePrograms: getPlanState().sidePrograms!.map((p, k) => ({ ...p, id: k })) };
     }, { storage });
-  for (const status of ['stopped', 'removed', 'active'] as const)
-    f.record(`status ${status}`, 'setStatus', ['side-a', status], (id: string, s: SideProgram['status']) => { updateSideProgram(id, { status: s }); return getPlanState(); }, { storage });
+  type Patch = Parameters<typeof updateSideProgram>[1];
+  const patches: [string, Patch][] = [
+    ['side-a', { status: 'stopped' }], ['side-a', { status: 'removed' }], ['side-b', { status: 'active' }],
+    ['side-a', { name: 'Hips' }], ['side-a', { light: false }], ['side-b', { light: true }], ['nope', { name: 'x' }],
+  ];
+  for (const [id, patch] of patches)
+    f.record(`update ${id} ${JSON.stringify(patch)}`, 'update', [id, patch], (i: string, p: Patch) => { updateSideProgram(i, p); return getPlanState(); }, { storage });
+  // Editing a program's days
+  for (const now of [DEFAULT_NOW, T]) f.record(`new day ${now}`, 'newDay', [MOBILITY, now], newSideDay, { storage });
+  for (const [id, d] of [['side-a', day(T, 'Hips', 'dead-bug')], ['side-a', day(T + 50, 'Day 3', 'face-pulls')], ['side-b', day(T + 51, 'Day 2')], ['nope', day(T + 52, 'x')]] as const)
+    f.record(`save day ${id} ${d.id}`, 'saveDay', [id, d], (i: string, x: WorkoutDay) => { saveSideDay(i, x); return getPlanState(); }, { storage });
+  for (const [dayId, dir] of [[T, 1], [T, -1], [T + 1, -1], [T + 1, 1], [T + 99, 1]] as [number, -1 | 1][])
+    f.record(`move day ${dayId} ${dir}`, 'moveDay', ['side-a', dayId, dir], (i: string, d: number, by: -1 | 1) => { moveSideDay(i, d, by); return getPlanState(); }, { storage });
+  for (const [id, dayId] of [['side-a', T], ['side-b', T + 3], ['side-a', T + 99]] as [string, number][])
+    f.record(`remove day ${id} ${dayId}`, 'removeDay', [id, dayId], (i: string, d: number) => { removeSideDay(i, d); return getPlanState(); }, { storage });
   for (const map of [{ 'goblet-squat': 'barbell-back-squat' }, { nope: 'goblet-squat' }] as Record<string, string>[])
     f.record(`merge ${Object.keys(map)[0]}`, 'mapDays', [map], (m: Record<string, string>) => {
       const changed = mapSideProgramDays(days => mergeProgramIds(days, flattenMerges(m), id => `name ${id}`));

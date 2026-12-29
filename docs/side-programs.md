@@ -85,6 +85,7 @@ There is no database change: they travel inside the `training_plans` document.
 
 ## iPhone app
 
-Today, workouts, History, Metrics and Journey all handle side programs, and one can be stopped or
-started again there. Creating one and editing its days still happens in the web app, because the
-phone has no day editor yet.
+It does everything the web app does here: create a program from Today or Journey, add and edit its
+days, train them, stop it, start it again and remove it (`SideProgramSheet.swift`). The day editor
+covers names, exercises, order, sets and reps. Pinned grips and rep styles, and the coach's
+suggested replacements, are still web only.

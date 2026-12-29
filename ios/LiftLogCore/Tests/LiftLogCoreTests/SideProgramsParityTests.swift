@@ -6,6 +6,8 @@ final class SideProgramsParityTests: XCTestCase {
         var name: String; var days: [WorkoutDay]?; var goal: Goal?; var light: Bool?; var templateId: String?
     }
 
+    private struct Patch: Decodable { var name: String?; var light: Bool?; var status: SideProgramStatus? }
+
     func testSideProgramsParity() throws {
         try Parity.run("sidePrograms", [
             "isSideDay": { c in SidePrograms.isSideDay(try c.arg(0)) },
@@ -26,7 +28,15 @@ final class SideProgramsParityTests: XCTestCase {
                 XCTAssertEqual(Set(programs.map(\.id)).count, programs.count)
                 return try Self.withIndexIds(state)
             },
-            "setStatus": { c in SidePrograms.setStatus(try c.arg(0), try c.arg(1), now: c.now); return PlanStore.getPlanState() },
+            "update": { c in
+                let p: Patch = try c.arg(1)
+                SidePrograms.update(try c.arg(0), name: p.name, light: p.light, status: p.status, now: c.now)
+                return PlanStore.getPlanState()
+            },
+            "newDay": { c in SidePrograms.newDay(try c.arg(0), now: try c.arg(1)) },
+            "saveDay": { c in SidePrograms.saveDay(try c.arg(0), try c.arg(1), now: c.now); return PlanStore.getPlanState() },
+            "moveDay": { c in SidePrograms.moveDay(try c.arg(0), try c.arg(1), by: try c.arg(2), now: c.now); return PlanStore.getPlanState() },
+            "removeDay": { c in SidePrograms.removeDay(try c.arg(0), try c.arg(1), now: c.now); return PlanStore.getPlanState() },
             "mapDays": { c in
                 let map = ExerciseMerges.flattenMerges(try c.arg(0))
                 let changed = SidePrograms.mapDays(now: c.now) { ExerciseMerges.mergeProgramIds($0, map) { "name \($0)" } }

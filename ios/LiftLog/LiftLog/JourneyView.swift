@@ -16,6 +16,7 @@ struct JourneyView: View {
     @State private var confirmCancel = false
     @State private var strengthSheet = false
     @State private var planning: PlanningMode?
+    @State private var sideSheet: SideProgramRef?
 
     /// Plan ahead (the running block finishes first) or replace the running block.
     private enum PlanningMode: Identifiable { case next, replace; var id: Self { self } }
@@ -60,6 +61,7 @@ struct JourneyView: View {
             .navigationTitle("Journey")
             .task(id: model.dataVersion) { state = PlanStore.getPlanState() }
             .sheet(isPresented: $strengthSheet) { StrengthSheet() }
+            .sheet(item: $sideSheet) { SideProgramSheet($0) }
             .fullScreenCover(item: $planning, onDismiss: { justWrapped = nil }) { mode in PlanSetupView(replaceCurrent: mode == .replace) }
             .confirmationDialog("End this block early?", isPresented: $confirmWrap, titleVisibility: .visible) {
                 Button("End block and review") { wrapUp() }
@@ -215,32 +217,32 @@ struct JourneyView: View {
         .card()
     }
 
-    /// Programs beside the main one. Their days are edited in the web app: the phone has no day editor yet.
-    @ViewBuilder private var alongsideCard: some View {
+    /// Programs beside the main one, and the way to add another.
+    private var alongsideCard: some View {
         let programs = SidePrograms.all().filter { $0.status != .removed }
-        if !programs.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                Eyebrow("Running alongside", tone: Theme.muted)
-                ForEach(programs, id: \.id) { p in
+        return VStack(alignment: .leading, spacing: 10) {
+            Eyebrow("Running alongside", tone: Theme.muted)
+            if programs.isEmpty {
+                Text("Run a second program next to this one, with its own days, for example mobility beside strength. It keeps going when a block ends.")
+                    .font(.footnote).foregroundStyle(Theme.muted)
+            }
+            ForEach(programs, id: \.id) { p in
+                Button { sideSheet = SideProgramRef(id: p.id) } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(p.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
                             Text(p.status == .active ? "\(Fmt.plural(p.days.count, "day")) a week" : "Stopped").font(.caption).foregroundStyle(Theme.faint)
                         }
                         Spacer()
-                        Button(p.status == .active ? "Stop" : "Start again") {
-                            SidePrograms.setStatus(p.id, p.status == .active ? .stopped : .active)
-                            model.localChanged()
-                        }
-                        .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentBright)
-                        .accessibilityLabel("\(p.status == .active ? "Stop" : "Start again"): \(p.name)")
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.faint)
                     }
                 }
-                Text("They keep going when a block ends. Change their days in the web app.").font(.caption).foregroundStyle(Theme.faint)
+                .buttonStyle(.plain)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .card()
+            Button("Add a program") { sideSheet = SideProgramRef(id: nil) }.buttonStyle(SecondaryButtonStyle())
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
     }
 
     @ViewBuilder private var completedCard: some View {

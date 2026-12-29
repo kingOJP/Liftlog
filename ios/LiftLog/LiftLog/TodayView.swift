@@ -15,6 +15,7 @@ struct TodayView: View {
     @State private var retrying = false
     @State private var quickSheet = false
     @State private var planning = false
+    @State private var sideSheet: SideProgramRef?
     @State private var confirmDiscard: DraftSession?
 
     var body: some View {
@@ -32,6 +33,11 @@ struct TodayView: View {
                         daysSection
                     }
                     ForEach(side, id: \.id) { sideSection($0) }
+                    if side.isEmpty && !model.program.isEmpty {
+                        Button("Run a second program alongside this one") { sideSheet = SideProgramRef(id: nil) }
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accentBright)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
                     journeyStrip
                 }
                 .padding(.horizontal, 16)
@@ -57,6 +63,7 @@ struct TodayView: View {
                 }
             }
             .fullScreenCover(isPresented: $planning) { PlanSetupView() }
+            .sheet(item: $sideSheet) { SideProgramSheet($0) }
             .task(id: model.dataVersion) { reload() }
             .onChange(of: path) { _, p in model.workoutOpen = !p.isEmpty }
             .confirmationDialog("Discard the unfinished workout?", isPresented: Binding(get: { confirmDiscard != nil }, set: { if !$0 { confirmDiscard = nil } }),
@@ -269,8 +276,14 @@ struct TodayView: View {
 
     private func sideSection(_ program: SideProgram) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionLabel(program.name)
-            if program.days.isEmpty { Text("No days yet. Add one in the web app.").font(.footnote).foregroundStyle(Theme.faint) }
+            HStack {
+                SectionLabel(program.name)
+                Spacer()
+                Button("Edit") { sideSheet = SideProgramRef(id: program.id) }
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentBright)
+                    .accessibilityLabel("Edit \(program.name)")
+            }
+            if program.days.isEmpty { Text("No days yet. Tap Edit to add one.").font(.footnote).foregroundStyle(Theme.faint) }
             ForEach(program.days, id: \.id) { day in
                 DayCardView(day: day, done: completedDayIds.contains(day.id)) {
                     path.append(WorkoutRoute(day: findDay(day.id) ?? day))
