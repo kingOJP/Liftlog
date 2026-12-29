@@ -44,6 +44,7 @@ export const RENAMED_EXERCISES: Record<string, string> = {
   'bent-over-db-row': 'Bent Over One Arm Dumbbell Row',
   'kettlebell-single-arm-press': 'Kettlebell Single-Arm Overhead Press',
   'kettlebell-single-arm-row': 'Kettlebell Single-Arm Row',
+  'kettlebell-suitcase-carry': 'Kettlebell Suitcase Carry',
 };
 
 /** Retired catalog exercise — resolvable, never offered in a picker or by the planner. */

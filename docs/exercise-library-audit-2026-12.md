@@ -145,6 +145,33 @@ so the safety case for leaving them out is weaker. The other declines stand.
   program, in the log, or chosen as the goal lift. Substitution offers them only as
   alternatives to each other and to the jumps, never for an existing squat, hinge or press.
 
+## Added later: functional strength (37)
+
+Asked for by the owner: loaded movement in every direction. Turning, sideways, one side at a time,
+split stance, landmine, Zercher and explosive kettlebell work. It comes with two plans (see
+[`plan-templates.md`](plan-templates.md#functional-strength-december-2026)).
+
+| Group | Exercises |
+|---|---|
+| Turning and resisting a turn (11) | Kettlebell Around the World, Single Leg Kettlebell Around the World, Kettlebell Halo, Kettlebell Figure 8, Kettlebell Wood Chop, Half-Kneeling Cable Chop, Half-Kneeling Cable Lift, Landmine Rotation, Plank Pull Through, Kettlebell Windmill, Kettlebell Overhead March |
+| Pushing and pulling, one side (4) | Renegade Row, Single Arm Landmine Row, Split Stance Single Arm Cable Row, Kettlebell Bottoms-Up Press |
+| Sideways, single leg and split stance (6) | Cossack Squat, Lateral Step Up, Curtsy Lunge, Rotational Lunge, Skater Squat, Split Stance Romanian Deadlift |
+| Landmine and Zercher legs (7) | Landmine Squat, Landmine Reverse Lunge, Landmine Lateral Lunge, Landmine Single Leg Romanian Deadlift, Zercher Lunge, Zercher Rotational Lunge, Zercher Carry |
+| Explosive (9) | Kettlebell Clean, Kettlebell Swing Squat Clean, Kettlebell High Pull, Kettlebell Snatch, Dumbbell Snatch, Landmine Squat to Press, Landmine Rotational Press, Lateral Bound, Split Squat Jump |
+
+- **Already in the catalog:** lateral lunges, Zercher squat, weighted pull-ups, Russian twists, the
+  landmine press, the overhead and front-rack carries. The single-arm farmer carry was there as
+  "Kettlebell Suitcase Carry". It is now **Single Arm Farmer Carry (Suitcase)**, same id and history.
+- **Left out:** unloaded stretches and mobility drills (each set would count as a hard set of
+  training), Jefferson curls, arm bars, and medicine-ball throws (there is no medicine-ball weight type).
+- **A landmine squat or one-leg deadlift is not dosed as a heavy barbell lift**
+  (`LIGHT_BARBELL_LIFTS` in dosage.ts). The floor holds the far end of the bar.
+- **Injuries.** The knee, shoulder and lower-back areas now also rule out the loaded overhead, Zercher
+  and explosive versions by name, because their movement pattern alone doesn't say it.
+- **In "Find replacement" they give way on a tie** (`selectionTier` 2). Many are a one-side version of
+  a basic lift and score the same as it: the swap for good mornings is a Romanian deadlift before it
+  is a one-leg landmine one.
+
 ## The planner doesn't plan the new exercises by default
 
 The planner's selection and the block simulations were tuned on the original catalog, and it

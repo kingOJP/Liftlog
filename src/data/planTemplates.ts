@@ -29,7 +29,8 @@ export type PlanTemplateId =
   | 'first-steps' | 'lean-strong' | 'five-day-hybrid' | 'glute-focus'
   | 'barbell-basics' | 'tiered-strength' | 'two-day-strength' | 'heavy-volume'
   | 'starter-push-pull-legs' | 'starter-upper-lower' | 'minimalist-upper-lower'
-  | 'advanced-power-size' | 'push-pull-legs' | 'powerlifting-base' | 'powerlifting-peak';
+  | 'advanced-power-size' | 'push-pull-legs' | 'powerlifting-base' | 'powerlifting-peak'
+  | 'every-direction' | 'kettlebell-strength';
 
 export interface PlanTemplate {
   id: PlanTemplateId;
@@ -764,6 +765,115 @@ const canditoDays: DayTemplate[] = [
   canditoUpper('Upper B — Bench, Back, Shoulders', 'candito-bench-b', ['accumulation', 'intensification', 'deload']),
 ];
 
+// ── Functional strength — designed here ───────────────────────────────────────
+// Two plans for the 'athletic' goal, one around a landmine, a barbell and cables,
+// one around kettlebells. Neither copies a published program. The order of a
+// workout is the one coaches in this field share: something explosive while fresh,
+// then the big movements, then turning, and a loaded carry to finish. Most of the
+// work is one side at a time, with one two-leg squat and one two-leg hinge kept
+// in the week, because strength on two legs is best trained on two legs.
+//
+// Each list runs from the hardest version to the easiest, so the level gate picks
+// the version. The explosive opener waits for the intermediate level. Reps are for
+// each side on anything done one side at a time.
+
+// Each line has to be true of every exercise on the lists that use it.
+const WHY = {
+  power: 'Something explosive, first, while you are fresh. Stop a set when the reps slow down.',
+  sideways: 'Sideways strength. Squats and lunges only train you forward and back.',
+  turn: 'Trains your trunk to turn with control, or to hold still against a turn. Straight-line lifting leaves both out.',
+  still: 'Trains your trunk to stay still when something is trying to move it.',
+  carry: 'Walking with a load ties the whole workout together: grip, trunk and posture at once.',
+  march: 'One foot at a time with a load to hold: your trunk keeps you upright.',
+  oneSide: 'One side at a time, so your trunk works too and a weaker side can’t hide.',
+  oneLeg: 'One leg does most of the work, which trains balance and evens out your two sides.',
+  steady: 'One leg holds you steady while the rest of you moves.',
+  control: 'Light and slow. Control matters more than weight here.',
+};
+/** One arm at a time, whichever exercise on the list the athlete gets. */
+const oneArm = { limb: 'single-arm', why: WHY.oneSide } as const;
+
+const fn = {
+  snatch: slot('Glutes', ['Olympic Lift', 'Jump'], ['kettlebell-snatch', 'dumbbell-snatch', 'broad-jump'], [3, 3, 6], { ...fromMid, why: WHY.power }),
+  bound: slot('Glutes', ['Jump'], ['lateral-bound', 'broad-jump'], [3, 4, 6], { ...fromMid, why: WHY.power }),
+  suitcase: slot('Obliques', ['Carry'], ['kettlebell-suitcase-carry', 'farmer-carry'], [2, 30, 45], { reuse: true, why: WHY.carry }),
+  march: slot('Obliques', ['Carry'], ['kettlebell-overhead-march', 'farmer-carry'], [2, 10, 16], { reuse: true, why: WHY.march }),
+  cossack: slot('Adductors', ['Lunge'], ['cossack-squat', 'lateral-lunges', 'lateral-step-up'], [3, 6, 10], { reuse: true, why: WHY.sideways }),
+};
+
+// With a barbell and a landmine; cables where there are some
+const dir = {
+  squat: slot('Quads', ['Squat'], ['zercher-squat', 'landmine-squat', 'kettlebell-goblet-squat', 'goblet-squat'], [3, 6, 10], main),
+  press: slot('Delts', ['Vertical Press'], ['landmine-press', 'kettlebell-single-arm-press', 'seated-db-overhead-press'], [3, 8, 12], { ...main, ...oneArm }),
+  row: slot('Upper Back', ['Row'], ['single-arm-landmine-row', 'bent-over-db-row', 'chest-supported-db-row'], [3, 8, 12], { ...main, ...oneArm }),
+  turn: slot('Obliques', ['Rotation', 'Anti-Rotation'], ['landmine-rotation', 'half-kneeling-cable-chop', 'kettlebell-around-the-world'], [3, 8, 12], { why: WHY.turn }),
+  hinge: slot('Glutes', ['Hip Hinge'], ['trap-bar-deadlift', 'romanian-deadlifts', 'dumbbell-rdl'], [3, 5, 8], main),
+  pull: slot('Lats', ['Pull Up', 'Pull Down'], ['weighted-pull-ups', 'chin-ups', 'assisted-pull-ups', 'negative-pull-ups'], [3, 5, 8], main),
+  still: slot('Obliques', ['Anti-Rotation'], ['plank-pull-through', 'pallof-press', 'dead-bug'], [3, 8, 12], { why: WHY.still }),
+  drive: slot('Quads', ['Olympic Lift', 'Jump'], ['landmine-squat-to-press', 'jump-squat'], [3, 3, 6], { ...fromMid, why: WHY.power }),
+  lunge: slot('Quads', ['Lunge'], ['zercher-lunge', 'landmine-reverse-lunge', 'reverse-lunges'], [3, 6, 10], { ...main, why: WHY.oneLeg }),
+  chest: slot('Chest', ['Horizontal Press'], ['standing-cable-chest-press', 'dumbbell-bench-press'], [3, 8, 12], { ...main, ...oneArm }),
+  oneLegHinge: slot('Hamstrings', ['Hip Hinge'], ['landmine-single-leg-rdl', 'single-leg-rdl', 'split-stance-rdl'], [3, 6, 10], { why: WHY.oneLeg }),
+  renegade: slot('Upper Back', ['Row'], ['renegade-row', 'split-stance-cable-row', 'chest-supported-db-row'], [3, 6, 10], { reuse: true, ...oneArm }),
+  frontCarry: slot('Abs', ['Carry'], ['zercher-carry', 'kettlebell-front-rack-carry', 'farmer-carry'], [2, 30, 45], { reuse: true, why: WHY.carry }),
+  whip: slot('Delts', ['Olympic Lift'], ['landmine-rotational-press', 'landmine-squat-to-press'], [3, 3, 6], { ...fromAdv, why: WHY.power }),
+  turnLunge: slot('Quads', ['Lunge'], ['zercher-rotational-lunge', 'rotational-lunge', 'dumbbell-step-up'], [3, 6, 10], { ...main, why: WHY.steady }),
+  bellPress: slot('Delts', ['Vertical Press'], ['kettlebell-single-arm-press', 'standing-db-shoulder-press', 'seated-db-overhead-press'], [3, 6, 10], { ...main, reuse: true, ...oneArm }),
+  splitRow: slot('Upper Back', ['Row'], ['split-stance-cable-row', 'kettlebell-single-arm-row', 'bent-over-db-row', 'chest-supported-db-row'], [3, 8, 12], { ...main, reuse: true, ...oneArm }),
+  chop: slot('Obliques', ['Rotation', 'Anti-Rotation'], ['kettlebell-wood-chop', 'half-kneeling-cable-lift', 'kettlebell-around-the-world'], [3, 8, 12], { reuse: true, why: WHY.turn }),
+  farmer: slot('Traps', ['Carry'], ['farmer-carry'], [2, 30, 45], { reuse: true, why: WHY.carry }),
+};
+const dirA: DayTemplate = { title: 'Squat, Press, Turn', slots: [fn.snatch, dir.squat, dir.press, dir.row, dir.turn, fn.suitcase] };
+const dirB: DayTemplate = { title: 'Hinge, Pull, Sideways', slots: [fn.bound, dir.hinge, dir.pull, fn.cossack, dir.still, fn.march] };
+const dirC: DayTemplate = { title: 'Lunge, Push, Carry', slots: [dir.drive, dir.lunge, dir.chest, dir.oneLegHinge, dir.renegade, dir.frontCarry] };
+const dirD: DayTemplate = { title: 'Lunge and Turn, Press, Row', slots: [dir.whip, dir.turnLunge, dir.bellPress, dir.splitRow, dir.chop, dir.farmer] };
+/** Two days a week: the second one needs a push as well as a pull. */
+const dirB2: DayTemplate = { title: 'Hinge, Push, Pull, Sideways', slots: [fn.bound, dir.hinge, dir.chest, dir.pull, fn.cossack, dir.still] };
+
+// With a kettlebell or two. Every list ends on a dumbbell or bodyweight version.
+const bell = {
+  squat: slot('Quads', ['Squat'], ['kettlebell-goblet-squat', 'goblet-squat'], [3, 8, 12], main),
+  press: slot('Delts', ['Vertical Press'], ['kettlebell-single-arm-press', 'standing-db-shoulder-press', 'seated-db-overhead-press'], [3, 6, 10], { ...main, ...oneArm }),
+  row: slot('Upper Back', ['Row'], ['kettlebell-single-arm-row', 'bent-over-db-row', 'chest-supported-db-row'], [3, 8, 12], { ...more, ...oneArm }),
+  chop: slot('Obliques', ['Rotation', 'Anti-Rotation'], ['kettlebell-wood-chop', 'russian-twist', 'kettlebell-around-the-world', 'dead-bug'], [3, 8, 12], { why: WHY.turn }),
+  hinge: slot('Glutes', ['Hip Hinge'], ['kettlebell-swing', 'kettlebell-deadlift', 'dumbbell-rdl'], [3, 10, 15], { ...main, reuse: true, later: { limb: 'single-arm' } }),
+  renegade: slot('Upper Back', ['Row'], ['renegade-row', 'chest-supported-db-row'], [3, 6, 10], { reuse: true, ...oneArm }),
+  pushUp: slot('Chest', ['Horizontal Press'], ['push-ups', 'dumbbell-floor-press'], [3, 8, 15], main),
+  still: slot('Obliques', ['Anti-Rotation'], ['plank-pull-through', 'dead-bug'], [3, 8, 12], { reuse: true, why: WHY.still }),
+  clean: slot('Glutes', ['Olympic Lift', 'Jump'], ['kettlebell-swing-squat-clean', 'dumbbell-thruster', 'jump-squat'], [3, 3, 6], { ...fromMid, why: WHY.power }),
+  lunge: slot('Quads', ['Lunge'], ['kettlebell-front-rack-lunge', 'reverse-lunges'], [3, 8, 12], { ...main, why: WHY.oneLeg }),
+  floorPress: slot('Chest', ['Horizontal Press'], ['dumbbell-floor-press', 'push-ups'], [3, 8, 12], { ...main, reuse: true, ...oneArm }),
+  oneLegHinge: slot('Hamstrings', ['Hip Hinge'], ['single-leg-rdl', 'split-stance-rdl'], [3, 8, 12], { why: WHY.oneLeg }),
+  halo: slot('Obliques', ['Rotation'], ['kettlebell-halo', 'russian-twist', 'side-plank'], [2, 6, 10], { reuse: true, why: WHY.control }),
+  turnLunge: slot('Quads', ['Lunge'], ['rotational-lunge', 'dumbbell-step-up'], [3, 8, 12], { ...main, why: WHY.steady }),
+  bottomsUp: slot('Delts', ['Vertical Press'], ['kettlebell-bottoms-up-press', 'standing-db-shoulder-press', 'seated-db-overhead-press'], [2, 6, 10], { reuse: true, ...oneArm }),
+  around: slot('Obliques', ['Anti-Rotation', 'Plank'], ['single-leg-kettlebell-around-the-world', 'kettlebell-around-the-world', 'side-plank'], [3, 8, 12], { reuse: true, why: WHY.still }),
+  getUp: slot('Obliques', ['Anti-Rotation', 'Plank'], ['kettlebell-turkish-get-up', 'side-plank'], [3, 2, 3], { ...fromAdv, why: WHY.control }),
+  farmer: slot('Traps', ['Carry'], ['farmer-carry'], [2, 30, 45], { reuse: true, why: WHY.carry }),
+};
+const bellA: DayTemplate = { title: 'Squat, Press, Turn', slots: [fn.snatch, bell.squat, bell.press, bell.row, bell.chop, fn.suitcase] };
+const bellB: DayTemplate = { title: 'Hinge, Pull, Sideways', slots: [fn.bound, bell.hinge, bell.pushUp, bell.renegade, fn.cossack, bell.still] };
+const bellC: DayTemplate = { title: 'Lunge, Push, March', slots: [bell.clean, bell.lunge, bell.floorPress, bell.oneLegHinge, fn.march, bell.halo] };
+const bellD: DayTemplate = { title: 'Lunge and Turn, Press, Row', slots: [bell.turnLunge, bell.bottomsUp, { ...bell.row, dose: { sets: 2, repLow: 8, repHigh: 12 } }, bell.getUp, bell.around, bell.farmer] };
+
+// Five and six days are three full workouts with short ones in between: practice
+// at a couple of sets each, not two or three more hard workouts.
+const short = {
+  swing: slot('Glutes', ['Hip Hinge'], ['kettlebell-swing', 'kettlebell-deadlift', 'dumbbell-rdl'], [2, 10, 15], { reuse: true, later: { limb: 'single-arm' } }),
+  halo: slot('Obliques', ['Rotation'], ['kettlebell-halo', 'russian-twist'], [2, 6, 10], { reuse: true, why: WHY.control }),
+  pullover: slot('Lats', ['Pull Over', 'Row'], ['dumbbell-pullover'], [2, 10, 15], { reuse: true }),
+  farmer: slot('Traps', ['Carry'], ['farmer-carry'], [2, 30, 45], { reuse: true, why: WHY.carry }),
+  turnLunge: slot('Quads', ['Lunge'], ['rotational-lunge', 'dumbbell-step-up'], [2, 6, 10], { reuse: true, why: WHY.steady }),
+  bottomsUp: slot('Delts', ['Vertical Press'], ['kettlebell-bottoms-up-press', 'standing-db-shoulder-press', 'seated-db-overhead-press'], [2, 6, 10], { reuse: true, ...oneArm }),
+  around: slot('Obliques', ['Anti-Rotation', 'Plank'], ['single-leg-kettlebell-around-the-world', 'kettlebell-around-the-world', 'side-plank'], [2, 8, 12], { reuse: true, why: WHY.still }),
+  row: slot('Upper Back', ['Row'], ['chest-supported-db-row', 'bent-over-db-row'], [2, 8, 12], { reuse: true }),
+};
+const shortA: DayTemplate = { title: 'Short — Swing, Shoulders, Carry', slots: [short.swing, short.halo, short.farmer] };
+/** The kettlebell plan already has halos, and no pull-ups. */
+const shortBellA: DayTemplate = { title: 'Short — Swing, Pullover, Carry', slots: [short.swing, short.pullover, short.farmer] };
+const shortB: DayTemplate = { title: 'Short — Lunge and Turn, Press, Balance', slots: [short.turnLunge, short.bottomsUp, short.around] };
+const shortC: DayTemplate = { title: 'Short — Row, Pullover, Carry', slots: [short.row, short.pullover, short.farmer] };
+
 // ── The registry ──────────────────────────────────────────────────────────────
 // Order breaks ties, so the more specific plan comes first.
 
@@ -855,7 +965,7 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     source: 'the r/bodyweightfitness Recommended Routine',
     sourceShort: 'the Recommended Routine',
     blurb: 'Pull-ups, squats, rows, push-ups and a leg curl or bridge, three times a week, with nothing but your own bodyweight. When you reach the top of the reps on something, swap it for the next harder version.',
-    goals: { hypertrophy: 4, strength: 4, general: 4, athletic: 4 },
+    goals: { hypertrophy: 4, strength: 4, general: 4 },
     levels: { beginner: 1, intermediate: 1, advanced: 1 },
     equipment: ['minimal'],
     only: 'bodyweight',
@@ -868,7 +978,7 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     source: 'the Dumbbell Stopgap from the r/Fitness wiki',
     sourceShort: 'the Dumbbell Stopgap',
     blurb: 'Four movements a session with nothing but dumbbells: a lunge, a press, a row or hinge, and a plank. Hit three sets of ten and take the next pair up.',
-    goals: { hypertrophy: 4, strength: 4, general: 4, athletic: 4 },
+    goals: { hypertrophy: 4, strength: 4, general: 4 },
     levels: { beginner: 1, intermediate: 1 },
     equipment: ['dumbbells-only'],
     only: 'dumbbells',
@@ -879,7 +989,7 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     id: 'first-steps',
     name: 'First Steps',
     blurb: 'Two full-body workouts of five exercises each, on machines and dumbbells. Every big muscle is trained in both, which is enough to grow on when you are new, and the coach adds more once it can see you recovering.',
-    goals: { hypertrophy: 3, strength: 3, general: 3, athletic: 3 },
+    goals: { hypertrophy: 3, strength: 3, general: 3 },
     levels: { beginner: 1 },
     equipment: ['full-gym', 'home-rack', 'dumbbells-only', 'minimal'],
     sessionMinutes: 50,
@@ -910,7 +1020,7 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     source: 'PHUL by Brandon Campbell',
     sourceShort: 'PHUL',
     blurb: 'Two heavy days in the 3–5 range to build strength, then two lighter ones in the 8–12 range to build size, so every muscle is trained both ways each week.',
-    goals: { hypertrophy: 4, strength: 4, athletic: 4 },
+    goals: { hypertrophy: 4, strength: 4 },
     levels: { intermediate: 1, advanced: 2 },
     equipment: ['full-gym', 'home-rack'],
     sessionMinutes: 75,
@@ -1062,6 +1172,33 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
       5: [...canditoDays, canditoUpper('Upper C — Bench, Back, Shoulders', 'candito-bench-c', ['accumulation'])],
     },
   },
+  {
+    id: 'every-direction',
+    name: 'Strong in Every Direction',
+    blurb: 'Each workout covers the big movements, mostly one side at a time, then goes sideways, turns, or carries something heavy. It uses dumbbells, kettlebells, cables or a landmine, depending on your level and what you have.',
+    goals: { athletic: 5 },
+    levels: { beginner: 1, intermediate: 1, advanced: 1 },
+    equipment: ['full-gym', 'home-rack'],
+    sessionMinutes: 65,
+    layouts: {
+      2: [dirA, dirB2], 3: [dirA, dirB, dirC], 4: [dirA, dirB, dirC, dirD],
+      5: [dirA, shortA, dirB, shortB, dirC], 6: [dirA, shortA, dirB, shortB, dirC, shortC],
+    },
+  },
+  {
+    id: 'kettlebell-strength',
+    name: 'Kettlebell Strength',
+    blurb: 'Squats, hinges, presses and rows with a kettlebell, mostly one side at a time, plus sideways lunges, turning and carries. One or two kettlebells are enough, and a dumbbell can stand in for most of it.',
+    goals: { athletic: 4 },
+    levels: { beginner: 1, intermediate: 1, advanced: 1 },
+    equipment: ['full-gym', 'home-rack', 'dumbbells-only', 'minimal'],
+    only: 'kettlebells',
+    sessionMinutes: 65,
+    layouts: {
+      2: [bellA, bellB], 3: [bellA, bellB, bellC], 4: [bellA, bellB, bellC, bellD],
+      5: [bellA, shortBellA, bellB, shortB, bellC], 6: [bellA, shortBellA, bellB, shortB, bellC, shortC],
+    },
+  },
 ];
 
 export function planTemplate(id: string | null | undefined): PlanTemplate | null {
@@ -1196,8 +1333,8 @@ export interface PlanChoice {
 const NEAR_GOALS: Partial<Record<Goal, Goal[]>> = {
   hypertrophy: ['general', 'strength'],
   strength: ['hypertrophy', 'general'],
-  general: ['hypertrophy', 'strength'],
-  athletic: ['strength', 'hypertrophy'],
+  general: ['hypertrophy', 'strength', 'athletic'],
+  athletic: ['general', 'strength', 'hypertrophy'],
   'fat-loss': ['general', 'hypertrophy'],
 };
 const PLAN_CHOICES = 3;

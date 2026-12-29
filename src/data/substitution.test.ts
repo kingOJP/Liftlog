@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { buildSnapshot } from './analytics';
+import { EXERCISE_MAP } from './exercises';
 import { suggestReplacements, candidateProfiles, profileFor } from './substitution';
 import { withinLevel } from './exercises';
 import type { WorkoutDay } from './program';
@@ -173,6 +174,20 @@ describe('suggestReplacements', () => {
       exercises: [{ id: 'mystery-1234', name: 'Mystery Movement', sets: 3, repLow: 8, repHigh: 12 }],
     };
     expect(suggestReplacements(day.exercises[0], day, null, 3, NOW)).toHaveLength(0);
+  });
+});
+
+describe('the functional strength additions', () => {
+  const swapsFor = (id: string) =>
+    suggestReplacements({ id, name: EXERCISE_MAP.get(id)!.name, sets: 3, repLow: 8, repHigh: 12 }, { id: 1, label: 'Day', muscleGroups: '', exercises: [] }, null, 5).map(s => s.exercise.id);
+
+  it('give way to the basic lift when they match equally well', () => {
+    expect(swapsFor('good-mornings')[0]).toBe('romanian-deadlifts');
+  });
+
+  it('come first where they are the closer match', () => {
+    expect(swapsFor('copenhagen-plank')).toContain('cossack-squat');
+    expect(swapsFor('cable-wood-chop')).toContain('half-kneeling-cable-chop');
   });
 });
 

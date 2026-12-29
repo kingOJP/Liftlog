@@ -209,13 +209,13 @@ public enum Planner {
         }
         switch area {
         case .knee:
-            add([.squat, .lunge, .legExtension, .jump], [],
+            add([.squat, .lunge, .legExtension, .jump], ["squat clean", "squat to press", "thruster"],
                 "Knee issue noted — squats, lunges, jumps and leg extensions are out; pressing and hinging carry the legs. Start lighter than feels necessary.")
         case .shoulder:
-            add([.dip, .verticalPress], [],
+            add([.dip, .verticalPress], ["overhead carry", "overhead march", "halo", "windmill", "snatch", "clean and press", "jerk", "thruster", "squat to press", "rotational press", "get-up"],
                 "Shoulder issue noted — no overhead pressing or dips; horizontal pressing and raises stay.")
         case .lowerBack:
-            add([.hipHinge, .squat], ["good morning"],
+            add([.hipHinge, .squat], ["good morning", "zercher", "clean", "snatch", "high pull"],
                 "Lower-back issue noted — barbell hinges and squats are out; supported machine work covers the posterior chain.")
         case .hip:
             add([.lunge, .hipHinge], ["bulgarian", "pistol"],
@@ -233,6 +233,10 @@ public enum Planner {
         g.gear = gear
         if gear.only == .bodyweight {
             g.notes.append("Bodyweight plan — nothing in it uses a dumbbell, a barbell or a machine. You need a bar to hang from and a low one to row under.")
+            return
+        }
+        if gear.only == .kettlebells, gear.access != .dumbbellsOnly {
+            g.notes.append("Kettlebell plan — one or two kettlebells cover it, and nothing in it needs a barbell or a machine. A kettlebell and a dumbbell can stand in for each other in most of these lifts.")
             return
         }
         switch gear.access ?? .fullGym {
@@ -345,6 +349,9 @@ public enum Planner {
                 if slot.heavy == true || slot.loading != nil { return slot }
                 var s = slot
                 s.preferIds = slot.preferIds?.filter { Catalog.withinLevel($0, input.experience) }
+                // The dose was written for the first exercise on the list, so it goes
+                // too when what is left is counted another way (steps, not seconds).
+                if let was = slot.preferIds?.first, let now = s.preferIds?.first, Catalog.unitFor(was) != Catalog.unitFor(now) { s.dose = nil }
                 return s
             }
             return day
@@ -1167,7 +1174,7 @@ public enum Planner {
         case .fatLoss:
             return "\(weeks) weeks of muscle insurance while you diet: \(splitName) holds every muscle at an effective weekly dose, because training intensity — not extra gym cardio — is what protects lean mass in a deficit. The plan is to \(arc)."
         case .athletic:
-            return "\(weeks) weeks of strength with carryover: \(splitName) anchors each session on a big compound movement and backs it with balanced volume across the whole body. The plan is to \(arc)."
+            return "\(weeks) weeks of strength you can use in any direction: \(splitName) trains squatting, hinging, pushing and pulling, then adds sideways, turning and carrying work, much of it one side at a time. The plan is to \(arc)."
         case .general:
             return "\(weeks) weeks of balanced, sustainable training: \(splitName) covers every muscle at an effective dose without any marathon sessions. The plan is to \(arc)."
         default:

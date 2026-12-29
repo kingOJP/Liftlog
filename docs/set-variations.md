@@ -112,7 +112,7 @@ id)` reads the implement too. Each list holds **departures** from the lift's nor
 - **Per-exercise overrides (`GRIP_OVERRIDES`)** correct the few lifts the implement rule
   gets wrong:
   - T-bar row: handles on a barbell lift.
-  - Landmine press, trap-bar deadlift and good mornings: no grip choice.
+  - Landmine presses, rows and one-leg deadlifts, trap-bar deadlift and good mornings: no grip choice.
   - The two cable pushdowns: underhand (reverse grip) is the one triceps grip worth telling
     apart.
 - **Already-logged grips are kept.** A set logged with a grip that is no longer offered
@@ -187,7 +187,9 @@ style because a set can be paused **and** single-arm.
   machine patterns (leg extension, leg curl, leg press), only with a dumbbell, kettlebell,
   machine or band. It is never offered on a barbell or EZ bar, or on a custom exercise whose
   name already says it is one-sided, or on one that can't be done any other way (concentration
-  curl).
+  curl, renegade row, bottoms-up press). Three lifts outside those patterns have a well-known
+  one-sided version and offer it by id (`ALSO_ONE_SIDED`): the kettlebell swing (single arm), the
+  glute bridge and the dumbbell hip thrust (single leg).
 - **One arm by default** (`DEFAULT_LIMB`). Three lifts are normally done one arm at a time:
   - Bent Over Dumbbell Rows (was "Bent Over One Arm Dumbbell Row").
   - Kettlebell Overhead Press (was "Kettlebell Single-Arm Overhead Press").
@@ -199,7 +201,8 @@ style because a set can be paused **and** single-arm.
   starts from the one-arm sets, cut the same conservative way. Old names in a stored program
   or library update on read (`RENAMED_EXERCISES`), and a name the user typed is left alone.
 - **What stays a separate exercise.** A one-limb version that is a genuinely different
-  movement: Bulgarian split squat, single-leg RDL, pistol squat, single-leg calf raise.
+  movement: Bulgarian split squat, single-leg RDL, pistol squat, single-leg calf raise, and the
+  single-leg kettlebell around the world (there balance is the limit, not the bell).
 - **Pinning.** `Exercise.limb` on a slot ("Dumbbell Row · single arm") makes every set default
   to it, the same as a pinned grip.
 - **Cold start.** The first single-arm session has only two-sided sets to start from.
@@ -210,7 +213,7 @@ style because a set can be paused **and** single-arm.
   `shaded`, and the goal line says the load is a light starting point. The reverse direction
   (a two-sided set borrowing one-sided history) reads lighter, never heavier, so it is not
   cut.
-- **Muscle shift.** Single-arm presses and rows add Obliques at 0.25: anti-rotation demand
+- **Muscle shift.** Single-arm presses, rows and hinges add Obliques at 0.25: anti-rotation demand
   measurably rises when the load is on one side. Nothing else moves.
 - **Wire and storage.** `SetLog.limb` is schemaless like `technique`/`grip`: on the wire, in
   `sets_json`, in the draft. The worker checks shape only. The Swift store adds a `limb`

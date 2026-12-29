@@ -61,7 +61,7 @@ it('planTemplates fixture', () => {
     match(`match ${goal} ${experience} ${daysPerWeek} ${sessionMinutes}min`, { goal, daysPerWeek, experience, equipmentAccess: 'full-gym', barbell: true, sessionMinutes });
   for (const goal of GOALS) for (const access of ACCESS) for (const minutes of [30, 45, 60])
     f.record(`barbell ${goal} ${access} ${minutes}`, 'barbellPlanFor', [goal, access, minutes], barbellPlanFor);
-  for (const access of ACCESS) for (const only of [undefined, 'bodyweight', 'dumbbells'] as Gear['only'][])
+  for (const access of ACCESS) for (const only of [undefined, 'bodyweight', 'dumbbells', 'kettlebells'] as Gear['only'][])
     f.record(`gear ${access} ${only}`, 'fitsGear', [{ access, only }], (g: Gear) => EXERCISES.filter(e => fitsGear(e, g)).map(e => e.id));
   f.write();
 });

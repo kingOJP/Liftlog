@@ -35,7 +35,7 @@ import {
 import type { ExperienceLevel, Goal } from './plan';
 import { assessSnapshot, progressDirections } from './progress';
 import { isRetiredExercise } from './legacyIds';
-import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, unitFor, withinLevel } from './exercises';
+import { EXERCISES, EXERCISE_MAP, DIFFICULTY_RANK, catalogDefFor, difficultyFor, prerequisitesFor, selectionTier, unitFor, withinLevel } from './exercises';
 import type { Gear } from './gear';
 import { fitsGear } from './gear';
 import type { ExerciseDifficulty } from './exercises';
@@ -234,9 +234,10 @@ export function suggestReplacements(
     suggestions.push({ exercise: cand, score, reasons, cautions });
   }
 
-  suggestions.sort(
-    (a, b) => b.score - a.score || a.exercise.name.localeCompare(b.exercise.name),
-  );
+  // The functional strength additions give way on a tie (see selectionTier)
+  const givesWay = (s: ReplacementSuggestion) => (selectionTier(s.exercise.id) === 2 ? 1 : 0);
+  suggestions.sort((a, b) =>
+    b.score - a.score || givesWay(a) - givesWay(b) || a.exercise.name.localeCompare(b.exercise.name));
 
   // The shortlist must be genuinely distinct movements: the candidate pool can
   // contain the same lift under two names ("Cable Pushdown" / "Tricep Cable
