@@ -269,6 +269,9 @@ lift on the way it was mostly trained, so switching to one arm halfway doesn't r
 - `reuse` only *allows* a repeat. In a generated split it favours one.
 - A dose written in seconds never lands on an exercise counted in reps, or the reverse, and
   negative pull-ups always stay at 5–8.
+- **A second program never gets a plan that counts weeks.** `asWritten` plans load or schedule by the
+  block week, and a program beside the main one has none, so `TemplateQuery.beside` leaves them out
+  (`docs/side-programs.md`).
 - The weekly ceiling is the goal's band plus the coach's own buffer (`HIGH_VOLUME_BUFFER`), so
   the coach doesn't spend the block undoing the plan.
 - `planTemplates.test.ts` builds every plan for every level, day count and equipment it can be

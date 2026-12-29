@@ -33,11 +33,6 @@ struct TodayView: View {
                         daysSection
                     }
                     ForEach(side, id: \.id) { sideSection($0) }
-                    if side.isEmpty && !model.program.isEmpty {
-                        Button("Run a second program alongside this one") { sideSheet = SideProgramRef(id: nil) }
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accentBright)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
                     journeyStrip
                 }
                 .padding(.horizontal, 16)
@@ -259,7 +254,7 @@ struct TodayView: View {
     private var daysSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                SectionLabel("Workouts")
+                SectionLabel(PlanStore.getActiveBlockInfo()?.block.title.flatMap { $0.isEmpty ? nil : $0 } ?? "Workouts")
                 Spacer()
                 let gated = model.program.count - scheduled.count
                 if gated > 0 { Text("\(gated) not scheduled this phase").font(.caption).foregroundStyle(Theme.faint) }
@@ -301,7 +296,8 @@ struct TodayView: View {
             let week = max(0, rawWeek) + 1
             let phase = PlanStore.getActivePhase()
             let eyebrow = !PlanStore.planHasChosenGoal(info.plan) ? "Your training so far"
-                : block.name.contains(PlanMath.goalLabel(info.plan.goal)) ? block.name : "\(PlanMath.goalLabel(info.plan.goal)) · \(block.name)"
+                : block.shownName.lowercased().contains(PlanMath.goalLabel(info.plan.goal).lowercased())
+                    ? block.shownName : "\(PlanMath.goalLabel(info.plan.goal)) · \(block.shownName)"
             Button { switchTab(.journey) } label: {
                 VStack(alignment: .leading, spacing: 8) {
                     Eyebrow(eyebrow, tone: Theme.muted)

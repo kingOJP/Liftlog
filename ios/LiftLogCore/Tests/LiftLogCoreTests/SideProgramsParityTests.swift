@@ -3,7 +3,7 @@ import XCTest
 
 final class SideProgramsParityTests: XCTestCase {
     private struct NewSideProgram: Decodable {
-        var name: String; var days: [WorkoutDay]?; var goal: Goal?; var light: Bool?; var templateId: String?
+        var name: String; var days: [WorkoutDay]?; var goal: Goal?; var light: Bool?; var templateId: String?; var equipment: EquipmentAccess?
     }
 
     private struct Patch: Decodable { var name: String?; var light: Bool?; var status: SideProgramStatus? }
@@ -21,12 +21,21 @@ final class SideProgramsParityTests: XCTestCase {
             "getGear": { c in PlanStore.getGear(try c.arg(0, SideProgram?.self)) },
             "startSideProgram": { c in
                 let i: NewSideProgram = try c.arg(0)
-                SidePrograms.start(name: i.name, days: i.days ?? [], goal: i.goal ?? .general, light: i.light ?? false,
-                                   templateId: i.templateId, now: try c.arg(1))
+                let started = SidePrograms.start(name: i.name, days: i.days ?? [], goal: i.goal ?? .general, light: i.light ?? false,
+                                                 templateId: i.templateId, equipment: i.equipment, now: try c.arg(1))
                 let state = PlanStore.getPlanState()
                 let programs = state.sidePrograms!
                 XCTAssertEqual(Set(programs.map(\.id)).count, programs.count)
-                return try Self.withIndexIds(state)
+                return obj(["started": started != nil, "state": try Self.withIndexIds(state)])
+            },
+            "programKind": { c in PlanMath.programKind(try c.arg(0)) },
+            "sideProgramKind": { c in SidePrograms.kind(try c.arg(0)).json },
+            "mainProgramKind": { _ in PlanStore.mainProgramKind() },
+            "restartBlocker": { c in PlanStore.restartBlocker(try c.arg(0)).json },
+            "renameActiveBlock": { c in
+                PlanStore.renameActiveBlock(try c.arg(0), now: c.now)
+                let state = PlanStore.getPlanState()
+                return obj(["state": state, "shown": state.plans.flatMap(\.blocks).map(\.shownName)])
             },
             "update": { c in
                 let p: Patch = try c.arg(1)

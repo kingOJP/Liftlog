@@ -12,7 +12,7 @@ import {
   getPhaseResolver, getProfileOrDefault, getCoachDecisions, planHasChosenGoal, getStrengthState,
   getActiveWeek, getGear,
 } from '../data/planStore';
-import { PHASE_INFO, blockEnded, blockWeekIndex, goalLabel, mondayOf } from '../data/plan';
+import { PHASE_INFO, blockEnded, blockTitle, blockWeekIndex, goalLabel, mondayOf } from '../data/plan';
 import { bestLoggedMax, currentMax, etaLabel, projectGoal, strengthTrend } from '../data/strength';
 import { effectiveExperience } from '../data/experience';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
@@ -36,8 +36,8 @@ interface Props {
   onQuickWorkout: () => void;
   onResumeWorkout: (draft: DraftSession) => void;
   onAddDay: () => void;
-  /** open a program running beside the main one; null starts a new one */
-  onOpenSideProgram: (id: string | null) => void;
+  /** open the program running beside the main one */
+  onOpenSideProgram: (id: string) => void;
   /** Re-run the account load (pull → settle → push) after a failed first load */
   onRetrySync: () => Promise<void>;
 }
@@ -157,9 +157,9 @@ export default function Dashboard({
     // user never chose is "your training so far", not "Muscle Growth".
     const eyebrow = !planHasChosenGoal(plan)
       ? 'Your training so far'
-      : block.name.includes(goalLabel(plan.goal))
-        ? block.name
-        : `${goalLabel(plan.goal)} · ${block.name}`;
+      : blockTitle(block).toLowerCase().includes(goalLabel(plan.goal).toLowerCase())
+        ? blockTitle(block)
+        : `${goalLabel(plan.goal)} · ${blockTitle(block)}`;
     journeyCard = (
       <button className="journey-card" onClick={onViewJourney}>
         <div className="journey-eyebrow">{eyebrow}</div>
@@ -345,7 +345,7 @@ export default function Dashboard({
         </section>
       ) : (
         <>
-          <h2 className="dash-section-title">Your workouts</h2>
+          <h2 className="dash-section-title">{journey?.block.title || 'Your workouts'}</h2>
           <div className="day-list">
             {scheduled.map(day => (
               <DayCard
@@ -399,12 +399,6 @@ export default function Dashboard({
           )}
         </section>
       ))}
-
-      {program.length > 0 && side.length === 0 && (
-        <button className="side-program-add" onClick={() => onOpenSideProgram(null)}>
-          Run a second program alongside this one
-        </button>
-      )}
 
       {journeyCard}
 

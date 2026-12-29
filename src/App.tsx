@@ -50,7 +50,7 @@ type View =
   | { screen: 'edit-day'; dayId: number; back?: View }
   // `side` is the program beside the main one the day goes into, when there is one
   | { screen: 'new-day'; day: WorkoutDay; side?: SideProgram; back?: View }
-  // A program running beside the main one; no id = starting a new one
+  // The program running beside the main one; no id = putting one together by hand
   | { screen: 'side-program'; id: string | null; back: View }
   | { screen: 'exercise-list' }
   | { screen: 'exercise-meta'; exerciseId: string; exerciseName: string }
@@ -58,7 +58,7 @@ type View =
   | { screen: 'settings' }
   | { screen: 'glossary' }
   | { screen: 'journey' }
-  | { screen: 'plan-setup'; seed?: PlanSeed; replaceCurrent?: boolean }
+  | { screen: 'plan-setup'; seed?: PlanSeed; replaceCurrent?: boolean; second?: boolean }
   // 1RMs + goals. Reachable from several places (journey, metrics, a workout
   // card), so it remembers where to return to.
   | { screen: 'strength'; exerciseId?: string; back: View }
@@ -489,6 +489,7 @@ function App() {
           <JourneyView
             onBack={() => setView({ screen: 'dashboard' })}
             onPlanNew={replaceCurrent => setView({ screen: 'plan-setup', replaceCurrent })}
+            onPlanSecond={() => setView({ screen: 'plan-setup', second: true })}
             onViewStrength={exerciseId => setView({ screen: 'strength', exerciseId, back: view })}
             onOpenSideProgram={id => setView({ screen: 'side-program', id, back: view })}
             onChanged={() => { setProgram(getStoredProgram()); sync(); }}
@@ -500,6 +501,8 @@ function App() {
             program={program}
             seed={view.seed}
             replaceCurrent={view.replaceCurrent}
+            second={view.second}
+            onBuildOwn={() => setView({ screen: 'side-program', id: null, back: { screen: 'journey' } })}
             onBack={() => setView({ screen: 'journey' })}
             onActivated={() => {
               // The activated block's program is now the live program

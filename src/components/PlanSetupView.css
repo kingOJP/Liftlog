@@ -545,6 +545,7 @@
   transition: border-color 0.15s, background 0.15s, transform 0.08s;
 }
 .opt-card:active { transform: scale(0.99); }
+.opt-card:disabled { opacity: 0.55; cursor: default; transform: none; }
 .opt-card--active {
   border-color: var(--purple);
   background: linear-gradient(135deg, rgba(124, 114, 232, 0.16), rgba(124, 114, 232, 0.04));

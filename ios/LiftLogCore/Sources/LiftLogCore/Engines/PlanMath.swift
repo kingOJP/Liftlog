@@ -11,6 +11,8 @@ public struct LabeledOption: Codable, Hashable, Sendable {
 }
 public struct PhaseInfo: Codable, Hashable, Sendable { public let label: String; public let blurb: String }
 
+public enum ProgramKind: String, Codable, Hashable, Sendable { case building, supporting }
+
 public enum PlanMath {
     struct Tables: Decodable {
         let GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS: [LabeledOption]
@@ -28,6 +30,9 @@ public enum PlanMath {
     public static func phaseInfo(_ p: PhaseKind) -> PhaseInfo { tables.PHASE_INFO[p.rawValue]! }
 
     public static func goalLabel(_ g: Goal) -> String { goals.first { $0.id == g.rawValue }?.label ?? g.rawValue }
+    /// Building muscle and strength, or supporting something else. Two programs
+    /// side by side can't both be the same kind (programKind in plan.ts).
+    public static func programKind(_ g: Goal) -> ProgramKind { g == .athletic || g == .sportSupport ? .supporting : .building }
     public static func experienceLabel(_ x: ExperienceLevel) -> String { experienceLevels.first { $0.id == x.rawValue }?.label ?? x.rawValue }
     public static func proximityLabel(_ p: RaceProximity) -> String { raceProximity.first { $0.id == p.rawValue }?.label ?? p.rawValue }
     public static func enduranceHours(_ l: EnduranceLoad) -> Double { enduranceLoads.first { $0.id == l.rawValue }?.hours ?? 5.5 }

@@ -44,6 +44,17 @@ export function goalLabel(goal: Goal): string {
   return GOALS.find(g => g.id === goal)?.label ?? goal;
 }
 
+/**
+ * What a program is for: building muscle and strength, or supporting something
+ * else. Two programs that run side by side can't both be the same kind: two
+ * building programs spend the same recovery twice.
+ */
+export type ProgramKind = 'building' | 'supporting';
+
+export function programKind(goal: Goal): ProgramKind {
+  return goal === 'athletic' || goal === 'sport-support' ? 'supporting' : 'building';
+}
+
 // ── Training profile (the athlete, not the plan) ──────────────────────────────
 // Everything the coach needs to know about *the person* to design a safe,
 // appropriate plan — collected once at onboarding, pre-filled on every replan,
@@ -237,7 +248,12 @@ export function isOpenerPhase(phase: PhaseKind): boolean {
 
 export interface TrainingBlock {
   id: string;                    // immutable guid
+  /** the automatic name ("Block 2 · Strength"); show blockTitle() */
   name: string;
+  /** what the athlete called it, if anything ('' = they cleared it) */
+  title?: string;
+  /** the title's own clock: it merges on its own (worker/planMerge.ts) */
+  titleAt?: number;
   focus: Goal;                   // usually the plan's goal; peaking/rehab blocks may differ
   startDate: string;             // yyyy-mm-dd, local
   /** one phase per week; empty for open-ended (migrated legacy) blocks */
@@ -278,6 +294,9 @@ export interface TrainingBlock {
    */
   coachDecisions?: CoachDecision[];
 }
+
+/** The athlete's own name for a block, or its automatic one. */
+export const blockTitle = (block: Pick<TrainingBlock, 'name' | 'title'>): string => block.title || block.name;
 
 export interface CoachDecision {
   key: string;

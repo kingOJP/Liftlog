@@ -509,3 +509,51 @@ describe('planChoices', () => {
     expect(planChoices({ goal: 'sport-support', daysPerWeek: 3, experience: 'intermediate' })).toEqual([]);
   });
 });
+
+describe('a program that runs beside the main one', () => {
+  const query = (goal: Goal, x: Partial<TemplateQuery> = {}): TemplateQuery =>
+    ({ goal, daysPerWeek: 2, experience: 'intermediate', equipmentAccess: 'full-gym', beside: true, ...x });
+
+  it('is never offered a plan that counts block weeks, because it has none', () => {
+    for (const goal of ['hypertrophy', 'strength', 'general', 'fat-loss', 'athletic'] as Goal[]) {
+      for (const experience of ['beginner', 'intermediate', 'advanced'] as ExperienceLevel[]) for (const daysPerWeek of [2, 3, 4, 5]) {
+        for (const c of planChoices(query(goal, { experience, daysPerWeek, barbell: true }))) {
+          const t = c.templateId && planTemplate(c.templateId);
+          if (!t) continue;
+          const slots = Object.values(t.layouts).flat().flatMap(d => d!.slots);
+          expect(slots.some(s => s.loading != null || s.weeks != null), `${t.id} for ${goal}`).toBe(false);
+          expect(t.phases).toBeUndefined();
+        }
+      }
+    }
+  });
+
+  it('is never offered a plan for the other kind of goal as a compromise', () => {
+    for (const c of planChoices(query('athletic', { daysPerWeek: 3 }))) {
+      if (c.templateId) expect(planTemplate(c.templateId)!.goals.athletic, c.templateId).toBeTruthy();
+    }
+  });
+
+  const plan = (x: Partial<PlannerInput>) => buildPlanProposal({
+    goal: 'athletic', daysPerWeek: 2, weeks: 6, includeDeload: true, openWithRecovery: true, startDate: '2026-06-01',
+    notes: '', experience: 'intermediate', besideDays: 4, ...x,
+  }, [], null);
+
+  it('trains every day every week and changes nothing partway', () => {
+    for (const p of [plan({ templateId: 'every-direction' }), plan({ goal: 'sport-support', sport: { sport: 'running', event: 'run-5k', proximity: 'soon', load: 'low', weakLink: 'even', niggles: [] }, daysPerWeek: 3 })]) {
+      expect(p.days.length).toBeGreaterThan(1);
+      expect(p.days.every(d => d.phases == null)).toBe(true);
+      expect(p.days.flatMap(d => d.exercises).every(e => e.later == null && e.weeks == null && e.loading == null)).toBe(true);
+      expect(p.phases).toEqual(['accumulation']);
+      expect(`${p.intent} ${p.progression}`).not.toMatch(/deload|week \d|\d weeks/);
+    }
+  });
+
+  it('says when both programs together are more lifting than a sport leaves room for', () => {
+    const sport = { sport: 'running', event: 'run-half', proximity: 'mid', load: 'high', weakLink: 'even', niggles: [] } as const;
+    const over = (besideDays: number) => plan({ goal: 'sport-support', sport: { ...sport, niggles: [] }, daysPerWeek: 2, besideDays })
+      .warnings.some(w => w.includes('lifting days a week. Next to your running'));
+    expect(over(4)).toBe(true);
+    expect(over(0)).toBe(false);
+  });
+});

@@ -4,14 +4,24 @@ import LiftLogCore
 /// The collaborative plan wizard (PlanSetupView.tsx): one question per screen,
 /// then the proposed structure, then the workouts to review (swap / remove /
 /// reorder / add) before the block is activated. Serves first-run onboarding
-/// and every replan; pre-filled from the saved profile.
+/// and every replan; pre-filled from the saved profile. Also plans a second
+/// program to run beside the main one (SidePrograms).
 struct PlanSetupView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     /// The athlete asked to replace the running block: start next Monday, not after it ends.
     private let replaceCurrent: Bool
 
-    init(replaceCurrent: Bool = false) { self.replaceCurrent = replaceCurrent }
+    /// Plan a second program to run beside the main one, instead of a block.
+    private let second: Bool
+    /// Second program only: skip the questions and put it together by hand.
+    private let onBuildOwn: () -> Void
+
+    init(replaceCurrent: Bool = false, second: Bool = false, onBuildOwn: @escaping () -> Void = {}) {
+        self.replaceCurrent = replaceCurrent
+        self.second = second
+        self.onBuildOwn = onBuildOwn
+    }
 
     // ── The question flow ──
     enum Question: Hashable {
@@ -24,6 +34,10 @@ struct PlanSetupView: View {
     // rep ranges, race proximity sets how much of the block builds vs holds.
     private static let sportOrder: [Question] = [.goal, .sport, .sportEvent, .raceProximity, .sportLoad, .weakLink,
                                                  .experience, .days, .equipment, .niggles, .injuries, .sportWeeks, .startDate]
+
+    // A second program runs until it is stopped, so nothing asks about its weeks or
+    // its start. The barbell question only opens plans that count block weeks.
+    private static let blockOnlyQuestions: Set<Question> = [.schedule, .startDate, .sportWeeks, .raceProximity, .barbell]
 
     // The injuries question is switched off for now, as on the web (ASK_INJURIES in
     // PlanSetupView.tsx). Everything behind it still works; while it is off, answers
@@ -54,9 +68,15 @@ struct PlanSetupView: View {
     @State private var saved = PlanStore.getProfileOrDefault()
     @State private var activeGoal = PlanStore.getPlannedGoal()
     @State private var snapshot: TrainingSnapshot?
+    /// Two programs side by side are never the same kind: a second one is offered
+    /// the goals the main one isn't, and the main one can't move onto the second's.
+    @State private var mainKind = PlanStore.mainProgramKind()
+    @State private var running = SidePrograms.running().first { SidePrograms.kind($0) != nil }
 
     // Answers
     @State private var goal: Goal = .hypertrophy
+    /// What the program is called; nil until typed. Planning on with the same goal keeps the name.
+    @State private var typedTitle: String?
     @State private var experience: ExperienceLevel = .beginner
     @State private var trainingAgeMonths: Double?
     @State private var daysPerWeek = 3
@@ -85,13 +105,33 @@ struct PlanSetupView: View {
     @State private var swapTarget: SlotRef?
     @State private var addTarget: AddTarget?
     @State private var didLoad = false
+    @State private var alreadyRunning = false
 
     struct PlanOption { var note: String?; var proposal: PlanProposal }
     struct ReviewDecision: Hashable { var badge: String; var tone: Color; var reason: String }
     struct SlotRef: Identifiable, Hashable { let dayId: Int; let exerciseId: String; var id: String { "\(dayId):\(exerciseId)" } }
     struct AddTarget: Identifiable { let dayId: Int; let replacing: String?; var id: String { "\(dayId):\(replacing ?? "+")" } }
 
-    private var order: [Question] { allQuestions.filter { $0 != .injuries || Self.asksInjuries } }
+    private var order: [Question] {
+        allQuestions.filter { ($0 != .injuries || Self.asksInjuries) && !(second && Self.blockOnlyQuestions.contains($0)) }
+    }
+
+    private var title: String { typedTitle ?? (!second && goal == activeGoal ? runningBlock?.title ?? "" : "") }
+
+    /// The program running beside this one when it already does what `g` would.
+    private func taken(_ g: Goal) -> SideProgram? {
+        guard !second, let running, SidePrograms.kind(running) == PlanMath.programKind(g) else { return nil }
+        return running
+    }
+
+    private var goals: [Goal] {
+        PlanMath.goals.compactMap { Goal(rawValue: $0.id) }.filter { !second || PlanMath.programKind($0) != mainKind }
+    }
+
+    // Seven days between the two programs, and no plan is shorter than two
+    private var dayOptions: [Int] {
+        second ? Self.dayOptions.filter { $0 <= max(2, 7 - model.program.count) } : Self.dayOptions
+    }
 
     private var allQuestions: [Question] {
         guard goal == .sportSupport else {
@@ -122,6 +162,9 @@ struct PlanSetupView: View {
             }
         }
         .onAppear(perform: load)
+        .alert("You already have a second program running", isPresented: $alreadyRunning) {
+            Button("OK") { dismiss() }
+        } message: { Text("It came from another device. Stop it on Journey to start a different one.") }
     }
 
     // MARK: Setup
@@ -129,10 +172,11 @@ struct PlanSetupView: View {
     private func load() {
         guard !didLoad else { return }
         didLoad = true
-        goal = activeGoal ?? .hypertrophy
+        let wanted = activeGoal ?? .hypertrophy
+        goal = !second && taken(wanted) == nil ? wanted : goals.first { taken($0) == nil } ?? wanted
         experience = saved.experience
         trainingAgeMonths = saved.trainingAgeMonths
-        daysPerWeek = saved.daysPerWeek
+        daysPerWeek = second ? 2 : saved.daysPerWeek
         sessionMinutes = saved.sessionMinutes ?? 60
         equipment = saved.equipment
         barbell = saved.barbell
@@ -169,6 +213,14 @@ struct PlanSetupView: View {
 
     private func buildProfile() -> TrainingProfile {
         var p = saved
+        // The second program's own answers (days, time, equipment, muscles) must not
+        // become the main program's. Only what is true of the athlete is kept.
+        if second {
+            p.experience = experience
+            p.trainingAgeMonths = trainingAgeMonths
+            if goal == .sportSupport { p.sport = sportContext() }
+            return p
+        }
         p.injuries = injuries.trimmingCharacters(in: .whitespacesAndNewlines)
         p.injuryAreas = injuryAreas
         p.equipment = equipment
@@ -216,18 +268,21 @@ struct PlanSetupView: View {
             experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
             injuries: Self.asksInjuries ? injuries.trimmingCharacters(in: .whitespacesAndNewlines) : nil,
             injuryAreas: Self.asksInjuries ? injuryAreas : nil,
-            sport: goal == .sportSupport ? sportContext() : nil, previousGoal: activeGoal,
-            previousTemplateId: PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil,
-            sessionMinutes: goal == .sportSupport ? nil : sessionMinutes)
-        let retro = plannerRetro, phaseOf = PlanStore.getPhaseResolver()
+            // A main program built around a sport already counts its hours
+            sport: goal == .sportSupport ? sportContext() : second && activeGoal == .sportSupport ? saved.sport : nil,
+            previousGoal: second ? nil : activeGoal,
+            previousTemplateId: second ? nil : PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil,
+            sessionMinutes: goal == .sportSupport ? nil : sessionMinutes, besideDays: second ? model.program.count : nil)
+        // A second program is planned from nothing: the main one's lifts and last review aren't its own.
+        let current = second ? [] : model.program, retro = second ? nil : plannerRetro, phaseOf = PlanStore.getPhaseResolver()
         func build(_ i: PlannerInput) -> PlanProposal {
-            Planner.buildPlanProposal(i, model.program, snapshot, retro, phaseOf: phaseOf)
+            Planner.buildPlanProposal(i, current, snapshot, retro, phaseOf: phaseOf)
         }
         // The recommended plan and the two others, built up front so choosing
         // between them is instant. A sport-support block has only the one.
         options = PlanTemplates.choices(TemplateQuery(
             goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles, barbell: barbell,
-            sessionMinutes: sessionMinutes
+            sessionMinutes: sessionMinutes, beside: second
         )).map { c in
             var i = input
             i.daysPerWeek = c.daysPerWeek
@@ -256,15 +311,23 @@ struct PlanSetupView: View {
 
     private func activate() {
         guard var p = proposal, !days.isEmpty, days.allSatisfy({ !$0.exercises.isEmpty }) else { return }
+        let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        if second {
+            guard SidePrograms.start(name: name.isEmpty ? PlanMath.goalLabel(goal) : name, days: days, goal: goal,
+                                     templateId: p.input.templateId, equipment: equipment) != nil else { alreadyRunning = true; return }
+        }
         PlanStore.saveTrainingProfile(buildProfile())
         // Catalog picks become first-class library entries so history resolves them.
         ProgramStore.ensureProgramExercisesInLibrary(days)
-        var outgoing: BlockRetrospective?
-        if let info = PlanStore.getActiveBlockInfo(), let snapshot, !snapshot.sessions.isEmpty {
-            outgoing = Retrospective.computeBlockRetrospective(info.block, snapshot)
+        if !second {
+            var outgoing: BlockRetrospective?
+            if let info = PlanStore.getActiveBlockInfo(), let snapshot, !snapshot.sessions.isEmpty {
+                outgoing = Retrospective.computeBlockRetrospective(info.block, snapshot)
+            }
+            p.days = days
+            p.title = name
+            PlanStore.activateProposal(p, outgoingRetro: outgoing)
         }
-        p.days = days
-        PlanStore.activateProposal(p, outgoingRetro: outgoing)
         Haptics.success()
         model.localChanged()
         dismiss()
@@ -311,11 +374,21 @@ struct PlanSetupView: View {
     @ViewBuilder private var questionContent: some View {
         switch question {
         case .goal:
-            header("What matters most right now?", "This sets the whole shape of your training.")
-            ForEach(PlanMath.goals, id: \.id) { g in
-                option(g.label, g.blurb, active: goal.rawValue == g.id) {
-                    pick { if let v = Goal(rawValue: g.id) { goal = v } }
-                }
+            header(second ? "What should your second program do?" : "What matters most right now?",
+                   !second ? "This sets the whole shape of your training."
+                   : mainKind == .building
+                       ? "It runs next to your main program, on its own days. Your main program builds muscle or strength, so this one supports it."
+                       : "It runs next to your main program, on its own days. Your main program supports your other training, so this one builds muscle or strength.")
+            ForEach(goals, id: \.self) { g in
+                let blurb = PlanMath.goals.first { $0.id == g.rawValue }?.blurb ?? ""
+                let other = taken(g)
+                option(PlanMath.goalLabel(g), other.map { "Same kind of program as \($0.name), which is running next to this one. Stop it on Journey to choose this." } ?? blurb,
+                       active: goal == g) { pick { goal = g } }
+                    .disabled(other != nil).opacity(other == nil ? 1 : 0.5)
+            }
+            if second {
+                Button("Build it myself instead", action: onBuildOwn)
+                    .font(.subheadline).foregroundStyle(Theme.muted).frame(maxWidth: .infinity, minHeight: 44)
             }
         case .experience:
             header("How long have you been lifting?", "It changes how hard and how heavy your plan starts.")
@@ -338,8 +411,9 @@ struct PlanSetupView: View {
             header("Roughly how much of that was consistent?", "A ballpark is fine — it fine-tunes your starting point.", optional: true)
             chipGrid(Self.trainingAgeOptions.map { o in (o.0, trainingAgeMonths == o.1, { pick { trainingAgeMonths = o.1 } }) })
         case .days:
-            header("How many days a week can you train?", "Be honest — the best plan is the one you'll actually keep.")
-            chipGrid(Self.dayOptions.map { n in ("\(n)", daysPerWeek == n, { pick { daysPerWeek = n } }) }, large: true)
+            header(second ? "How many days a week for this program?" : "How many days a week can you train?",
+                   second ? "On top of the \(Fmt.plural(model.program.count, "day")) in your main program." : "Be honest — the best plan is the one you'll actually keep.")
+            chipGrid(dayOptions.map { n in ("\(n)", daysPerWeek == n, { pick { daysPerWeek = n } }) }, large: true)
         case .time:
             header("How much time do you want to spend in the gym?", "Per workout, warm-up included. Less time means fewer exercises: the big lifts stay and the smaller ones go.")
             chipGrid(Self.timeOptions.map { o in (o.0, sessionMinutes == o.1, { pick { sessionMinutes = o.1 } }) })
@@ -502,7 +576,7 @@ struct PlanSetupView: View {
                             ForEach(options.indices.filter { $0 != chosen }, id: \.self) { planOptionCard($0) }
                         }
                     }
-                    section("The \(p.phases.count) weeks") {
+                    if !second { section("The \(p.phases.count) weeks") {
                         ForEach(Array(p.phases.enumerated()), id: \.offset) { i, phase in
                             let info = PlanMath.phaseInfo(phase)
                             HStack(alignment: .top, spacing: 10) {
@@ -514,8 +588,8 @@ struct PlanSetupView: View {
                             }
                         }
                         ForEach(p.phaseNotes, id: \.self) { hint($0) }
-                    }
-                    section("Coaching intent") {
+                    } }
+                    section(second ? "How it runs" : "Coaching intent") {
                         Text(p.intent).font(.footnote).foregroundStyle(Theme.text)
                         hint(p.progression)
                     }
@@ -584,6 +658,12 @@ struct PlanSetupView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 hint("Every pick is explained — swap, remove, reorder or add exercises before the plan goes live. The best plan is the one you'll actually run.")
+                section("Name (optional)") {
+                    TextField(second ? PlanMath.goalLabel(goal) : "e.g. Winter strength", text: Binding(get: { title }, set: { typedTitle = $0 }))
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(Theme.input))
+                        .foregroundStyle(Theme.text)
+                }
                 ForEach(days, id: \.id) { day in
                     section("\(day.label) · \(day.muscleGroups)") {
                         ForEach(Array(day.exercises.enumerated()), id: \.element.id) { idx, ex in
@@ -604,7 +684,7 @@ struct PlanSetupView: View {
             .padding(16)
         }
         .safeAreaInset(edge: .bottom) {
-            Button(startsLater ? "Schedule plan — starts \(Fmt.planDate(startDateValue))" : "Activate plan — starts now", action: activate)
+            Button(second ? "Start this program" : startsLater ? "Schedule plan — starts \(Fmt.planDate(startDateValue))" : "Activate plan — starts now", action: activate)
                 .buttonStyle(PrimaryButtonStyle()).disabled(!canActivate)
                 .padding(16).background(Theme.bg.opacity(0.92))
         }

@@ -715,6 +715,7 @@
        "name": "Rehab",
        "goal": "strength",
        "days": [],
+       "equipment": "dumbbells-only",
        "status": "removed",
        "pastDays": [
         {
@@ -805,6 +806,8 @@
         {
          "id": "block-1",
          "name": "Build",
+         "title": "Race build",
+         "titleAt": 1773800000000,
          "focus": "sport-support",
          "startDate": "2026-02-02",
          "phases": [
@@ -1119,6 +1122,7 @@
       "name": "Rehab",
       "goal": "strength",
       "days": [],
+      "equipment": "dumbbells-only",
       "status": "removed",
       "pastDays": [
        {
@@ -1209,6 +1213,8 @@
        {
         "id": "block-1",
         "name": "Build",
+        "title": "Race build",
+        "titleAt": 1773800000000,
         "focus": "sport-support",
         "startDate": "2026-02-02",
         "phases": [

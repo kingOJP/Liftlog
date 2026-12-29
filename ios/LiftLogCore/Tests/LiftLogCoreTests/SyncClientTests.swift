@@ -210,7 +210,7 @@ final class SyncClientTests: XCTestCase {
         _ = try await a.sync(); _ = try await b.sync()
         let mobility = a.act { () -> SideProgram in
             let day = WorkoutDay(id: 1, label: "Day 1", muscleGroups: "Hips", exercises: [Exercise(id: "hip-circle-1790000000000", name: "Hip Circle", sets: 2)])
-            let p = SidePrograms.start(name: "Mobility", days: [day], light: true)
+            let p = SidePrograms.start(name: "Mobility", days: [day], light: true)!
             a.client.markLocalChange()
             return p
         }

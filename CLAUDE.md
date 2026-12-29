@@ -288,21 +288,27 @@ Long-term milestones (roughly):
     on the list. In "Find replacement" these exercises give way on a tie (`selectionTier` 2).
     `kettlebell-suitcase-carry` is now shown as Single Arm Farmer Carry (Suitcase).
 
-37. ✅ Programs side by side, the infrastructure (`sidePrograms.ts`, `docs/side-programs.md`) — any
-    number of side programs run next to the main one (mobility days beside a strength block). The
-    main program kept every rule: `liftlog_program` is still the active block's program. A side
-    program is its own record on the journey document (`PlanState.sidePrograms`) with its own clock;
-    it has no weeks, phases or review and runs until stopped. **The day id tells them apart**: a side
-    day's id is its creation time in epoch ms, so `isSideDay(dayId)` works on any logged session.
-    Never number a side day by hand. `startSideProgram({ name, days, goal, light, templateId })` is
-    THE way in for a designed plan (Swift `SidePrograms.start`). `light` keeps its sets out of muscle
-    volume (`TrainingSnapshot.lightDays`). Side days are prescribed from their own program's
-    sessions (`programSnapshot`), skip the block's phases, loading rules and coach overlay, and stay
-    out of the block review. Screens: a section per program on the dashboard, "Running alongside" on
-    Journey, `SideProgramView` to create and edit. Not built: mobility plans themselves, and a "run
-    beside my current program" choice in the wizard. The iPhone app does the same from
-    Today and Journey (`SideProgramSheet.swift`); its day editor covers names, exercises, order, sets and
-    reps, and serves side days only — the main program's days are still edited on the web.
+37. ✅ Two programs side by side (`sidePrograms.ts`, `docs/side-programs.md`) — one side program runs
+    next to the main one (mobility days beside a strength block), two programs at most. The main
+    program kept every rule: `liftlog_program` is still the active block's program. A side program is
+    its own record on the journey document (`PlanState.sidePrograms`) with its own clock; it has no
+    weeks, phases or review and runs until stopped. **The day id tells them apart**: a side day's id is
+    its creation time in epoch ms, so `isSideDay(dayId)` works on any logged session. Never number a
+    side day by hand. **Never two of the same kind**: `programKind(goal)` is `building` (Muscle Growth,
+    Strength, Fat Loss, General) or `supporting` (Functional Strength, Support Another Sport; a mobility
+    goal belongs here). Journey's "Add a program" is the only way in: it opens the plan wizard with
+    `second`, which offers the other kind's goals, asks nothing about weeks or dates
+    (`PlannerInput.besideDays`, `TemplateQuery.beside`) and doesn't overwrite the main program's saved
+    answers, or "Build it myself instead". `startSideProgram({ name, days, goal, light, templateId,
+    equipment })` is THE way in from code (Swift `SidePrograms.start`) and returns null when one is
+    running; the limit is a rule of the screens, so two started offline on two devices are both kept.
+    `light` keeps its sets out of muscle volume (`TrainingSnapshot.lightDays`). Side days are prescribed
+    from their own program's sessions (`programSnapshot`), skip the block's phases, loading rules and
+    coach overlay, and stay out of the block review. The main program can be named too:
+    `TrainingBlock.title` with its own clock `titleAt`, shown through `blockTitle()` (Swift `shownName`).
+    Not built: mobility plans themselves. The iPhone app does the same; its day editor
+    (`SideDayEditor`) covers names, exercises, order, sets and reps, and serves side days only — the
+    main program's days are still edited on the web.
 
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
@@ -504,7 +510,8 @@ the target automatically. No UI dependency beyond SwiftUI + Swift Charts.
   plan" and Journey's "Design a training plan" / "Plan the next block" / "Replace this block"): the web
   wizard's question flow (incl. the sport-support questions), structure review, and workout
   review (replace via coach's picks or the full picker dosed for the goal being planned,
-  remove, reorder, add) → `PlanStore.activateProposal`. Not ported: the `PlanSeed` focus-lift
+  remove, reorder, add) → `PlanStore.activateProposal`. `second: true` (Journey's "Add a program")
+  plans the program beside the main one → `SidePrograms.start`. Not ported: the `PlanSeed` focus-lift
   entry from the Strength screen, and instruction sheets in the review.
 - **Not native yet** (the app says so and points at the web app): the main program's day
   editor (side programs have one, `SideDayEditor`) / exercise library + metadata screens, sharing by QR, the glossary and the
@@ -594,14 +601,14 @@ type View =
   | { screen: 'edit-session'; sessionId: number; dayId: number }
   | { screen: 'edit-day'; dayId: number; back?: View }
   | { screen: 'new-day'; day: WorkoutDay; side?: SideProgram; back?: View }
-  | { screen: 'side-program'; id: string | null; back: View }  // null = start a new one
+  | { screen: 'side-program'; id: string | null; back: View }  // null = build one by hand
   | { screen: 'exercise-list' }
   | { screen: 'exercise-meta'; exerciseId: string; exerciseName: string }
   | { screen: 'metrics' }
   | { screen: 'settings' }
   | { screen: 'glossary' }
   | { screen: 'journey' }
-  | { screen: 'plan-setup'; seed?: PlanSeed }
+  | { screen: 'plan-setup'; seed?: PlanSeed; replaceCurrent?: boolean; second?: boolean }  // second = the program beside the main one
   | { screen: 'quick-setup' }
   | { screen: 'quick-workout' }
   | { screen: 'shared-preview' }
@@ -893,13 +900,16 @@ src/
                                   progression), wrap-up/end-early with retrospective, past
                                   blocks with expandable reviews
     SideProgramView.tsx/css    — create or manage a program beside the main one: name, "Easy or
-                                  mobility work" (light), days, stop / start again / remove
+                                  mobility work" (light), days, stop / start again (unless
+                                  `restartBlocker` says no) / remove
     PlanSetupView.tsx/css      — collaborative plan wizard: goal + schedule + open notes →
                                   proposed structure (confidence, split, phases, reasons) →
                                   workout review (kept/new/replacement badges, swap ⇄ with the
                                   coach's picks or "Search all exercises…", remove, ▲▼ reorder,
                                   ＋ Add exercise — user picks dosed for the goal being PLANNED
-                                  via AddExercisePanel's goal/experience props) → activate
+                                  via AddExercisePanel's goal/experience props), an optional
+                                  name → activate. `second` plans the program beside the main
+                                  one (goals of the other kind, no weeks or dates)
     AddExercisePanel.tsx       — THE exercise picker (day editor, quick workout, mid-workout
                                   add, plan review): pickableExercises() (library + full
                                   catalog, programStore.ts) + muscle chips + create-new; used
@@ -1070,7 +1080,7 @@ push and the client's `mergeServerPlanState`): plans/blocks/pending activation L
 offline device outranked a newer block activation made elsewhere while the program store
 still adopted that block's program. **Side programs** merge per program id by their own
 `updatedAt`; one that only one side has always survives, and a client that leaves the field out
-erases nothing. The worker reads the current row and writes the merged document. The row's
+erases nothing. **A block's `title`** goes by `titleAt`, block by block, whichever copy's plans win. The worker reads the current row and writes the merged document. The row's
 `updated_at` is the newest clock in it, and always higher than before: an offline edit can carry an
 older clock than the row, and the ETag has to change or other devices would get a 304 and miss it.
 

@@ -414,7 +414,7 @@ describe('programs running beside the main one', () => {
   }
 
   it('reach another device with their days, and their workouts with them', async () => {
-    const p = startSideProgram({ name: 'Mobility', light: true, days: [day(1)] });
+    const p = startSideProgram({ name: 'Mobility', light: true, days: [day(1)] })!;
     await saveWorkout({
       dayId: p.days[0].id, weekNumber: 1, startedAt: 1_000, completedAt: 61_000,
       sets: [{ exerciseId: 'bench-press', setNumber: 1, weight: 0, reps: 10 }],
@@ -431,8 +431,9 @@ describe('programs running beside the main one', () => {
 
   it('keep both devices\' edits, and an edit made offline before a newer one still arrives', async () => {
     const T = Date.now();
-    const mobility = startSideProgram({ name: 'Mobility', days: [day(1)] }, T);
-    const arms = startSideProgram({ name: 'Arms', days: [day(1)] }, T + 1);
+    const mobility = startSideProgram({ name: 'Mobility', days: [day(1)] }, T)!;
+    updateSideProgram(mobility.id, { status: 'stopped' }, T);
+    const arms = startSideProgram({ name: 'Arms', days: [day(1)] }, T + 1)!;
     await pushSync();
     const phone = switchDevice();
     await pullSync();

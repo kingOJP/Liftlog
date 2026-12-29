@@ -5,10 +5,10 @@ import { mergePlanDocs } from '../../worker/planMerge';
 import { buildSnapshot, muscleSetTotals, headSetTotals } from './analytics';
 import { computeCoaching } from './insights';
 import { applyExerciseMerges, saveExerciseMerges } from './merges';
-import type { TrainingBlock } from './plan';
+import type { Goal, TrainingBlock } from './plan';
 import type { PlanState } from './planDoc';
 import { getPlanState, savePlanState } from './planDoc';
-import { getGear, planStateHasContent } from './planStore';
+import { getGear, mainProgramKind, planStateHasContent, restartBlocker } from './planStore';
 import type { WorkoutDay } from './program';
 import { deleteExerciseFromLibrary } from './programStore';
 import { assessSnapshot, snapshotPositions } from './progress';
@@ -43,23 +43,24 @@ beforeEach(() => localStorage.clear());
 
 describe('starting a program beside the main one', () => {
   it('gives its days ids no main program day or one-off workout can have', () => {
-    const p = startSideProgram({ name: 'Mobility', days: [day(1), day(2)] }, NOW);
+    const p = startSideProgram({ name: 'Mobility', days: [day(1), day(2)] }, NOW)!;
     expect(p.days.map(d => d.id)).toEqual([NOW, NOW + 1]);
     expect(p.days.every(d => isSideDay(d.id))).toBe(true);
     expect([1, 7, -1, -2].some(isSideDay)).toBe(false);
   });
 
   it('never hands out a day id twice, even after the day is removed', () => {
-    const p = startSideProgram({ name: 'Mobility', days: [day(1), day(2)] }, NOW);
+    const p = startSideProgram({ name: 'Mobility', days: [day(1), day(2)] }, NOW)!;
     removeSideDay(p.id, NOW + 1, NOW);
-    const other = startSideProgram({ name: 'Rehab', days: [day(1)] }, NOW);
+    updateSideProgram(p.id, { status: 'stopped' }, NOW);
+    const other = startSideProgram({ name: 'Rehab', days: [day(1)] }, NOW)!;
     expect(other.days[0].id).toBe(NOW + 2);
     expect(newSideDay(other, NOW).id).toBe(NOW + 3);
   });
 
   it('leaves the journey document\'s own clock alone', () => {
     savePlanState({ version: 1, plans: [], updatedAt: 5 });
-    const p = startSideProgram({ name: 'Mobility' }, NOW);
+    const p = startSideProgram({ name: 'Mobility' }, NOW)!;
     updateSideProgram(p.id, { name: 'Hips' }, NOW + 1);
     expect(getPlanState().updatedAt).toBe(5);
     expect(getSidePrograms()[0]).toMatchObject({ name: 'Hips', updatedAt: NOW + 1 });
@@ -67,9 +68,43 @@ describe('starting a program beside the main one', () => {
   });
 });
 
+describe('two programs at most, and never two of the same kind', () => {
+  const main = (goal: Goal, pending?: Goal) => savePlanState({
+    version: 1, updatedAt: 1,
+    plans: [{ id: 'p', goal, status: 'active', origin: 'planned', createdAt: 1, blocks: [] }],
+    ...(pending ? { pendingActivation: { goal: pending, createdAt: 1, block: { startDate: '2027-01-04' } as TrainingBlock } } : {}),
+  });
+
+  it('refuses a third, and takes one again once the second is stopped', () => {
+    const p = startSideProgram({ name: 'Mobility' }, NOW)!;
+    expect(startSideProgram({ name: 'Arms' }, NOW)).toBeNull();
+    expect(getSidePrograms()).toHaveLength(1);
+    updateSideProgram(p.id, { status: 'stopped' });
+    expect(startSideProgram({ name: 'Arms' }, NOW)).not.toBeNull();
+    expect(restartBlocker(getSidePrograms()[0])).toMatch(/Stop Arms/);
+  });
+
+  it('counts the block waiting to start as the main program', () => {
+    expect(mainProgramKind()).toBe('building'); // nothing planned: a program built by hand
+    main('strength');
+    expect(mainProgramKind()).toBe('building');
+    main('strength', 'athletic');
+    expect(mainProgramKind()).toBe('supporting');
+  });
+
+  it('won\'t restart a planned program next to a main one of its kind, but never rules out one built by hand', () => {
+    main('hypertrophy');
+    const planned = startSideProgram({ name: 'Moves', goal: 'athletic', equipment: 'full-gym' }, NOW)!;
+    expect(restartBlocker(planned)).toBeNull();
+    main('athletic');
+    expect(restartBlocker(planned)).toMatch(/same kind/);
+    expect(restartBlocker({ ...planned, equipment: undefined })).toBeNull();
+  });
+});
+
 describe('editing one', () => {
   it('adds, edits, reorders and removes days', () => {
-    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW);
+    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW)!;
     const second = { ...newSideDay(p, NOW), exercises: day(1).exercises };
     saveSideDay(p.id, second);
     saveSideDay(p.id, { ...second, label: 'Shoulders' });
@@ -80,14 +115,14 @@ describe('editing one', () => {
   });
 
   it('does not pass for a newer copy when nothing changed', () => {
-    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW);
+    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW)!;
     moveSideDay(p.id, p.days[0].id, 1, NOW + 5);
     removeSideDay(p.id, 1, NOW + 6);
     expect(getSidePrograms()[0].updatedAt).toBe(NOW);
   });
 
   it('keeps the name of every day there has been, for history', () => {
-    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW);
+    const p = startSideProgram({ name: 'Mobility', days: [day(1)] }, NOW)!;
     removeSideDay(p.id, NOW);
     updateSideProgram(p.id, { status: 'removed' });
     expect(getRunningSidePrograms()).toEqual([]);
@@ -97,7 +132,7 @@ describe('editing one', () => {
   });
 
   it('drops an exercise the user deletes, here or on another device', () => {
-    const p = startSideProgram({ name: 'Mobility', days: [day(1, ['goblet-squat', 'plank'])] }, NOW);
+    const p = startSideProgram({ name: 'Mobility', days: [day(1, ['goblet-squat', 'plank'])] }, NOW)!;
     deleteExerciseFromLibrary('plank'); // only the tombstone arrived, as after a pull
     expect(getSidePrograms()[0].days[0].exercises.map(e => e.id)).toEqual(['goblet-squat']);
     removeExerciseFromSidePrograms('goblet-squat', NOW + 5);
@@ -134,6 +169,23 @@ describe('merging two devices\' copies', () => {
     expect(merged.sidePrograms).toHaveLength(1);
   });
 
+  it('keeps a program\'s new name whichever way the rest goes, without outranking a newer block', () => {
+    const named = (updatedAt: number, title?: string, titleAt?: number, status = 'active') => ({
+      ...doc(updatedAt),
+      plans: [{ id: 'p', goal: 'strength', status: 'active', origin: 'planned', createdAt: 1, blocks: [{ id: 'b', name: 'Block 1', status, ...(title != null ? { title, titleAt } : {}) }] }],
+    } as unknown as PlanState);
+    const block = (s: PlanState) => s.plans[0].blocks[0];
+    // named offline, while another device finished the block
+    const a = mergePlanDocs(named(100, undefined, undefined, 'completed'), named(5, 'Winter', 50));
+    expect(a.changed).toBe(true);
+    expect(block(a.doc)).toMatchObject({ title: 'Winter', titleAt: 50, status: 'completed' });
+    expect(a.doc.updatedAt).toBe(100);
+    // and the other way round, with a name that was cleared last
+    const b = mergePlanDocs(named(5, '', 60), named(100, 'Winter', 50, 'completed'));
+    expect(block(b.doc)).toMatchObject({ title: '', titleAt: 60, status: 'completed' });
+    expect(mergePlanDocs(b.doc, a.doc).changed).toBe(false);
+  });
+
   it('is settled once both sides agree', () => {
     expect(mergePlanDocs(doc(1, [side('a', 5)]), doc(1, [side('a', 5)])).changed).toBe(false);
   });
@@ -153,7 +205,8 @@ describe('keeping the two programs out of each other\'s way', () => {
   };
 
   it('leaves light work out of weekly muscle volume, and only light work', () => {
-    const p = startSideProgram({ name: 'Mobility', light: true, days: [day(1)] }, S);
+    const p = startSideProgram({ name: 'Mobility', light: true, days: [day(1)] }, S)!;
+    updateSideProgram(p.id, { status: 'stopped' }, S);
     startSideProgram({ name: 'Arms', days: [day(1)] }, S);
     expect([...lightDayIds()]).toEqual([p.days[0].id]);
     const entries: Logged[] = [[1, MONDAY, 'barbell-back-squat', 200, 5], [S, MONDAY + DAY, 'goblet-squat', 30, 15]];
@@ -214,9 +267,12 @@ describe('keeping the two programs out of each other\'s way', () => {
       plans: [{ id: 'p', goal: 'general', status: 'active', origin: 'planned', createdAt: 1,
         blocks: [{ ...block, templateId: 'bodyweight-full-body' }] }],
     });
-    const p = startSideProgram({ name: 'Arms', days: [day(1)] }, S);
+    const p = startSideProgram({ name: 'Arms', days: [day(1)] }, S)!;
     expect(getGear().only).toBeTruthy();
     expect(getGear(p).only).toBeFalsy();
+    // …and the equipment it was planned for, when that isn't what the main one uses
+    expect(getGear({ ...p, equipment: 'minimal' }).access).toBe('minimal');
+    expect(getGear().access).toBe('full-gym');
   });
 });
 

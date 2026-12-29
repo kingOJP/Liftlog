@@ -18427,6 +18427,2390 @@
     "clock": 200
    },
    "now": 1773846000000
+  },
+  {
+   "name": "title undefined undefined 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined undefined 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 50 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 50 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 70 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 70 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 undefined 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 undefined 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 50 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 50 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 70 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 70 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 undefined 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 undefined 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 50 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 50 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 70 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 70 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
   }
  ]
 }

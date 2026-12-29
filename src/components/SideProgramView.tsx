@@ -4,12 +4,13 @@ import {
   getSidePrograms, moveSideDay, startSideProgram, updateSideProgram,
 } from '../data/sidePrograms';
 import type { SideProgram } from '../data/sidePrograms';
+import { restartBlocker } from '../data/planStore';
 import Icon from './Icon';
 import './JourneyView.css';
 import './SideProgramView.css';
 
 interface Props {
-  /** the program to manage, or null to start a new one */
+  /** the program to manage, or null to put a new one together by hand */
   programId: string | null;
   onBack: () => void;
   onCreated: (id: string) => void;
@@ -26,6 +27,7 @@ export default function SideProgramView({ programId, onBack, onCreated, onAddDay
   const program = programId ? getSidePrograms().find(p => p.id === programId) ?? null : null;
   const [name, setName] = useState(program?.name ?? '');
   const [light, setLight] = useState(program?.light ?? false);
+  const blocker = program?.status === 'stopped' ? restartBlocker(program) : null;
 
   function changed() {
     setRevision(r => r + 1);
@@ -44,7 +46,9 @@ export default function SideProgramView({ programId, onBack, onCreated, onAddDay
   }
 
   function handleCreate() {
+    // Null when another device's second program arrived meanwhile: Journey shows it
     const created = startSideProgram({ name, light });
+    if (!created) { onBack(); return; }
     onChanged();
     onCreated(created.id);
   }
@@ -137,8 +141,9 @@ export default function SideProgramView({ programId, onBack, onCreated, onAddDay
               ) : (
                 <>
                   <p className="journey-hint">Stopped. Its days are off your dashboard and your logged workouts are kept.</p>
+                  {blocker && <p className="journey-hint">{blocker}</p>}
                   <div className="journey-actions">
-                    <button className="journey-primary-btn" onClick={() => setStatus('active')}>Start it again</button>
+                    <button className="journey-primary-btn" disabled={blocker != null} onClick={() => setStatus('active')}>Start it again</button>
                     <button className="journey-secondary-btn journey-secondary-btn--muted" onClick={() => setStatus('removed')}>Remove</button>
                   </div>
                 </>

@@ -78,7 +78,12 @@ public enum BlockCompletedBy: String, Codable, Hashable, Sendable { case activat
 
 public struct TrainingBlock: Codable, Hashable, Sendable {
     public var id: String
+    /// The automatic name ("Block 2 · Strength"); show `shownName`.
     public var name: String
+    /// What the athlete called it, if anything ("" = they cleared it).
+    public var title: String?
+    /// The title's own clock: it merges on its own (SyncMerge).
+    public var titleAt: Double?
     public var focus: Goal
     public var startDate: String
     public var phases: [PhaseKind]
@@ -97,6 +102,9 @@ public struct TrainingBlock: Codable, Hashable, Sendable {
     public var templateId: String?
     public var retrospective: BlockRetrospective?
     public var coachDecisions: [CoachDecision]?
+
+    /// The athlete's own name for the block, or its automatic one (`blockTitle` in plan.ts).
+    public var shownName: String { title.flatMap { $0.isEmpty ? nil : $0 } ?? name }
 }
 
 public enum PlanOrigin: String, Codable, Hashable, Sendable { case planned, migrated }
@@ -246,6 +254,8 @@ public struct SideProgram: Codable, Hashable, Sendable {
     public var light: Bool?
     public var status: SideProgramStatus
     public var templateId: String?
+    /// What the athlete said they have for it; nil on a program built by hand.
+    public var equipment: EquipmentAccess?
     /// Days taken out of the program, kept so their workouts still have a name.
     public var pastDays: [PastDay]?
     public var createdAt: Double

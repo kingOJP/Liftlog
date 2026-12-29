@@ -18,8 +18,15 @@ struct JourneyView: View {
     @State private var planning: PlanningMode?
     @State private var sideSheet: SideProgramRef?
 
-    /// Plan ahead (the running block finishes first) or replace the running block.
-    private enum PlanningMode: Identifiable { case next, replace; var id: Self { self } }
+    /// The main program's name is being typed
+    @State private var renaming = false
+    @State private var newTitle = ""
+    /// The second program is put together by hand instead: its sheet opens once the wizard has closed
+    @State private var buildOwn = false
+
+    /// Plan ahead (the running block finishes first), replace the running block,
+    /// or plan a second program to run beside it.
+    private enum PlanningMode: Identifiable { case next, replace, second; var id: Self { self } }
 
     var body: some View {
         NavigationStack {
@@ -62,7 +69,17 @@ struct JourneyView: View {
             .task(id: model.dataVersion) { state = PlanStore.getPlanState() }
             .sheet(isPresented: $strengthSheet) { StrengthSheet() }
             .sheet(item: $sideSheet) { SideProgramSheet($0) }
-            .fullScreenCover(item: $planning, onDismiss: { justWrapped = nil }) { mode in PlanSetupView(replaceCurrent: mode == .replace) }
+            .fullScreenCover(item: $planning, onDismiss: {
+                justWrapped = nil
+                if buildOwn { buildOwn = false; sideSheet = SideProgramRef(id: nil) }
+            }) { mode in
+                PlanSetupView(replaceCurrent: mode == .replace, second: mode == .second) { buildOwn = true; planning = nil }
+            }
+            .alert("Name your program", isPresented: $renaming) {
+                TextField("e.g. Winter strength", text: $newTitle)
+                Button("Save") { PlanStore.renameActiveBlock(newTitle); model.localChanged() }
+                Button("Cancel", role: .cancel) {}
+            } message: { Text("Leave it empty to use the automatic name.") }
             .confirmationDialog("End this block early?", isPresented: $confirmWrap, titleVisibility: .visible) {
                 Button("End block and review") { wrapUp() }
             } message: { Text("The coach reviews it and the next block starts from what it learned.") }
@@ -105,7 +122,7 @@ struct JourneyView: View {
     private func pendingCard(_ pending: PendingActivation) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Eyebrow("Up next")
-            Text("\(PlanMath.goalLabel(pending.goal)) block").font(.headline).foregroundStyle(Theme.text)
+            Text(pending.block.title.flatMap { $0.isEmpty ? nil : $0 } ?? "\(PlanMath.goalLabel(pending.goal)) block").font(.headline).foregroundStyle(Theme.text)
             Text("Starts \(Fmt.planDate(pending.block.startDate, year: true)) · \(pending.block.phases.count) weeks").font(.subheadline).foregroundStyle(Theme.muted)
             Text(PlanStore.getActiveBlockInfo() != nil
                  ? "Your current training keeps running until then — the new workouts install on the start date, and the outgoing block gets its review at the same time."
@@ -125,7 +142,12 @@ struct JourneyView: View {
         let week = max(0, PlanMath.blockWeekIndex(block)) + 1
         return VStack(alignment: .leading, spacing: 10) {
             Eyebrow(PlanStore.planHasChosenGoal(plan) ? "\(PlanMath.goalLabel(plan.goal)) · active block" : "Your training so far", tone: Theme.muted)
-            Text(block.name).font(.title3.weight(.bold)).foregroundStyle(Theme.text)
+            HStack(alignment: .firstTextBaseline) {
+                Text(block.shownName).font(.title3.weight(.bold)).foregroundStyle(Theme.text)
+                Spacer()
+                Button((block.title ?? "").isEmpty ? "Name it" : "Rename") { newTitle = block.title ?? ""; renaming = true }
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentBright)
+            }
             Text(blockDateRange(block)).font(.caption).foregroundStyle(Theme.faint)
             if block.openEnded == true {
                 Text("Open-ended training — week \(week). Plan your first structured block to get phased progression, scheduled deloads and end-of-block reviews.")
@@ -217,13 +239,14 @@ struct JourneyView: View {
         .card()
     }
 
-    /// Programs beside the main one, and the way to add another.
-    private var alongsideCard: some View {
+    /// The program beside the main one, and the way to add it. One at a time, and only beside a main program.
+    @ViewBuilder private var alongsideCard: some View {
         let programs = SidePrograms.all().filter { $0.status != .removed }
-        return VStack(alignment: .leading, spacing: 10) {
+        let canAdd = !model.program.isEmpty && !programs.contains { $0.status == .active }
+        if canAdd || !programs.isEmpty { VStack(alignment: .leading, spacing: 10) {
             Eyebrow("Running alongside", tone: Theme.muted)
             if programs.isEmpty {
-                Text("Run a second program next to this one, with its own days, for example mobility beside strength. It keeps going when a block ends.")
+                Text("Run a second program next to this one, on its own days. It does a different job from your main program, and it keeps going when a block ends.")
                     .font(.footnote).foregroundStyle(Theme.muted)
             }
             ForEach(programs, id: \.id) { p in
@@ -239,10 +262,10 @@ struct JourneyView: View {
                 }
                 .buttonStyle(.plain)
             }
-            Button("Add a program") { sideSheet = SideProgramRef(id: nil) }.buttonStyle(SecondaryButtonStyle())
+            if canAdd { Button("Add a program") { planning = .second }.buttonStyle(SecondaryButtonStyle()) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .card()
+        .card() }
     }
 
     @ViewBuilder private var completedCard: some View {
@@ -256,7 +279,7 @@ struct JourneyView: View {
                         Button { if expanded.contains(block.id) { expanded.remove(block.id) } else { expanded.insert(block.id) } } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(block.name).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
+                                    Text(block.shownName).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.text)
                                     Text("\(PlanMath.goalLabel(plan.goal)) · \(blockDateRange(block))").font(.caption).foregroundStyle(Theme.faint)
                                 }
                                 Spacer()

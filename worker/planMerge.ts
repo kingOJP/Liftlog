@@ -15,6 +15,10 @@
 // client too old to know about them pushes a document without the field, and
 // that must not read as "delete them all".
 //
+// A block's `title` (what the athlete called it) has its own clock too, for the
+// same reason as the profile: naming a program offline must not undo a block
+// started elsewhere.
+//
 // Pure and dependency-free: it lives under worker/ only because the worker's
 // project cannot reach into src/, while src/ can import from here.
 
@@ -74,6 +78,26 @@ function mergeSidePrograms(
   return { programs, changed };
 }
 
+interface BlockLike { id: string; title?: string; titleAt?: number }
+
+const blocksOf = (plan: unknown): BlockLike[] => {
+  const blocks = (plan as { blocks?: unknown } | null)?.blocks;
+  return Array.isArray(blocks) ? blocks.filter(b => b != null && typeof b === 'object') : [];
+};
+
+/** The plans with the newer title of each block, from whichever copy has it. The same array when nothing changes. */
+function withNewerTitles(plans: unknown[], other: unknown[]): unknown[] {
+  const theirs = new Map(other.flatMap(blocksOf).map(b => [b.id, b]));
+  const newer = (b: BlockLike) => {
+    const t = theirs.get(b.id);
+    return t && typeof t.titleAt === 'number' && t.titleAt > (b.titleAt ?? 0) ? t : null;
+  };
+  if (!plans.some(p => blocksOf(p).some(newer))) return plans;
+  return plans.map(p => (blocksOf(p).some(newer)
+    ? { ...(p as object), blocks: blocksOf(p).map(b => { const t = newer(b); return t ? { ...b, title: t.title, titleAt: t.titleAt } : b; }) }
+    : p));
+}
+
 /**
  * Merge an incoming document into the current one. `changed` is true when the
  * result differs from `current` (so the caller knows whether to write it).
@@ -88,11 +112,12 @@ export function mergePlanDocs<T extends PlanDocLike>(
   const takePlans   = incoming.updatedAt > current.updatedAt;
   const takeProfile = profileClock(incoming) > profileClock(current);
   const side = mergeSidePrograms(sideProgramsIn(current), sideProgramsIn(incoming));
-  if (!takePlans && !takeProfile && !side.changed) return { doc: current, changed: false };
-
   const base    = takePlans ? incoming : current;
+  const plans   = withNewerTitles(base.plans, takePlans ? current.plans : incoming.plans);
+  if (!takePlans && !takeProfile && !side.changed && plans === current.plans) return { doc: current, changed: false };
+
   const profile = takeProfile ? incoming.profile : current.profile;
-  const doc = { ...base } as T;
+  const doc = { ...base, plans } as T;
   if (profile) doc.profile = profile;
   else delete doc.profile;
   if (side.programs.length > 0) doc.sidePrograms = side.programs;

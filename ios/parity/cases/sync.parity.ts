@@ -88,5 +88,17 @@ it('sync fixture', () => {
     f.record(`side ${cn} ${n} ${clock}`, 'mergePlanDocs', [{ ...plan(100, null, 'cur'), sidePrograms: c }, { ...plan(clock, null, 'in'), sidePrograms: i }],
       (cur: PlanState | null, inc: PlanState) => ({ ...mergePlanDocs(cur, inc), clock: planDocClock(inc) }));
   }
+  // A block's name: the newer one, whichever copy of the plans wins.
+  const named = (clock: number, who: string, title?: string, titleAt?: number): PlanState => ({
+    ...plan(clock, null, who),
+    plans: [{ id: 'p', goal: 'strength', origin: 'planned', status: 'active', createdAt: 1, blocks: [
+      { id: 'b1', name: who, focus: 'strength', startDate: '2026-03-02', phases: [], program: [], intent: who, progression: '', status: 'active', activatedAt: 1, ...(title != null ? { title, titleAt } : {}) },
+      { id: `only-${who}`, name: who, focus: 'strength', startDate: '2026-03-02', phases: [], program: [], intent: '', progression: '', status: 'completed', activatedAt: 1 },
+    ] }],
+  });
+  const titles: [string?, number?][] = [[], ['Winter', 50], ['', 70]];
+  for (const c of titles) for (const i of titles) for (const clock of [90, 110])
+    f.record(`title ${c[1]} ${i[1]} ${clock}`, 'mergePlanDocs', [named(100, 'cur', ...c), named(clock, 'in', ...i)],
+      (cur: PlanState | null, inc: PlanState) => ({ ...mergePlanDocs(cur, inc), clock: planDocClock(inc) }));
   f.write();
 });

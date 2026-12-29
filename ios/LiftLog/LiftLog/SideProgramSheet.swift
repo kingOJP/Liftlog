@@ -1,7 +1,7 @@
 import SwiftUI
 import LiftLogCore
 
-/// Which program the sheet opens; a nil id starts a new one.
+/// Which program the sheet opens; a nil id puts a new one together by hand.
 struct SideProgramRef: Identifiable { let id: String? }
 
 extension WorkoutDay: @retroactive Identifiable {}
@@ -113,21 +113,24 @@ struct SideProgramSheet: View {
     }
 
     private func statusSection(_ program: SideProgram) -> some View {
-        Section {
+        let blocker = program.status == .stopped ? PlanStore.restartBlocker(program) : nil
+        return Section {
             if program.status == .active {
                 Button("Stop this program") { SidePrograms.update(program.id, status: .stopped); changed() }
             } else {
-                Button("Start it again") { SidePrograms.update(program.id, status: .active); changed() }
+                Button("Start it again") { SidePrograms.update(program.id, status: .active); changed() }.disabled(blocker != nil)
                 Button("Remove", role: .destructive) { confirmRemove = true }
             }
         } footer: {
             Text(program.status == .active ? "It runs until you stop it. You can start it again any time."
-                 : "Stopped. Its days are off Today and your logged workouts are kept.")
+                 : "Stopped. Its days are off Today and your logged workouts are kept." + (blocker.map { " \($0)" } ?? ""))
         }
     }
 
     private func create() {
-        program = SidePrograms.start(name: typedName, light: light)
+        // Nil when another device's second program arrived meanwhile: Journey shows it
+        guard let started = SidePrograms.start(name: typedName, light: light) else { return dismiss() }
+        program = started
         changed()
     }
 

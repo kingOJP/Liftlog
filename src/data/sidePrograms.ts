@@ -11,6 +11,10 @@
 // reused, and `isSideDay(dayId)` works on any logged session without a lookup,
 // even years after the day itself is gone.
 //
+// One runs beside the main program at a time. That is a rule of the screens and of
+// startSideProgram, not of the data: two devices that each start one offline end
+// up with two, and both are kept.
+//
 // Nothing here is ever deleted. A stopped or removed program keeps its days, and
 // a removed day leaves its name behind, so history can always say what a
 // workout was.
@@ -18,7 +22,8 @@
 // How to plug a designed plan in: docs/side-programs.md.
 
 import { getPlanState, savePlanState } from './planDoc';
-import type { Goal } from './plan';
+import { programKind } from './plan';
+import type { EquipmentAccess, Goal, ProgramKind } from './plan';
 import type { WorkoutDay } from './program';
 import { canonicalizeProgram, getDeletedExerciseIds } from './programStore';
 
@@ -38,6 +43,8 @@ export interface SideProgram {
   status: 'active' | 'stopped' | 'removed';
   /** the published plan it was built from (planTemplates.ts) */
   templateId?: string;
+  /** what the athlete said they have for it; absent on a program built by hand */
+  equipment?: EquipmentAccess;
   /** days taken out of the program, kept so their workouts still have a name */
   pastDays?: Array<{ id: number; label: string }>;
   createdAt: number;
@@ -85,6 +92,10 @@ export function getRunningSidePrograms(): SideProgram[] {
   return getSidePrograms().filter(p => p.status === 'active');
 }
 
+/** Building or supporting; null for one built by hand, which has no goal to go by and never rules anything out. */
+export const sideProgramKind = (p: Pick<SideProgram, 'goal' | 'equipment'>): ProgramKind | null =>
+  (p.equipment ? programKind(p.goal) : null);
+
 /** The side program a workout day belongs (or belonged) to; null for every other day. */
 export function sideProgramOf(dayId: number, programs = getSidePrograms()): SideProgram | null {
   if (!isSideDay(dayId)) return null;
@@ -128,13 +139,16 @@ export interface NewSideProgram {
   goal?: Goal;
   light?: boolean;
   templateId?: string;
+  equipment?: EquipmentAccess;
 }
 
 /**
  * Start a program beside the main one. THE way in for a designed plan: hand it
- * the days a planner built and it runs next to whatever block is active.
+ * the days a planner built and it runs next to whatever block is active. Null
+ * when one is already running: the main program and one more is the limit.
  */
-export function startSideProgram(input: NewSideProgram, now = Date.now()): SideProgram {
+export function startSideProgram(input: NewSideProgram, now = Date.now()): SideProgram | null {
+  if (getRunningSidePrograms().length > 0) return null;
   const first = nextDayId(getPlanState().sidePrograms ?? [], now);
   const program: SideProgram = {
     id: crypto.randomUUID(),
@@ -144,6 +158,7 @@ export function startSideProgram(input: NewSideProgram, now = Date.now()): SideP
     ...(input.light ? { light: true } : {}),
     status: 'active',
     ...(input.templateId ? { templateId: input.templateId } : {}),
+    ...(input.equipment ? { equipment: input.equipment } : {}),
     createdAt: now,
     updatedAt: now,
   };

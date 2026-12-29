@@ -639,8 +639,7 @@
   min-width: 0;
 }
 
-.side-program-edit,
-.side-program-add {
+.side-program-edit {
   min-height: 44px;
   border: none;
   background: none;

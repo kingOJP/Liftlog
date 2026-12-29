@@ -58,7 +58,7 @@ final class PlanStoreWriteTests: XCTestCase {
     }
 
     func testABlockNeverTouchesAProgramRunningBesideIt() throws {
-        let side = SidePrograms.start(name: "Mobility", days: [day(1)], light: true, now: now)
+        let side = SidePrograms.start(name: "Mobility", days: [day(1)], light: true, now: now)!
         PlanStore.activateProposal(proposal(goal: .strength, startDate: PlanMath.toPlanDate(PlanMath.mondayOf(now))), now: now)
         PlanStore.completeActiveBlock(Retrospective.computeBlockRetrospective(PlanStore.getActiveBlockInfo()!.block, try store.loadSnapshot(), now: now))
         XCTAssertEqual(SidePrograms.running(), [side])

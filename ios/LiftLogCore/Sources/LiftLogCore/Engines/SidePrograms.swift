@@ -4,7 +4,8 @@ import Foundation
 // couple of mobility days next to a strength block). Each is its own record on
 // the journey document with its own clock, so nothing that happens to a block
 // touches it. A side day's id is the moment it was created (epoch ms), which is
-// how every engine tells a side workout from the main program's.
+// how every engine tells a side workout from the main program's. One runs beside
+// the main program at a time; two that devices started offline are both kept.
 
 public enum SidePrograms {
     static let sideDayMin = 1_000_000_000_000
@@ -42,6 +43,9 @@ public enum SidePrograms {
     /// The ones being trained now.
     public static func running() -> [SideProgram] { all().filter { $0.status == .active } }
 
+    /// Building or supporting; nil for one built by hand, which has no goal to go by and never rules anything out.
+    public static func kind(_ p: SideProgram) -> ProgramKind? { p.equipment == nil ? nil : PlanMath.programKind(p.goal) }
+
     /// The side program a workout day belongs (or belonged) to; nil for every other day.
     public static func of(_ dayId: Int) -> SideProgram? {
         isSideDay(dayId) ? all().first { dayIds($0).contains(dayId) } : nil
@@ -75,16 +79,19 @@ public enum SidePrograms {
     }
 
     /// Start a program beside the main one: THE way in for a designed plan. The
-    /// days' own ids are ignored; side days get theirs here.
+    /// days' own ids are ignored; side days get theirs here. Nil when one is
+    /// already running: the main program and one more is the limit.
     @discardableResult
     public static func start(name: String, days: [WorkoutDay] = [], goal: Goal = .general, light: Bool = false,
-                             templateId: String? = nil, now: Double = LiftLogEnv.now()) -> SideProgram {
+                             templateId: String? = nil, equipment: EquipmentAccess? = nil, now: Double = LiftLogEnv.now()) -> SideProgram? {
+        guard running().isEmpty else { return nil }
         let first = nextDayId(now)
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let program = SideProgram(
             id: UUID().uuidString.lowercased(), name: trimmed.isEmpty ? "Second program" : trimmed, goal: goal,
             days: days.enumerated().map { i, d in var d = d; d.id = first + i; return d },
-            light: light ? true : nil, status: .active, templateId: templateId, pastDays: nil, createdAt: now, updatedAt: now)
+            light: light ? true : nil, status: .active, templateId: templateId,
+            equipment: equipment, pastDays: nil, createdAt: now, updatedAt: now)
         write { $0 + [program] }
         return program
     }

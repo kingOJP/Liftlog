@@ -18,8 +18,8 @@ import { getStoredProgram, saveStoredProgram } from './programStore';
 import { getProgramStartValue, saveProgramStart } from './settings';
 import { loadTrainingSnapshot } from './analytics';
 import type { TrainingSnapshot } from './analytics';
-import type { BlockRetrospective, Goal, PhaseKind, TrainingBlock, TrainingPlan, TrainingProfile, PhaseResolver, CoachDecision } from './plan';
-import { blockAnchor, currentPhase, defaultTrainingProfile, generatePlanId, goalLabel, nextMonday, toPlanDate, phaseResolverFor } from './plan';
+import type { BlockRetrospective, Goal, PhaseKind, TrainingBlock, TrainingPlan, TrainingProfile, PhaseResolver, CoachDecision, ProgramKind } from './plan';
+import { blockAnchor, currentPhase, defaultTrainingProfile, generatePlanId, goalLabel, nextMonday, programKind, toPlanDate, phaseResolverFor } from './plan';
 import { computeBlockRetrospective } from './retrospective';
 import type { PlanProposal } from './planner';
 import type { OneRepMax, StrengthGoal, StrengthState } from './strength';
@@ -30,7 +30,7 @@ import type { Gear } from './gear';
 import type { LoadingContext } from './loading';
 import { clearPlanState, getPlanState, savePlanState } from './planDoc';
 import type { PendingActivation, PlanState } from './planDoc';
-import { getSidePrograms } from './sidePrograms';
+import { getRunningSidePrograms, getSidePrograms, sideProgramKind } from './sidePrograms';
 import type { SideProgram } from './sidePrograms';
 
 export { clearPlanState, getPlanState };
@@ -150,6 +150,33 @@ export function getLoadingContext(
   return { snapshot, blocks: [...earlier, active], program, dayId, now, maxOf: getOneRepMax };
 }
 
+// ── The main program and the one beside it ────────────────────────────────────
+// Two programs at most, and never two of the same kind (programKind in plan.ts).
+
+/** A queued block already counts as the main program: a second one has to go with it too. */
+export function mainProgramKind(): ProgramKind {
+  return programKind(getPendingActivation()?.goal ?? getPlannedGoal() ?? 'general');
+}
+
+/** Why a stopped program can't be started again right now, or null when it can. */
+export function restartBlocker(p: SideProgram): string | null {
+  const running = getRunningSidePrograms().find(r => r.id !== p.id);
+  if (running) return `Two programs is the most you can run. Stop ${running.name} to start this one again.`;
+  return sideProgramKind(p) === mainProgramKind()
+    ? "Your main program does the same kind of work as this one now, so they can't run together."
+    : null;
+}
+
+/** Name the running main program; '' goes back to the automatic name. Only the title's own clock moves. */
+export function renameActiveBlock(title: string, now = Date.now()): void {
+  const state = getPlanState();
+  const block = state.plans.find(p => p.status === 'active')?.blocks.find(b => b.status === 'active');
+  if (!block) return;
+  block.title = title.trim();
+  block.titleAt = now;
+  savePlanState(state);
+}
+
 /** The live program, every program the journey has run and those beside it, for telling a plan's way of doing a lift from a habit. */
 export function getFollowedPrograms(program: WorkoutDay[]): WorkoutDay[][] {
   return [
@@ -172,11 +199,11 @@ export function getLatestTemplateId(): string | undefined {
 /**
  * What the coach may suggest training with: their equipment, inside the plan
  * they are running. A workout from a program beside the main one answers to
- * that program's plan, not the block's.
+ * that program's plan and equipment, not the block's.
  */
 export function getGear(side: SideProgram | null = null): Gear {
   const only = planTemplate(side ? side.templateId : getActiveBlockInfo()?.block.templateId)?.only;
-  return { access: getProfileOrDefault().equipment, ...(only ? { only } : {}) };
+  return { access: side?.equipment ?? getProfileOrDefault().equipment, ...(only ? { only } : {}) };
 }
 
 /**
@@ -338,6 +365,7 @@ export function activateProposal(
     status: 'pending',
     activatedAt: now,
     experience: proposal.input.experience,
+    ...(proposal.title ? { title: proposal.title, titleAt: now } : {}),
     ...(proposal.input.templateId ? { templateId: proposal.input.templateId } : {}),
   };
   const pending: PendingActivation = {

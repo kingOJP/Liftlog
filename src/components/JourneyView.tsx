@@ -1,20 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
+import type { FormEvent } from 'react';
 import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import {
-  PHASE_INFO, blockEndTs, blockEnded, blockWeekIndex, currentPhase, goalLabel, nextBlockStart, parsePlanDate,
+  PHASE_INFO, blockEndTs, blockEnded, blockTitle, blockWeekIndex, currentPhase, goalLabel, nextBlockStart, parsePlanDate,
 } from '../data/plan';
 import type { BlockRetrospective, TrainingBlock, TrainingPlan } from '../data/plan';
 import {
   canDeferActiveBlock, completeActiveBlock, deferActiveBlockToNextWeek, getPlanState,
   getProfileOrDefault, getStrengthState, getTrainingGoal, getTrainingProfile,
-  saveTrainingProfile, startPendingActivation, cancelPendingActivation, planHasChosenGoal,
+  saveTrainingProfile, startPendingActivation, cancelPendingActivation, planHasChosenGoal, renameActiveBlock,
 } from '../data/planStore';
 import { computeBlockRetrospective } from '../data/retrospective';
 import { effectiveExperience, experienceSuggestion, experienceSuggestionText } from '../data/experience';
 import { bestLoggedMax, currentMax, etaLabel, goalProgress, projectGoal, strengthTrend } from '../data/strength';
 import { getSidePrograms } from '../data/sidePrograms';
-import { getExerciseLibrary, getExerciseName } from '../data/programStore';
+import { getExerciseLibrary, getExerciseName, getStoredProgram } from '../data/programStore';
 import { fmtWeight, toDisplay } from '../data/units';
 import './JourneyView.css';
 
@@ -24,8 +25,10 @@ interface Props {
   onPlanNew: (replaceCurrent?: boolean) => void;
   /** open the Strength screen (1RMs + goals), optionally on one lift */
   onViewStrength: (exerciseId?: string) => void;
-  /** open a program running beside the main one; null starts a new one */
-  onOpenSideProgram: (id: string | null) => void;
+  /** plan a second program to run beside the main one */
+  onPlanSecond: () => void;
+  /** open a program that runs beside the main one */
+  onOpenSideProgram: (id: string) => void;
   /** called after any stored change (so the app can push a sync) */
   onChanged: () => void;
 }
@@ -81,7 +84,7 @@ function Retro({ retro }: { retro: BlockRetrospective }) {
   );
 }
 
-export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenSideProgram, onChanged }: Props) {
+export default function JourneyView({ onBack, onPlanNew, onPlanSecond, onViewStrength, onOpenSideProgram, onChanged }: Props) {
   const [refresh, setRefresh] = useState(0);
   const [snapshot, setSnapshot] = useState<TrainingSnapshot | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
@@ -164,7 +167,20 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenS
   const phase = activeBlock ? currentPhase(activeBlock) : null;
   const week = activeBlock ? Math.max(0, blockWeekIndex(activeBlock)) + 1 : 0;
 
+  // One program beside the main one, and only beside one
   const sidePrograms = getSidePrograms().filter(p => p.status !== 'removed');
+  const canAddProgram = getStoredProgram().length > 0 && !sidePrograms.some(p => p.status === 'active');
+
+  // The program's name while it is being typed; null = not editing
+  const [newTitle, setNewTitle] = useState<string | null>(null);
+  function saveTitle(e: FormEvent) {
+    e.preventDefault();
+    if (newTitle == null) return;
+    renameActiveBlock(newTitle);
+    setNewTitle(null);
+    setRefresh(r => r + 1);
+    onChanged();
+  }
 
   // Strength targets: every 1RM goal with where the lifter stands against it.
   const strength = useMemo(() => getStrengthState(), [refresh]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -214,7 +230,7 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenS
         {pending && (
           <section className="journey-section journey-section--accent">
             <span className="journey-label">Up next</span>
-            <div className="journey-block-name">{goalLabel(pending.goal)} block</div>
+            <div className="journey-block-name">{pending.block.title || `${goalLabel(pending.goal)} block`}</div>
             <div className="journey-block-dates">
               Starts {new Date(`${pending.block.startDate}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               {' '}· {pending.block.phases.length} weeks
@@ -248,7 +264,20 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenS
         {activePlan && activeBlock && !justWrapped ? (
           <section className="journey-section">
             <span className="journey-label">{planHasChosenGoal(activePlan) ? `${goalLabel(activePlan.goal)} · active block` : 'Your training so far'}</span>
-            <div className="journey-block-name">{activeBlock.name}</div>
+            {newTitle == null ? (
+              <div className="journey-name-row">
+                <div className="journey-block-name">{blockTitle(activeBlock)}</div>
+                <button className="journey-rename" onClick={() => setNewTitle(activeBlock.title ?? '')}>
+                  {activeBlock.title ? 'Rename' : 'Name it'}
+                </button>
+              </div>
+            ) : (
+              <form className="journey-name-row" onSubmit={saveTitle}>
+                <input className="journey-name-input" type="text" aria-label="Program name" autoFocus
+                  value={newTitle} onChange={e => setNewTitle(e.target.value)} placeholder={activeBlock.name} />
+                <button className="journey-rename" type="submit">Save</button>
+              </form>
+            )}
             <div className="journey-block-dates">{blockDateRange(activeBlock)}</div>
 
             {activeBlock.openEnded ? (
@@ -339,7 +368,7 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenS
           </section>
         )}
 
-        <section className="journey-section">
+        {(canAddProgram || sidePrograms.length > 0) && <section className="journey-section">
           <span className="journey-label">Running alongside</span>
           {sidePrograms.length > 0 ? (
             <div className="journey-targets">
@@ -356,14 +385,16 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenS
             </div>
           ) : (
             <p className="journey-hint">
-              Run a second program next to this one, with its own days, for example mobility beside strength.
-              It keeps going when a block ends.
+              Run a second program next to this one, on its own days. It does a different job from your main
+              program, and it keeps going when a block ends.
             </p>
           )}
-          <button className="journey-secondary-btn" onClick={() => onOpenSideProgram(null)}>
-            Add a program
-          </button>
-        </section>
+          {canAddProgram && (
+            <button className="journey-secondary-btn" onClick={onPlanSecond}>
+              Add a program
+            </button>
+          )}
+        </section>}
 
         <section className="journey-section">
           <span className="journey-label">Strength targets</span>
@@ -409,7 +440,7 @@ export default function JourneyView({ onBack, onPlanNew, onViewStrength, onOpenS
                 <div className="journey-past" key={block.id}>
                   <button className="journey-past-head" onClick={() => toggle(block.id)}>
                     <div className="journey-past-title">
-                      <span className="journey-past-name">{block.name}</span>
+                      <span className="journey-past-name">{blockTitle(block)}</span>
                       <span className="journey-past-dates">{goalLabel(plan.goal)} · {blockDateRange(block)}</span>
                     </div>
                     <span className="journey-past-chevron">{expanded.has(block.id) ? '▾' : '▸'}</span>

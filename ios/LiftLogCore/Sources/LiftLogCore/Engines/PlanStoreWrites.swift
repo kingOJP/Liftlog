@@ -145,12 +145,13 @@ extension PlanStore {
         var state = getPlanState()
         state.pendingActivation = nil
 
-        let block = TrainingBlock(
+        var block = TrainingBlock(
             id: PlanMath.generatePlanId(), name: "", focus: proposal.input.goal, startDate: proposal.input.startDate,
             phases: proposal.phases, openEnded: nil, program: proposal.days, intent: proposal.intent,
             progression: proposal.progression, status: .pending, activatedAt: now, completedAt: nil, completedBy: nil,
             replacedBlockId: nil, replacedProgram: nil, experience: proposal.input.experience, templateId: proposal.input.templateId,
             retrospective: nil, coachDecisions: nil)
+        if let title = proposal.title, !title.isEmpty { block.title = title; block.titleAt = now }
         let notes = proposal.input.notes.trimmingCharacters(in: .whitespacesAndNewlines)
         let pending = PendingActivation(goal: proposal.input.goal, goalNotes: notes.isEmpty ? nil : notes, block: block, createdAt: now)
 
@@ -235,6 +236,16 @@ extension PlanStore {
         ProgramStore.saveStoredProgram(block.program, now: now)
         SettingsStore.saveProgramStart(block.startDate)
         return state.plans[planIndex]
+    }
+
+    /// Name the running main program; "" goes back to the automatic name. Only the title's own clock moves.
+    public static func renameActiveBlock(_ title: String, now: Double = LiftLogEnv.now()) {
+        var state = getPlanState()
+        guard let p = state.plans.firstIndex(where: { $0.status == .active }),
+              let b = state.plans[p].blocks.firstIndex(where: { $0.status == .active }) else { return }
+        state.plans[p].blocks[b].title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        state.plans[p].blocks[b].titleAt = now
+        savePlanState(state)
     }
 
     // MARK: Undoing a premature activation

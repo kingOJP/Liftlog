@@ -29,18 +29,22 @@ public struct PlannerInput: Codable, Hashable, Sendable {
     /// How long the athlete wants a workout to take. The days are cut to fit it,
     /// except on a plan run at its author's set counts. nil = not asked.
     public var sessionMinutes: Int?
+    /// Set for a program that runs beside the main one (SidePrograms): how many days
+    /// a week the main one takes. The program then has no weeks: every day is trained
+    /// every week, and nothing changes partway.
+    public var besideDays: Int?
 
     public init(goal: Goal, daysPerWeek: Int, weeks: Double, includeDeload: Bool, openWithRecovery: Bool, startDate: String,
                 notes: String = "", experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
                 priorityMuscles: [MuscleGroup]? = nil, injuries: String? = nil, injuryAreas: [InjuryArea]? = nil,
                 sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil, templateId: String? = nil,
-                previousTemplateId: String? = nil, barbell: Bool? = nil, sessionMinutes: Int? = nil) {
+                previousTemplateId: String? = nil, barbell: Bool? = nil, sessionMinutes: Int? = nil, besideDays: Int? = nil) {
         self.goal = goal; self.daysPerWeek = daysPerWeek; self.weeks = weeks; self.includeDeload = includeDeload
         self.openWithRecovery = openWithRecovery; self.startDate = startDate; self.notes = notes; self.experience = experience
         self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.injuries = injuries
         self.injuryAreas = injuryAreas; self.sport = sport; self.previousGoal = previousGoal; self.focusExerciseIds = focusExerciseIds
         self.templateId = templateId; self.previousTemplateId = previousTemplateId; self.barbell = barbell
-        self.sessionMinutes = sessionMinutes
+        self.sessionMinutes = sessionMinutes; self.besideDays = besideDays
     }
 }
 
@@ -68,6 +72,8 @@ public struct MuscleWeeklySets: Codable, Hashable, Sendable {
 
 public struct PlanProposal: Codable, Hashable, Sendable {
     public var input: PlannerInput
+    /// What the athlete called it in the review, if anything.
+    public var title: String?
     public var confidence: PlannerConfidence
     public var splitName: String
     public var splitReason: String
@@ -835,6 +841,7 @@ public enum Planner {
         let repeating = template != nil && input.previousTemplateId == template?.id
         var days: [WorkoutDay] = []
         var decisions: [ExerciseDecision] = []
+        let beside = input.besideDays != nil
         // Changes the plan's author makes partway; dated once the phases are known
         var authored: [(day: Int, exercise: Int, later: SetVariation)] = []
         for (i, template) in dayTemplates.enumerated() {
@@ -864,7 +871,7 @@ public enum Planner {
                 decisions.append(ExerciseDecision(exerciseId: picked.profile.id, name: picked.profile.name, dayId: dayId,
                                                   status: ctx.currentIds.contains(picked.profile.id) ? .kept : .new, reason: picked.reason))
             }
-            days.append(WorkoutDay(id: dayId, label: "Day \(dayId)", muscleGroups: template.title, exercises: exercises, phases: template.phases))
+            days.append(WorkoutDay(id: dayId, label: "Day \(dayId)", muscleGroups: template.title, exercises: exercises, phases: beside ? nil : template.phases))
         }
 
         var displaced = currentOrder.filter { ctx.review.contains($0) && !ctx.used.contains($0) }
@@ -925,7 +932,7 @@ public enum Planner {
         }
 
         let change = stimulusChange(days, currentProgram, input.goal, input.previousGoal)
-        var phasePlan = buildPhases(input, previousRetro, change, template)
+        var phasePlan = beside ? SportPhases(phases: [.accumulation], notes: [], warnings: []) : buildPhases(input, previousRetro, change, template)
         warnings += phasePlan.warnings
 
         // A sport block's few sets each have a job already, so it gets no variations.
@@ -982,13 +989,23 @@ public enum Planner {
             guidance.notes.append("\(listOf(onMax)) \(onMax.count == 1 ? "runs" : "run") on percentages of your one-rep max. Enter yours under 1RMs & goals before you start; without one, the coach uses your logged sets, or your first session.")
         }
 
+        // A sport's hours cap the lifting week, and both programs draw on it
+        if let main = input.besideDays, let s = input.sport {
+            let total = main + days.count
+            let most = Sports.liftBudget(s, total, input.experience).days
+            let sport = Sports.sportLabel(s.sport).lowercased()
+            if total > most {
+                warnings.append("With your main program this makes \(total) lifting days a week. Next to your \(sport), \(most) is about what you can recover from, so drop a day if your \(sport) starts to suffer.")
+            }
+        }
+
         return PlanProposal(input: input, confidence: confidence, splitName: split.name, splitReason: split.reason,
                             phases: phasePlan.phases, phaseNotes: phasePlan.notes, days: days, decisions: decisions,
                             guidanceNotes: guidance.notes, muscleWeeklySets: muscleWeeklySets, longestWorkout: longestWorkout,
-                            intent: asWritten
+                            intent: beside ? besideIntent : asWritten
                                 ? "\(phasePlan.phases.count) weeks of \(template!.name), run close to the way it was written."
                                 : intentFor(input, split.name, phasePlan.phases),
-                            progression: template?.progression != nil
+                            progression: beside ? besideProgression : template?.progression != nil
                                 ? planProgression(template!, days, phasePlan.phases, repeating)
                                 : progressionFor(input.goal, phasePlan.phases, input.experience, input.sport),
                             warnings: warnings)
@@ -1149,6 +1166,9 @@ public enum Planner {
             if trimmed == nil { return }
         }
     }
+
+    static let besideIntent = "It runs beside your main program until you stop it. It has no weeks: you train every day of it every week, and it carries on when a block starts, eases off or ends."
+    static let besideProgression = "Hit the top of the rep range on every set and the coach adds weight or reps next time; miss the bottom and it eases you back. Your sets stay the way you planned them."
 
     static func intentFor(_ input: PlannerInput, _ splitName: String, _ phases: [PhaseKind]) -> String {
         let weeks = phases.count
