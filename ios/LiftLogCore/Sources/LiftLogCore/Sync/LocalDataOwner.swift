@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// sync.ts `ensureLocalDataOwner`: which account the data on THIS device belongs
 /// to. Signing in with a different account must wipe the previous account's
@@ -54,10 +57,32 @@ extension SyncStatus {
         !authExpired && lastError != nil && (lastSuccessAt == nil || (lastErrorAt ?? 0) > lastSuccessAt!)
     }
 
-    /// syncStatus.ts `describeSyncStatus`.
+    /// What a request that never reached the server is recorded as.
+    static let unreachable = "Can't reach the server. Your workouts are saved on this phone and will upload when you're back online."
+
+    /// A thrown sync error in words a person can read. Printing the error itself
+    /// put a screenful of NSError internals on Today.
+    static func message(for error: Error) -> String {
+        if let url = error as? URLError {
+            // Leaving the app cancels a sync in flight; that says nothing about the server.
+            return url.code == .cancelled ? "it was interrupted and will try again" : unreachable
+        }
+        switch error {
+        case LiftLogAPIError.http(let status, _): return "the server answered with error \(status)"
+        case LiftLogAPIError.nonJSON, is DecodingError: return "the server's answer couldn't be read"
+        case let sql as SQLiteError: return sql.description
+        default: return error.localizedDescription
+        }
+    }
+
+    /// syncStatus.ts `describeSyncStatus`, except that an unreachable server gets its own sentence.
     public func describe(now: Double = LiftLogEnv.now()) -> String {
         if authExpired { return "Signed out — sign in again to keep syncing" }
-        if let err = lastError, lastSuccessAt == nil || (lastErrorAt ?? 0) > lastSuccessAt! { return "Sync failing — \(err)" }
+        if let err = lastError, lastSuccessAt == nil || (lastErrorAt ?? 0) > lastSuccessAt! {
+            guard err == Self.unreachable else { return "Sync failing — \(err)" }
+            // Before the first download the workouts are in the account, not on this phone.
+            return accountNotLoaded ? "Can't reach the server. Check your connection and try again." : err
+        }
         guard let last = lastSuccessAt else { return "Not synced yet" }
         let mins = Int((Swift.max(0, now - last) / 60_000).rounded())
         let when = mins < 1 ? "just now" : mins < 60 ? "\(mins) min ago"

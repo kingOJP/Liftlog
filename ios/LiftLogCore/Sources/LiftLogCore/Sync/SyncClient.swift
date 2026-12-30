@@ -170,7 +170,7 @@ public final class SyncClient: @unchecked Sendable {
     /// it and the background tick retries, instead of looking synced.
     public func markSyncFailed(_ error: Error) {
         var s = status
-        s.lastError = (error as? LocalizedError)?.errorDescription ?? "\(error)"
+        s.lastError = SyncStatus.message(for: error)
         s.lastErrorAt = LiftLogEnv.now()
         status = s
     }

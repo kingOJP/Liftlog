@@ -489,7 +489,8 @@ the target automatically. No UI dependency beyond SwiftUI + Swift Charts.
   `reconcileActiveProgram` → `ensureWeekAnchor` → push. `backgroundPull()` runs on every
   foreground and every 60 s; `localChanged()` marks `hasUnpushed` and pushes now, and a failed
   push is retried by the next tick (never waits for a cold start). Thrown sync errors go
-  through `SyncClient.markSyncFailed` so Today/Settings show them.
+  through `SyncClient.markSyncFailed` so Today/Settings show them, in plain words
+  (`SyncStatus.message(for:)`; never print a raw error there).
 - Screens: `SignInView` (Apple + Google, link-required prompt, explicit "I'm new"; a
   `#if DEBUG` "Explore without an account" entry for the Simulator — nothing syncs without a
   user), `TodayView` (week header, coach Next up card, resume-draft card, account-not-loaded

@@ -146,6 +146,39 @@ final class StoreMaintenanceTests: XCTestCase {
         XCTAssertNotNil(client.currentStatus.lastError)
         XCTAssertTrue(client.currentStatus.accountNotLoaded)
     }
+
+    /// Today and Settings show this text as is, so it must never be a raw error dump.
+    func testSyncFailuresReadAsPlainWords() throws {
+        let store = try LiftLogStore()
+        LiftLogEnv.store = store
+        let client = SyncClient(baseURL: URL(string: "https://liftlog.test")!, store: store, tokens: InMemoryTokenStore("t"))
+        func shown(_ error: Error, pulledBefore: Bool = true) -> String {
+            store.setJSON(SyncStatus(lastSuccessAt: pulledBefore ? 1 : nil, lastPullAt: pulledBefore ? 1 : nil, hasUnpushed: true, authExpired: false),
+                          StorageKey.syncStatus)
+            client.markSyncFailed(error)
+            XCTAssertTrue(client.currentStatus.syncTrouble)
+            XCTAssertTrue(client.currentStatus.hasUnpushed, "a failure never forgets the pending upload")
+            return client.currentStatus.describe()
+        }
+        let offline = "Can't reach the server. Your workouts are saved on this phone and will upload when you're back online."
+        #if canImport(Darwin)
+        // The refused connection from the field report, as iOS delivers it: an NSError with its details attached.
+        let refused = NSError(domain: NSURLErrorDomain, code: NSURLErrorCannotConnectToHost,
+                              userInfo: [NSLocalizedDescriptionKey: "Could not connect to the server.", "_kCFStreamErrorCodeKey": 61])
+        XCTAssertEqual(shown(refused), offline)
+        #endif
+        for code in [URLError.Code.cannotConnectToHost, .notConnectedToInternet, .timedOut, .networkConnectionLost, .cannotFindHost] {
+            XCTAssertEqual(shown(URLError(code)), offline)
+        }
+        XCTAssertEqual(shown(URLError(.cannotConnectToHost), pulledBefore: false), "Can't reach the server. Check your connection and try again.",
+                       "nothing has been downloaded yet, so nothing is promised to be on the phone")
+        XCTAssertEqual(shown(URLError(.cancelled)), "Sync failing — it was interrupted and will try again")
+        XCTAssertEqual(shown(LiftLogAPIError.http(500, "{\"error\":\"boom\"}")), "Sync failing — the server answered with error 500")
+        XCTAssertEqual(shown(LiftLogAPIError.nonJSON), "Sync failing — the server's answer couldn't be read")
+        XCTAssertThrowsError(try JSONDecoder().decode([Int].self, from: Data("{}".utf8))) {
+            XCTAssertEqual(shown($0), "Sync failing — the server's answer couldn't be read")
+        }
+    }
 }
 
 /// Stage 0: when each set was logged. Additive on every layer — the SQLite column,
