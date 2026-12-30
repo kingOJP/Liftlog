@@ -178,6 +178,8 @@ export interface SuggestOptions {
    * "Search all exercises" is always there for anything this hides.
    */
   experience?: ExperienceLevel;
+  /** their best level at any lifting goal, when that is higher (levelForExercise) */
+  lifting?: ExperienceLevel;
   /**
    * What they can train with (planStore.getGear, or the wizard's own answers):
    * nothing outside it is suggested, and a bodyweight plan stays bodyweight.
@@ -210,7 +212,7 @@ export function suggestReplacements(
     const candMuscles = [cand.primaryMuscle!, ...cand.secondaryMuscles];
     if (!candMuscles.includes(targetProfile.primaryMuscle)) continue;
     if (opts.regression && DIFFICULTY_RANK[cand.difficulty] > DIFFICULTY_RANK[targetProfile.difficulty]) continue;
-    if (opts.experience && !withinLevel(cand.id, opts.experience)
+    if (opts.experience && !withinLevel(cand.id, opts.experience, opts.lifting)
       && ![cand.id, ...cand.prerequisites].some(id => ctx.loggedIds.has(id))) continue;
 
     const factors = scoreCandidate(cand, ctx);

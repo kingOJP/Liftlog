@@ -25,10 +25,10 @@ struct PlanSetupView: View {
 
     // ── The question flow ──
     enum Question: Hashable {
-        case goal, experience, trainingAge, days, time, equipment, barbell, injuries, priority, schedule, startDate
+        case goal, experience, days, time, equipment, barbell, injuries, priority, schedule, startDate
         case sport, sportEvent, raceProximity, sportLoad, weakLink, niggles, sportWeeks
     }
-    private static let baseOrder: [Question] = [.goal, .experience, .trainingAge, .days, .time, .equipment, .barbell, .injuries, .priority, .schedule, .startDate]
+    private static let baseOrder: [Question] = [.goal, .experience, .days, .time, .equipment, .barbell, .injuries, .priority, .schedule, .startDate]
     // Supporting another sport asks a different set of questions (see the web
     // wizard): the sport and its hours set the ceiling, the distance sets the
     // rep ranges, race proximity sets how much of the block builds vs holds.
@@ -50,9 +50,6 @@ struct PlanSetupView: View {
     // Minutes a workout may take. The last one never cuts anything, so it reads as
     // "no limit"; a sport block sets its own short sessions and doesn't ask.
     private static let timeOptions: [(String, Int)] = [("30 min", 30), ("45 min", 45), ("1 hour", 60), ("75 min", 75), ("As long as it takes", 120)]
-    private static let trainingAgeOptions: [(String, Double)] = [
-        ("Just starting", 0), ("< 6 months", 3), ("6–12 months", 9), ("1–2 years", 18), ("2–5 years", 42), ("5+ years", 72),
-    ]
     private static let priorityOptions: [(String, [MuscleGroup])] = [
         ("Chest", [.chest]), ("Back", [.upperBack, .lats]), ("Shoulders", [.delts]), ("Arms", [.biceps, .triceps]),
         ("Quads", [.quads]), ("Hamstrings", [.hamstrings]), ("Glutes", [.glutes]), ("Calves", [.calves]), ("Core", [.abs, .obliques]),
@@ -77,8 +74,9 @@ struct PlanSetupView: View {
     @State private var goal: Goal = .hypertrophy
     /// What the program is called; nil until typed. Planning on with the same goal keeps the name.
     @State private var typedTitle: String?
-    @State private var experience: ExperienceLevel = .beginner
-    @State private var trainingAgeMonths: Double?
+    /// One answer per goal (Goal.rawValue). A goal never planned before has none, so
+    /// nothing is marked: the level from another goal is not a guess worth offering.
+    @State private var levels: [String: ExperienceLevel] = [:]
     @State private var daysPerWeek = 3
     @State private var sessionMinutes = 60
     @State private var equipment: EquipmentAccess = .fullGym
@@ -88,8 +86,8 @@ struct PlanSetupView: View {
     @State private var injuryAreas: [InjuryArea] = []
     @State private var priorityMuscles: [MuscleGroup] = []
     @State private var weeks = Planner.defaultBlockWeeks()
-    @State private var includeDeload = true
-    @State private var deloadTouched = false
+    /// nil = not touched, so the default follows the level answered in this run
+    @State private var deloadChoice: Bool?
     @State private var startDate = Date()
     @State private var sport = PlanMath.defaultSportContext()
 
@@ -111,6 +109,11 @@ struct PlanSetupView: View {
     struct ReviewDecision: Hashable { var badge: String; var tone: Color; var reason: String }
     struct SlotRef: Identifiable, Hashable { let dayId: Int; let exerciseId: String; var id: String { "\(dayId):\(exerciseId)" } }
     struct AddTarget: Identifiable { let dayId: Int; let replacing: String?; var id: String { "\(dayId):\(replacing ?? "+")" } }
+
+    private var experience: ExperienceLevel { levels[goal.rawValue] ?? .beginner }
+    private var lifting: ExperienceLevel? { PlanMath.liftingExperience(levels) }
+    private var liftsAlready: Bool { (lifting ?? .beginner) != .beginner }
+    private var includeDeload: Bool { deloadChoice ?? (experience != .beginner) }
 
     private var order: [Question] {
         allQuestions.filter { ($0 != .injuries || Self.asksInjuries) && !(second && Self.blockOnlyQuestions.contains($0)) }
@@ -137,8 +140,9 @@ struct PlanSetupView: View {
         guard goal == .sportSupport else {
             // Beginners start on machines and dumbbells. One who already knows the
             // barbell lifts has other plans open to them, so they are asked, but
-            // only when one of those plans fits the rest of their answers.
-            let ask = experience == .beginner && PlanTemplates.barbellPlanFor(goal, equipment, sessionMinutes)
+            // only when one of those plans fits the rest of their answers and no
+            // other goal's answer settles it.
+            let ask = experience == .beginner && !liftsAlready && PlanTemplates.barbellPlanFor(goal, equipment, sessionMinutes)
             return ask ? Self.baseOrder : Self.baseOrder.filter { $0 != .barbell }
         }
         // Triathlon is the only multi-sport event, so the only one with a weak link.
@@ -174,8 +178,7 @@ struct PlanSetupView: View {
         didLoad = true
         let wanted = activeGoal ?? .hypertrophy
         goal = !second && taken(wanted) == nil ? wanted : goals.first { taken($0) == nil } ?? wanted
-        experience = saved.experience
-        trainingAgeMonths = saved.trainingAgeMonths
+        levels = PlanStore.getExperienceAnswers()
         daysPerWeek = second ? 2 : saved.daysPerWeek
         sessionMinutes = saved.sessionMinutes ?? 60
         equipment = saved.equipment
@@ -183,7 +186,6 @@ struct PlanSetupView: View {
         injuries = saved.injuries
         injuryAreas = saved.injuryAreas ?? []
         priorityMuscles = saved.priorityMuscles
-        includeDeload = saved.experience != .beginner
         sport = saved.sport ?? PlanMath.defaultSportContext()
         startDate = Fmt.date(PlanMath.parsePlanDate(replaceCurrent ? PlanMath.nextMonday() : PlanMath.nextBlockStart(runningBlock)) ?? LiftLogEnv.now())
         snapshot = model.snapshot()
@@ -214,10 +216,10 @@ struct PlanSetupView: View {
     private func buildProfile() -> TrainingProfile {
         var p = saved
         // The second program's own answers (days, time, equipment, muscles) must not
-        // become the main program's. Only what is true of the athlete is kept.
+        // become the main program's. Only what is true of the athlete is kept, and the
+        // level only for the goal it was asked about.
+        p.experienceByGoal = levels.merging([goal.rawValue: experience]) { _, new in new }
         if second {
-            p.experience = experience
-            p.trainingAgeMonths = trainingAgeMonths
             if goal == .sportSupport { p.sport = sportContext() }
             return p
         }
@@ -229,7 +231,6 @@ struct PlanSetupView: View {
         if goal != .sportSupport { p.sessionMinutes = sessionMinutes }
         p.daysPerWeek = daysPerWeek
         p.experience = experience
-        p.trainingAgeMonths = trainingAgeMonths
         p.priorityMuscles = priorityMuscles
         // Kept once set, even when the next block is a lifting block.
         if goal == .sportSupport { p.sport = sportContext() }
@@ -260,18 +261,17 @@ struct PlanSetupView: View {
     }
 
     private func generate() {
-        let profile = buildProfile()
-        let effExp = Experience.effectiveExperience(profile, snapshot)
+        let knowsBarbell = barbell == true || liftsAlready
         let input = PlannerInput(
             goal: goal, daysPerWeek: daysPerWeek, weeks: Double(weeks),
             includeDeload: includeDeload, openWithRecovery: openWithRecovery, startDate: startDateValue,
-            experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
+            experience: experience, lifting: lifting, equipmentAccess: equipment, priorityMuscles: priorityMuscles,
             injuries: Self.asksInjuries ? injuries.trimmingCharacters(in: .whitespacesAndNewlines) : nil,
             injuryAreas: Self.asksInjuries ? injuryAreas : nil,
             // A main program built around a sport already counts its hours
             sport: goal == .sportSupport ? sportContext() : second && activeGoal == .sportSupport ? saved.sport : nil,
             previousGoal: second ? nil : activeGoal,
-            previousTemplateId: second ? nil : PlanStore.getLatestTemplateId(), barbell: barbell == true ? true : nil,
+            previousTemplateId: second ? nil : PlanStore.getLatestTemplateId(), barbell: knowsBarbell ? true : nil,
             sessionMinutes: goal == .sportSupport ? nil : sessionMinutes, besideDays: second ? model.program.count : nil)
         // A second program is planned from nothing: the main one's lifts and last review aren't its own.
         let current = second ? [] : model.program, retro = second ? nil : plannerRetro, phaseOf = PlanStore.getPhaseResolver()
@@ -281,7 +281,7 @@ struct PlanSetupView: View {
         // The recommended plan and the two others, built up front so choosing
         // between them is instant. A sport-support block has only the one.
         options = PlanTemplates.choices(TemplateQuery(
-            goal: goal, daysPerWeek: daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles: priorityMuscles, barbell: barbell,
+            goal: goal, daysPerWeek: daysPerWeek, experience: experience, equipmentAccess: equipment, priorityMuscles: priorityMuscles, barbell: knowsBarbell,
             sessionMinutes: sessionMinutes, beside: second
         )).map { c in
             var i = input
@@ -290,7 +290,7 @@ struct PlanSetupView: View {
             return PlanOption(note: c.note, proposal: build(i))
         }
         if options.isEmpty { options = [PlanOption(note: nil, proposal: build(input))] }
-        planExperience = effExp
+        planExperience = experience
         showOthers = false
         review(0)
         withAnimation(.snappy) { stage = .structure }
@@ -335,7 +335,7 @@ struct PlanSetupView: View {
 
     // MARK: Questions stage
 
-    private var isOptional: Bool { [.trainingAge, .injuries, .priority, .niggles].contains(question) }
+    private var isOptional: Bool { [.injuries, .priority, .niggles].contains(question) }
     private var needsContinue: Bool { [.injuries, .priority, .schedule, .startDate, .niggles, .sportWeeks].contains(question) }
 
     private var questionStage: some View {
@@ -391,25 +391,19 @@ struct PlanSetupView: View {
                     .font(.subheadline).foregroundStyle(Theme.muted).frame(maxWidth: .infinity, minHeight: 44)
             }
         case .experience:
-            header("How long have you been lifting?", "It changes how hard and how heavy your plan starts.")
+            let asked = PlanMath.experienceQuestion(goal)
+            header(asked.title, asked.subtitle)
             ForEach(PlanMath.experienceLevels, id: \.id) { x in
-                option(x.label, x.blurb, active: experience.rawValue == x.id) {
-                    pick {
-                        guard let v = ExperienceLevel(rawValue: x.id) else { return }
-                        if !deloadTouched { includeDeload = v != .beginner }
-                        experience = v
-                    }
+                option(x.label, asked.blurbs[x.id] ?? "", active: levels[goal.rawValue]?.rawValue == x.id) {
+                    pick { if let v = ExperienceLevel(rawValue: x.id) { levels[goal.rawValue] = v } }
                 }
             }
             if let snapshot, !snapshot.sessions.isEmpty {
-                let inferred = Experience.inferExperience(snapshot).level
+                let inferred = Experience.inferExperience(Experience.trainedFor(snapshot, goal, PlanStore.getPlanState())).level
                 if rank(inferred) > rank(experience) {
-                    note("Heads up — your logged training looks more like \(PlanMath.experienceLabel(inferred)). Pick what feels right; the coach will meet you where your data is either way.")
+                    note("Heads up: the training you've logged for this goal looks more like \(PlanMath.experienceLabel(inferred)). Pick what feels right.")
                 }
             }
-        case .trainingAge:
-            header("Roughly how much of that was consistent?", "A ballpark is fine — it fine-tunes your starting point.", optional: true)
-            chipGrid(Self.trainingAgeOptions.map { o in (o.0, trainingAgeMonths == o.1, { pick { trainingAgeMonths = o.1 } }) })
         case .days:
             header(second ? "How many days a week for this program?" : "How many days a week can you train?",
                    second ? "On top of the \(Fmt.plural(model.program.count, "day")) in your main program." : "Be honest — the best plan is the one you'll actually keep.")
@@ -460,7 +454,7 @@ struct PlanSetupView: View {
         case .schedule:
             header("How long should this block run?", "A block is one focused training cycle before you reassess.")
             chipGrid(Self.weekOptions.map { n in ("\(n) wk", weeks == n, { weeks = n }) })
-            Toggle("End with a deload (recovery) week", isOn: Binding(get: { includeDeload }, set: { deloadTouched = true; includeDeload = $0 }))
+            Toggle("End with a deload (recovery) week", isOn: Binding(get: { includeDeload }, set: { deloadChoice = $0 }))
                 .tint(Theme.accent).foregroundStyle(Theme.text).padding(.top, 4)
             if experience == .beginner {
                 hint("As a beginner you can skip planned deloads for a while — steady weekly progress is the whole game early on.")
@@ -759,7 +753,7 @@ struct PlanSetupView: View {
         let allIds = Set(days.flatMap { $0.exercises.map(\.id) })
         let gear = Gear(access: equipment, only: PlanTemplates.template(proposal?.input.templateId)?.only)
         let suggestions: [ReplacementSuggestion] = (day != nil && ex != nil)
-            ? Array(Substitution.suggestReplacements(ex!, day!, snapshot, limit: 5, goal: goal, experience: experience, gear: gear).filter { !allIds.contains($0.exercise.id) }.prefix(3))
+            ? Array(Substitution.suggestReplacements(ex!, day!, snapshot, limit: 5, goal: goal, experience: experience, lifting: lifting, gear: gear).filter { !allIds.contains($0.exercise.id) }.prefix(3))
             : []
         return NavigationStack {
             List {

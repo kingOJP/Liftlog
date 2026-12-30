@@ -20,6 +20,18 @@ extension PlanStore {
         savePlanState(state)
     }
 
+    /// Raise (or change) the level for one goal; the answers for the others stand.
+    /// `profile.experience` follows the main program: it is what a goal nobody asked
+    /// about falls back to, and all an older client reads.
+    public static func saveExperience(_ goal: Goal, _ level: ExperienceLevel, now: Double = LiftLogEnv.now()) {
+        var p = getProfileOrDefault()
+        var answers = getExperienceAnswers()
+        answers[goal.rawValue] = level
+        if goal == getPlannedGoal() { p.experience = level }
+        p.experienceByGoal = answers
+        saveTrainingProfile(p, now: now)
+    }
+
     // MARK: Strength records (1RMs + goals)
 
     static func updateStrength(_ mutate: (inout StrengthState) -> Void, now: Double) {

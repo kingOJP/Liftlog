@@ -123,13 +123,33 @@ public enum Catalog {
         catalogDefFor(id) == nil ? nil : difficultyFor(id).rawValue.capitalized
     }
 
+    static let functionalPatterns: Set<MovementPattern> = [.antiRotation, .carry, .jump, .olympicLift, .plank, .rotation]
+    static let functionalIds: Set<String> = [
+        "dumbbell-step-up", "kettlebell-swing", "lateral-lunges", "pistol-squat", "single-leg-calf-raise", "single-leg-rdl",
+    ]
+    static let functionalPlanGymLifts: Set<String> = ["landmine-squat", "single-arm-landmine-row"]
+
+    /// Balance, power and trunk control more than load — see `isFunctional` in exercises.ts.
+    public static func isFunctional(_ id: String) -> Bool {
+        guard let def = catalogDefFor(id), !functionalPlanGymLifts.contains(def.id) else { return false }
+        return selectionTier(def.id) == 2 || functionalIds.contains(def.id) || (def.workoutType.map { functionalPatterns.contains($0) } ?? false)
+    }
+
+    /// The level one exercise is judged at — see `levelForExercise` in exercises.ts. A gym
+    /// lift goes by the better of the two levels, a functional movement by `experience` alone.
+    public static func levelForExercise(_ id: String, _ experience: ExperienceLevel, _ lifting: ExperienceLevel?) -> ExperienceLevel {
+        guard let lifting, !isFunctional(id), Experience.rank[lifting]! > Experience.rank[experience]! else { return experience }
+        return lifting
+    }
+
     /// THE level gate — see `withinLevel` in exercises.ts. Beginners get
     /// beginner-rated exercises and no barbells; custom exercises always pass.
-    public static func withinLevel(_ id: String, _ experience: ExperienceLevel) -> Bool {
+    public static func withinLevel(_ id: String, _ experience: ExperienceLevel, _ lifting: ExperienceLevel? = nil) -> Bool {
         guard let def = catalogDefFor(id) else { return true }
-        if experience == .beginner && def.weightType == .barbell { return false }
+        let level = levelForExercise(id, experience, lifting)
+        if level == .beginner && def.weightType == .barbell { return false }
         let rank = difficultyFor(id).rank
-        switch experience {
+        switch level {
         case .beginner: return rank <= ExerciseDifficulty.beginner.rank
         case .intermediate: return rank <= ExerciseDifficulty.intermediate.rank
         case .advanced: return true

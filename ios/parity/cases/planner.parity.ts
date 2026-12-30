@@ -108,6 +108,13 @@ it('planner fixture', () => {
   for (const sport of [SPORT_TRI, SPORT_RUN, { ...SPORT_TRI, event: 'tri-sprint', load: 'low', proximity: 'far', niggles: ['achilles', 'shoulder'], weakLink: 'bike' } as SportContext])
     for (const days of [2, 3, 4]) for (const x of EXP) for (const weeks of [4, 8, 12])
       prop(`sport ${sport.event} ${days} ${x} ${weeks}`, input('sport-support', days, x, { sport, weeks }), weeks === 8 ? PROGRAM : [], weeks === 8);
+  // A level for the goal below their best at lifting: the gym lifts open up, the functional work doesn't
+  for (const x of ['beginner', 'intermediate'] as ExperienceLevel[]) for (const lifting of ['beginner', 'intermediate', 'advanced'] as ExperienceLevel[]) {
+    for (const goal of GOALS) for (const days of [2, 3, 4]) prop(`lifting ${lifting} ${goal} ${days} ${x}`, input(goal, days, x, { lifting }), [], false);
+    prop(`lifting ${lifting} run ${x}`, input('sport-support', 3, x, { lifting, sport: SPORT_RUN, weeks: 8 }), PROGRAM, true);
+    for (const t of PLAN_TEMPLATES) if (t.levels[x] && templateLayout(t, 3, x))
+      prop(`lifting ${lifting} template ${t.id} ${x}`, input(Object.keys(t.goals)[0] as Goal, 3, x, { lifting, templateId: t.id, barbell: lifting !== 'beginner' }), [], false);
+  }
   for (const t of PLAN_TEMPLATES) for (const days of [2, 3, 4, 5, 6]) for (const x of EXP) {
     if (!t.levels[x] || !templateLayout(t, days, x)) continue;
     const goal = Object.keys(t.goals)[0] as Goal;

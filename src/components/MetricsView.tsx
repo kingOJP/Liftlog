@@ -10,7 +10,7 @@ import {
   computeMuscleHeat, dateInputValue, defaultHeatRange, HEAT_PRESETS, presetCopy, previousWindow, rangeWindow,
 } from '../data/heatmap';
 import type { HeatPreset, HeatRange } from '../data/heatmap';
-import { getActivePhase, getGear, getTrainingGoal, getPhaseResolver, getProfileOrDefault, getCoachDecisions, getOneRepMax, getActiveWeek } from '../data/planStore';
+import { getActivePhase, getGear, getTrainingGoal, getExperience, getLiftingExperience, getPhaseResolver, getCoachDecisions, getOneRepMax, getActiveWeek } from '../data/planStore';
 import { rulesInForce } from '../data/loading';
 import { getRunningSidePrograms } from '../data/sidePrograms';
 import { STATUS_INFO } from '../data/progress';
@@ -90,14 +90,14 @@ export default function MetricsView({ program, onBack, onViewStrength }: Props) 
       setMetrics(m);
       setSnapshot(snap);
       if (m.exercises.length > 0) setSelectedExercise(m.exercises[0].exerciseId);
-      setCoaching(computeCoaching(program, snap, Date.now(), getActivePhase(), getTrainingGoal(), getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear(), getRunningSidePrograms()));
+      setCoaching(computeCoaching(program, snap, Date.now(), getActivePhase(), getTrainingGoal(), getPhaseResolver(), getExperience(), getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear(), getRunningSidePrograms(), getLiftingExperience()));
     });
     return () => { cancelled = true; };
   }, [program]);
 
   const goal = getTrainingGoal();
   // The weekly set band the heatmap judges against belongs to the active goal.
-  const band = volumeTargetFor(goal, getProfileOrDefault().experience);
+  const band = volumeTargetFor(goal, getExperience());
   const unit = unitLabelFor();
   const maxDate = dateInputValue(now);
   const copy = presetCopy(range.preset);

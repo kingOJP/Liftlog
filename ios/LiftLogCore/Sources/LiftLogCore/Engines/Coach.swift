@@ -61,7 +61,7 @@ public enum Coach {
     public static func computeProgramPlan(_ program: [WorkoutDay], _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now(),
                                           phase: PhaseKind? = nil, goal: Goal? = nil, phaseOf: PlanMath.PhaseResolver? = nil,
                                           experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
-                                          rulesRun: Bool = false, gear: Gear? = nil) -> ProgramPlan {
+                                          rulesRun: Bool = false, gear: Gear? = nil, lifting: ExperienceLevel? = nil) -> ProgramPlan {
         let declined = Set(decisions.filter { !$0.accepted }.map(\.key))
         let sessions = snap.sessions
         if PlanMath.isEasyPhase(phase) { return .empty }
@@ -140,7 +140,7 @@ public enum Coach {
                 if band.low - rate >= suggestGap {
                     let inProgram = Set(program.flatMap { $0.exercises.map(\.id) })
                     let pick = Catalog.exercises.first { $0.primaryMuscle == muscle && !inProgram.contains($0.id) && !ProgramStore.isRetiredExercise($0.id)
-                        && (experience == nil || Catalog.withinLevel($0.id, experience!)) && (gear?.fits($0.weightType, $0.equipment) ?? true) }
+                        && (experience == nil || Catalog.withinLevel($0.id, experience!, lifting)) && (gear?.fits($0.weightType, $0.equipment) ?? true) }
                     if let pick {
                         let shortest = program.jsSorted { a, b in
                             Double(a.exercises.reduce(0) { $0 + $1.sets } - b.exercises.reduce(0) { $0 + $1.sets })

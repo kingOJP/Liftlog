@@ -8,11 +8,11 @@ import {
 import type { BlockRetrospective, TrainingBlock, TrainingPlan } from '../data/plan';
 import {
   canDeferActiveBlock, completeActiveBlock, deferActiveBlockToNextWeek, getPlanState,
-  getProfileOrDefault, getStrengthState, getTrainingGoal, getTrainingProfile,
-  saveTrainingProfile, startPendingActivation, cancelPendingActivation, planHasChosenGoal, renameActiveBlock,
+  getExperience, getStrengthState, getTrainedGoals, getTrainingGoal, getTrainingProfile,
+  saveExperience, startPendingActivation, cancelPendingActivation, planHasChosenGoal, renameActiveBlock,
 } from '../data/planStore';
 import { computeBlockRetrospective } from '../data/retrospective';
-import { effectiveExperience, experienceSuggestion, experienceSuggestionText } from '../data/experience';
+import { experienceSuggestion, experienceSuggestionText } from '../data/experience';
 import { bestLoggedMax, currentMax, etaLabel, goalProgress, projectGoal, strengthTrend } from '../data/strength';
 import { getSidePrograms } from '../data/sidePrograms';
 import { getExerciseLibrary, getExerciseName, getStoredProgram } from '../data/programStore';
@@ -148,17 +148,17 @@ export default function JourneyView({ onBack, onPlanNew, onPlanSecond, onViewStr
     onChanged();
   }
 
-  // Experience is self-reported at onboarding but keeps learning from data.
-  // When logged training clearly outranks the stored level, offer the bump.
+  // The level for each goal is the athlete's own answer. When the training
+  // logged for the goal clearly outranks it, offer the bump.
   const profile = useMemo(() => getTrainingProfile(), [refresh]); // eslint-disable-line react-hooks/exhaustive-deps
   const expSuggestion = useMemo(
-    () => (profile ? experienceSuggestion(profile, snapshot) : null),
-    [profile, snapshot],
+    () => (profile ? experienceSuggestion(profile, snapshot, getTrainedGoals(), state) : null),
+    [profile, snapshot, state],
   );
 
   function acceptExperienceBump() {
-    if (!profile || !expSuggestion) return;
-    saveTrainingProfile({ ...profile, experience: expSuggestion.to });
+    if (!expSuggestion) return;
+    saveExperience(expSuggestion.goal, expSuggestion.to);
     setRefresh(r => r + 1);
     onChanged();
   }
@@ -185,7 +185,7 @@ export default function JourneyView({ onBack, onPlanNew, onPlanSecond, onViewStr
   // Strength targets: every 1RM goal with where the lifter stands against it.
   const strength = useMemo(() => getStrengthState(), [refresh]); // eslint-disable-line react-hooks/exhaustive-deps
   const targets = useMemo(() => {
-    const experience = effectiveExperience(getProfileOrDefault(), snapshot);
+    const experience = getExperience();
     const trainingGoal = getTrainingGoal();
     return strength.goals.map(goal => {
       const stored = strength.maxes.find(m => m.exerciseId === goal.exerciseId) ?? null;

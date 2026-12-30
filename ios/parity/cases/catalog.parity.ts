@@ -13,7 +13,7 @@ import {
 } from '../../../src/data/exercises';
 import type { ExerciseMetaOverride } from '../../../src/data/exercises';
 import { PROGRAM } from '../../../src/data/program';
-import { GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO } from '../../../src/data/plan';
+import { GOALS, EXPERIENCE_LEVELS, EXPERIENCE_QUESTIONS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO } from '../../../src/data/plan';
 import { regionFor, patternCategoryFor, unitLabel, MUSCLE_GROUPS, MOVEMENT_PATTERNS } from '../../../src/data/taxonomy';
 
 const q = (s: string | null | undefined): string => (s == null ? 'nil' : JSON.stringify(s));
@@ -47,8 +47,8 @@ function generateSwift(): string {
   lines.push('    ]', '');
   lines.push('    /// program.ts PROGRAM — the built-in sets/reps seed for the library.');
   lines.push(`    static let seedProgramJSON = #"""\n${JSON.stringify(PROGRAM)}\n"""#`);
-  const planTables = { GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO };
-  lines.push('    /// plan.ts label tables (GOALS, EXPERIENCE_LEVELS, …, PHASE_INFO).');
+  const planTables = { GOALS, EXPERIENCE_LEVELS, EXPERIENCE_QUESTIONS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO };
+  lines.push('    /// plan.ts label tables (GOALS, EXPERIENCE_QUESTIONS, …, PHASE_INFO).');
   lines.push(`    static let planTablesJSON = #"""\n${JSON.stringify(planTables)}\n"""#`);
   lines.push('}', '');
   return lines.join('\n');
@@ -85,8 +85,9 @@ it('catalog fixture', () => {
     }));
   }
   for (const x of ['beginner', 'intermediate', 'advanced'] as const) {
-    f.record(`within level ${x}`, 'withinLevel', [x], (level: typeof x) =>
-      [...EXERCISES.map(e => e.id), 'my-own-lift'].filter(id => withinLevel(id, level)));
+    for (const lifting of [undefined, 'beginner', 'intermediate', 'advanced'] as const)
+      f.record(`within level ${x} ${lifting}`, 'withinLevel', [x, lifting ?? null], (level: typeof x, best: typeof x | null) =>
+        [...EXERCISES.map(e => e.id), 'my-own-lift'].filter(id => withinLevel(id, level, best ?? undefined)));
   }
   for (const m of MUSCLE_GROUPS) f.record(`region ${m}`, 'regionFor', [m], regionFor);
   for (const p of MOVEMENT_PATTERNS) f.record(`category ${p}`, 'patternCategoryFor', [p], patternCategoryFor);

@@ -3,9 +3,10 @@ import { buildSnapshot, volumeTargetFor } from './analytics';
 import type { TrainingSnapshot } from './analytics';
 import type { Session, SetLog } from '../db/database';
 import type { WorkoutDay } from './program';
-import { EXERCISE_MAP, difficultyFor, onlyPlannedOnRequest, selectionTier, withinLevel } from './exercises';
+import { EXERCISE_MAP, difficultyFor, isFunctional, onlyPlannedOnRequest, selectionTier, withinLevel } from './exercises';
+import { planChoices } from './planTemplates';
 import type { BlockRetrospective } from './plan';
-import { validatePhases } from './plan';
+import { defaultSportContext, validatePhases } from './plan';
 import { buildPlanProposal, buildPhases, parseGuidance, stimulusChange } from './planner';
 import type { PlannerInput } from './planner';
 
@@ -646,6 +647,48 @@ describe('library expansion and the planner', () => {
     const p = buildPlanProposal(
       input({ experience: 'advanced', goal: 'strength', daysPerWeek: 4, focusExerciseIds: ['power-clean'] }), [], null);
     expect(p.days.flatMap(d => d.exercises).map(e => e.id)).toContain('power-clean');
+  });
+});
+
+describe('strong in the gym, new to functional work', () => {
+  const sport = { ...defaultSportContext(), sport: 'running' as const, event: 'run-half' as const };
+  const plan = (experience: PlannerInput['experience'], lifting?: PlannerInput['lifting']) =>
+    buildPlanProposal(input({ goal: 'sport-support', daysPerWeek: 3, experience, lifting, sport }), [], null).days.flatMap(d => d.exercises);
+
+  it('keeps the barbell lifts an advanced lifter knows, and starts the functional work easy', () => {
+    const exercises = plan('beginner', 'advanced');
+    const ids = exercises.map(e => e.id);
+    expect(ids).toEqual(expect.arrayContaining(['barbell-back-squat', 'romanian-deadlifts']));
+    expect(ids.filter(id => isFunctional(id) && !withinLevel(id, 'beginner'))).toEqual([]);
+  });
+
+  it('gives somebody new to both the beginner version of both', () => {
+    for (const lifting of [undefined, 'beginner'] as const) {
+      const ids = plan('beginner', lifting).map(e => e.id);
+      expect(ids.filter(id => !withinLevel(id, 'beginner'))).toEqual([]);
+    }
+  });
+
+  it('never lets a lower lifting level hold back the answer for the goal', () => {
+    expect(plan('advanced', 'beginner')).toEqual(plan('advanced'));
+  });
+
+  it('does the same for the functional strength goal, in the plan written for it', () => {
+    const query = { goal: 'athletic', daysPerWeek: 3, experience: 'beginner', barbell: true } as const;
+    const { templateId } = planChoices(query)[0];
+    expect(templateId).toBe('every-direction');
+    const lifts = (lifting?: PlannerInput['lifting']) =>
+      buildPlanProposal(input({ ...query, templateId: 'every-direction', lifting }), [], null).days.flatMap(d => d.exercises).map(e => e.id);
+    const strong = lifts('advanced');
+    expect(strong).toEqual(expect.arrayContaining(['zercher-squat', 'trap-bar-deadlift', 'weighted-pull-ups']));
+    expect(strong.filter(id => isFunctional(id) && !withinLevel(id, 'beginner'))).toEqual([]);
+    expect(lifts().filter(id => !withinLevel(id, 'beginner'))).toEqual([]);
+  });
+
+  it('opens the barbell to a bodybuilder who is new to strength, at beginner sets', () => {
+    const p = buildPlanProposal(input({ goal: 'strength', daysPerWeek: 3, experience: 'beginner', lifting: 'advanced' }), [], null);
+    const squat = p.days.flatMap(d => d.exercises).find(e => e.id === 'barbell-back-squat');
+    expect(squat).toMatchObject({ sets: 3, repLow: 5, repHigh: 8 });
   });
 });
 

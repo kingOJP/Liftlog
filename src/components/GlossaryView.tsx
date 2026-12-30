@@ -142,11 +142,7 @@ const GROUPS: Group[] = [
     terms: [
       {
         term: 'Experience level',
-        def: 'Beginner, intermediate or advanced. It shapes how the coach picks exercises and dials volume — beginners get simpler, safer movements and gentler progression.',
-      },
-      {
-        term: 'Training age',
-        def: 'Roughly how long you’ve been training consistently. Combined with your logged data, it helps the coach judge your true experience level.',
+        def: 'Beginner, intermediate or advanced, answered for the goal you are planning. You can be advanced at strength and a beginner at functional strength, and each plan uses its own answer. Beginners get simpler movements, fewer sets and gentler progression.',
       },
       {
         term: 'Priority muscles',

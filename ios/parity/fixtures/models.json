@@ -598,6 +598,10 @@
       "daysPerWeek": 3,
       "experience": "intermediate",
       "trainingAgeMonths": 18,
+      "experienceByGoal": {
+       "strength": "advanced",
+       "sport-support": "intermediate"
+      },
       "priorityMuscles": [
        "Upper Back",
        "Glutes"
@@ -1005,6 +1009,10 @@
      "daysPerWeek": 3,
      "experience": "intermediate",
      "trainingAgeMonths": 18,
+     "experienceByGoal": {
+      "strength": "advanced",
+      "sport-support": "intermediate"
+     },
      "priorityMuscles": [
       "Upper Back",
       "Glutes"

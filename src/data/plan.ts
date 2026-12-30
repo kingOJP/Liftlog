@@ -64,15 +64,76 @@ export function programKind(goal: Goal): ProgramKind {
 
 export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced';
 
-export const EXPERIENCE_LEVELS: { id: ExperienceLevel; label: string; blurb: string }[] = [
-  { id: 'beginner',     label: 'Beginner',     blurb: 'New to lifting, or back after a long time off — learning the movements' },
-  { id: 'intermediate', label: 'Intermediate', blurb: 'A year or two of consistent training — the big lifts feel familiar' },
-  { id: 'advanced',     label: 'Advanced',     blurb: 'Years under the bar — you know your body and progress is hard-won' },
+export const EXPERIENCE_LEVELS: { id: ExperienceLevel; label: string }[] = [
+  { id: 'beginner',     label: 'Beginner' },
+  { id: 'intermediate', label: 'Intermediate' },
+  { id: 'advanced',     label: 'Advanced' },
 ];
 
 export function experienceLabel(x: ExperienceLevel): string {
   return EXPERIENCE_LEVELS.find(e => e.id === x)?.label ?? x;
 }
+
+// The wizard's one experience question, asked about the goal being planned: years
+// of powerlifting say little about single-leg work, jumps and carries. The time
+// bands sit close to the ones the log is judged by (inferExperience).
+export interface ExperienceQuestion {
+  title: string;
+  subtitle: string;
+  blurbs: Record<ExperienceLevel, string>;
+}
+
+// The two goals that are about functional movement rather than lifting itself
+const FUNCTIONAL_GOALS: Goal[] = ['athletic', 'sport-support'];
+
+const FUNCTIONAL_BLURBS: ExperienceQuestion['blurbs'] = {
+  beginner: 'Less than 6 months of regular functional work, or back after a long break',
+  intermediate: 'About 6 months to 2 years of regular functional work',
+  advanced: 'More than 2 years of regular functional work',
+};
+
+const ANY_LIFTING_QUESTION: ExperienceQuestion = {
+  title: 'How long have you been lifting weights?',
+  subtitle: 'Any style counts, as long as it was regular.',
+  blurbs: {
+    beginner: 'Less than 6 months of regular lifting, or back after a long break',
+    intermediate: 'About 6 months to 2 years of regular lifting',
+    advanced: 'More than 2 years of regular lifting',
+  },
+};
+
+export const EXPERIENCE_QUESTIONS: Record<Goal, ExperienceQuestion> = {
+  strength: {
+    title: 'How long have you trained for strength?',
+    subtitle: 'Heavy sets of 1 to 6 reps on lifts like the squat, bench press and deadlift. Powerlifting counts. Bodybuilding and general gym work don’t.',
+    blurbs: {
+      beginner: 'Less than 6 months of regular heavy lifting, or back after a long break',
+      intermediate: 'About 6 months to 2 years of regular heavy lifting',
+      advanced: 'More than 2 years of regular heavy lifting, and new weight comes slowly',
+    },
+  },
+  hypertrophy: {
+    title: 'How long have you trained to build muscle?',
+    subtitle: 'Sets of about 6 to 15 reps taken close to failure, for every muscle. Bodybuilding counts.',
+    blurbs: {
+      beginner: 'Less than 6 months of regular training, or back after a long break',
+      intermediate: 'About 6 months to 2 years of regular training',
+      advanced: 'More than 2 years of regular training, and new muscle comes slowly',
+    },
+  },
+  'sport-support': {
+    title: 'How long have you done strength work for your sport?',
+    subtitle: 'Functional strength: single-leg lifts, jumps, carries and core work. Time in the sport itself doesn’t count, and neither does powerlifting or bodybuilding.',
+    blurbs: FUNCTIONAL_BLURBS,
+  },
+  athletic: {
+    title: 'How long have you done functional training?',
+    subtitle: 'Single-leg lifts, kettlebells, carries, and sideways or turning work. Powerlifting and bodybuilding don’t count.',
+    blurbs: FUNCTIONAL_BLURBS,
+  },
+  'fat-loss': ANY_LIFTING_QUESTION,
+  general: ANY_LIFTING_QUESTION,
+};
 
 export type EquipmentAccess = 'full-gym' | 'home-rack' | 'dumbbells-only' | 'minimal';
 
@@ -171,8 +232,11 @@ export interface TrainingProfile {
   equipment: EquipmentAccess;
   daysPerWeek: number;
   // ── Tier 2: calibration ──
-  /** self-reported at onboarding; the effective level maxes this with inference */
+  /** the main program's latest answer, and the level for a goal nobody asked about. Read a level through experienceFor() */
   experience: ExperienceLevel;
+  /** the answer for each goal the athlete has planned */
+  experienceByGoal?: Partial<Record<Goal, ExperienceLevel>>;
+  /** @deprecated no longer asked and never read; kept so stored profiles lose nothing */
   trainingAgeMonths?: number;
   /** weak points / muscles to bias volume toward */
   priorityMuscles: MuscleGroup[];
@@ -211,6 +275,30 @@ export function defaultTrainingProfile(): TrainingProfile {
     priorityMuscles: [],
     updatedAt: 0,
   };
+}
+
+/** The level to train someone at for a goal; the latest answer when that goal was never asked about. */
+export function experienceFor(profile: TrainingProfile, goal: Goal | null): ExperienceLevel {
+  return (goal && profile.experienceByGoal?.[goal]) || profile.experience;
+}
+
+/**
+ * Every goal's answer. A profile saved before the question was asked per goal
+ * holds one answer. It belongs to the goals being trained for (`goals`: the main
+ * program's and that of one beside it), and to General Fitness, whose question
+ * is still worded the way that one was.
+ */
+export function experienceAnswers(
+  profile: TrainingProfile | null, goals: Goal[],
+): Partial<Record<Goal, ExperienceLevel>> {
+  return profile?.experienceByGoal
+    ?? (profile ? Object.fromEntries(['general', ...goals].map(g => [g, profile.experience])) : {});
+}
+
+/** Their best answer among the goals that are about lifting itself; undefined when none was asked. */
+export function liftingExperience(answers: Partial<Record<Goal, ExperienceLevel>>): ExperienceLevel | undefined {
+  const levels = (Object.keys(answers) as Goal[]).filter(g => !FUNCTIONAL_GOALS.includes(g)).map(g => answers[g]);
+  return (['advanced', 'intermediate', 'beginner'] as const).find(x => levels.includes(x));
 }
 
 // ── Phases ────────────────────────────────────────────────────────────────────
@@ -495,22 +583,27 @@ export function blockPhaseAt(block: TrainingBlock, ts: number): PhaseKind | null
 }
 
 /**
- * A resolver over a whole journey: which phase was planned for the week a
- * session was logged in. This is how the progress engine knows that a session
- * in a deload, recovery or intro week was deliberately lighter — and must not
- * be read as the lifter getting weaker. The newest block containing `ts` wins
- * (a block started mid-week over the one it replaced).
+ * Which block a moment falls in, over a whole journey. The newest block
+ * containing `ts` wins (one started mid-week over the one it replaced).
  */
-export function phaseResolverFor(plans: TrainingPlan[]): PhaseResolver {
+export function blockResolverFor(plans: TrainingPlan[]): (ts: number) => TrainingBlock | null {
   const blocks = plans.flatMap(p => p.blocks)
     .filter(b => b.status !== 'pending')
     .sort((a, b) => blockAnchor(b).getTime() - blockAnchor(a).getTime());
+  return (ts: number) => blocks.find(b => blockPhaseAt(b, ts) != null) ?? null;
+}
+
+/**
+ * A resolver over a whole journey: which phase was planned for the week a
+ * session was logged in. This is how the progress engine knows that a session
+ * in a deload, recovery or intro week was deliberately lighter — and must not
+ * be read as the lifter getting weaker.
+ */
+export function phaseResolverFor(plans: TrainingPlan[]): PhaseResolver {
+  const blockOf = blockResolverFor(plans);
   return (ts: number) => {
-    for (const block of blocks) {
-      const phase = blockPhaseAt(block, ts);
-      if (phase) return phase;
-    }
-    return null;
+    const block = blockOf(ts);
+    return block && blockPhaseAt(block, ts);
   };
 }
 

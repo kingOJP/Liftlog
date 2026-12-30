@@ -55,7 +55,11 @@ public struct TrainingProfile: Codable, Hashable, Sendable {
     public var injuries: String
     public var equipment: EquipmentAccess
     public var daysPerWeek: Int
+    /// the latest answer, whichever goal it was for. Read a level through PlanMath.experienceFor
     public var experience: ExperienceLevel
+    /// the answer for each goal the athlete has planned, keyed by Goal.rawValue
+    public var experienceByGoal: [String: ExperienceLevel]?
+    /// no longer asked and never read; kept so stored profiles lose nothing
     public var trainingAgeMonths: Double?
     public var priorityMuscles: [MuscleGroup]
     public var injuryAreas: [InjuryArea]?

@@ -17,7 +17,8 @@ final class SubstitutionParityTests: XCTestCase {
             "suggestForLevel": { c in
                 let s: [Session]? = try c.arg(2), l: [SetLog]? = try c.arg(3)
                 let snap = s.flatMap { s in l.map { Analytics.buildSnapshot(s, $0) } }
-                return Substitution.suggestReplacements(try c.arg(0), try c.arg(1), snap, limit: 5, experience: try c.arg(4))
+                return Substitution.suggestReplacements(try c.arg(0), try c.arg(1), snap, limit: 5, experience: try c.arg(4),
+                                                        lifting: c.args.count > 5 ? try c.arg(5) : nil)
             },
         ])
     }
