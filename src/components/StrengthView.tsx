@@ -6,10 +6,9 @@ import type { TrainingSnapshot } from '../data/analytics';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { getExerciseMeta, unitFor } from '../data/exercises';
 import {
-  getOneRepMax, getProfileOrDefault, getStrengthGoal, getStrengthState, getTrainingGoal,
+  getExperience, getOneRepMax, getStrengthGoal, getStrengthState, getTrainingGoal,
   removeOneRepMax, removeStrengthGoal, saveOneRepMax, saveStrengthGoal,
 } from '../data/planStore';
-import { effectiveExperience } from '../data/experience';
 import { toPlanDate } from '../data/plan';
 import {
   FEASIBILITY_LABEL, bestLoggedMax, currentMax, etaLabel, goalProgress, pctOfMax,
@@ -182,7 +181,7 @@ function LiftRow({ exerciseId, max, goal, snapshot, onClick }: {
   const projection = goal && current
     ? projectGoal({
         current: current.value, target: goal.targetWeight,
-        experience: effectiveExperience(getProfileOrDefault(), snapshot),
+        experience: getExperience(),
         goal: getTrainingGoal(),
         trend: snapshot ? strengthTrend(snapshot, exerciseId) : null,
       })
@@ -242,7 +241,7 @@ function LiftEditor({ exerciseId, program, snapshot, onChanged, onPlanAround }: 
 
   const logged = snapshot ? bestLoggedMax(snapshot, exerciseId) : null;
   const trend = snapshot ? strengthTrend(snapshot, exerciseId) : null;
-  const experience = effectiveExperience(getProfileOrDefault(), snapshot);
+  const experience = getExperience();
   const trainingGoal = getTrainingGoal();
 
   const typedMax = fromDisplay(parseFloat(weight));

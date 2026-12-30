@@ -2,12 +2,12 @@
 import { it } from 'vitest';
 import { Fixture, DEFAULT_NOW } from '../harness';
 import {
-  GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO,
+  GOALS, EXPERIENCE_LEVELS, EXPERIENCE_QUESTIONS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO,
   goalLabel, experienceLabel, proximityLabel, enduranceHours, isEasyPhase, isOpenerPhase, parsePlanDate, toPlanDate,
   mondayOf, nextMonday, blockWeekIndex, blockLengthWeeks, blockEnded, blockEndTs, nextBlockStart, weeksCutShort, opensWithRecovery, blockPhaseAt, phaseResolverFor,
-  currentPhase, productiveWeeks, validatePhases, defaultSportContext, defaultTrainingProfile,
+  experienceAnswers, experienceFor, liftingExperience, currentPhase, productiveWeeks, validatePhases, defaultSportContext, defaultTrainingProfile,
 } from '../../../src/data/plan';
-import type { Goal, ExperienceLevel, RaceProximity, EnduranceLoad, PhaseKind, TrainingBlock, TrainingPlan } from '../../../src/data/plan';
+import type { Goal, ExperienceLevel, RaceProximity, EnduranceLoad, PhaseKind, TrainingBlock, TrainingPlan, TrainingProfile } from '../../../src/data/plan';
 
 const DAY = 86_400_000;
 const block = (over: Partial<TrainingBlock>): TrainingBlock => ({
@@ -27,9 +27,20 @@ const TIMES = [-30, -15, -1, 0, 1, 6, 13, 20, 27, 28, 60].map(d => DEFAULT_NOW +
 
 it('plan fixture', () => {
   const f = new Fixture('plan');
-  f.record('tables', 'tables', [], () => ({ GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO }));
+  f.record('tables', 'tables', [], () => ({ GOALS, EXPERIENCE_LEVELS, EXPERIENCE_QUESTIONS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS, PHASE_INFO }));
   for (const g of ['hypertrophy', 'strength', 'fat-loss', 'athletic', 'general', 'sport-support'] as Goal[]) f.record(`goal ${g}`, 'goalLabel', [g], goalLabel);
   for (const x of ['beginner', 'intermediate', 'advanced'] as ExperienceLevel[]) f.record(`exp ${x}`, 'experienceLabel', [x], experienceLabel);
+  const profiles: (TrainingProfile | null)[] = [
+    null, { ...defaultTrainingProfile(), experience: 'advanced' },
+    { ...defaultTrainingProfile(), experience: 'beginner', experienceByGoal: { strength: 'advanced', 'sport-support': 'beginner' } },
+    { ...defaultTrainingProfile(), experience: 'intermediate', experienceByGoal: { 'sport-support': 'advanced' } },
+    { ...defaultTrainingProfile(), experience: 'beginner', experienceByGoal: { athletic: 'advanced', general: 'intermediate' } },
+    { ...defaultTrainingProfile(), experience: 'beginner', experienceByGoal: { hypertrophy: 'intermediate', 'fat-loss': 'beginner' } },
+  ];
+  for (const [i, p] of profiles.entries()) for (const g of [['strength'], ['hypertrophy', 'athletic'], ['sport-support'], ['athletic', 'general'], []] as Goal[][])
+    f.record(`experience ${i} ${g}`, 'experience', [p, g], (pp: TrainingProfile | null, gg: Goal[]) => ({
+      level: experienceFor(pp ?? defaultTrainingProfile(), gg[0] ?? null), answers: experienceAnswers(pp, gg), lifting: liftingExperience(experienceAnswers(pp, gg)) ?? null,
+    }));
   for (const p of ['none', 'soon', 'mid', 'far'] as RaceProximity[]) f.record(`prox ${p}`, 'proximityLabel', [p], proximityLabel);
   for (const l of ['low', 'moderate', 'high', 'very-high'] as EnduranceLoad[]) f.record(`load ${l}`, 'enduranceHours', [l], enduranceHours);
   const ALL: (PhaseKind | null)[] = ['intro', 'recovery', 'accumulation', 'intensification', 'peak', 'deload', 'maintenance', 'race-week', null];

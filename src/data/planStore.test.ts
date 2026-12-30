@@ -24,6 +24,9 @@ import {
   getProfileOrDefault,
   getStrengthGoal,
   getStrengthState,
+  getExperience,
+  getLiftingExperience,
+  getTrainedGoals,
   getTrainingProfile,
   hasOnboarded,
   mergeServerPlanState,
@@ -31,6 +34,7 @@ import {
   reconcileActiveProgram,
   removeOneRepMax,
   removeStrengthGoal,
+  saveExperience,
   saveOneRepMax,
   saveStrengthGoal,
   saveTrainingProfile,
@@ -374,6 +378,56 @@ describe('training profile persistence', () => {
     // The profile has its own clock and leaves the document's alone — a
     // profile tap must not outrank a block activation made elsewhere (H4).
     expect(getPlanState().updatedAt).toBe(0);
+  });
+
+  it('trains each goal at its own answer, and keeps the others', () => {
+    saveTrainingProfile({ ...defaultTrainingProfile(), experience: 'beginner', experienceByGoal: { hypertrophy: 'advanced', 'sport-support': 'beginner' } }, 100);
+    activateProposal(makeProposal(), null, JUN1); // a muscle-growth block
+    expect(getExperience()).toBe('advanced');
+
+    saveExperience('sport-support', 'intermediate', 200);
+    expect(getExperience()).toBe('advanced');
+    expect(getTrainingProfile()?.experienceByGoal).toEqual({ hypertrophy: 'advanced', 'sport-support': 'intermediate' });
+  });
+
+  it('gives an answer from before the question was per goal to the goal being trained', () => {
+    saveTrainingProfile({ ...defaultTrainingProfile(), experience: 'advanced' }, 100);
+    activateProposal(makeProposal(), null, JUN1);
+    expect(getExperience()).toBe('advanced');
+
+    // Planning a strength block ahead as a beginner leaves the running block's level alone
+    saveExperience('strength', 'beginner', 200);
+    expect(getExperience()).toBe('advanced');
+    expect(getLiftingExperience()).toBe('advanced');
+  });
+
+  it('trains a second program at the answer for its own goal, and never moves the main one', () => {
+    saveTrainingProfile({ ...defaultTrainingProfile(), experience: 'advanced', experienceByGoal: { hypertrophy: 'advanced', athletic: 'beginner' } }, 100);
+    activateProposal(makeProposal(), null, JUN1);
+    const side = startSideProgram({ name: 'Movement', goal: 'athletic', equipment: 'full-gym' }, JUN1)!;
+    expect(getExperience(side)).toBe('beginner');
+    expect(getExperience()).toBe('advanced');
+    expect(getTrainedGoals()).toEqual(['hypertrophy', 'athletic']);
+
+    // Its level-up raises that goal and nothing else, on an older client too
+    saveExperience('athletic', 'intermediate', 200);
+    expect(getExperience(side)).toBe('intermediate');
+    expect(getExperience()).toBe('advanced');
+    expect(getTrainingProfile()?.experience).toBe('advanced');
+  });
+
+  it('gives an older answer to a second program that was already running, so planning on can’t change its level', () => {
+    saveTrainingProfile({ ...defaultTrainingProfile(), experience: 'advanced' }, 100);
+    activateProposal(makeProposal(), null, JUN1);
+    const side = startSideProgram({ name: 'Movement', goal: 'athletic', equipment: 'full-gym' }, JUN1)!;
+    saveExperience('hypertrophy', 'intermediate', 200);
+    expect(getExperience()).toBe('intermediate');
+    expect(getExperience(side)).toBe('advanced');
+  });
+
+  it('a second program built by hand has no goal of its own to level up', () => {
+    startSideProgram({ name: 'Mobility' }, JUN1);
+    expect(getTrainedGoals()).toEqual([]);
   });
 
   it('merges a newer server profile into a newer local plans document, and vice versa', () => {

@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { buildSnapshot } from './analytics';
+import { EXERCISES } from './exercises';
 import { computeProgramPlan, applyPlanToDay, MIN_SESSIONS_TO_ADAPT } from './coach';
 import type { Session, SetLog } from '../db/database';
 import type { WorkoutDay } from './program';
@@ -156,6 +157,19 @@ describe('applyPlanToDay', () => {
   });
 });
 
+
+describe('the level a gap is filled at', () => {
+  it('suggests a barbell lift to a strong lifter who is new to this goal, and an easier one to a new lifter', () => {
+    // Nothing recent enough to add a set to, so every short muscle gets a suggestion instead
+    const { sessions, setLogs } = makeSessions(8, 'cable-fly', 1);
+    const chestDay: WorkoutDay = { id: 2, label: 'Day 2', muscleGroups: 'Chest', exercises: [{ id: 'cable-fly', name: 'Cable Fly', sets: 3, repLow: 8, repHigh: 12 }] };
+    const suggest = (lifting?: 'advanced') => computeProgramPlan(
+      [chestDay], buildSnapshot(sessions, setLogs), NOW, null, 'hypertrophy', null, 'beginner', [], false, null, lifting).suggestions[0];
+    const named = (text: string) => EXERCISES.find(e => text.includes(`adding ${e.name} to`))!;
+    expect(named(suggest()).weightType).not.toBe('Barbell');
+    expect(named(suggest('advanced')).weightType).toBe('Barbell');
+  });
+});
 
 describe('coach decisions (audit F6/F15)', () => {
   it('stops proposing an adjustment the user declined for this block', () => {

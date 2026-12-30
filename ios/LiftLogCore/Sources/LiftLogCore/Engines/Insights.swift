@@ -59,10 +59,10 @@ public enum Insights {
                                        phase: PhaseKind? = nil, goal: Goal = .general, phaseOf: PlanMath.PhaseResolver? = nil,
                                        experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
                                        rulesRun: Bool = false, gear: Gear? = nil,
-                                       side: [SideProgram] = []) -> Coaching {
+                                       side: [SideProgram] = [], lifting: ExperienceLevel? = nil) -> Coaching {
         let sessions = snap.sessions
         let plan = Coach.computeProgramPlan(program, snap, now: now, phase: phase, goal: goal, phaseOf: phaseOf, experience: experience,
-                                             decisions: decisions, rulesRun: rulesRun, gear: gear)
+                                             decisions: decisions, rulesRun: rulesRun, gear: gear, lifting: lifting)
         let currentWeekStart = ProgramMath.startOfWeek(now)
         let band = Analytics.volumeTargetFor(goal, experience)
         let scheduled = program.filter { ProgramMath.dayInPhase($0, phase) }

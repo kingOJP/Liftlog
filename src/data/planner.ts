@@ -28,7 +28,7 @@ import { HIGH_VOLUME_BUFFER, MINUTES_PER_SET, SESSION_OVERHEAD_MIN, minutesFor }
 import { assessSnapshot, progressDirections } from './progress';
 import type { ExerciseProfile } from './substitution';
 import { candidateProfiles, profileFor } from './substitution';
-import { DIFFICULTY_RANK, EXERCISES, EXERCISE_MAP, onlyPlannedOnRequest, selectionTier, unitFor, withinLevel } from './exercises';
+import { DIFFICULTY_RANK, EXERCISES, EXERCISE_MAP, levelForExercise, onlyPlannedOnRequest, selectionTier, unitFor, withinLevel } from './exercises';
 import type {
   Goal, PhaseKind, BlockRetrospective, EquipmentAccess, ExperienceLevel, SportContext, InjuryArea, PhaseResolver,
 } from './plan';
@@ -58,8 +58,13 @@ export interface PlannerInput {
   startDate: string;          // yyyy-mm-dd
   notes: string;              // open-ended guidance, kept verbatim on the plan
   // ── Athlete profile (from the onboarding TrainingProfile) ──
-  /** effective experience — self-report maxed with data-driven inference */
+  /** what the athlete answered for this goal (EXPERIENCE_QUESTIONS) */
   experience: ExperienceLevel;
+  /**
+   * Their best level at any lifting goal (liftingExperience). It only decides which
+   * gym lifts suit them; the split, sets, reps and functional work follow `experience`.
+   */
+  lifting?: ExperienceLevel;
   /** structured equipment access; complements free-text notes for constraints */
   equipmentAccess?: EquipmentAccess;
   /** muscles to bias extra volume toward (weak points / priorities) */
@@ -472,8 +477,8 @@ function beginnerDaysWarning(daysPerWeek: number): string | undefined {
  * the first one, so it goes too when what is left is counted another way: 10
  * steps of an overhead march is not 10 seconds of a farmer carry.
  */
-function slotAtLevel(s: Slot, experience: ExperienceLevel): Slot {
-  const preferIds = s.preferIds?.filter(id => withinLevel(id, experience));
+function slotAtLevel(s: Slot, { experience, lifting }: PlannerInput): Slot {
+  const preferIds = s.preferIds?.filter(id => withinLevel(id, experience, lifting));
   const recounted = !!s.preferIds?.length && !!preferIds?.length && unitFor(s.preferIds[0]) !== unitFor(preferIds[0]);
   return { ...s, preferIds, ...(recounted ? { dose: undefined } : {}) };
 }
@@ -487,7 +492,7 @@ function templateSplit(t: PlanTemplate, input: PlannerInput): { name: string; re
     reason: t.source ? `${t.blurb} Based on ${t.source}.` : t.blurb,
     days: templateLayout(t, input.daysPerWeek, input.experience)!.map(day => ({
       ...day,
-      slots: day.slots.map(s => (s.heavy || s.loading ? s : slotAtLevel(s, input.experience))),
+      slots: day.slots.map(s => (s.heavy || s.loading ? s : slotAtLevel(s, input))),
     })),
     warning: input.experience === 'beginner' ? beginnerDaysWarning(input.daysPerWeek) : undefined,
   };
@@ -703,6 +708,7 @@ export function buildPhases(
 interface SelectCtx {
   goal: Goal;
   experience: ExperienceLevel;
+  lifting?: ExperienceLevel;
   byMuscle: Map<MuscleGroup, ExerciseProfile[]>;
   /**
    * Every candidate by id — lets a slot's preferIds reach past its muscle pool.
@@ -727,6 +733,8 @@ interface SelectCtx {
   barbell: boolean;
 }
 
+const levelOf = (p: ExerciseProfile, ctx: SelectCtx) => levelForExercise(p.id, ctx.experience, ctx.lifting);
+
 // Can this athlete be programmed this exercise right now? The exercise's level
 // decides (withinLevel), with the exceptions that are the athlete's own doing:
 // a goal lift, one they already train, or — barbells aside — one whose
@@ -736,10 +744,10 @@ function meetsSkillGate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): boolean
   if (ctx.focus.has(p.id) || ctx.loggedIds.has(p.id) || ctx.currentIds.has(p.id)) return true;
   // Chin-ups are rated intermediate, but any lift with prerequisites is still
   // earned by a beginner; none of them is rated beginner, so the level covers it.
-  if (withinLevel(p.id, ctx.experience)) return true;
+  if (withinLevel(p.id, ctx.experience, ctx.lifting)) return true;
   // A barbell plan is only built for a beginner who said they know the lifts
   if (ctx.template?.barbell && ctx.barbell && slot.loading && listPlace(p, slot, ctx) >= 0) return true;
-  if (ctx.experience === 'beginner') {
+  if (levelOf(p, ctx) === 'beginner') {
     return p.weightType !== 'Barbell' && p.prerequisites.some(id => ctx.loggedIds.has(id));
   }
   // An intermediate gets an advanced lift when the block is built on it (a
@@ -765,7 +773,7 @@ const BEGINNER_STARTERS: Array<{ muscle: MuscleGroup; patterns: MovementPattern[
 
 function startersFor(slot: Slot, ctx: SelectCtx): string[] {
   // A ready-made plan already says where a beginner starts
-  if (ctx.experience !== 'beginner' || ctx.template) return [];
+  if (ctx.experience !== 'beginner' || (ctx.lifting ?? 'beginner') !== 'beginner' || ctx.template) return [];
   // The assisted pull-up machine is the road to a first pull-up, so it leads
   // where pulling your own bodyweight is part of the goal, follows the
   // pull-down where the goal is muscle, and isn't suggested otherwise.
@@ -877,7 +885,7 @@ function scoreCandidate(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): number 
   // never turns a leg-extension slot into a lunge, or overrides a template's
   // own order of preference.
   const rank = DIFFICULTY_RANK[p.difficulty];
-  if (ctx.experience === 'beginner') {
+  if (levelOf(p, ctx) === 'beginner') {
     if (rank === DIFFICULTY_RANK.beginner) score += 14;
     else if (rank === DIFFICULTY_RANK.advanced && !ctx.focus.has(p.id)) score -= 16;
   } else if (!slot.preferIds && (!slot.patterns || slot.patterns[0] === p.workoutType)) {
@@ -920,7 +928,7 @@ function reasonFor(p: ExerciseProfile, slot: Slot, ctx: SelectCtx): string {
     if (ctx.trendUp.has(p.id)) return 'Brought back — it was producing progress when you last trained it.';
     return 'You\'ve trained it before, so its progression history carries straight over.';
   }
-  if (ctx.experience === 'beginner' && p.difficulty === 'beginner') {
+  if (levelOf(p, ctx) === 'beginner' && p.difficulty === 'beginner') {
     return `Beginner-friendly ${slot.muscle} work — easy to learn and load safely while you build a base.`;
   }
   const pattern = p.workoutType ? ` (${p.workoutType.toLowerCase()})` : '';
@@ -968,7 +976,7 @@ function pickForSlot(slot: Slot, ctx: SelectCtx, guidance: Guidance): { profile:
   // before a chin-up when there is no pull-down machine).
   const gated = pool.filter(p => meetsSkillGate(p, slot, ctx));
   const nearMiss = pool.filter(p => p.difficulty !== 'advanced' && p.prerequisites.length === 0
-    && !(ctx.experience === 'beginner' && p.weightType === 'Barbell'));
+    && !(levelOf(p, ctx) === 'beginner' && p.weightType === 'Barbell'));
   if (gated.length > 0) pool = gated;
   else if (nearMiss.length > 0) pool = nearMiss;
 
@@ -1177,6 +1185,7 @@ export function buildPlanProposal(
     barbell: input.barbell === true,
     goal: input.goal,
     experience: input.experience,
+    lifting: input.lifting,
     byMuscle,
     byId,
     used: new Set<string>(),

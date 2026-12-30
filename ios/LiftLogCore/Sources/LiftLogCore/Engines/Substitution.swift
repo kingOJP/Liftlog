@@ -65,7 +65,8 @@ public enum Substitution {
 
     public static func suggestReplacements(_ target: Exercise, _ day: WorkoutDay, _ snap: TrainingSnapshot?, limit: Int = 3,
                                            now: Double = LiftLogEnv.now(), goal: Goal? = nil, regression: Bool = false,
-                                           experience: ExperienceLevel? = nil, gear: Gear? = nil) -> [ReplacementSuggestion] {
+                                           experience: ExperienceLevel? = nil, lifting: ExperienceLevel? = nil,
+                                           gear: Gear? = nil) -> [ReplacementSuggestion] {
         let tp = profileFor(target.id, target.name)
         guard let tm = tp.primaryMuscle else { return [] }
         let ctx = buildContext(tp, day, snap, now, goal)
@@ -77,7 +78,7 @@ public enum Substitution {
             if let gear, !gear.fits(cand) { continue }
             if !([cand.primaryMuscle!] + cand.secondaryMuscles).contains(tm) { continue }
             if regression && Experience.difficultyRank[cand.difficulty]! > Experience.difficultyRank[tp.difficulty]! { continue }
-            if let experience, !Catalog.withinLevel(cand.id, experience),
+            if let experience, !Catalog.withinLevel(cand.id, experience, lifting),
                !([cand.id] + cand.prerequisites).contains(where: { ctx.loggedIds.contains($0) }) { continue }
             var factors = scoreCandidate(cand, ctx)
             if regression {

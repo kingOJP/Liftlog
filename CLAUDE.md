@@ -59,15 +59,14 @@ Long-term milestones (roughly):
     custom-exercise lifecycle (pending queue → admin review → global promotion)
 20. ✅ Athlete profiling + beginner-safe planning — a `TrainingProfile` (`plan.ts`)
     captures Tier-1 hard constraints (injuries, equipment access, days) and Tier-2
-    calibration (experience level + training age, priority muscles),
+    calibration (experience level, priority muscles),
     collected through a redesigned one-question-per-page onboarding wizard
     (PlanSetupView, slide animation, pre-filled on replans). Exercises carry an
     intrinsic difficulty tier + prerequisites (`exercises.ts`); the planner steers
     beginners to low-skill machine/dumbbell work at higher reps and lower volume,
     gates advanced lifts behind their prerequisites, and biases volume toward
-    priority muscles. Experience is inferred from logged data (`experience.ts`) and
-    only ratchets up: plans use the higher of self-reported and inferred, and the
-    Journey surfaces a "level up" nudge. Profile rides the LWW plan-document sync.
+    priority muscles. Experience is what the athlete answers (per goal, see 38); the log
+    only drives the Journey's "level up" nudge. Profile rides the LWW plan-document sync.
 23. ✅ Prescription ownership — rep ranges moved off the exercise and onto the
     prescription. `LibraryExercise` carries identity only; `dosage.ts` resolves
     sets × reps from (goal, slot, movement, training age) and `prescribe.ts`
@@ -309,6 +308,15 @@ Long-term milestones (roughly):
     Not built: mobility plans themselves. The iPhone app does the same; its day editor
     (`SideDayEditor`) covers names, exercises, order, sets and reps, and serves side days only — the
     main program's days are still edited on the web.
+
+38. ✅ One experience question, about the goal (`EXPERIENCE_QUESTIONS` in plan.ts) — the wizard asks
+    how long the athlete has trained *for the goal they picked* (strength names powerlifting,
+    functional strength and sport support name functional work, fat loss and general count any lifting), at every run. It replaced
+    "How long have you been lifting?" + "Roughly how much of that was consistent?". Answers are stored
+    per goal (`TrainingProfile.experienceByGoal`) and read through `experienceFor` /
+    `planStore.getExperience()`. An advanced lifter new to functional work keeps the barbell lifts and
+    starts at beginner level on the rest (`levelForExercise`). A program beside the main one is
+    trained at the answer for its own goal (`getExperience(side)`). See the Athlete profile section.
 
 **Future milestones:**
 - "Shake it up" — a deliberate change of plan, main lifts included.
@@ -763,9 +771,9 @@ src/
                                   ETA with a fast/slow band, feasibility). Persisted via
                                   planStore (PlanState.strength); consumed by the
                                   recommendation engine through PrescriptionContext.oneRepMax
-    experience.ts              — data-driven experience inference: inferExperience(snapshot)
+    experience.ts              — what the log says about a level: inferExperience(snapshot)
                                   (training age + consistency + difficulty mastered),
-                                  effectiveExperience() (max of self-report and inferred),
+                                  trainedFor() (only the sessions in that goal's own programs),
                                   experienceSuggestion() (the "level up" nudge)
     retrospective.ts           — computeBlockRetrospective(block, snapshot) → adherence,
                                   per-lift e1RM change, muscle volume, coach-voice summary,
@@ -779,6 +787,8 @@ src/
     planStore.ts               — journey persistence (localStorage `liftlog_plan`):
                                   activateProposal(), completeActiveBlock(), getActivePhase(),
                                   getTrainingProfile()/saveTrainingProfile()/getProfileOrDefault(),
+                                  getExperience(side?) (THE level for the goal being trained)/
+                                  getLiftingExperience()/saveExperience(goal, level),
                                   ensureJourneyMigrated() (wraps legacy history in a Foundation
                                   block), mergeServerPlanState() (LWW sync)
     heatmap.ts                 — muscle heatmap data: computeMuscleHeat() over a time window,
@@ -1222,7 +1232,7 @@ each exercise, builds its recent history **across every day it appears in** (the
 `calculateRecommendation(history, exercise, ctx)`. `ctx` is a `PrescriptionContext`
 (options bag, not positional args): `weightType`, `phase`, **`goal`** and **`experience`** —
 the engine reads the athlete and the plan, not just the lift. WorkoutView supplies
-`getTrainingGoal()` and `effectiveExperience(getProfileOrDefault(), snapshot)`.
+`getTrainingGoal()` and `getExperience()`.
 
 `ctx.phase` and `ctx.goal` come from the plan; the history depth WorkoutView passes is
 `historyDepthFor(experience)` (the stall window + 2), not a flat four. Every set log records the
@@ -1811,15 +1821,14 @@ holds two tiers, collected by the onboarding wizard:
   PlanSetupView.tsx, `asksInjuries` in PlanSetupView.swift). The screen, the stored answers and
   the planner's rules all stay; while it is off, saved answers are kept but not passed to the
   planner. The niggles question in the sport-support flow is separate and still asked.
-- **Tier 2 — calibration:** `ExperienceLevel` (+ training age), `priorityMuscles`
-  (weak points).
+- **Tier 2 — calibration:** `ExperienceLevel` per goal, `priorityMuscles` (weak points).
 
 (Preferred training days and a self-reported cardio level were considered and dropped —
 they collected input the planner couldn't honestly act on. Their better versions live in
 Future milestones: reactive rest-day suggestions and external cardio integrations.)
 
-**Experience drives beginner-safe planning** (`planner.ts`, all keyed off the *effective*
-level):
+**Experience drives beginner-safe planning** (`planner.ts`, all keyed off the level
+answered for the goal being planned):
 - **Dosage** — beginners get fewer sets, and rep ranges that follow the goal but never go
   below 5 (no near-maximal work while learning technique); advanced lifters keep 4×4–6 main work.
 - **Split** — beginners are capped at full-body (2–3d) / upper-lower (4d); picking 5–6 days
@@ -1835,6 +1844,15 @@ level):
   established-catalog rule. It limits what the app suggests, never what the pickers allow.
   The level shows on the exercise screen (read-only: it is app-owned, not metadata) and on
   every picker row.
+- **A gym lift goes by the athlete's best lifting level, a functional movement by the goal's own**
+  (`levelForExercise`, `isFunctional` in `exercises.ts`). `PlannerInput.lifting` /
+  `getLiftingExperience()` is their highest answer among the goals about lifting itself (everything
+  but functional strength and sport support). So an advanced powerlifter who answers Beginner for
+  functional strength keeps the Zercher squat, trap-bar deadlift and weighted pull-ups, at beginner
+  sets and progression, and gets the easy version of the single-leg, sideways, turning and carry work.
+  Every exercise added with the functional plans (`selectionTier` 2) counts as functional, except the
+  landmine squat and row: a new one that is really a loaded gym lift goes in `FUNCTIONAL_PLAN_GYM_LIFTS`. Nothing carries the other way: functional experience never
+  opens a barbell. It decides *which* exercises and nothing else.
 - **Beginners start on machines and dumbbells** (`BEGINNER_STARTERS`, by owner decision): each
   main slot leads with a machine, dumbbells next, and stands aside when the program already
   trains the slot. The research supports it — machines and free weights build similar muscle
@@ -1861,14 +1879,33 @@ level):
 - **Copy** — beginners get concrete starting-weight/effort guidance and a linear-progression
   framing; the deload defaults off for them.
 
-**Experience is inferred, but only the nudge changes anything** (`experience.ts`):
+**One experience question, asked about the goal, at every wizard run** (owner decision). Being
+advanced at powerlifting doesn't make somebody advanced at functional work, so the answer belongs to
+a goal: `experienceByGoal` holds one per goal, `experience` the main program's latest (what older
+clients read, and the fallback for a goal never asked about). Read a level through
+`experienceFor(profile, goal)` or `getExperience()`, never `profile.experience`: planning a strength
+block ahead as a beginner must not change how the muscle-growth block still running is coached. A
+goal planned before is pre-marked with its last answer; a new one has nothing marked. A profile from
+before this gives its one answer to the goals being trained (`getTrainedGoals`: the main program's and
+that of the one beside it) and to General Fitness, whose question is worded like the old one
+(`experienceAnswers`).
+
+**A program beside the main one has its own level.** Its quiz asks the same question about its own
+goal and saves only that answer, so it never moves `profile.experience` or the main program's level.
+Its workouts are prescribed, swapped and dosed with `getExperience(side)`, and the main program's
+lifting level still opens gym lifts to it (`getLiftingExperience()` reads every answer). `trainingAgeMonths` is no longer asked and never read, but is carried through every save.
+
+**The log never changes a level, it only suggests one** (`experience.ts`): the nudge and the hint on
+the question count only sessions from that goal's own programs (`trainedFor`; fat loss and general
+count everything), so months of muscle building never argue with a Beginner strength answer. A side
+workout counts for its own program's goal, never for the block it was logged during.
 `inferExperience(snapshot, now)` is gated on training *age* — intermediate at ≥26 weeks and
 ≥40 sessions, advanced at ≥78 weeks and ≥120 sessions (or ≥3 catalog-classified advanced lifts
 mastered across ≥52 weeks / ≥80 sessions). Only ids with explicit catalog difficulty count as
 evidence (`hasCatalogDifficulty`); a custom exercise defaults to intermediate for *selection*
-but says nothing about the athlete. `effectiveExperience()` now simply returns the stored
-level: every engine plans and prescribes with what the athlete said until they accept the
-Journey's **"level up" nudge** (`experienceSuggestion`). The old max(self-report, inferred)
+but says nothing about the athlete. Every engine plans and prescribes with what the athlete
+said until they accept the Journey's **"level up" nudge** (`experienceSuggestion`), which names the
+goal and raises the level for that goal only. It looks at the main program first, then the one beside it. The old max(self-report, inferred)
 rule promoted a newcomer to intermediate in week four on the strength of a hip-thrust tag and
 took away the beginner protections with it.
 

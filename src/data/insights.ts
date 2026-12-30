@@ -117,9 +117,11 @@ export function computeCoaching(
   gear: Gear | null = null,
   /** programs running beside the main one: they share "Next up" and the insights, never the set planner */
   side: Array<Pick<SideProgram, 'name' | 'days'>> = [],
+  /** their best level at any lifting goal (planStore.getLiftingExperience) */
+  lifting?: ExperienceLevel,
 ): Coaching {
   const { sessions, setsBySession } = snapshot;
-  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun, gear);
+  const plan = computeProgramPlan(program, snapshot, now, phase, goal, phaseOf, experience, decisions, rulesRun, gear, lifting);
   const currentWeekStart = startOfWeek(now);
   // The weekly set band is a property of the goal and the athlete, not a
   // constant: a sport-support athlete measured against a hypertrophy dose

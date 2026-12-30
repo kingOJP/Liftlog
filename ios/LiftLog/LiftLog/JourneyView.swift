@@ -104,13 +104,12 @@ struct JourneyView: View {
     }
 
     @ViewBuilder private var experienceNudge: some View {
-        if let profile = state.profile, let s = Experience.experienceSuggestion(profile, model.snapshot()) {
+        if let profile = state.profile, let s = Experience.experienceSuggestion(profile, model.snapshot(), PlanStore.getTrainedGoals(), state) {
             VStack(alignment: .leading, spacing: 8) {
                 Eyebrow("Level up")
                 Text(Experience.experienceSuggestionText(s)).font(.footnote).foregroundStyle(Theme.text)
                 Button("Update to \(PlanMath.experienceLabel(s.to))") {
-                    var p = profile; p.experience = s.to
-                    PlanStore.saveTrainingProfile(p)
+                    PlanStore.saveExperience(s.goal, s.to)
                     model.localChanged()
                 }
                 .buttonStyle(PrimaryButtonStyle())
@@ -203,7 +202,7 @@ struct JourneyView: View {
     private var strengthCard: some View {
         let strength = state.strength ?? Strength.emptyStrengthState()
         let snap = model.snapshot()
-        let experience = Experience.effectiveExperience(PlanStore.getProfileOrDefault(), snap)
+        let experience = PlanStore.getExperience()
         let goal = PlanStore.getTrainingGoal()
         return VStack(alignment: .leading, spacing: 10) {
             Eyebrow("Strength targets", tone: Theme.muted)

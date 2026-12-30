@@ -19,10 +19,9 @@ import { isExtension, sameVariation, variationHowTo, variationLabel } from '../d
 import { buildSetPlan, historyDepthFor, needsRegression } from '../data/recommendations';
 import type { WeightRec, ExerciseSession, SetPlan, PrescriptionContext } from '../data/recommendations';
 import { getExerciseMeta, unitFor } from '../data/exercises';
-import { getActivePhase, getGear, getPhaseResolver, getProfileOrDefault, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getFollowedPrograms, getLoadingContext } from '../data/planStore';
+import { getActivePhase, getGear, getExperience, getLiftingExperience, getPhaseResolver, getTrainingGoal, getCoachDecisions, recordCoachDecision, getOneRepMax, getActiveWeek, getFollowedPrograms, getLoadingContext } from '../data/planStore';
 import { dayForWeek, heavySets, loadingPlan, otherDose, rulesInForce, targetRange } from '../data/loading';
 import type { LoadingContext } from '../data/loading';
-import { effectiveExperience } from '../data/experience';
 import { PHASE_INFO, isEasyPhase } from '../data/plan';
 import { snapshotPositions } from '../data/progress';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
@@ -315,7 +314,7 @@ export default function WorkoutView({
       if (side) return;
       const plan = computeProgramPlan(
         program, snap, Date.now(), phase, getTrainingGoal(), getPhaseResolver(),
-        getProfileOrDefault().experience, coachDecisions, rulesInForce(program, getActiveWeek()), getGear(),
+        getExperience(), coachDecisions, rulesInForce(program, getActiveWeek()), getGear(), getLiftingExperience(),
       );
       // The coach's set counts, then this week's rep ranges: a strength
       // block's main lifts tighten as the block advances (dosage.phaseRange).
@@ -347,12 +346,12 @@ export default function WorkoutView({
       const positions = snapshotPositions(snapshot);
       const followed = getFollowedPrograms(program);
       // The prescription reads the athlete as well as the lift: the plan's goal
-      // decides how stalls and misses are handled, and the effective training
-      // age (self-report vs what the log shows) sets the weekly climb rate.
+      // decides how stalls and misses are handled, and the athlete's level for
+      // that goal sets the weekly climb rate.
       const ctx: PrescriptionContext = {
         phase,
         goal: side?.goal ?? getTrainingGoal(),
-        experience: effectiveExperience(getProfileOrDefault(), snapshot),
+        experience: getExperience(side),
         phaseOf: side ? null : getPhaseResolver(),
       };
       const loading = week == null ? null : getLoadingContext(snapshot, program, day.id);

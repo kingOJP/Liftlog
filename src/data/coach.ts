@@ -118,6 +118,8 @@ export function computeProgramPlan(
   rulesRun = false,
   /** what they can train with (planStore.getGear) — a gap is never filled with anything else */
   gear: Gear | null = null,
+  /** their best level at any lifting goal (planStore.getLiftingExperience) */
+  lifting?: ExperienceLevel,
 ): ProgramPlan {
   const declined = new Set(decisions.filter(d => !d.accepted).map(d => d.key));
   const { sessions } = snapshot;
@@ -279,7 +281,7 @@ export function computeProgramPlan(
         // their level (the gap suggestion once offered a hanging leg raise to
         // a newcomer). A muscle with nothing at their level gets no suggestion.
         const pick = EXERCISES.find(e => e.primaryMuscle === muscle && !inProgram.has(e.id) && !isRetiredExercise(e.id)
-          && (experience == null || withinLevel(e.id, experience)) && fitsGear(e, gear));
+          && (experience == null || withinLevel(e.id, experience, lifting)) && fitsGear(e, gear));
         if (pick) {
           const shortestDay = [...program].sort(
             (a, b) => a.exercises.reduce((s, e) => s + e.sets, 0) - b.exercises.reduce((s, e) => s + e.sets, 0),

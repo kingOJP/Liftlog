@@ -18,8 +18,8 @@ import { getStoredProgram, saveStoredProgram } from './programStore';
 import { getProgramStartValue, saveProgramStart } from './settings';
 import { loadTrainingSnapshot } from './analytics';
 import type { TrainingSnapshot } from './analytics';
-import type { BlockRetrospective, Goal, PhaseKind, TrainingBlock, TrainingPlan, TrainingProfile, PhaseResolver, CoachDecision, ProgramKind } from './plan';
-import { blockAnchor, currentPhase, defaultTrainingProfile, generatePlanId, goalLabel, nextMonday, programKind, toPlanDate, phaseResolverFor } from './plan';
+import type { BlockRetrospective, ExperienceLevel, Goal, PhaseKind, TrainingBlock, TrainingPlan, TrainingProfile, PhaseResolver, CoachDecision, ProgramKind } from './plan';
+import { blockAnchor, currentPhase, defaultTrainingProfile, experienceAnswers, experienceFor, generatePlanId, goalLabel, liftingExperience, nextMonday, programKind, toPlanDate, phaseResolverFor } from './plan';
 import { computeBlockRetrospective } from './retrospective';
 import type { PlanProposal } from './planner';
 import type { OneRepMax, StrengthGoal, StrengthState } from './strength';
@@ -68,6 +68,48 @@ export function saveTrainingProfile(profile: TrainingProfile, now = Date.now()):
   const state = getPlanState();
   state.profile = { ...profile, updatedAt: now };
   savePlanState(state);
+}
+
+/**
+ * The athlete's level for the goal being trained. Every engine that needs a
+ * level reads this one. A workout from a program beside the main one answers to
+ * that program's goal.
+ */
+export function getExperience(side: SideProgram | null = null): ExperienceLevel {
+  return experienceFor(getProfileOrDefault(), side ? side.goal : getPlannedGoal());
+}
+
+/**
+ * The goals being trained now that the athlete chose: the main program's, then
+ * that of the one beside it. A program built by hand has none.
+ */
+export function getTrainedGoals(): Goal[] {
+  const main = getPlannedGoal();
+  return [...(main ? [main] : []), ...getRunningSidePrograms().filter(p => sideProgramKind(p)).map(p => p.goal)];
+}
+
+/** What they answered for every goal so far. */
+export function getExperienceAnswers(): Partial<Record<Goal, ExperienceLevel>> {
+  return experienceAnswers(getTrainingProfile(), getTrainedGoals());
+}
+
+/** Their best level at any lifting goal, for judging which gym lifts suit them (withinLevel). */
+export function getLiftingExperience(): ExperienceLevel | undefined {
+  return liftingExperience(getExperienceAnswers());
+}
+
+/**
+ * Raise (or change) the level for one goal; the answers for the others stand.
+ * `profile.experience` follows the main program: it is what a goal nobody asked
+ * about falls back to, and all an older client reads.
+ */
+export function saveExperience(goal: Goal, level: ExperienceLevel, now = Date.now()): void {
+  const profile = getProfileOrDefault();
+  saveTrainingProfile({
+    ...profile,
+    ...(goal === getPlannedGoal() ? { experience: level } : {}),
+    experienceByGoal: { ...getExperienceAnswers(), [goal]: level },
+  }, now);
 }
 
 // ── Strength records (1RMs + goals) ───────────────────────────────────────────
