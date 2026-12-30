@@ -94,5 +94,4 @@ public enum JS {
 extension Array {
     /// Stable `Array.prototype.sort` with a numeric comparator.
     public func jsSorted(_ compare: (Element, Element) -> Double) -> [Element] { JS.sorted(self, by: compare) }
-    public mutating func jsSort(_ compare: (Element, Element) -> Double) { self = JS.sorted(self, by: compare) }
 }

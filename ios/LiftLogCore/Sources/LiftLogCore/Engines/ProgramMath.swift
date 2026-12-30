@@ -90,7 +90,7 @@ public enum ProgramMath {
 public enum SettingsStore {
     public static let restPresets = [60, 120, 180, 300]
     public static let defaultRestSeconds = 120
-    static let restKey = "liftlog_rest_seconds"
+    static let restKey = StorageKey.restSeconds
 
     static func load() -> Settings { LiftLogEnv.store.getJSON(Settings.self, StorageKey.settings) ?? Settings() }
 

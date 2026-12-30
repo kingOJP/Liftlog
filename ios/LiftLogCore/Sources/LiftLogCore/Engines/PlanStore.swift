@@ -16,7 +16,6 @@ public enum PlanStore {
 
     public static func getTrainingProfile() -> TrainingProfile? { getPlanState().profile }
     public static func getProfileOrDefault() -> TrainingProfile { getPlanState().profile ?? PlanMath.defaultTrainingProfile() }
-    public static func hasOnboarded() -> Bool { getPlanState().profile != nil }
 
     public static func getStrengthState() -> StrengthState { getPlanState().strength ?? StrengthState(maxes: [], goals: []) }
     public static func getOneRepMax(_ id: String) -> OneRepMax? { getStrengthState().maxes.first { $0.exerciseId == id } }

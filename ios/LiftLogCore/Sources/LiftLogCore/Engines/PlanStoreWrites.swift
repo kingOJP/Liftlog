@@ -8,7 +8,6 @@ extension PlanStore {
     static var store: KeyValueStore { LiftLogEnv.store }
 
     public static func savePlanState(_ state: PlanState) { store.setJSON(state, StorageKey.plan) }
-    public static func clearPlanState() { store.removeItem(StorageKey.plan) }
 
     // MARK: Training profile
 

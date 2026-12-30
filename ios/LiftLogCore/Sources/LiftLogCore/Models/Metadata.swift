@@ -71,8 +71,6 @@ public struct Settings: Codable, Hashable, Sendable {
     public init(programStart: String? = nil) { self.programStart = programStart }
 }
 
-public enum UserRole: String, Codable, Hashable, Sendable { case user, admin, tester }
-
 /// liftlog_sync_status
 public struct SyncStatus: Codable, Hashable, Sendable {
     public var lastSuccessAt: Double?

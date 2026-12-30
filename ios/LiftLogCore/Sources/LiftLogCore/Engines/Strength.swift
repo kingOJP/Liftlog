@@ -174,8 +174,6 @@ public enum Strength {
                               etaTs: weeks.map { now + $0 * weekMs }, ratePctPerWeek: rate, basis: basis, notes: notes)
     }
 
-    public static let feasibilityLabel: [GoalFeasibility: String] = [.reached: "Reached", .close: "Within reach", .realistic: "Realistic", .ambitious: "Ambitious", .longShot: "Long shot"]
-
     public static func etaLabel(_ p: GoalProjection) -> String {
         if p.feasibility == .reached { return "already there" }
         guard let weeks = p.weeks else { return "more than two years at this pace" }
