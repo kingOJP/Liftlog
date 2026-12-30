@@ -15,6 +15,15 @@ enum Fmt {
 
     /// "Feb 3"
     static func shortDate(_ ts: Double) -> String { date(ts).formatted(.dateTime.month(.abbreviated).day()) }
+    /// This calendar week, Monday to Sunday, short enough for one line:
+    /// "Dec 28 – Jan 3", or "Feb 2–8" inside one month.
+    static func weekRange(now: Double = LiftLogEnv.now()) -> String {
+        let monday = ProgramMath.startOfWeek(now)
+        let sunday = JSDate.addDays(monday, 6)
+        let sameMonth = Calendar.current.isDate(date(monday), equalTo: date(sunday), toGranularity: .month)
+        let end = sameMonth ? date(sunday).formatted(.dateTime.day()) : shortDate(sunday)
+        return sameMonth ? "\(shortDate(monday))–\(end)" : "\(shortDate(monday)) – \(end)"
+    }
     /// "Feb 3, 2026"
     static func longDate(_ ts: Double) -> String { date(ts).formatted(.dateTime.month(.abbreviated).day().year()) }
 
