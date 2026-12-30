@@ -140,7 +140,7 @@ struct TodayView: View {
             Image(systemName: "calendar").font(.title3).foregroundStyle(Theme.accentBright)
                 .frame(width: 40, height: 40).background(RoundedRectangle(cornerRadius: 12).fill(Theme.accent.opacity(0.14)))
             VStack(alignment: .leading, spacing: 2) {
-                Text(Fmt.weekRange()).font(.headline).foregroundStyle(Theme.text).lineLimit(1)
+                Text(ProgramMath.getWeekDateRange()).font(.headline).foregroundStyle(Theme.text).lineLimit(1)
                 Text("This week").font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer()

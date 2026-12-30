@@ -795,7 +795,7 @@
    "fn": "nowWeek",
    "args": [],
    "output": {
-    "range": "March 16–22",
+    "range": "Mar 16–22",
     "week": 11,
     "start": "2026-01-05"
    },
@@ -809,7 +809,7 @@
    "fn": "nowWeek",
    "args": [],
    "output": {
-    "range": "November 30–December 6",
+    "range": "Nov 30 – Dec 6",
     "week": 48,
     "start": "2026-01-05"
    },
@@ -823,7 +823,7 @@
    "fn": "nowWeek",
    "args": [],
    "output": {
-    "range": "December 28–January 3",
+    "range": "Dec 28 – Jan 3",
     "week": 52,
     "start": "2026-01-05"
    },
@@ -837,7 +837,7 @@
    "fn": "nowWeek",
    "args": [],
    "output": {
-    "range": "March 2–8",
+    "range": "Mar 2–8",
     "week": 9,
     "start": "2026-01-05"
    },

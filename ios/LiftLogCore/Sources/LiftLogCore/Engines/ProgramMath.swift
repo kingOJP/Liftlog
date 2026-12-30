@@ -80,8 +80,10 @@ public enum ProgramMath {
         let monday = startOfWeek(LiftLogEnv.now())
         let sunday = JSDate.addDays(monday, 6)
         let m = JSDate.parts(monday), s = JSDate.parts(sunday)
-        if m.month == s.month { return "\(JSDate.monthName(monday)) \(m.day)–\(s.day)" }
-        return "\(JSDate.monthName(monday)) \(m.day)–\(JSDate.monthName(sunday)) \(s.day)"
+        // Short months keep it on one line on a phone: "Feb 2–8", "Dec 28 – Jan 3".
+        let month = { (ts: Double) in JSDate.shortMonthNames[JSDate.parts(ts).month] }
+        if m.month == s.month { return "\(month(monday)) \(m.day)–\(s.day)" }
+        return "\(month(monday)) \(m.day) – \(month(sunday)) \(s.day)"
     }
 }
 
