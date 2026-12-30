@@ -274,7 +274,7 @@ public final class SyncClient: @unchecked Sendable {
         var changed = false
         if !plan.isEmpty { try store.applySessionMergePlan(plan); changed = true }
 
-        // Journey document: newer plans and newer profile win independently.
+        // Journey document: newer plans, newer profile and the newer copy of each side program win independently.
         if let server = data.plan {
             let current = store.getJSON(PlanState.self, StorageKey.plan)
             let merged = SyncMerge.mergePlanDocs(current: current, incoming: server)
@@ -312,7 +312,7 @@ public final class SyncClient: @unchecked Sendable {
             markLocalChange()
         }
 
-        ProgramStore.ensureProgramExercisesInLibrary(ProgramStore.getStoredProgram())
+        ProgramStore.ensureProgramExercisesInLibrary(ProgramStore.getStoredProgram() + SidePrograms.all().flatMap(\.days))
         return (changed, hold)
     }
 

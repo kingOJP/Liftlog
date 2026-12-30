@@ -58,15 +58,18 @@ public enum Insights {
     public static func computeCoaching(_ program: [WorkoutDay], _ snap: TrainingSnapshot, now: Double = LiftLogEnv.now(),
                                        phase: PhaseKind? = nil, goal: Goal = .general, phaseOf: PlanMath.PhaseResolver? = nil,
                                        experience: ExperienceLevel? = nil, decisions: [CoachDecision] = [],
-                                       rulesRun: Bool = false, gear: Gear? = nil) -> Coaching {
+                                       rulesRun: Bool = false, gear: Gear? = nil,
+                                       side: [SideProgram] = []) -> Coaching {
         let sessions = snap.sessions
         let plan = Coach.computeProgramPlan(program, snap, now: now, phase: phase, goal: goal, phaseOf: phaseOf, experience: experience,
                                              decisions: decisions, rulesRun: rulesRun, gear: gear)
         let currentWeekStart = ProgramMath.startOfWeek(now)
         let band = Analytics.volumeTargetFor(goal, experience)
         let scheduled = program.filter { ProgramMath.dayInPhase($0, phase) }
+        // Programs beside the main one share "Next up" and the insights, never the set planner
+        let nextDay = nextUp([scheduled] + side.map(SidePrograms.named), sessions, currentWeekStart)
         if sessions.isEmpty || snap.setsBySession.isEmpty {
-            return Coaching(hasData: false, weekLabel: "", nextDay: nextDayFromProgram(scheduled, sessions), muscleVolume: [], progress: [],
+            return Coaching(hasData: false, weekLabel: "", nextDay: nextDay, muscleVolume: [], progress: [],
                             highlights: [], opportunities: [], plan: plan)
         }
         let weeksWithData = Set(sessions.map(Analytics.sessionWeekStart)).sorted(by: >)
@@ -87,7 +90,7 @@ public enum Insights {
             a.totalSessions != b.totalSessions ? a.totalSessions > b.totalSessions
                 : JS.localeCompare(a.name, b.name) != 0 ? JS.localeCompare(a.name, b.name) < 0 : a.exerciseId < b.exerciseId
         }
-        let programIds = Set(program.flatMap { $0.exercises.map(\.id) })
+        let programIds = Set((program + side.flatMap(\.days)).flatMap { $0.exercises.map(\.id) })
         var highlights: [Insight] = []
         for p in progress where programIds.contains(p.exerciseId) {
             let fresh = p.recentPRs.filter { now - $0.ts <= prRecentDays * dayMs }
@@ -137,9 +140,20 @@ public enum Insights {
         for s in plan.suggestions { opportunities.append(Insight(kind: .programGap, priority: 65, title: "Program gap", detail: s)) }
         highlights = highlights.jsSorted { $1.priority - $0.priority }
         opportunities = opportunities.jsSorted { $1.priority - $0.priority }
-        return Coaching(hasData: true, weekLabel: weekLabel, nextDay: nextDayFromProgram(scheduled, sessions), muscleVolume: muscleVolume,
+        return Coaching(hasData: true, weekLabel: weekLabel, nextDay: nextDay, muscleVolume: muscleVolume,
                         progress: progress, highlights: Array(highlights.prefix(maxHighlights)),
                         opportunities: Array(opportunities.prefix(maxOpportunities)), plan: plan)
+    }
+
+    /// The program furthest behind on its week goes next, the main one on a tie.
+    static func nextUp(_ programs: [[WorkoutDay]], _ completed: [Session], _ weekStart: Double) -> NextDay? {
+        let done = Set(completed.filter { Analytics.sessionWeekStart($0) == weekStart }.map(\.dayId))
+        var next: [WorkoutDay]?, least = Double.infinity
+        for days in programs where !days.isEmpty {
+            let share = Double(days.filter { done.contains($0.id) }.count) / Double(days.count)
+            if share < least { least = share; next = days }
+        }
+        return next.flatMap { nextDayFromProgram($0, completed) }
     }
 
     static func nextDayFromProgram(_ program: [WorkoutDay], _ completed: [Session]) -> NextDay? {

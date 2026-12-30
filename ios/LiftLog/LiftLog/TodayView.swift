@@ -10,9 +10,12 @@ struct TodayView: View {
     @State private var path: [WorkoutRoute] = []
     @State private var coaching: Coaching?
     @State private var completedDayIds: Set<Int> = []
+    /// Programs running beside the main one: same week, their own days.
+    @State private var side: [SideProgram] = []
     @State private var retrying = false
     @State private var quickSheet = false
     @State private var planning = false
+    @State private var sideSheet: SideProgramRef?
     @State private var confirmDiscard: DraftSession?
 
     var body: some View {
@@ -29,6 +32,7 @@ struct TodayView: View {
                     } else {
                         daysSection
                     }
+                    ForEach(side, id: \.id) { sideSection($0) }
                     journeyStrip
                 }
                 .padding(.horizontal, 16)
@@ -54,6 +58,7 @@ struct TodayView: View {
                 }
             }
             .fullScreenCover(isPresented: $planning) { PlanSetupView() }
+            .sheet(item: $sideSheet) { SideProgramSheet($0) }
             .task(id: model.dataVersion) { reload() }
             .onChange(of: path) { _, p in model.workoutOpen = !p.isEmpty }
             .confirmationDialog("Discard the unfinished workout?", isPresented: Binding(get: { confirmDiscard != nil }, set: { if !$0 { confirmDiscard = nil } }),
@@ -70,10 +75,12 @@ struct TodayView: View {
         let snap = model.snapshot()
         let weekStart = PlanMath.mondayOf(LiftLogEnv.now())
         completedDayIds = Set(snap.sessions.filter { Analytics.sessionTimestamp($0) >= weekStart }.map(\.dayId))
+        side = SidePrograms.running()
         coaching = Insights.computeCoaching(model.program, snap, phase: PlanStore.getActivePhase(), goal: PlanStore.getTrainingGoal(),
                                             phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getProfileOrDefault().experience,
                                             decisions: PlanStore.getCoachDecisions(),
-                                            rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
+                                            rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear(),
+                                            side: side)
     }
 
     // MARK: pieces
@@ -81,6 +88,11 @@ struct TodayView: View {
     private var scheduled: [WorkoutDay] {
         let phase = PlanStore.getActivePhase()
         return model.program.filter { ProgramMath.dayInPhase($0, phase) }
+    }
+
+    /// Every day that can be opened from here, by its own id.
+    private func findDay(_ id: Int) -> WorkoutDay? {
+        model.program.first { $0.id == id } ?? SidePrograms.namedDays().first { $0.id == id && !$0.exercises.isEmpty }
     }
 
     @ViewBuilder private var syncBanner: some View {
@@ -119,9 +131,13 @@ struct TodayView: View {
                 Text("This week").font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer()
-            if !scheduled.isEmpty {
-                let done = completedDayIds.count >= scheduled.count
-                Text("\(completedDayIds.count) of \(scheduled.count) done")
+            let sideDayIds = Set(side.flatMap(\.days).map(\.id))
+            let planned = scheduled.count + sideDayIds.count
+            if planned > 0 {
+                // A stopped program's workout this week isn't one of this week's
+                let doneCount = completedDayIds.filter { !SidePrograms.isSideDay($0) || sideDayIds.contains($0) }.count
+                let done = doneCount >= planned
+                Text("\(doneCount) of \(planned) done")
                     .font(.footnote.weight(.semibold)).monospacedDigit()
                     .foregroundStyle(done ? Theme.greenBright : Theme.muted)
             }
@@ -129,7 +145,7 @@ struct TodayView: View {
     }
 
     @ViewBuilder private var weekAndNextUp: some View {
-        if let next = coaching?.nextDay, let day = model.program.first(where: { $0.id == next.dayId }) {
+        if let next = coaching?.nextDay, let day = findDay(next.dayId) {
             let adjustments = coaching?.plan.days[next.dayId]?.changes.count ?? 0
             let insight = coaching?.opportunities.first ?? coaching?.highlights.first
             VStack(alignment: .leading, spacing: 14) {
@@ -142,7 +158,7 @@ struct TodayView: View {
                         }
                         .font(.caption.weight(.semibold)).foregroundStyle(Theme.accentBright)
                         HStack {
-                            Text("\(next.label) — \(next.muscleGroups)").font(.title3.weight(.bold)).foregroundStyle(Theme.text)
+                            Text([next.label, next.muscleGroups].filter { !$0.isEmpty }.joined(separator: " — ")).font(.title3.weight(.bold)).foregroundStyle(Theme.text)
                             Spacer()
                             Image(systemName: "chevron.right").foregroundStyle(Theme.accentBright)
                         }
@@ -170,10 +186,10 @@ struct TodayView: View {
 
     private func resumeCard(_ draft: DraftSession) -> some View {
         Button {
-            let day = draft.day ?? model.program.first { $0.id == draft.dayId }
+            let day = draft.day ?? findDay(draft.dayId)
             guard let day else { DraftStore.clear(); model.refreshFromStore(); return }
             let origin = draft.origin ?? (draft.dayId == QuickWorkout.dayId ? .quick : .program)
-            path.append(WorkoutRoute(day: model.program.first { $0.id == day.id && origin == .program } ?? day, origin: origin))
+            path.append(WorkoutRoute(day: origin == .program ? findDay(day.id) ?? day : day, origin: origin))
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -238,7 +254,7 @@ struct TodayView: View {
     private var daysSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                SectionLabel("Workouts")
+                SectionLabel(PlanStore.getActiveBlockInfo()?.block.title.flatMap { $0.isEmpty ? nil : $0 } ?? "Workouts")
                 Spacer()
                 let gated = model.program.count - scheduled.count
                 if gated > 0 { Text("\(gated) not scheduled this phase").font(.caption).foregroundStyle(Theme.faint) }
@@ -253,6 +269,25 @@ struct TodayView: View {
         }
     }
 
+    private func sideSection(_ program: SideProgram) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                SectionLabel(program.name)
+                Spacer()
+                Button("Edit") { sideSheet = SideProgramRef(id: program.id) }
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Theme.accentBright)
+                    .accessibilityLabel("Edit \(program.name)")
+            }
+            if program.days.isEmpty { Text("No days yet. Tap Edit to add one.").font(.footnote).foregroundStyle(Theme.faint) }
+            ForEach(program.days, id: \.id) { day in
+                DayCardView(day: day, done: completedDayIds.contains(day.id)) {
+                    path.append(WorkoutRoute(day: findDay(day.id) ?? day))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     @ViewBuilder private var journeyStrip: some View {
         let state = PlanStore.getPlanState()
         if let info = PlanStore.getActiveBlockInfo() {
@@ -261,7 +296,8 @@ struct TodayView: View {
             let week = max(0, rawWeek) + 1
             let phase = PlanStore.getActivePhase()
             let eyebrow = !PlanStore.planHasChosenGoal(info.plan) ? "Your training so far"
-                : block.name.contains(PlanMath.goalLabel(info.plan.goal)) ? block.name : "\(PlanMath.goalLabel(info.plan.goal)) · \(block.name)"
+                : block.shownName.lowercased().contains(PlanMath.goalLabel(info.plan.goal).lowercased())
+                    ? block.shownName : "\(PlanMath.goalLabel(info.plan.goal)) · \(block.shownName)"
             Button { switchTab(.journey) } label: {
                 VStack(alignment: .leading, spacing: 8) {
                     Eyebrow(eyebrow, tone: Theme.muted)

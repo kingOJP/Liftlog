@@ -73,17 +73,52 @@ public enum SyncMerge {
 
     static func profileClock(_ doc: PlanState?) -> Double { doc?.profile?.updatedAt ?? -1 }
 
-    /// The clock the whole document sorts by: the newer of its two parts.
-    public static func planDocClock(_ doc: PlanState) -> Double { max(doc.updatedAt, doc.profile?.updatedAt ?? 0) }
+    /// The clock the whole document sorts by: the newest of its parts.
+    public static func planDocClock(_ doc: PlanState) -> Double {
+        ([doc.updatedAt, doc.profile?.updatedAt ?? 0] + (doc.sidePrograms ?? []).map(\.updatedAt)).max()!
+    }
 
-    /// The newer plans and the newer profile win independently; equal clocks keep the current copy.
+    /// Union by id, newer copy per program, oldest first. A program only one side has is always kept.
+    static func mergeSidePrograms(_ current: [SideProgram], _ incoming: [SideProgram]) -> (programs: [SideProgram], changed: Bool) {
+        var byId: [String: SideProgram] = [:]
+        for p in current { byId[p.id] = p }
+        var changed = false
+        for p in incoming {
+            if let mine = byId[p.id], mine.updatedAt >= p.updatedAt { continue }
+            byId[p.id] = p
+            changed = true
+        }
+        if !changed { return (current, false) }
+        return (byId.values.sorted { $0.createdAt != $1.createdAt ? $0.createdAt < $1.createdAt : $0.id < $1.id }, true)
+    }
+
+    /// The plans with the newer title of each block, from whichever copy has it: naming a
+    /// program offline must not undo a block started elsewhere.
+    static func withNewerTitles(_ plans: [TrainingPlan], _ other: [TrainingPlan]) -> (plans: [TrainingPlan], changed: Bool) {
+        let theirs = Dictionary(other.flatMap(\.blocks).map { ($0.id, $0) }, uniquingKeysWith: { $1 })
+        var out = plans, changed = false
+        for p in out.indices { for b in out[p].blocks.indices {
+            guard let t = theirs[out[p].blocks[b].id], let at = t.titleAt, at > (out[p].blocks[b].titleAt ?? 0) else { continue }
+            out[p].blocks[b].title = t.title
+            out[p].blocks[b].titleAt = at
+            changed = true
+        } }
+        return (out, changed)
+    }
+
+    /// The newer plans, the newer profile and the newer copy of each side program win
+    /// independently; equal clocks keep the current copy.
     public static func mergePlanDocs(current: PlanState?, incoming: PlanState) -> (doc: PlanState, changed: Bool) {
         guard let current else { return (incoming, true) }
         let takePlans = incoming.updatedAt > current.updatedAt
         let takeProfile = profileClock(incoming) > profileClock(current)
-        if !takePlans && !takeProfile { return (current, false) }
+        let side = mergeSidePrograms(current.sidePrograms ?? [], incoming.sidePrograms ?? [])
         var doc = takePlans ? incoming : current
+        let titled = withNewerTitles(doc.plans, takePlans ? current.plans : incoming.plans)
+        if !takePlans && !takeProfile && !side.changed && !titled.changed { return (current, false) }
+        doc.plans = titled.plans
         doc.profile = takeProfile ? incoming.profile : current.profile
+        doc.sidePrograms = side.programs.isEmpty ? nil : side.programs
         return (doc, true)
     }
 

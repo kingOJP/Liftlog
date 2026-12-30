@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { getRunningSidePrograms, isSideDay, startSideProgram } from './sidePrograms';
 import { getStoredProgram, saveStoredProgram } from './programStore';
 import { getProgramStartValue, saveProgramStart } from './settings';
 import { buildSnapshot } from './analytics';
@@ -34,9 +35,9 @@ import {
   saveStrengthGoal,
   saveTrainingProfile,
   getActiveWeek, getLatestTemplateId, getLoadingContext,
-  startPendingActivation, cancelPendingActivation, getPlannedGoal, getTrainingGoal, ensureJourneyMigrated,
+  startPendingActivation, cancelPendingActivation, getPlannedGoal, getTrainingGoal, ensureJourneyMigrated, renameActiveBlock,
 } from './planStore';
-import { defaultTrainingProfile } from './plan';
+import { blockTitle, defaultTrainingProfile } from './plan';
 import 'fake-indexeddb/auto';
 import { createSession, addSetLog, completeSession, clearIDB } from '../db/database';
 
@@ -112,6 +113,32 @@ describe('activateProposal (immediate — start date is today or nothing running
     expect(state.plans[0].status).toBe('completed');
     expect(state.plans[0].blocks[0].status).toBe('completed');
     expect(getActivePlan()?.goal).toBe('strength');
+  });
+
+  it('never touches a program running beside the main one, whatever happens to the block', () => {
+    const side = startSideProgram({ name: 'Mobility', days: makeProposal().days, light: true }, JUN1)!;
+    activateProposal(makeProposal(), null, JUN1);
+    activateProposal(makeProposal({ goal: 'strength', startDate: '2026-07-06' }), null, JUL6);
+    completeActiveBlock(makeRetro(getActiveBlockInfo()!.block.id), JUL6);
+    expect(getRunningSidePrograms()).toEqual([side]);
+    expect(getStoredProgram().some(d => isSideDay(d.id))).toBe(false);
+  });
+});
+
+describe('naming the main program', () => {
+  it('is optional, survives a queued start, and goes back to the automatic name when cleared', async () => {
+    activateProposal(makeProposal(), null, JUN1);
+    expect(blockTitle(getActiveBlockInfo()!.block)).toBe('Block 1 · Muscle Growth');
+    activateProposal({ ...makeProposal({ startDate: '2026-07-06' }), title: 'Summer' }, null, JUN1);
+    await startPendingActivation(JUL6, { loadSnapshot: emptySnapshot });
+    expect(blockTitle(getActiveBlockInfo()!.block)).toBe('Summer');
+
+    const clock = getPlanState().updatedAt;
+    renameActiveBlock('  Autumn ', JUL6 + 5);
+    expect(getActiveBlockInfo()!.block).toMatchObject({ title: 'Autumn', titleAt: JUL6 + 5, name: 'Block 2 · Muscle Growth' });
+    renameActiveBlock('', JUL6 + 6);
+    expect(blockTitle(getActiveBlockInfo()!.block)).toBe('Block 2 · Muscle Growth');
+    expect(getPlanState().updatedAt).toBe(clock);
   });
 });
 

@@ -105,7 +105,7 @@ public enum ExerciseMerges {
 
         // The merged-from ids this device actually holds data under.
         var inUse = logs.fromIds
-        for day in program { for ex in day.exercises where flat[ex.id] != nil && !inUse.contains(ex.id) { inUse.append(ex.id) } }
+        for day in program + SidePrograms.all().flatMap(\.days) { for ex in day.exercises where flat[ex.id] != nil && !inUse.contains(ex.id) { inUse.append(ex.id) } }
         for e in library where flat[e.id] != nil && !inUse.contains(e.id) { inUse.append(e.id) }
 
         // Audit H3: a tombstoned survivor comes back to life when data moves onto it.
@@ -125,6 +125,7 @@ public enum ExerciseMerges {
 
         let prog = mergeProgramIds(program, flat, nameFor: ProgramStore.getExerciseName)
         if prog.changed { ProgramStore.saveStoredProgram(prog.program); changed = true }
+        if SidePrograms.mapDays({ mergeProgramIds($0, flat, nameFor: ProgramStore.getExerciseName) }) { changed = true }
 
         let lib = mergeLibraryIds(ProgramStore.getExerciseLibrary(), flat, nameFor: ProgramStore.getExerciseName)
         if lib.changed { ProgramStore.saveExerciseLibrary(lib.library); changed = true }

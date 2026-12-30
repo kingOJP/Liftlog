@@ -12,13 +12,14 @@ import {
   getPhaseResolver, getProfileOrDefault, getCoachDecisions, planHasChosenGoal, getStrengthState,
   getActiveWeek, getGear,
 } from '../data/planStore';
-import { PHASE_INFO, blockEnded, blockWeekIndex, goalLabel, mondayOf } from '../data/plan';
+import { PHASE_INFO, blockEnded, blockTitle, blockWeekIndex, goalLabel, mondayOf } from '../data/plan';
 import { bestLoggedMax, currentMax, etaLabel, projectGoal, strengthTrend } from '../data/strength';
 import { effectiveExperience } from '../data/experience';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { fmtWeight, toDisplay } from '../data/units';
 import { dayInPhase } from '../data/program';
 import { rulesInForce, sizedDayForWeek } from '../data/loading';
+import { getRunningSidePrograms, isSideDay } from '../data/sidePrograms';
 import DayCard from './DayCard';
 import Icon from './Icon';
 import './Dashboard.css';
@@ -35,6 +36,8 @@ interface Props {
   onQuickWorkout: () => void;
   onResumeWorkout: (draft: DraftSession) => void;
   onAddDay: () => void;
+  /** open the program running beside the main one */
+  onOpenSideProgram: (id: string) => void;
   /** Re-run the account load (pull → settle → push) after a failed first load */
   onRetrySync: () => Promise<void>;
 }
@@ -53,7 +56,7 @@ function lastTrainedLabel(ts: number | null): string {
 
 export default function Dashboard({
   program, onStartWorkout, onEditDay, onViewHistory, onViewMetrics, onViewSettings,
-  onViewJourney, onPlanSetup, onQuickWorkout, onResumeWorkout, onAddDay, onRetrySync,
+  onViewJourney, onPlanSetup, onQuickWorkout, onResumeWorkout, onAddDay, onOpenSideProgram, onRetrySync,
 }: Props) {
   const weekNumber = getWeekNumber();
   // An interrupted or abandoned-for-now workout, offered for resumption. Read
@@ -92,6 +95,12 @@ export default function Dashboard({
   const week = getActiveWeek();
   const scheduled = program.filter(day => dayInPhase(day, phase)).map(day => sizedDayForWeek(day, week));
   const gatedOut = program.length - scheduled.length;
+  // Programs running beside the main one: same week, their own days
+  const side = getRunningSidePrograms();
+  const sideDayIds = new Set(side.flatMap(p => p.days.map(d => d.id)));
+  const planned = scheduled.length + sideDayIds.size;
+  // A stopped program's workout this week isn't one of this week's
+  const doneCount = [...completedDayIds].filter(id => !isSideDay(id) || sideDayIds.has(id)).length;
 
   // One snapshot read powers both the week progress and the coach card
   useEffect(() => {
@@ -105,7 +114,7 @@ export default function Dashboard({
       setCompletedDayIds(new Set(
         snapshot.sessions.filter(s => sessionTimestamp(s) >= weekStart).map(s => s.dayId),
       ));
-      setCoaching(computeCoaching(program, snapshot, Date.now(), phase, goal, getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear()));
+      setCoaching(computeCoaching(program, snapshot, Date.now(), phase, goal, getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear(), getRunningSidePrograms()));
 
       const strength = getStrengthState();
       const target = strength.goals[0];
@@ -148,9 +157,9 @@ export default function Dashboard({
     // user never chose is "your training so far", not "Muscle Growth".
     const eyebrow = !planHasChosenGoal(plan)
       ? 'Your training so far'
-      : block.name.includes(goalLabel(plan.goal))
-        ? block.name
-        : `${goalLabel(plan.goal)} · ${block.name}`;
+      : blockTitle(block).toLowerCase().includes(goalLabel(plan.goal).toLowerCase())
+        ? blockTitle(block)
+        : `${goalLabel(plan.goal)} · ${blockTitle(block)}`;
     journeyCard = (
       <button className="journey-card" onClick={onViewJourney}>
         <div className="journey-eyebrow">{eyebrow}</div>
@@ -225,9 +234,9 @@ export default function Dashboard({
         <span className="week-label">{getWeekDateRange()}</span>
         <span className="week-sub">This week</span>
       </div>
-      {scheduled.length > 0 && (
-        <span className={`week-progress${completedDayIds.size >= scheduled.length ? ' week-progress--done' : ''}`}>
-          <span className="tabular">{completedDayIds.size} of {scheduled.length}</span> done
+      {planned > 0 && (
+        <span className={`week-progress${doneCount >= planned ? ' week-progress--done' : ''}`}>
+          <span className="tabular">{doneCount} of {planned}</span> done
         </span>
       )}
     </>
@@ -336,7 +345,7 @@ export default function Dashboard({
         </section>
       ) : (
         <>
-          <h2 className="dash-section-title">Your workouts</h2>
+          <h2 className="dash-section-title">{journey?.block.title || 'Your workouts'}</h2>
           <div className="day-list">
             {scheduled.map(day => (
               <DayCard
@@ -364,6 +373,32 @@ export default function Dashboard({
           </div>
         </>
       )}
+
+      {side.map(p => (
+        <section key={p.id} className="side-program" aria-labelledby={`side-${p.id}`}>
+          <div className="side-program-head">
+            <h2 id={`side-${p.id}`} className="dash-section-title">{p.name}</h2>
+            <button className="side-program-edit" onClick={() => onOpenSideProgram(p.id)} aria-label={`Edit ${p.name}`}>
+              Edit
+            </button>
+          </div>
+          {p.days.length > 0 ? (
+            <div className="day-list">
+              {p.days.map(day => (
+                <DayCard
+                  key={day.id}
+                  day={day}
+                  done={completedDayIds.has(day.id)}
+                  onClick={() => onStartWorkout(day.id)}
+                  onEdit={() => onEditDay(day.id)}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="day-list-note">No days yet. Tap Edit to add one.</p>
+          )}
+        </section>
+      ))}
 
       {journeyCard}
 

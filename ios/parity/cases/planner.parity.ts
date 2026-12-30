@@ -5,7 +5,7 @@ import {
   parseGuidance, applyInjuryArea, introWeeksFor, stimulusChange, buildPhases, sessionBudgetFor, buildPlanProposal, defaultBlockWeeks,
 } from '../../../src/data/planner';
 import type { PlannerInput, StimulusChange } from '../../../src/data/planner';
-import { PLAN_TEMPLATES, templateLayout } from '../../../src/data/planTemplates';
+import { PLAN_TEMPLATES, planTemplate, templateLayout } from '../../../src/data/planTemplates';
 import { buildSnapshot } from '../../../src/data/analytics';
 import { EXERCISES } from '../../../src/data/exercises';
 import type {
@@ -142,6 +142,12 @@ it('planner fixture', () => {
   prop('time sport', input('sport-support', 3, 'intermediate', { sport: SPORT_RUN, sessionMinutes: 30 }), [], false);
   prop('template focus lift', input('strength', 4, 'intermediate', { templateId: 'power-size', focusExerciseIds: ['barbell-overhead-press'] }), PROGRAM, true);
   prop('template wrong days', input('hypertrophy', 6, 'advanced', { templateId: 'power-size' }), [], false);
+  // Beside another program: no weeks, and nothing that needs them
+  for (const goal of GOALS) for (const x of EXP) for (const days of [2, 3, 5]) prop(`beside ${goal} ${x} ${days}`, input(goal, days, x, {
+    besideDays: days, ...(goal === 'sport-support' || goal === 'strength' ? { sport: SPORT_RUN } : {}),
+  }), [], true);
+  for (const id of ['every-direction', 'kettlebell-strength', 'lean-strong', 'dumbbell-full-body'] as const) for (const x of EXP)
+    prop(`beside template ${id} ${x}`, input('athletic', 2, x, { templateId: id, besideDays: 4, equipmentAccess: planTemplate(id)!.equipment[0] }), [], false);
   prop('template sport ignored', input('sport-support', 3, 'intermediate', { templateId: 'lean-strong' }), [], false);
   f.write();
 });

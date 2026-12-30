@@ -12,6 +12,7 @@ import {
 import type { HeatPreset, HeatRange } from '../data/heatmap';
 import { getActivePhase, getGear, getTrainingGoal, getPhaseResolver, getProfileOrDefault, getCoachDecisions, getOneRepMax, getActiveWeek } from '../data/planStore';
 import { rulesInForce } from '../data/loading';
+import { getRunningSidePrograms } from '../data/sidePrograms';
 import { STATUS_INFO } from '../data/progress';
 import { goalLabel } from '../data/plan';
 import { BarChart, LineChart } from './charts';
@@ -89,7 +90,7 @@ export default function MetricsView({ program, onBack, onViewStrength }: Props) 
       setMetrics(m);
       setSnapshot(snap);
       if (m.exercises.length > 0) setSelectedExercise(m.exercises[0].exerciseId);
-      setCoaching(computeCoaching(program, snap, Date.now(), getActivePhase(), getTrainingGoal(), getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear()));
+      setCoaching(computeCoaching(program, snap, Date.now(), getActivePhase(), getTrainingGoal(), getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear(), getRunningSidePrograms()));
     });
     return () => { cancelled = true; };
   }, [program]);
@@ -133,7 +134,7 @@ export default function MetricsView({ program, onBack, onViewStrength }: Props) 
   // replan rotated out is exactly the one worth comparing. Attention items
   // (declining, stalled) first so the tab leads with what needs action;
   // program lifts sort first within a status.
-  const programIds = new Set(program.flatMap(d => d.exercises.map(e => e.id)));
+  const programIds = new Set([...program, ...getRunningSidePrograms().flatMap(p => p.days)].flatMap(d => d.exercises.map(e => e.id)));
   const statusRank = { declining: 0, stalled: 1, progressing: 2, steady: 3 } as const;
   const progressAll = (coaching?.progress ?? [])
     .filter(p => programIds.has(p.exerciseId) || now - p.lastTs <= PROGRESS_WINDOW_MS)

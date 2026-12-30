@@ -10,6 +10,8 @@ struct HistoryView: View {
     @State private var expanded: Set<Int> = []
     @State private var toDelete: Session?
     @State private var unit = Units.getWeightUnit()
+    /// Every day a past workout can belong to: the program's, and those of programs beside it.
+    @State private var days: [WorkoutDay] = []
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -45,12 +47,13 @@ struct HistoryView: View {
         let snap = model.snapshot()
         entries = snap.sessions.map { ($0, snap.allSetsBySession[$0.id ?? -1] ?? []) }
         unit = Units.getWeightUnit()
+        days = model.program + SidePrograms.namedDays()
     }
 
     private func card(_ session: Session, _ sets: [SetLog]) -> some View {
         let id = session.id ?? -1
         let isOpen = expanded.contains(id)
-        let day = model.program.first { $0.id == session.dayId }
+        let day = days.first { $0.id == session.dayId }
         var grouped: [String: [SetLog]] = [:]
         var seen: [String] = []
         for s in sets { if grouped[s.exerciseId] == nil { seen.append(s.exerciseId) }; grouped[s.exerciseId, default: []].append(s) }
@@ -61,7 +64,7 @@ struct HistoryView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(Fmt.relativeDay(Analytics.sessionTimestamp(session))).font(.headline).foregroundStyle(Theme.text)
-                        Text(Fmt.dayTitle(session, program: model.program)).font(.subheadline).foregroundStyle(Theme.muted)
+                        Text(Fmt.dayTitle(session, program: days)).font(.subheadline).foregroundStyle(Theme.muted)
                         HStack(spacing: 4) {
                             Text("\(Fmt.plural(ordered.count, "exercise")) · \(Fmt.plural(sets.filter { $0.warmup != true }.count, "set"))")
                             if session.note?.isEmpty == false { Image(systemName: "note.text") }

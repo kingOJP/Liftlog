@@ -14963,6 +14963,5854 @@
     "clock": 250
    },
    "now": 1773846000000
+  },
+  {
+   "name": "side absent absent 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent absent 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent a100 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 100
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent a100 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent a300 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent a300 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent b 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent b 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent ab 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side absent ab 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 absent 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 absent 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 a100 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 100
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 a100 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 a300 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 a300 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 b 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 b 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 ab 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a100 ab 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 absent 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 absent 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 a100 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 100
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 a100 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 a300 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 a300 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 b 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 b 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 ab 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side a300 ab 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b absent 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b absent 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b a100 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 100
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b a100 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b a300 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b a300 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b b 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b b 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b ab 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side b ab 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab absent 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab absent 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab a100 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 100
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab a100 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "old",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 100
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab a300 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab a300 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "a",
+       "name": "new",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 300
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 300
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab b 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab b 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "b",
+       "name": "other",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 50
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab ab 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 90,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": false,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "side ab ab 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 100,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [],
+     "updatedAt": 110,
+     "sidePrograms": [
+      {
+       "id": "a",
+       "name": "mid",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 200
+      },
+      {
+       "id": "b",
+       "name": "other 2",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 5,
+       "updatedAt": 60
+      },
+      {
+       "id": "c",
+       "name": "tie",
+       "goal": "general",
+       "days": [],
+       "status": "active",
+       "createdAt": 10,
+       "updatedAt": 1
+      }
+     ]
+    },
+    "changed": true,
+    "clock": 200
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined undefined 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined undefined 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 50 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 50 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 70 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title undefined 70 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 undefined 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 undefined 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 50 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 50 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 70 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": true,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 50 70 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 undefined 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 undefined 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 50 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 50 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "Winter",
+         "titleAt": 50
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 70 90",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 90
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    "changed": false,
+    "clock": 90
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "title 70 70 110",
+   "fn": "mergePlanDocs",
+   "args": [
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "cur",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-cur",
+         "name": "cur",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 100
+    },
+    {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    }
+   ],
+   "output": {
+    "doc": {
+     "version": 1,
+     "plans": [
+      {
+       "id": "p",
+       "goal": "strength",
+       "origin": "planned",
+       "status": "active",
+       "createdAt": 1,
+       "blocks": [
+        {
+         "id": "b1",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "in",
+         "progression": "",
+         "status": "active",
+         "activatedAt": 1,
+         "title": "",
+         "titleAt": 70
+        },
+        {
+         "id": "only-in",
+         "name": "in",
+         "focus": "strength",
+         "startDate": "2026-03-02",
+         "phases": [],
+         "program": [],
+         "intent": "",
+         "progression": "",
+         "status": "completed",
+         "activatedAt": 1
+        }
+       ]
+      }
+     ],
+     "updatedAt": 110
+    },
+    "changed": true,
+    "clock": 110
+   },
+   "now": 1773846000000
   }
  ]
 }

@@ -11,7 +11,7 @@ public enum PlanStore {
     }
 
     public static func planStateHasContent(_ s: PlanState) -> Bool {
-        !s.plans.isEmpty || s.profile != nil || (s.strength.map { !$0.maxes.isEmpty || !$0.goals.isEmpty } ?? false)
+        !s.plans.isEmpty || s.profile != nil || !(s.sidePrograms ?? []).isEmpty || (s.strength.map { !$0.maxes.isEmpty || !$0.goals.isEmpty } ?? false)
     }
 
     public static func getTrainingProfile() -> TrainingProfile? { getPlanState().profile }
@@ -41,9 +41,9 @@ public enum PlanStore {
             .jsSorted { PlanMath.blockAnchor($0) - PlanMath.blockAnchor($1) }
         return LoadingContext(snapshot: snapshot, blocks: earlier + [active], program: program, dayId: dayId, now: now, maxOf: getOneRepMax)
     }
-    /// The live program and every program the journey has run, for telling a plan's way of doing a lift from a habit.
+    /// The live program, every program the journey has run and those beside it, for telling a plan's way of doing a lift from a habit.
     public static func getFollowedPrograms(_ program: [WorkoutDay]) -> [[WorkoutDay]] {
-        [program] + getPlanState().plans.flatMap(\.blocks).filter { $0.status != .pending }.map(\.program)
+        [program] + getPlanState().plans.flatMap(\.blocks).filter { $0.status != .pending }.map(\.program) + SidePrograms.all().map(\.days)
     }
     /// The running block's 0-based week, or nil when no scheduled block is running.
     public static func getActiveWeek(_ now: Double = LiftLogEnv.now()) -> Int? { Loading.loadingWeek(getActiveBlockInfo()?.block, now) }
@@ -51,8 +51,10 @@ public enum PlanStore {
     public static func getLatestTemplateId() -> String? { (getActiveBlockInfo()?.block ?? getLatestCompletedBlock())?.templateId }
 
     /// What the coach may suggest training with: their equipment, inside the plan they are running.
-    public static func getGear() -> Gear {
-        Gear(access: getProfileOrDefault().equipment, only: PlanTemplates.template(getActiveBlockInfo()?.block.templateId)?.only)
+    /// A workout from a program beside the main one answers to that program's plan and equipment, not the block's.
+    public static func getGear(_ side: SideProgram? = nil) -> Gear {
+        let templateId = side.map(\.templateId) ?? getActiveBlockInfo()?.block.templateId
+        return Gear(access: side?.equipment ?? getProfileOrDefault().equipment, only: PlanTemplates.template(templateId)?.only)
     }
 
     public static func getPhaseResolver() -> PlanMath.PhaseResolver { PlanMath.phaseResolverFor(getPlanState().plans) }
@@ -66,4 +68,21 @@ public enum PlanStore {
         return s.pendingActivation?.goal
     }
     public static func getTrainingGoal() -> Goal { getPlannedGoal() ?? .general }
+
+    // MARK: The main program and the one beside it: two at most, never two of the same kind
+
+    /// A queued block already counts as the main program: a second one has to go with it too.
+    public static func mainProgramKind() -> ProgramKind {
+        PlanMath.programKind(getPlanState().pendingActivation?.goal ?? getPlannedGoal() ?? .general)
+    }
+
+    /// Why a stopped program can't be started again right now, or nil when it can.
+    public static func restartBlocker(_ p: SideProgram) -> String? {
+        if let running = SidePrograms.running().first(where: { $0.id != p.id }) {
+            return "Two programs is the most you can run. Stop \(running.name) to start this one again."
+        }
+        return SidePrograms.kind(p) == mainProgramKind()
+            ? "Your main program does the same kind of work as this one now, so they can't run together."
+            : nil
+    }
 }

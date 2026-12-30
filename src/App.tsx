@@ -10,6 +10,10 @@ import type { DraftSession } from './data/draftSession';
 import { getSyncStatus, subscribeSyncStatus } from './data/syncStatus';
 import { getUpdateReady, subscribeUpdateReady } from './data/appUpdate';
 import { isQuickWorkout } from './data/quickWorkout';
+import {
+  isSideDay, moveSideDay, namedSideDays, newSideDay, removeExerciseFromSidePrograms, removeSideDay, saveSideDay, sideProgramOf,
+} from './data/sidePrograms';
+import type { SideProgram } from './data/sidePrograms';
 import Dashboard from './components/Dashboard';
 import WorkoutView from './components/WorkoutView';
 import HistoryView from './components/HistoryView';
@@ -24,6 +28,7 @@ import JourneyView from './components/JourneyView';
 import PlanSetupView from './components/PlanSetupView';
 import QuickWorkoutView from './components/QuickWorkoutView';
 import SharedWorkoutView from './components/SharedWorkoutView';
+import SideProgramView from './components/SideProgramView';
 import StrengthView from './components/StrengthView';
 import Icon from './components/Icon';
 import type { PlanSeed } from './components/PlanSetupView';
@@ -42,15 +47,18 @@ type View =
   | { screen: 'workout'; day: WorkoutDay }
   | { screen: 'history' }
   | { screen: 'edit-session'; sessionId: number; dayId: number }
-  | { screen: 'edit-day'; dayId: number }
-  | { screen: 'new-day'; day: WorkoutDay }
+  | { screen: 'edit-day'; dayId: number; back?: View }
+  // `side` is the program beside the main one the day goes into, when there is one
+  | { screen: 'new-day'; day: WorkoutDay; side?: SideProgram; back?: View }
+  // The program running beside the main one; no id = putting one together by hand
+  | { screen: 'side-program'; id: string | null; back: View }
   | { screen: 'exercise-list' }
   | { screen: 'exercise-meta'; exerciseId: string; exerciseName: string }
   | { screen: 'metrics' }
   | { screen: 'settings' }
   | { screen: 'glossary' }
   | { screen: 'journey' }
-  | { screen: 'plan-setup'; seed?: PlanSeed; replaceCurrent?: boolean }
+  | { screen: 'plan-setup'; seed?: PlanSeed; replaceCurrent?: boolean; second?: boolean }
   // 1RMs + goals. Reachable from several places (journey, metrics, a workout
   // card), so it remembers where to return to.
   | { screen: 'strength'; exerciseId?: string; back: View }
@@ -205,9 +213,23 @@ function App() {
       setView({ screen: 'shared-workout' });
       return;
     }
-    const day = program.find(d => d.id === draft.dayId) ?? snapshot;
+    const day = findDay(draft.dayId) ?? snapshot;
     if (!day) { clearDraftSession(); return; }
     setView({ screen: 'workout', day });
+  }
+
+  // A stored view can reference a day that no longer exists (e.g. the program
+  // was replaced by a sync) — fall back to the dashboard instead of crashing.
+  // A day of a side program carries its program's name: both can have a Day 1.
+  function findDay(dayId: number): WorkoutDay | undefined {
+    return (isSideDay(dayId) ? namedSideDays() : program).find(d => d.id === dayId);
+  }
+
+  // Side programs live in the journey document, not in `program`; a fresh
+  // reference is what makes the screens read them again.
+  function sideProgramsChanged() {
+    setProgram(getStoredProgram());
+    sync();
   }
 
   function handleUpdateDay(updated: WorkoutDay) {
@@ -279,10 +301,6 @@ function App() {
     );
   }
 
-  // A stored view can reference a day that no longer exists (e.g. the program
-  // was replaced by a sync) — fall back to the dashboard instead of crashing.
-  const findDay = (dayId: number) => program.find(d => d.id === dayId);
-
   function renderView(): React.ReactNode {
     switch (view.screen) {
       case 'workout': {
@@ -308,7 +326,7 @@ function App() {
         const day = findDay(view.dayId) ?? {
           id: view.dayId,
           label: isQuickWorkout(view.dayId) ? 'Quick workout'
-            : view.dayId === SHARED_DAY_ID ? 'Shared workout' : `Day ${view.dayId}`,
+            : view.dayId === SHARED_DAY_ID ? 'Shared workout' : isSideDay(view.dayId) ? 'Workout' : `Day ${view.dayId}`,
           muscleGroups: 'Logged exercises',
           exercises: [],
         };
@@ -324,6 +342,26 @@ function App() {
         );
       }
       case 'edit-day': {
+        const back: View = view.back ?? { screen: 'dashboard' };
+        const side = sideProgramOf(view.dayId);
+        if (side) {
+          const idx = side.days.findIndex(d => d.id === view.dayId);
+          if (idx < 0) break;
+          const { id: dayId } = side.days[idx];
+          return (
+            <DayEditView
+              key={`edit-day-${dayId}`}
+              day={side.days[idx]}
+              side={side}
+              canMoveUp={idx > 0}
+              canMoveDown={idx < side.days.length - 1}
+              onMove={dir => { moveSideDay(side.id, dayId, dir); sideProgramsChanged(); }}
+              onDelete={() => { removeSideDay(side.id, dayId); sideProgramsChanged(); setView(back); }}
+              onBack={() => setView(back)}
+              onSave={day => { saveSideDay(side.id, day); sideProgramsChanged(); setView(back); }}
+            />
+          );
+        }
         const day = findDay(view.dayId);
         if (!day) break;
         const idx = program.findIndex(d => d.id === day.id);
@@ -340,20 +378,38 @@ function App() {
           />
         );
       }
-      case 'new-day':
+      case 'new-day': {
+        const { side } = view;
+        const back: View = view.back ?? { screen: 'dashboard' };
         return (
           <DayEditView
             key="new-day"
             day={view.day}
             isNew
-            onBack={() => setView({ screen: 'dashboard' })}
-            onSave={handleUpdateDay}
+            side={side}
+            onBack={() => setView(back)}
+            onSave={side
+              ? day => { saveSideDay(side.id, day); sideProgramsChanged(); setView(back); }
+              : handleUpdateDay}
+          />
+        );
+      }
+      case 'side-program':
+        return (
+          <SideProgramView
+            key={view.id ?? 'new'}
+            programId={view.id}
+            onBack={() => setView(view.back)}
+            onCreated={id => setView({ ...view, id })}
+            onAddDay={side => setView({ screen: 'new-day', day: newSideDay(side), side, back: view })}
+            onEditDay={dayId => setView({ screen: 'edit-day', dayId, back: view })}
+            onChanged={sideProgramsChanged}
           />
         );
       case 'history':
         return (
           <HistoryView
-            program={program}
+            program={[...program, ...namedSideDays()]}
             onBack={() => setView({ screen: 'dashboard' })}
             onEditSession={(sessionId, dayId) =>
               setView({ screen: 'edit-session', sessionId, dayId })
@@ -381,6 +437,7 @@ function App() {
               // The store write happens outside the updater (an updater runs
               // twice under StrictMode); the saved program is the new state.
               setProgram(removeExerciseFromProgram(exerciseId, program));
+              removeExerciseFromSidePrograms(exerciseId);
               setView({ screen: 'exercise-list' });
               sync();
             }}
@@ -432,7 +489,9 @@ function App() {
           <JourneyView
             onBack={() => setView({ screen: 'dashboard' })}
             onPlanNew={replaceCurrent => setView({ screen: 'plan-setup', replaceCurrent })}
+            onPlanSecond={() => setView({ screen: 'plan-setup', second: true })}
             onViewStrength={exerciseId => setView({ screen: 'strength', exerciseId, back: view })}
+            onOpenSideProgram={id => setView({ screen: 'side-program', id, back: view })}
             onChanged={() => { setProgram(getStoredProgram()); sync(); }}
           />
         );
@@ -442,6 +501,8 @@ function App() {
             program={program}
             seed={view.seed}
             replaceCurrent={view.replaceCurrent}
+            second={view.second}
+            onBuildOwn={() => setView({ screen: 'side-program', id: null, back: { screen: 'journey' } })}
             onBack={() => setView({ screen: 'journey' })}
             onActivated={() => {
               // The activated block's program is now the live program
@@ -561,6 +622,7 @@ function App() {
             }}
             onResumeWorkout={handleResumeDraft}
             onAddDay={handleAddDay}
+            onOpenSideProgram={id => setView({ screen: 'side-program', id, back: { screen: 'dashboard' } })}
             onEditDay={dayId => setView({ screen: 'edit-day', dayId })}
             onViewHistory={() => setView({ screen: 'history' })}
             onViewMetrics={() => setView({ screen: 'metrics' })}

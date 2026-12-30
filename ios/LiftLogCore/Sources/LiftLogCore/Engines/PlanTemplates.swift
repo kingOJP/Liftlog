@@ -47,12 +47,15 @@ public struct TemplateQuery: Codable, Hashable, Sendable {
     public var barbell: Bool?
     /// how long the athlete wants a workout to take; nil = not asked
     public var sessionMinutes: Int?
+    /// for a second program: no weeks, and only plans of its own kind
+    public var beside: Bool?
 
     public init(goal: Goal, daysPerWeek: Int, experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
-                priorityMuscles: [MuscleGroup]? = nil, barbell: Bool? = nil, sessionMinutes: Int? = nil) {
+                priorityMuscles: [MuscleGroup]? = nil, barbell: Bool? = nil, sessionMinutes: Int? = nil,
+                beside: Bool? = nil) {
         self.goal = goal; self.daysPerWeek = daysPerWeek; self.experience = experience
         self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.barbell = barbell
-        self.sessionMinutes = sessionMinutes
+        self.sessionMinutes = sessionMinutes; self.beside = beside
     }
 }
 
@@ -171,6 +174,9 @@ public enum PlanTemplates {
         return longestWorkout(t, daysPerWeek, q.experience) <= minutes + timeGraceMin
     }
 
+    /// A plan with its own loading or schedule counts block weeks, and a program beside the main one has none.
+    static func fitsBeside(_ t: PlanTemplate, _ q: TemplateQuery) -> Bool { q.beside != true || t.asWritten != true }
+
     /// Barbell plans are for beginners who said they know the lifts; anyone else can run them.
     static func knowsTheLifts(_ t: PlanTemplate, _ q: TemplateQuery) -> Bool {
         t.barbell != true || q.experience != .beginner || q.barbell == true
@@ -184,7 +190,7 @@ public enum PlanTemplates {
         let scored: [(t: PlanTemplate, score: Int)] = all.compactMap { t in
             guard let goal = t.goals[q.goal.rawValue], let level = t.levels[q.experience.rawValue],
                   layout(t, q.daysPerWeek, q.experience) != nil, t.equipment.contains(access), knowsTheLifts(t, q),
-                  fitsTime(t, q, q.daysPerWeek) else { return nil }
+                  fitsTime(t, q, q.daysPerWeek), fitsBeside(t, q) else { return nil }
             if let focus = t.focusMuscle, !(priorities.count <= maxFocusMuscles && priorities.contains(focus)) { return nil }
             return (t, goal + level)
         }
@@ -224,6 +230,7 @@ public enum PlanTemplates {
         let ownCost = q.experience == .beginner ? beginnerOwnLayoutCost : ownLayoutCost
         let priorities = q.priorityMuscles ?? []
         let exact = match(q)
+        let nearGoals = (nearGoals[q.goal] ?? []).filter { q.beside != true || PlanMath.programKind($0) == PlanMath.programKind(q.goal) }
         func daysNote(_ d: Int) -> String { "Trains \(d) days a week instead of \(days)." }
 
         var ranked: [(choice: PlanChoice, cost: Double)] = exact.enumerated().map { i, t in
@@ -232,7 +239,7 @@ public enum PlanTemplates {
                 : "Also fits your goal, your level, your equipment and your days."), i == 0 ? -1 : 0)
         }
 
-        for t in all where !exact.contains(where: { $0.id == t.id }) && t.levels[q.experience.rawValue] != nil && knowsTheLifts(t, q) {
+        for t in all where !exact.contains(where: { $0.id == t.id }) && t.levels[q.experience.rawValue] != nil && knowsTheLifts(t, q) && fitsBeside(t, q) {
             if let focus = t.focusMuscle, !(priorities.count <= maxFocusMuscles && priorities.contains(focus)) { continue }
             // A rack or a gym also has everything a dumbbell plan needs. Nobody with
             // either is offered the bodyweight plan: they said they have weights.
@@ -240,7 +247,7 @@ public enum PlanTemplates {
             if lighterGear && !(t.only == .dumbbells && (access == .fullGym || access == .homeRack)) { continue }
             var nearGoal: Goal?
             if t.goals[q.goal.rawValue] == nil {
-                guard let g = (nearGoals[q.goal] ?? []).first(where: { t.goals[$0.rawValue] != nil }) else { continue }
+                guard let g = nearGoals.first(where: { t.goals[$0.rawValue] != nil }) else { continue }
                 nearGoal = g
             }
             let layouts = q.experience == .beginner ? t.beginnerLayouts ?? t.layouts : t.layouts

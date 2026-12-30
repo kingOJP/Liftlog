@@ -4,6 +4,7 @@ import { getExerciseName } from '../data/programStore';
 import { unitFor } from '../data/exercises';
 import { SHARED_DAY_ID } from '../data/share';
 import { isQuickWorkout } from '../data/quickWorkout';
+import { isSideDay } from '../data/sidePrograms';
 import { loadTrainingSnapshot } from '../data/analytics';
 import { fmtWeight } from '../data/units';
 import type { Session, SetLog } from '../db/database';
@@ -100,12 +101,12 @@ export default function HistoryView({ program, onBack, onEditSession }: Props) {
                   <span className="history-date">{formatDate(session.completedAt ?? session.startedAt)}</span>
                   <span className="history-day-label">
                     {day
-                      ? `${day.label} — ${day.muscleGroups}`
+                      ? [day.label, day.muscleGroups].filter(Boolean).join(' — ')
                       : isQuickWorkout(session.dayId)
                         ? 'Quick workout'
                         : session.dayId === SHARED_DAY_ID
                           ? 'Shared workout'
-                          : `Day ${session.dayId}`}
+                          : isSideDay(session.dayId) ? 'Workout' : `Day ${session.dayId}`}
                   </span>
                   <span className="history-summary">
                     {orderedExercises.length} exercise{orderedExercises.length !== 1 ? 's' : ''} · {sets.filter(s => !s.warmup).length} sets

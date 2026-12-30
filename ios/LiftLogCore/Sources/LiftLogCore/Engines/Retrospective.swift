@@ -19,7 +19,10 @@ public enum Retrospective {
         let from = PlanMath.blockAnchor(block)
         let to = Swift.min(now, PlanMath.blockEndTs(block) ?? now)
         let include: (Session) -> Bool = { s in let ts = Analytics.sessionTimestamp(s); return ts >= from && ts <= to }
-        let inWindow = snap.sessions.filter(include)
+        // The block is judged on its own workouts, never on a program running beside it.
+        // Muscle volume below still takes both: the body did all of it.
+        let ofBlock: (Session) -> Bool = { include($0) && !SidePrograms.isSideDay($0.dayId) }
+        let inWindow = snap.sessions.filter(ofBlock)
         let openEnded = block.openEnded == true
         let weeks = Swift.max(1.0 / 7, Swift.min((to - from) / weekMs, openEnded ? .infinity : Double(block.phases.count)))
         let elapsedWeeks = openEnded ? 0 : Swift.min(block.phases.count, Int((weeks - 1e-9).rounded(.up)))
@@ -37,8 +40,8 @@ public enum Retrospective {
         let phaseOf = PlanMath.blockPhaseResolver(block)
         var strength: [ExerciseOutcome] = []
         var blockPRs = 0
-        let series = Progress.exercisePointSeries(snap, include: include, phaseOf: phaseOf)
-        for id in seriesOrder(snap, include) where series[id] != nil {
+        let series = Progress.exercisePointSeries(snap, include: ofBlock, phaseOf: phaseOf)
+        for id in seriesOrder(snap, ofBlock) where series[id] != nil {
             let points = series[id]!
             if points.count < 2 { continue }
             let hard = points.filter { !$0.easy }

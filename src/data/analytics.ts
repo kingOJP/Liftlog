@@ -11,6 +11,7 @@ import { startOfWeek } from './program';
 import type { Goal, ExperienceLevel } from './plan';
 import { EXERCISES, EXERCISE_MAP, getExerciseMeta, headsFor } from './exercises';
 import { getExerciseLibrary } from './programStore';
+import { lightDayIds } from './sidePrograms';
 import { adjustInvolvement, countsForStrength, effectiveLimb, setCredit, variationKey } from './variations';
 import type { SetVariation } from './variations';
 
@@ -92,9 +93,17 @@ export interface TrainingSnapshot {
    * (history, editing) — analytics must use setsBySession.
    */
   allSetsBySession: Map<number, SetLog[]>;
+  /**
+   * Workout days whose sets are easy work and stay out of muscle volume (a
+   * light program beside the main one, sidePrograms.ts). Everything else still
+   * reads them: they are real workouts with a history and trends of their own.
+   */
+  lightDays?: ReadonlySet<number>;
 }
 
-export function buildSnapshot(sessions: Session[], setLogs: SetLog[]): TrainingSnapshot {
+export function buildSnapshot(
+  sessions: Session[], setLogs: SetLog[], lightDays?: ReadonlySet<number>,
+): TrainingSnapshot {
   const completed = sessions
     .filter(s => s.completedAt != null)
     .sort((a, b) => (b.completedAt ?? 0) - (a.completedAt ?? 0));
@@ -111,12 +120,12 @@ export function buildSnapshot(sessions: Session[], setLogs: SetLog[]): TrainingS
     if (working) working.push(log);
     else setsBySession.set(log.sessionId, [log]);
   }
-  return { sessions: completed, setsBySession, allSetsBySession };
+  return { sessions: completed, setsBySession, allSetsBySession, ...(lightDays?.size ? { lightDays } : {}) };
 }
 
 export async function loadTrainingSnapshot(): Promise<TrainingSnapshot> {
   const { sessions, setLogs } = await dumpIDB();
-  return buildSnapshot(sessions, setLogs);
+  return buildSnapshot(sessions, setLogs, lightDayIds());
 }
 
 export function sessionTimestamp(s: Session): number {
@@ -353,7 +362,7 @@ export function muscleSetTotals(
   const involvementCache = new Map<string, MuscleInvolvement[]>();
 
   for (const session of snapshot.sessions) {
-    if (!include(session)) continue;
+    if (!include(session) || snapshot.lightDays?.has(session.dayId)) continue;
     for (const log of snapshot.setsBySession.get(session.id!) ?? []) {
       const variation = { technique: log.technique, grip: log.grip, limb: log.limb };
       const key = `${log.exerciseId}|${variationKey(variation)}`;
@@ -412,7 +421,7 @@ export function headSetTotals(
   };
 
   for (const session of snapshot.sessions) {
-    if (!include(session)) continue;
+    if (!include(session) || snapshot.lightDays?.has(session.dayId)) continue;
     for (const log of snapshot.setsBySession.get(session.id!) ?? []) {
       const { primary, heads } = resolve(log.exerciseId);
       if (!primary) continue;

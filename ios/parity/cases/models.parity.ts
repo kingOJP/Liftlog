@@ -64,6 +64,10 @@ const planState: PlanState = {
     maxes: [{ exerciseId: 'bench-press', weight: 225, source: 'tested', date: '2026-03-01', updatedAt: 1772400000000 }],
     goals: [{ exerciseId: 'bench-press', targetWeight: 250, createdAt: 1772400000000 }],
   },
+  sidePrograms: [
+    { id: 'side-1', name: 'Mobility', goal: 'general', days: [{ ...program[0], id: 1773800000000 }], light: true, status: 'active', templateId: 'x', createdAt: 1773800000000, updatedAt: 1773849600000 },
+    { id: 'side-2', name: 'Rehab', goal: 'strength', days: [], equipment: 'dumbbells-only', status: 'removed', pastDays: [{ id: 1773800000001, label: 'Day 1' }], createdAt: 1773800000000, updatedAt: 1773849600000 },
+  ],
   plans: [{
     id: 'plan-1', goal: 'sport-support', goalNotes: 'half marathon in June', origin: 'planned', status: 'active', createdAt: 1770000000000,
     blocks: [
@@ -84,7 +88,7 @@ const planState: PlanState = {
         },
       },
       {
-        id: 'block-1', name: 'Build', focus: 'sport-support', startDate: '2026-02-02', phases: ['intro', 'accumulation', 'deload', 'race-week'],
+        id: 'block-1', name: 'Build', title: 'Race build', titleAt: 1773800000000, focus: 'sport-support', startDate: '2026-02-02', phases: ['intro', 'accumulation', 'deload', 'race-week'],
         program, intent: 'i', progression: 'p', status: 'active', activatedAt: 1770000000000, experience: 'intermediate', templateId: 'barbell-basics',
         replacedBlockId: 'block-0', replacedProgram: [],
         coachDecisions: [{ key: 'add-volume:Lats', accepted: true, at: 1771000000000 }],

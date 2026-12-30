@@ -44,7 +44,7 @@ import { fitsGear } from './gear';
 import { TIME_GRACE_MIN, daysAtLevel, leftOutAt, namedByDay, planTemplate, templateLayout } from './planTemplates';
 import type { PlanTemplate, PlanTemplateId } from './planTemplates';
 import { LOADING_RULES, dayForWeek, ruleFor, sizedDayForWeek } from './loading';
-import { buildSportPlan, buildSportPhases, sportLabel, sportMeta } from './sports';
+import { buildSportPlan, buildSportPhases, liftBudget, sportLabel, sportMeta } from './sports';
 
 // ── Input / output ────────────────────────────────────────────────────────────
 
@@ -99,6 +99,12 @@ export interface PlannerInput {
    * except on a plan run at its author's set counts. Absent = not asked.
    */
   sessionMinutes?: number;
+  /**
+   * Set for a program that runs beside the main one (sidePrograms.ts): how many
+   * days a week the main one takes. The program then has no weeks: every day is
+   * trained every week, and nothing changes partway.
+   */
+  besideDays?: number;
 }
 
 export interface PlannerConfidence {
@@ -118,6 +124,8 @@ export interface ExerciseDecision {
 
 export interface PlanProposal {
   input: PlannerInput;
+  /** what the athlete called it in the review, if anything */
+  title?: string;
   confidence: PlannerConfidence;
   splitName: string;
   splitReason: string;
@@ -1196,6 +1204,7 @@ export function buildPlanProposal(
     }
   }
 
+  const beside = input.besideDays != null;
   const repeating = template != null && input.previousTemplateId === template.id;
   const days: WorkoutDay[] = [];
   const decisions: ExerciseDecision[] = [];
@@ -1244,7 +1253,7 @@ export function buildPlanProposal(
       // Phase gating is how the lifting taper is enforced rather than merely
       // described — the short power session simply stops being programmed once
       // the block reaches its maintenance weeks.
-      ...(template.phases ? { phases: [...template.phases] } : {}),
+      ...(template.phases && !beside ? { phases: [...template.phases] } : {}),
     });
   });
 
@@ -1329,7 +1338,9 @@ export function buildPlanProposal(
   // Now that the workouts exist we can tell how much of this block is new to the
   // athlete, which is what decides whether it opens with an introductory week.
   const change = stimulusChange(days, currentProgram, input.goal, input.previousGoal ?? null);
-  const { phases, notes: phaseNotes, warnings: phaseWarnings } = buildPhases(input, previousRetro, change, template);
+  const { phases, notes: phaseNotes, warnings: phaseWarnings } = beside
+    ? { phases: ['accumulation' as const], notes: [], warnings: [] }
+    : buildPhases(input, previousRetro, change, template);
   warnings.push(...phaseWarnings);
 
   // ── Variations ──
@@ -1396,6 +1407,16 @@ export function buildPlanProposal(
     guidance.notes.push(`${listOf(onMax)} ${onMax.length === 1 ? 'runs' : 'run'} on percentages of your one-rep max. Enter yours under 1RMs & goals before you start; without one, the coach uses your logged sets, or your first session.`);
   }
 
+  // A sport's hours cap the lifting week, and both programs draw on it
+  if (beside && input.sport) {
+    const total = input.besideDays! + days.length;
+    const most = liftBudget(input.sport, total, input.experience).days;
+    const sport = sportLabel(input.sport.sport).toLowerCase();
+    if (total > most) {
+      warnings.push(`With your main program this makes ${total} lifting days a week. Next to your ${sport}, ${most} is about what you can recover from, so drop a day if your ${sport} starts to suffer.`);
+    }
+  }
+
   return {
     input,
     confidence,
@@ -1408,10 +1429,10 @@ export function buildPlanProposal(
     guidanceNotes: guidance.notes,
     muscleWeeklySets,
     longestWorkout,
-    intent: asWritten
+    intent: beside ? BESIDE_INTENT : asWritten
       ? `${phases.length} weeks of ${template!.name}, run close to the way it was written.`
       : intentFor(input, split.name, phases),
-    progression: template?.progression
+    progression: beside ? BESIDE_PROGRESSION : template?.progression
       ? planProgression(template, days, phases, repeating)
       : progressionFor(input.goal, phases, input.experience, input.sport),
     warnings,
@@ -1627,6 +1648,9 @@ function capWeeklyVolume(
     if (!trimmed) return;
   }
 }
+
+const BESIDE_INTENT = 'It runs beside your main program until you stop it. It has no weeks: you train every day of it every week, and it carries on when a block starts, eases off or ends.';
+const BESIDE_PROGRESSION = 'Hit the top of the rep range on every set and the coach adds weight or reps next time; miss the bottom and it eases you back. Your sets stay the way you planned them.';
 
 function intentFor(input: PlannerInput, splitName: string, phases: PhaseKind[]): string {
   const weeks = phases.length;

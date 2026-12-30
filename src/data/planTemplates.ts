@@ -15,7 +15,7 @@
 
 import type { MuscleGroup, MovementPattern } from './taxonomy';
 import type { EquipmentAccess, ExperienceLevel, Goal, PhaseKind } from './plan';
-import { goalLabel } from './plan';
+import { goalLabel, programKind } from './plan';
 import type { PlanGear } from './gear';
 import type { DayTemplate, Slot } from './sports';
 import type { WorkoutDay } from './program';
@@ -1275,7 +1275,12 @@ export interface TemplateQuery {
   barbell?: boolean;
   /** how long the athlete wants a workout to take; absent = not asked */
   sessionMinutes?: number;
+  /** for a second program: no weeks, and only plans of its own kind */
+  beside?: boolean;
 }
+
+/** A plan with its own loading or schedule counts block weeks, and a program beside the main one has none. */
+const fitsBeside = (t: PlanTemplate, q: TemplateQuery) => !q.beside || !t.asWritten;
 
 /** Flagging more muscles than this is asking for balance, not for a specialization. */
 const MAX_FOCUS_MUSCLES = 2;
@@ -1307,7 +1312,7 @@ export function matchTemplates(q: TemplateQuery): PlanTemplate[] {
     const goal = t.goals[q.goal] ?? 0;
     const level = t.levels[q.experience] ?? 0;
     if (!goal || !level || !templateLayout(t, q.daysPerWeek, q.experience) || !t.equipment.includes(access) || !knowsTheLifts(t, q)
-      || !fitsTime(t, q, q.daysPerWeek)) return 0;
+      || !fitsTime(t, q, q.daysPerWeek) || !fitsBeside(t, q)) return 0;
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) return 0;
     return goal + level;
   };
@@ -1375,6 +1380,7 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
   const priorities = q.priorityMuscles ?? [];
   const exact = matchTemplates(q);
   const ownCost = q.experience === 'beginner' ? BEGINNER_OWN_LAYOUT_COST : OWN_LAYOUT_COST;
+  const nearGoals = (NEAR_GOALS[q.goal] ?? []).filter(g => !q.beside || programKind(g) === programKind(q.goal));
   const daysNote = (d: number) => `Trains ${d} days a week instead of ${days}.`;
 
   const ranked: { choice: PlanChoice; cost: number }[] = exact.map((t, i) => ({
@@ -1388,13 +1394,13 @@ export function planChoices(q: TemplateQuery): PlanChoice[] {
   }));
 
   for (const t of PLAN_TEMPLATES) {
-    if (exact.includes(t) || !t.levels[q.experience] || !knowsTheLifts(t, q)) continue;
+    if (exact.includes(t) || !t.levels[q.experience] || !knowsTheLifts(t, q) || !fitsBeside(t, q)) continue;
     if (t.focusMuscle && !(priorities.length <= MAX_FOCUS_MUSCLES && priorities.includes(t.focusMuscle))) continue;
     // A rack or a gym also has everything a dumbbell plan needs. Nobody with
     // either is offered the bodyweight plan: they said they have weights.
     const lighterGear = !t.equipment.includes(access);
     if (lighterGear && !(t.only === 'dumbbells' && (access === 'full-gym' || access === 'home-rack'))) continue;
-    const nearGoal = t.goals[q.goal] ? null : (NEAR_GOALS[q.goal] ?? []).find(g => t.goals[g]);
+    const nearGoal = t.goals[q.goal] ? null : nearGoals.find(g => t.goals[g]);
     if (nearGoal === undefined) continue;
     const layouts = Object.keys(q.experience === 'beginner' ? t.beginnerLayouts ?? t.layouts : t.layouts).map(Number)
       .filter(d => d - days >= -MAX_FEWER_DAYS && d - days <= MAX_MORE_DAYS && planDays(d, q.experience) === d && fitsTime(t, q, d))

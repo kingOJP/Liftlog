@@ -5,6 +5,7 @@ import {
   getStoredProgram, saveStoredProgram, getExerciseName,
   getDeletedExerciseIds, liftExerciseTombstones,
 } from './programStore';
+import { getSidePrograms, mapSideProgramDays } from './sidePrograms';
 import { remapSetLogExerciseIds } from '../db/database';
 
 // ── Exercise merges ──────────────────────────────────────────────────────────
@@ -135,7 +136,9 @@ export async function applyExerciseMerges(): Promise<boolean> {
   // The merged-from ids this device actually holds data under. Only those
   // merges touch anything here; the rest of the map is for other accounts.
   const inUse = new Set(logs.fromIds);
-  for (const day of program) for (const ex of day.exercises) if (flat[ex.id]) inUse.add(ex.id);
+  for (const day of [...program, ...getSidePrograms().flatMap(p => p.days)]) {
+    for (const ex of day.exercises) if (flat[ex.id]) inUse.add(ex.id);
+  }
   for (const e of library) if (flat[e.id]) inUse.add(e.id);
 
   // Audit H3: the likeliest duplicate is "deleted the catalog exercise, made
@@ -157,6 +160,7 @@ export async function applyExerciseMerges(): Promise<boolean> {
 
   const prog = mergeProgramIds(program, flat, getExerciseName);
   if (prog.changed) { saveStoredProgram(prog.program); changed = true; }
+  if (mapSideProgramDays(days => mergeProgramIds(days, flat, getExerciseName))) changed = true;
 
   const lib = mergeLibraryIds(getExerciseLibrary(), flat, getExerciseName);
   if (lib.changed) { saveExerciseLibrary(lib.library); changed = true; }

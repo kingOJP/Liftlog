@@ -60,6 +60,36 @@
   color: var(--text);
 }
 
+.journey-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.journey-name-row > :first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.journey-rename {
+  min-height: 44px;
+  padding: 0 6px;
+  border: none;
+  background: none;
+  color: var(--purple-bright);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.journey-name-input {
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
 .journey-block-dates {
   font-size: 13px;
   color: var(--text-muted);

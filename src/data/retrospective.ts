@@ -20,6 +20,7 @@ import {
   volumeTargetFor,
 } from './analytics';
 import { getExerciseName } from './programStore';
+import { isSideDay } from './sidePrograms';
 import { primaryMuscleFor } from './analytics';
 import { assessExercise, exercisePointSeries, MIN_TREND_SESSIONS } from './progress';
 import type { ExercisePoint } from './progress';
@@ -55,7 +56,11 @@ export function computeBlockRetrospective(
     const ts = sessionTimestamp(s);
     return ts >= from && ts <= to;
   };
-  const inWindow = snapshot.sessions.filter(include);
+  // The block is judged on its own workouts. A program running beside it has
+  // its own days, so counting them would call every block perfectly attended.
+  // Muscle volume below still takes both: the body did all of it.
+  const ofBlock = (s: TrainingSnapshot['sessions'][number]) => include(s) && !isSideDay(s.dayId);
+  const inWindow = snapshot.sessions.filter(ofBlock);
 
   // Weeks actually elapsed (capped at the block's scheduled length)
   const weeks = Math.max(1 / 7, Math.min((to - from) / WEEK_MS, block.openEnded ? Infinity : block.phases.length));
@@ -97,7 +102,7 @@ export function computeBlockRetrospective(
   const phaseOf = blockPhaseResolver(block);
   const strength: ExerciseOutcome[] = [];
   let blockPRs = 0;
-  for (const [exerciseId, points] of exercisePointSeries(snapshot, include, phaseOf)) {
+  for (const [exerciseId, points] of exercisePointSeries(snapshot, ofBlock, phaseOf)) {
     if (points.length < 2) continue;
     const hard = points.filter(p => !p.easy);
     // One way of doing the lift at a time: the one the block trained most. A

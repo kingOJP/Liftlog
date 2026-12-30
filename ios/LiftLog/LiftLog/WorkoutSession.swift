@@ -61,6 +61,9 @@ final class WorkoutSession {
     let origin: DraftOrigin
     let existingSessionId: Int?
     var isEditMode: Bool { existingSessionId != nil }
+    /// The program beside the main one this day belongs to. It answers to that program: the
+    /// block's phases, weeks, loading rules and coach adjustments aren't about it.
+    let side: SideProgram?
     let phase: PhaseKind?
     let goal: Goal
     /// The block week, and the day as it is trained in it (a plan can alternate lifts).
@@ -97,13 +100,15 @@ final class WorkoutSession {
         program = ProgramStore.getStoredProgram()
         origin = route.origin
         existingSessionId = route.existingSessionId
-        let blockWeek = route.existingSessionId == nil && route.origin == .program ? PlanStore.getActiveWeek() : nil
+        let side = SidePrograms.of(route.day.id)
+        self.side = side
+        let blockWeek = route.existingSessionId == nil && side == nil && route.origin == .program ? PlanStore.getActiveWeek() : nil
         week = blockWeek
         let trained = Loading.dayForWeek(route.day, blockWeek)
         thisWeek = trained
         effectiveDay = trained
-        phase = route.existingSessionId == nil ? PlanStore.getActivePhase() : nil
-        goal = PlanStore.getTrainingGoal()
+        phase = route.existingSessionId == nil && side == nil ? PlanStore.getActivePhase() : nil
+        goal = side?.goal ?? PlanStore.getTrainingGoal()
         coachDecisions = route.existingSessionId == nil ? PlanStore.getCoachDecisions() : []
         sessionStart = LiftLogEnv.now()
 
@@ -169,6 +174,7 @@ final class WorkoutSession {
 
     private func recomputePlan() {
         guard let snap = snapshot else { return }
+        if side != nil { recomputeContexts(); return }
         let plan = Coach.computeProgramPlan(program, snap, phase: phase, goal: goal, phaseOf: PlanStore.getPhaseResolver(),
                                             experience: PlanStore.getProfileOrDefault().experience, decisions: coachDecisions,
                                             rulesRun: Loading.rulesInForce(program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
@@ -181,16 +187,20 @@ final class WorkoutSession {
         guard let snap = snapshot else { return }
         let positions = Progress.snapshotPositions(snap)
         let experience = Experience.effectiveExperience(PlanStore.getProfileOrDefault(), snap)
-        let resolver = PlanStore.getPhaseResolver()
+        let resolver: PlanMath.PhaseResolver? = side == nil ? PlanStore.getPhaseResolver() : nil
         let present = Set(allExercises.map(\.id))
         let loading = week == nil ? nil : PlanStore.getLoadingContext(snap, program, dayId: day.id)
         let followed = PlanStore.getFollowedPrograms(program)
         var out: [String: ExerciseContext] = [:]
         for ex in allExercises {
             let depth = Recommendations.historyDepthFor(experience)
-            let variation = SessionHistory.expectedVariation(ex, snap, followed)
+            // The log as this workout's own program sees it
+            let log = SessionHistory.programSnapshot(snap, ex.id, side)
+            var loading = loading
+            loading?.snapshot = log
+            let variation = SessionHistory.expectedVariation(ex, log, followed)
             let weightType = Catalog.getExerciseMeta(ex.id).weightType
-            let h = SessionHistory.exerciseHistory(snap, ex.id, depth, positions, variation, weightType: weightType,
+            let h = SessionHistory.exerciseHistory(log, ex.id, depth, positions, variation, weightType: weightType,
                                                    skip: loading.map { Loading.otherDose($0, ex.id) })
             let max = PlanStore.getOneRepMax(ex.id)
             let ctx = PrescriptionContext(
@@ -223,7 +233,7 @@ final class WorkoutSession {
             }
             var regression: ReplacementSuggestion?
             if Recommendations.needsRegression(h.history, ex),
-               let best = Substitution.suggestReplacements(ex, effectiveDay, snap, limit: 1, now: sessionStart, goal: goal, regression: true, gear: PlanStore.getGear()).first,
+               let best = Substitution.suggestReplacements(ex, effectiveDay, snap, limit: 1, now: sessionStart, goal: goal, regression: true, gear: PlanStore.getGear(side)).first,
                !present.contains(best.exercise.id) {
                 regression = best
             }
