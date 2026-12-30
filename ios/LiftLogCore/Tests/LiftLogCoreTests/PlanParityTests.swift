@@ -6,6 +6,7 @@ final class PlanParityTests: XCTestCase {
         try Parity.run("plan", [
             "tables": { _ in obj([
                 "GOALS": PlanMath.goals, "EXPERIENCE_LEVELS": PlanMath.experienceLevels,
+                "EXPERIENCE_QUESTIONS": Dictionary(uniqueKeysWithValues: Goal.allCases.map { ($0.rawValue, PlanMath.experienceQuestion($0)) }),
                 "EQUIPMENT_ACCESS": PlanMath.equipmentAccess, "RACE_PROXIMITY": PlanMath.raceProximity,
                 "ENDURANCE_LOADS": PlanMath.enduranceLoads, "DISCIPLINES": PlanMath.disciplines,
                 "INJURY_AREAS": PlanMath.injuryAreas,
@@ -13,6 +14,12 @@ final class PlanParityTests: XCTestCase {
             ]) },
             "goalLabel": { c in PlanMath.goalLabel(try c.arg(0)) },
             "experienceLabel": { c in PlanMath.experienceLabel(try c.arg(0)) },
+            "experience": { c in
+                let p: TrainingProfile? = try c.arg(0), g: [Goal] = try c.arg(1)
+                let answers = PlanMath.experienceAnswers(p, g)
+                return obj(["level": PlanMath.experienceFor(p ?? PlanMath.defaultTrainingProfile(), g.first), "answers": answers,
+                            "lifting": PlanMath.liftingExperience(answers).json])
+            },
             "proximityLabel": { c in PlanMath.proximityLabel(try c.arg(0)) },
             "enduranceHours": { c in PlanMath.enduranceHours(try c.arg(0)) },
             "phaseFlags": { c in

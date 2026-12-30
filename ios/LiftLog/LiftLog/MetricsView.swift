@@ -58,10 +58,10 @@ struct MetricsView: View {
         let snap = model.snapshot()
         metrics = Metrics.computeMetrics(snap)
         coaching = Insights.computeCoaching(model.program, snap, phase: PlanStore.getActivePhase(), goal: PlanStore.getTrainingGoal(),
-                                            phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getProfileOrDefault().experience,
+                                            phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getExperience(),
                                             decisions: PlanStore.getCoachDecisions(),
                                             rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear(),
-                                            side: SidePrograms.running())
+                                            side: SidePrograms.running(), lifting: PlanStore.getLiftingExperience())
         reloadRange(snap)
     }
 
@@ -71,7 +71,7 @@ struct MetricsView: View {
         rangeSummary = Metrics.computeRangeSummary(snap, win.from, win.to)
     }
 
-    private var band: VolumeTarget { Analytics.volumeTargetFor(PlanStore.getTrainingGoal(), PlanStore.getProfileOrDefault().experience) }
+    private var band: VolumeTarget { Analytics.volumeTargetFor(PlanStore.getTrainingGoal(), PlanStore.getExperience()) }
     private var unit: String { Units.unitLabelFor() }
 
     // MARK: Coach

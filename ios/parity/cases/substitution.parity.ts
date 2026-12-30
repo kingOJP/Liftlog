@@ -39,6 +39,8 @@ it('substitution fixture', () => {
     f.record(`level ${level} ${t.id} ${hist}`, 'suggestForLevel', [t, d, hist ? sessions : null, hist ? logs : null, level],
       (tt: Exercise, dd: WorkoutDay, s: Session[] | null, l: SetLog[] | null, x: 'beginner' | 'intermediate' | 'advanced') =>
         suggestReplacements(tt, dd, s && l ? buildSnapshot(s, l) : null, 5, DEFAULT_NOW, null, { experience: x }));
+  for (const [d, t] of targets) f.record(`strong beginner ${t.id}`, 'suggestForLevel', [t, d, null, null, 'beginner', 'advanced'],
+    (tt: Exercise, dd: WorkoutDay, _s: null, _l: null, x: 'beginner', best: 'advanced') => suggestReplacements(tt, dd, null, 5, DEFAULT_NOW, null, { experience: x, lifting: best }));
   for (const gear of [{ access: 'home-rack' }, { access: 'dumbbells-only' }, { access: 'minimal' }, { access: 'minimal', only: 'bodyweight' }, { access: 'full-gym', only: 'dumbbells' }] as Gear[]) for (const [d, t] of targets)
     f.record(`gear ${gear.access} ${gear.only} ${t.id}`, 'suggestWithGear', [t, d, gear],
       (tt: Exercise, dd: WorkoutDay, g: Gear) => suggestReplacements(tt, dd, null, 5, DEFAULT_NOW, null, { gear: g }));

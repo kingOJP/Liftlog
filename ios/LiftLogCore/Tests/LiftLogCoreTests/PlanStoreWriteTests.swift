@@ -65,6 +65,34 @@ final class PlanStoreWriteTests: XCTestCase {
         XCTAssertFalse(ProgramStore.getStoredProgram().contains { SidePrograms.isSideDay($0.id) })
     }
 
+    func testEachGoalIsTrainedAtItsOwnAnswer() throws {
+        var p = PlanMath.defaultTrainingProfile(); p.experience = .advanced // saved before the question was per goal
+        PlanStore.saveTrainingProfile(p, now: now)
+        _ = PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: PlanMath.toPlanDate(PlanMath.mondayOf(now))), now: now)
+        XCTAssertEqual(PlanStore.getExperience(), .advanced)
+
+        PlanStore.saveExperience(.sportSupport, .beginner, now: now)
+        XCTAssertEqual(PlanStore.getExperience(), .advanced, "the running block keeps its own level")
+        XCTAssertEqual(PlanStore.getLiftingExperience(), .advanced)
+        XCTAssertEqual(PlanStore.getTrainingProfile()?.experienceByGoal, ["general": .advanced, "hypertrophy": .advanced, "sport-support": .beginner])
+    }
+
+    func testASecondProgramIsTrainedAtItsOwnAnswer() throws {
+        var p = PlanMath.defaultTrainingProfile(); p.experience = .advanced
+        p.experienceByGoal = ["hypertrophy": .advanced, "athletic": .beginner]
+        PlanStore.saveTrainingProfile(p, now: now)
+        _ = PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: PlanMath.toPlanDate(PlanMath.mondayOf(now))), now: now)
+        let side = SidePrograms.start(name: "Movement", days: [day(1)], goal: .athletic, equipment: .fullGym, now: now)!
+        XCTAssertEqual(PlanStore.getExperience(side), .beginner)
+        XCTAssertEqual(PlanStore.getExperience(), .advanced)
+        XCTAssertEqual(PlanStore.getTrainedGoals(), [.hypertrophy, .athletic])
+
+        PlanStore.saveExperience(.athletic, .intermediate, now: now)
+        XCTAssertEqual(PlanStore.getExperience(side), .intermediate)
+        XCTAssertEqual(PlanStore.getExperience(), .advanced, "leveling up the second program leaves the main one alone")
+        XCTAssertEqual(PlanStore.getTrainingProfile()?.experience, .advanced)
+    }
+
     func testFutureActivationWaitsThenCommitsWithTheOutgoingRetrospective() throws {
         let thisMonday = PlanMath.toPlanDate(PlanMath.mondayOf(now))
         _ = PlanStore.activateProposal(proposal(goal: .hypertrophy, startDate: thisMonday), now: now)

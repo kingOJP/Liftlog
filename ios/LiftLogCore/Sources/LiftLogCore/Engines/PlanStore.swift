@@ -16,6 +16,22 @@ public enum PlanStore {
 
     public static func getTrainingProfile() -> TrainingProfile? { getPlanState().profile }
     public static func getProfileOrDefault() -> TrainingProfile { getPlanState().profile ?? PlanMath.defaultTrainingProfile() }
+    /// The athlete's level for the goal being trained. Every engine that needs a level reads this one.
+    /// A workout from a program beside the main one answers to that program's goal.
+    public static func getExperience(_ side: SideProgram? = nil) -> ExperienceLevel {
+        PlanMath.experienceFor(getProfileOrDefault(), side?.goal ?? getPlannedGoal())
+    }
+    /// The goals being trained now that the athlete chose: the main program's, then that of the
+    /// one beside it. A program built by hand has none.
+    public static func getTrainedGoals() -> [Goal] {
+        (getPlannedGoal().map { [$0] } ?? []) + SidePrograms.running().filter { SidePrograms.kind($0) != nil }.map(\.goal)
+    }
+    /// What they answered for every goal so far, by Goal.rawValue.
+    public static func getExperienceAnswers() -> [String: ExperienceLevel] {
+        PlanMath.experienceAnswers(getTrainingProfile(), getTrainedGoals())
+    }
+    /// Their best level at any lifting goal, for judging which gym lifts suit them (Catalog.withinLevel).
+    public static func getLiftingExperience() -> ExperienceLevel? { PlanMath.liftingExperience(getExperienceAnswers()) }
 
     public static func getStrengthState() -> StrengthState { getPlanState().strength ?? StrengthState(maxes: [], goals: []) }
     public static func getOneRepMax(_ id: String) -> OneRepMax? { getStrengthState().maxes.first { $0.exerciseId == id } }

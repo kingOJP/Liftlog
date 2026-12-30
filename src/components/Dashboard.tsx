@@ -9,12 +9,11 @@ import { computeCoaching } from '../data/insights';
 import type { Coaching } from '../data/insights';
 import {
   getPlanState, getActiveBlockInfo, getActivePhase, getPendingActivation, getTrainingGoal,
-  getPhaseResolver, getProfileOrDefault, getCoachDecisions, planHasChosenGoal, getStrengthState,
-  getActiveWeek, getGear,
+  getPhaseResolver, getExperience, getCoachDecisions, planHasChosenGoal, getStrengthState,
+  getActiveWeek, getGear, getLiftingExperience,
 } from '../data/planStore';
 import { PHASE_INFO, blockEnded, blockTitle, blockWeekIndex, goalLabel, mondayOf } from '../data/plan';
 import { bestLoggedMax, currentMax, etaLabel, projectGoal, strengthTrend } from '../data/strength';
-import { effectiveExperience } from '../data/experience';
 import { getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { fmtWeight, toDisplay } from '../data/units';
 import { dayInPhase } from '../data/program';
@@ -114,7 +113,7 @@ export default function Dashboard({
       setCompletedDayIds(new Set(
         snapshot.sessions.filter(s => sessionTimestamp(s) >= weekStart).map(s => s.dayId),
       ));
-      setCoaching(computeCoaching(program, snapshot, Date.now(), phase, goal, getPhaseResolver(), getProfileOrDefault().experience, getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear(), getRunningSidePrograms()));
+      setCoaching(computeCoaching(program, snapshot, Date.now(), phase, goal, getPhaseResolver(), getExperience(), getCoachDecisions(), rulesInForce(program, getActiveWeek()), getGear(), getRunningSidePrograms(), getLiftingExperience()));
 
       const strength = getStrengthState();
       const target = strength.goals[0];
@@ -125,7 +124,7 @@ export default function Dashboard({
       if (!current) { setGoalLine(`${name} goal: ${fmtWeight(target.targetWeight)} — enter a 1RM for an estimate`); return; }
       const projection = projectGoal({
         current: current.value, target: target.targetWeight,
-        experience: effectiveExperience(getProfileOrDefault(), snapshot), goal,
+        experience: getExperience(), goal,
         trend: strengthTrend(snapshot, target.exerciseId),
       });
       setGoalLine(`${name}: ${toDisplay(current.value)} → ${fmtWeight(target.targetWeight)} · ${etaLabel(projection)}${strength.goals.length > 1 ? ` · +${strength.goals.length - 1} more` : ''}`);

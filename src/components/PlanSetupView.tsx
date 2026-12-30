@@ -6,9 +6,9 @@ import { loadTrainingSnapshot } from '../data/analytics';
 import type { TrainingSnapshot } from '../data/analytics';
 import type { MuscleGroup } from '../data/taxonomy';
 import {
-  GOALS, PHASE_INFO, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS,
+  GOALS, PHASE_INFO, EXPERIENCE_LEVELS, EXPERIENCE_QUESTIONS, EQUIPMENT_ACCESS,
   ENDURANCE_LOADS, DISCIPLINES, RACE_PROXIMITY, defaultSportContext,
-  nextMonday, nextBlockStart, weeksCutShort, opensWithRecovery, blockAnchor, goalLabel, parsePlanDate, programKind, experienceLabel, INJURY_AREAS,
+  nextMonday, nextBlockStart, weeksCutShort, opensWithRecovery, blockAnchor, goalLabel, parsePlanDate, programKind, experienceLabel, liftingExperience, INJURY_AREAS,
 } from '../data/plan';
 import type {
   Goal, ExperienceLevel, EquipmentAccess, TrainingProfile,
@@ -21,11 +21,11 @@ import { barbellPlanFor, planChoices, planTemplate } from '../data/planTemplates
 import type { PlanChoice } from '../data/planTemplates';
 import {
   activateProposal, getActiveBlockInfo, getLatestRetrospective,
-  getProfileOrDefault, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
+  getExperienceAnswers, getProfileOrDefault, getPlanState, saveTrainingProfile, getPhaseResolver, getLatestCompletedBlock, getPlannedGoal, getPendingActivation,
   getLatestTemplateId, mainProgramKind,
 } from '../data/planStore';
 import { getRunningSidePrograms, sideProgramKind, startSideProgram } from '../data/sidePrograms';
-import { effectiveExperience, inferExperience } from '../data/experience';
+import { inferExperience, trainedFor } from '../data/experience';
 import { unitFor } from '../data/exercises';
 import { ensureProgramExercisesInLibrary, getExerciseLibrary, getExerciseName } from '../data/programStore';
 import { computeBlockRetrospective } from '../data/retrospective';
@@ -65,14 +65,14 @@ interface Props {
 // are interleaved by conversational flow, not grouped by tier — the user just
 // answers a short series of quick taps.
 type QId =
-  | 'goal' | 'experience' | 'trainingAge' | 'days' | 'time'
+  | 'goal' | 'experience' | 'days' | 'time'
   | 'equipment' | 'barbell' | 'injuries' | 'priority' | 'schedule' | 'startDate'
   // sport-support only
   | 'sport' | 'sportEvent' | 'raceProximity' | 'sportLoad' | 'weakLink'
   | 'niggles' | 'sportWeeks';
 
 const BASE_ORDER: QId[] = [
-  'goal', 'experience', 'trainingAge', 'days', 'time',
+  'goal', 'experience', 'days', 'time',
   'equipment', 'barbell', 'injuries', 'priority', 'schedule', 'startDate',
 ];
 
@@ -105,11 +105,11 @@ const SPORT_ONLY_QUESTIONS: Partial<Record<QId, SportId[]>> = {
 
 // Beginners start on machines and dumbbells. One who already knows the barbell
 // lifts has other plans open to them, so they are asked, but only when one of
-// those plans fits the rest of their answers.
-function orderFor(goal: Goal, sport: SportId, experience: ExperienceLevel, equipment: EquipmentAccess, sessionMinutes: number, second: boolean): QId[] {
+// those plans fits the rest of their answers and no other goal's answer settles it.
+function orderFor(goal: Goal, sport: SportId, experience: ExperienceLevel, liftsAlready: boolean, equipment: EquipmentAccess, sessionMinutes: number, second: boolean): QId[] {
   const asked = (q: QId) => (q !== 'injuries' || ASK_INJURIES) && !(second && BLOCK_ONLY_QUESTIONS.includes(q));
   if (goal !== 'sport-support') {
-    const ask = experience === 'beginner' && barbellPlanFor(goal, equipment, sessionMinutes);
+    const ask = experience === 'beginner' && !liftsAlready && barbellPlanFor(goal, equipment, sessionMinutes);
     return BASE_ORDER.filter(q => asked(q) && (q !== 'barbell' || ask));
   }
   return SPORT_ORDER.filter(asked).filter(q => {
@@ -141,15 +141,6 @@ const TIME_OPTIONS: { label: string; minutes: number }[] = [
   { label: 'As long as it takes', minutes: 120 },
 ];
 const DEFAULT_MINUTES = 60;
-
-const TRAINING_AGE_OPTIONS: { label: string; months: number }[] = [
-  { label: 'Just starting', months: 0 },
-  { label: '< 6 months', months: 3 },
-  { label: '6–12 months', months: 9 },
-  { label: '1–2 years', months: 18 },
-  { label: '2–5 years', months: 42 },
-  { label: '5+ years', months: 72 },
-];
 
 // Priority areas map a friendly label to the muscle groups it biases volume to.
 const PRIORITY_OPTIONS: { label: string; muscles: MuscleGroup[] }[] = [
@@ -203,8 +194,12 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
     () => focusExerciseIds.map(id => getExerciseLibrary().find(e => e.id === id)?.name ?? getExerciseName(id)),
     [focusExerciseIds], // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const [experience, setExperience] = useState<ExperienceLevel>(saved.experience);
-  const [trainingAgeMonths, setTrainingAgeMonths] = useState<number | undefined>(saved.trainingAgeMonths);
+  // One answer per goal. A goal never planned before has none, so nothing is
+  // marked: the level from another goal is not a guess worth offering.
+  const [levels, setLevels] = useState(getExperienceAnswers);
+  const experience: ExperienceLevel = levels[goal] ?? 'beginner';
+  const lifting = liftingExperience(levels);
+  const liftsAlready = lifting != null && lifting !== 'beginner';
   const [daysPerWeek, setDaysPerWeek] = useState(second ? 2 : saved.daysPerWeek);
   const [sessionMinutes, setSessionMinutes] = useState(saved.sessionMinutes ?? DEFAULT_MINUTES);
   const [equipment, setEquipment] = useState<EquipmentAccess>(saved.equipment);
@@ -214,11 +209,11 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
   const [priorityMuscles, setPriorityMuscles] = useState<MuscleGroup[]>(saved.priorityMuscles);
   const title = typedTitle ?? (!second && goal === activeGoal ? activeInfo?.block.title ?? '' : '');
   const [weeks, setWeeks] = useState(defaultBlockWeeks());
-  const [includeDeload, setIncludeDeload] = useState(saved.experience !== 'beginner');
   // The deload default follows the experience answered in THIS run of the
   // wizard (an advanced lifter's first block arrived with it unchecked because
   // the default read the not-yet-saved profile) — until the user touches it.
-  const deloadTouched = useRef(false);
+  const [deloadChoice, setDeloadChoice] = useState<boolean | null>(null);
+  const includeDeload = deloadChoice ?? experience !== 'beginner';
   const pending = useMemo(() => getPendingActivation(), []);
   // Planning ahead is the default: the new block waits for the running one.
   const [startDate, setStartDate] = useState(() =>
@@ -259,7 +254,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
   >(null);
   // The level the proposal was planned at — exercises the user brings in
   // during review are dosed the same way the planner dosed its own picks.
-  const [planExperience, setPlanExperience] = useState<ExperienceLevel>(saved.experience);
+  const [planExperience, setPlanExperience] = useState<ExperienceLevel>('beginner');
   // Captured once at mount — the clock must not be read during render.
   const [now] = useState(() => Date.now());
   const [activating, setActivating] = useState(false);
@@ -277,9 +272,12 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
     return () => { cancelled = true; if (advanceTimer.current) clearTimeout(advanceTimer.current); };
   }, []);
 
-  // Data-driven experience nudge: if logged training outranks the self-report,
-  // surface it on the experience question.
-  const inferred = useMemo(() => (snapshot ? inferExperience(snapshot) : null), [snapshot]);
+  // Data-driven experience nudge: if the training logged for this goal outranks
+  // the answer, say so on the experience question.
+  const inferred = useMemo(
+    () => (snapshot ? inferExperience(trainedFor(snapshot, goal, getPlanState())) : null),
+    [snapshot, goal],
+  );
 
   const plannerRetro = useMemo(() => {
     if (activeInfo && snapshot && snapshot.sessions.length > 0) {
@@ -291,7 +289,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
   const startDateValid = parsePlanDate(startDate) != null;
   const cutWeeks = startDateValid ? weeksCutShort(activeInfo?.block ?? null, startDate, now) : 0;
   const startsLater = startDateValid && blockAnchor({ startDate }).getTime() > now;
-  const order = orderFor(goal, sportId, experience, equipment, sessionMinutes, second);
+  const order = orderFor(goal, sportId, experience, liftsAlready, equipment, sessionMinutes, second);
   // Switching goal can shorten the flow underneath us; clamp rather than crash.
   const qId = order[Math.min(qIndex, order.length - 1)];
 
@@ -347,10 +345,11 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
 
   function buildProfile(): TrainingProfile {
     // The second program's own answers (days, time, equipment, muscles) must not
-    // become the main program's. Only what is true of the athlete is kept.
+    // become the main program's. Only what is true of the athlete is kept, and
+    // the level only for the goal it was asked about.
     if (second) {
       return {
-        ...saved, experience, trainingAgeMonths,
+        ...saved, experienceByGoal: { ...levels, [goal]: experience },
         ...(goal === 'sport-support' ? { sport: sportContext() } : {}),
       };
     }
@@ -360,7 +359,8 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
       equipment,
       daysPerWeek,
       experience,
-      trainingAgeMonths,
+      experienceByGoal: { ...levels, [goal]: experience },
+      ...(saved.trainingAgeMonths != null ? { trainingAgeMonths: saved.trainingAgeMonths } : {}),
       priorityMuscles,
       ...(barbell != null ? { barbell } : {}),
       // A sport block never asks, so it keeps whatever was answered before
@@ -373,10 +373,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
   }
 
   function generateAndReview() {
-    const profile = buildProfile();
-    // Plan with the *effective* experience — self-report maxed with inference —
-    // so a beginner whose data says otherwise still gets the better plan.
-    const effExp = effectiveExperience(profile, snapshot);
+    const knowsBarbell = barbell || liftsAlready;
     const input: PlannerInput = {
       goal, daysPerWeek, weeks, includeDeload, startDate,
       ...(second ? { besideDays: program.length } : {}),
@@ -384,14 +381,14 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
         activeInfo?.block ?? null, getLatestCompletedBlock(), getLatestRetrospective()?.to ?? null, startDate,
       ),
       notes: '',
-      experience: effExp,
+      experience, lifting,
       equipmentAccess: equipment,
       priorityMuscles,
       injuries: ASK_INJURIES ? injuries.trim() : '',
       injuryAreas: ASK_INJURIES ? injuryAreas : [],
       // A goal change is one of the things that earns an introductory week.
       ...(second ? {} : { previousGoal: activeGoal ?? null, previousTemplateId: getLatestTemplateId() }),
-      ...(barbell ? { barbell } : {}),
+      ...(knowsBarbell ? { barbell: true } : {}),
       ...(goal === 'sport-support' ? { sport: sportContext() } : { sessionMinutes }),
       // A main program built around a sport already counts its hours
       ...(second && activeGoal === 'sport-support' && saved.sport ? { sport: saved.sport } : {}),
@@ -402,7 +399,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
     const [current, retro] = second ? [[], null] : [program, plannerRetro];
     // The recommended plan and the two others, built up front so choosing
     // between them is instant. A sport-support block has only the one.
-    const choices = planChoices({ goal, daysPerWeek, experience: effExp, equipmentAccess: equipment, priorityMuscles, barbell, sessionMinutes, beside: second });
+    const choices = planChoices({ goal, daysPerWeek, experience, equipmentAccess: equipment, priorityMuscles, barbell: knowsBarbell, sessionMinutes, beside: second });
     const build = (c: PlanChoice) => buildPlanProposal(
       { ...input, daysPerWeek: c.daysPerWeek, ...(c.templateId ? { templateId: c.templateId } : {}) },
       current, snapshot, retro, phaseOf,
@@ -410,7 +407,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
     const built: PlanOption[] = choices.length > 0
       ? choices.map(c => ({ note: c.note, proposal: build(c) }))
       : [{ note: null, proposal: buildPlanProposal(input, current, snapshot, retro, phaseOf) }];
-    setPlanExperience(effExp);
+    setPlanExperience(experience);
     setOptions(built);
     setShowOthers(false);
     review(built[0].proposal);
@@ -524,8 +521,8 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
     const allIds = new Set(days.flatMap(d => d.exercises.map(e => e.id)));
     const only = planTemplate(proposal?.input.templateId)?.only;
     const gear = { access: equipment, ...(only ? { only } : {}) };
-    return suggestReplacements(ex, day, snapshot, 5, now, goal, { experience, gear }).filter(s => !allIds.has(s.exercise.id)).slice(0, 3);
-  }, [swapTarget, days, snapshot, now, goal, experience, equipment, proposal]);
+    return suggestReplacements(ex, day, snapshot, 5, now, goal, { experience, lifting, gear }).filter(s => !allIds.has(s.exercise.id)).slice(0, 3);
+  }, [swapTarget, days, snapshot, now, goal, experience, lifting, equipment, proposal]);
 
   function togglePriority(muscles: MuscleGroup[]) {
     setPriorityMuscles(prev => {
@@ -537,7 +534,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
   // ── Questions stage ───────────────────────────────────────────────────────────
   if (stage === 'questions') {
     const progress = ((qIndex + 1) / order.length) * 100;
-    const optional = qId === 'trainingAge' || qId === 'injuries' || qId === 'priority'
+    const optional = qId === 'injuries' || qId === 'priority'
       || qId === 'niggles';
 
     return (
@@ -862,37 +859,19 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
 
       case 'experience':
         return (
-          <Question title="How long have you been lifting?" subtitle="It changes how hard and how heavy your plan starts.">
+          <Question title={EXPERIENCE_QUESTIONS[goal].title} subtitle={EXPERIENCE_QUESTIONS[goal].subtitle}>
             <div className="opt-list">
               {EXPERIENCE_LEVELS.map(x => (
-                <OptionCard key={x.id} active={experience === x.id} label={x.label} blurb={x.blurb}
-                  onClick={() => {
-                    if (!deloadTouched.current) setIncludeDeload(x.id !== 'beginner');
-                    pick(setExperience, x.id);
-                  }} />
+                <OptionCard key={x.id} active={levels[goal] === x.id} label={x.label} blurb={EXPERIENCE_QUESTIONS[goal].blurbs[x.id]}
+                  onClick={() => pick(setLevels, { ...levels, [goal]: x.id })} />
               ))}
             </div>
             {inferred && experienceRank(inferred.level) > experienceRank(experience) && (
               <p className="wizard-inferred">
-                Heads up — your logged training looks more like <strong>{experienceLabel(inferred.level)}</strong>.
-                Pick what feels right; the coach will meet you where your data is either way.
+                Heads up: the training you've logged for this goal looks more like <strong>{experienceLabel(inferred.level)}</strong>.
+                Pick what feels right.
               </p>
             )}
-          </Question>
-        );
-
-      case 'trainingAge':
-        return (
-          <Question title="Roughly how much of that was consistent?" subtitle="A ballpark is fine — it fine-tunes your starting point." optional>
-            <div className="chip-grid">
-              {TRAINING_AGE_OPTIONS.map(o => (
-                <button key={o.months}
-                  className={`setup-chip${trainingAgeMonths === o.months ? ' setup-chip--active' : ''}`}
-                  onClick={() => pick(setTrainingAgeMonths, o.months)}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
           </Question>
         );
 
@@ -1020,7 +999,7 @@ export default function PlanSetupView({ program, seed, replaceCurrent, second = 
               ))}
             </div>
             <label className="setup-toggle">
-              <input type="checkbox" checked={includeDeload} onChange={e => { deloadTouched.current = true; setIncludeDeload(e.target.checked); }} />
+              <input type="checkbox" checked={includeDeload} onChange={e => setDeloadChoice(e.target.checked)} />
               <span>End with a deload (recovery) week</span>
             </label>
             {experience === 'beginner' && (

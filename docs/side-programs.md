@@ -61,10 +61,22 @@ It is the same wizard (`PlanSetupView` with `second`), with these differences:
   block weeks, so `TemplateQuery.beside` leaves those out. The alternatives stay within the kind too.
 - **Days** start at 2 and stop where the two programs would pass seven a week.
 - **Its answers stay its own.** Days, time, equipment and muscles don't overwrite the main program's
-  saved answers. Only experience, training age and the sport are saved, because they are about the
-  athlete. The equipment is stored on the program and is what its days are planned and swapped with.
+  saved answers. Only experience and the sport are saved, because they are about the athlete, and
+  experience is saved for this program's goal only (see below). The equipment is stored on the program and is what its days are planned and swapped with.
 - **Sport hours count both programs.** If one of them supports a sport and the two add up to more
   lifting days than its hours leave room for, the review says so.
+
+## Experience
+
+The quiz asks how long the athlete has trained for *this* program's goal, and the answer is kept for
+that goal (`TrainingProfile.experienceByGoal`). An advanced lifter can add a functional program as a
+beginner, and neither program changes the other's level.
+
+- Its workouts use its own goal's level: `getExperience(side)`, next to `getGear(side)`.
+- Gym lifts still go by the athlete's best lifting answer, so that lifter keeps the barbell lifts in
+  a functional program and starts easy on the single-leg, sideways and turning work.
+- Its workouts count toward leveling up at its goal, and never toward the block's. The "level up"
+  card on Journey covers both programs and names the goal it means.
 
 ## Starting one from code
 

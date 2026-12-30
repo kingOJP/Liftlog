@@ -10,7 +10,7 @@ import type { Exercise } from './program';
 import type { Goal, ExperienceLevel } from './plan';
 import type { TrainingSnapshot } from './analytics';
 import { profileFor } from './substitution';
-import { effectiveExperience } from './experience';
+import { experienceFor } from './plan';
 import { getPlannedGoal, getProfileOrDefault } from './planStore';
 import { resolvePrescription } from './dosage';
 import type { DosageHistorySession, DosageSlot, RepPrescription } from './dosage';
@@ -48,7 +48,7 @@ export interface PrescribeOptions {
    * An explicit `null` means "no plan".
    */
   goal?: Goal | null;
-  /** The level to dose for, overriding the stored profile's effective level */
+  /** The level to dose for, overriding the athlete's answer for the goal */
   experience?: ExperienceLevel;
 }
 
@@ -62,11 +62,12 @@ export function prescribeFor(
   opts: PrescribeOptions = {},
 ): RepPrescription | null {
   const snapshot = opts.snapshot ?? null;
+  const goal = opts.goal !== undefined ? opts.goal : getPlannedGoal();
   return resolvePrescription({
     profile: profileFor(exerciseId, opts.name),
     slot: opts.slot,
-    goal: opts.goal !== undefined ? opts.goal : getPlannedGoal(),
-    experience: opts.experience ?? effectiveExperience(getProfileOrDefault(), snapshot),
+    goal,
+    experience: opts.experience ?? experienceFor(getProfileOrDefault(), goal),
     history: exerciseHistory(exerciseId, snapshot),
   });
 }

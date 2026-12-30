@@ -75,10 +75,10 @@ struct TodayView: View {
         completedDayIds = Set(snap.sessions.filter { Analytics.sessionTimestamp($0) >= weekStart }.map(\.dayId))
         side = SidePrograms.running()
         coaching = Insights.computeCoaching(model.program, snap, phase: PlanStore.getActivePhase(), goal: PlanStore.getTrainingGoal(),
-                                            phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getProfileOrDefault().experience,
+                                            phaseOf: PlanStore.getPhaseResolver(), experience: PlanStore.getExperience(),
                                             decisions: PlanStore.getCoachDecisions(),
                                             rulesRun: Loading.rulesInForce(model.program, PlanStore.getActiveWeek()), gear: PlanStore.getGear(),
-                                            side: side)
+                                            side: side, lifting: PlanStore.getLiftingExperience())
     }
 
     // MARK: pieces

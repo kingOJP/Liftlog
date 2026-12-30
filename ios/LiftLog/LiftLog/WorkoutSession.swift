@@ -176,8 +176,9 @@ final class WorkoutSession {
         guard let snap = snapshot else { return }
         if side != nil { recomputeContexts(); return }
         let plan = Coach.computeProgramPlan(program, snap, phase: phase, goal: goal, phaseOf: PlanStore.getPhaseResolver(),
-                                            experience: PlanStore.getProfileOrDefault().experience, decisions: coachDecisions,
-                                            rulesRun: Loading.rulesInForce(program, PlanStore.getActiveWeek()), gear: PlanStore.getGear())
+                                            experience: PlanStore.getExperience(), decisions: coachDecisions,
+                                            rulesRun: Loading.rulesInForce(program, PlanStore.getActiveWeek()), gear: PlanStore.getGear(),
+                                            lifting: PlanStore.getLiftingExperience())
         effectiveDay = Dosage.applyPhaseRanges(Coach.applyPlanToDay(thisWeek, plan), goal, phase)
         planChanges = plan.days[day.id]?.changes ?? []
         recomputeContexts()
@@ -186,7 +187,7 @@ final class WorkoutSession {
     private func recomputeContexts() {
         guard let snap = snapshot else { return }
         let positions = Progress.snapshotPositions(snap)
-        let experience = Experience.effectiveExperience(PlanStore.getProfileOrDefault(), snap)
+        let experience = PlanStore.getExperience(side)
         let resolver: PlanMath.PhaseResolver? = side == nil ? PlanStore.getPhaseResolver() : nil
         let present = Set(allExercises.map(\.id))
         let loading = week == nil ? nil : PlanStore.getLoadingContext(snap, program, dayId: day.id)

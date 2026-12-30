@@ -12,6 +12,8 @@ public struct PlannerInput: Codable, Hashable, Sendable {
     public var startDate: String
     public var notes: String
     public var experience: ExperienceLevel
+    /// Their best level at any lifting goal: which gym lifts suit them, and nothing else
+    public var lifting: ExperienceLevel?
     public var equipmentAccess: EquipmentAccess?
     public var priorityMuscles: [MuscleGroup]?
     public var injuries: String?
@@ -35,12 +37,12 @@ public struct PlannerInput: Codable, Hashable, Sendable {
     public var besideDays: Int?
 
     public init(goal: Goal, daysPerWeek: Int, weeks: Double, includeDeload: Bool, openWithRecovery: Bool, startDate: String,
-                notes: String = "", experience: ExperienceLevel, equipmentAccess: EquipmentAccess? = nil,
+                notes: String = "", experience: ExperienceLevel, lifting: ExperienceLevel? = nil, equipmentAccess: EquipmentAccess? = nil,
                 priorityMuscles: [MuscleGroup]? = nil, injuries: String? = nil, injuryAreas: [InjuryArea]? = nil,
                 sport: SportContext? = nil, previousGoal: Goal? = nil, focusExerciseIds: [String]? = nil, templateId: String? = nil,
                 previousTemplateId: String? = nil, barbell: Bool? = nil, sessionMinutes: Int? = nil, besideDays: Int? = nil) {
         self.goal = goal; self.daysPerWeek = daysPerWeek; self.weeks = weeks; self.includeDeload = includeDeload
-        self.openWithRecovery = openWithRecovery; self.startDate = startDate; self.notes = notes; self.experience = experience
+        self.openWithRecovery = openWithRecovery; self.startDate = startDate; self.notes = notes; self.experience = experience; self.lifting = lifting
         self.equipmentAccess = equipmentAccess; self.priorityMuscles = priorityMuscles; self.injuries = injuries
         self.injuryAreas = injuryAreas; self.sport = sport; self.previousGoal = previousGoal; self.focusExerciseIds = focusExerciseIds
         self.templateId = templateId; self.previousTemplateId = previousTemplateId; self.barbell = barbell
@@ -354,7 +356,7 @@ public enum Planner {
             day.slots = day.slots.map { slot in
                 if slot.heavy == true || slot.loading != nil { return slot }
                 var s = slot
-                s.preferIds = slot.preferIds?.filter { Catalog.withinLevel($0, input.experience) }
+                s.preferIds = slot.preferIds?.filter { Catalog.withinLevel($0, input.experience, input.lifting) }
                 // The dose was written for the first exercise on the list, so it goes
                 // too when what is left is counted another way (steps, not seconds).
                 if let was = slot.preferIds?.first, let now = s.preferIds?.first, Catalog.unitFor(was) != Catalog.unitFor(now) { s.dose = nil }
@@ -494,16 +496,19 @@ public enum Planner {
         var template: PlanTemplate?
         /// a beginner who already knows the barbell lifts
         var barbell = false
+        /// their best level at any lifting goal
+        var lifting: ExperienceLevel?
+        func level(_ p: ExerciseProfile) -> ExperienceLevel { Catalog.levelForExercise(p.id, experience, lifting) }
         init(goal: Goal, experience: ExperienceLevel) { self.goal = goal; self.experience = experience }
     }
 
     static func meetsSkillGate(_ p: ExerciseProfile, _ slot: Slot, _ ctx: SelectCtx) -> Bool {
         if ctx.focus.contains(p.id) || ctx.loggedIds.contains(p.id) || ctx.currentIds.contains(p.id) { return true }
-        if Catalog.withinLevel(p.id, ctx.experience) { return true }
+        if Catalog.withinLevel(p.id, ctx.experience, ctx.lifting) { return true }
         // A barbell plan is only built for a beginner who said they know the lifts
         if ctx.template?.barbell == true && ctx.barbell && slot.loading != nil && listPlace(p, slot, ctx) != nil { return true }
         let earned = p.prerequisites.contains { ctx.loggedIds.contains($0) }
-        if ctx.experience == .beginner { return p.weightType != .barbell && earned }
+        if ctx.level(p) == .beginner { return p.weightType != .barbell && earned }
         return listPlace(p, slot, ctx) != nil || earned
     }
 
@@ -520,7 +525,7 @@ public enum Planner {
 
     static func startersFor(_ slot: Slot, _ ctx: SelectCtx) -> [String] {
         // A ready-made plan already says where a beginner starts
-        guard ctx.experience == .beginner, ctx.template == nil else { return [] }
+        guard ctx.experience == .beginner, (ctx.lifting ?? .beginner) == .beginner, ctx.template == nil else { return [] }
         if slot.muscle == .lats && slot.has(.pullUp) {
             if ctx.goal == .strength || ctx.goal == .athletic { return ["assisted-pull-ups", "lat-pull-down"] }
             if ctx.goal == .hypertrophy { return ["lat-pull-down", "assisted-pull-ups"] }
@@ -594,7 +599,7 @@ public enum Planner {
         if ctx.loggedIds.contains(p.id) { score += 6 }
         if let e = p.equipment, !ctx.observedEquipment.isEmpty { score += ctx.observedEquipment.contains(e) ? 4 : -5 }
         let rank = p.difficulty.rank
-        if ctx.experience == .beginner {
+        if ctx.level(p) == .beginner {
             if rank == ExerciseDifficulty.beginner.rank { score += 14 } else if rank == ExerciseDifficulty.advanced.rank && !ctx.focus.contains(p.id) { score -= 16 }
         } else if slot.preferIds == nil, slot.patterns == nil || (p.workoutType != nil && slot.patterns!.first == p.workoutType) {
             let machineCounts = ctx.goal != .strength && ctx.goal != .athletic
@@ -635,7 +640,7 @@ public enum Planner {
             if ctx.trendUp.contains(p.id) { return "Brought back — it was producing progress when you last trained it." }
             return "You've trained it before, so its progression history carries straight over."
         }
-        if ctx.experience == .beginner && p.difficulty == .beginner {
+        if ctx.level(p) == .beginner && p.difficulty == .beginner {
             return "Beginner-friendly \(slot.muscle.rawValue) work — easy to learn and load safely while you build a base."
         }
         let pattern = p.workoutType.map { " (\($0.rawValue.lowercased()))" } ?? ""
@@ -678,7 +683,7 @@ public enum Planner {
 
         let gated = pool.filter { meetsSkillGate($0, slot, ctx) }
         let nearMiss = pool.filter { $0.difficulty != .advanced && $0.prerequisites.isEmpty
-            && !(ctx.experience == .beginner && $0.weightType == .barbell) }
+            && !(ctx.level($0) == .beginner && $0.weightType == .barbell) }
         if !gated.isEmpty { pool = gated } else if !nearMiss.isEmpty { pool = nearMiss }
 
         // The established catalog answers first (Catalog.selectionTier) — see
@@ -782,6 +787,7 @@ public enum Planner {
         let ctx = SelectCtx(goal: input.goal, experience: input.experience)
         ctx.template = template
         ctx.barbell = input.barbell == true
+        ctx.lifting = input.lifting
         if let snapshot {
             for logs in snapshot.setsBySession.values { for l in logs { ctx.loggedIds.insert(l.exerciseId) } }
             let directions = Progress.progressDirections(Progress.assessSnapshot(snapshot, input.goal, include: { _ in true }, phaseOf: phaseOf))

@@ -9,19 +9,30 @@ public struct LabeledOption: Codable, Hashable, Sendable {
     public let blurb: String
     public let hours: Double?
 }
+public struct LevelOption: Codable, Hashable, Sendable { public let id: String; public let label: String }
+/// The wizard's one experience question, asked about the goal being planned.
+public struct ExperienceQuestion: Codable, Hashable, Sendable {
+    public let title: String
+    public let subtitle: String
+    /// keyed by ExperienceLevel.rawValue
+    public let blurbs: [String: String]
+}
 public struct PhaseInfo: Codable, Hashable, Sendable { public let label: String; public let blurb: String }
 
 public enum ProgramKind: String, Codable, Hashable, Sendable { case building, supporting }
 
 public enum PlanMath {
     struct Tables: Decodable {
-        let GOALS, EXPERIENCE_LEVELS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS: [LabeledOption]
+        let EXPERIENCE_LEVELS: [LevelOption]
+        let EXPERIENCE_QUESTIONS: [String: ExperienceQuestion]
+        let GOALS, EQUIPMENT_ACCESS, RACE_PROXIMITY, ENDURANCE_LOADS, DISCIPLINES, INJURY_AREAS: [LabeledOption]
         let PHASE_INFO: [String: PhaseInfo]
     }
     static let tables: Tables = try! JSONDecoder().decode(Tables.self, from: Data(CatalogData.planTablesJSON.utf8))
 
     public static var goals: [LabeledOption] { tables.GOALS }
-    public static var experienceLevels: [LabeledOption] { tables.EXPERIENCE_LEVELS }
+    public static var experienceLevels: [LevelOption] { tables.EXPERIENCE_LEVELS }
+    public static func experienceQuestion(_ g: Goal) -> ExperienceQuestion { tables.EXPERIENCE_QUESTIONS[g.rawValue]! }
     public static var equipmentAccess: [LabeledOption] { tables.EQUIPMENT_ACCESS }
     public static var raceProximity: [LabeledOption] { tables.RACE_PROXIMITY }
     public static var enduranceLoads: [LabeledOption] { tables.ENDURANCE_LOADS }
@@ -98,13 +109,16 @@ public enum PlanMath {
         return w >= 0 && w < b.phases.count ? b.phases[w] : nil
     }
 
-    public static func phaseResolverFor(_ plans: [TrainingPlan]) -> PhaseResolver {
+    /// Which block a moment falls in, over a whole journey; the newest one containing it wins.
+    public static func blockResolverFor(_ plans: [TrainingPlan]) -> (Double) -> TrainingBlock? {
         let blocks = plans.flatMap(\.blocks).filter { $0.status != .pending }
             .jsSorted { blockAnchor($1) - blockAnchor($0) }
-        return { ts in
-            for b in blocks { if let p = blockPhaseAt(b, ts) { return p } }
-            return nil
-        }
+        return { ts in blocks.first { blockPhaseAt($0, ts) != nil } }
+    }
+
+    public static func phaseResolverFor(_ plans: [TrainingPlan]) -> PhaseResolver {
+        let blockOf = blockResolverFor(plans)
+        return { ts in blockOf(ts).flatMap { blockPhaseAt($0, ts) } }
     }
     public static func blockPhaseResolver(_ b: TrainingBlock) -> PhaseResolver { { blockPhaseAt(b, $0) } }
 
@@ -163,6 +177,26 @@ public enum PlanMath {
 
     public static func defaultSportContext() -> SportContext {
         SportContext(sport: .triathlon, event: .triOlympic, proximity: .none, load: .moderate, weakLink: .even, niggles: [])
+    }
+
+    /// The level to train someone at for a goal; the latest answer when that goal was never asked about.
+    public static func experienceFor(_ profile: TrainingProfile, _ goal: Goal?) -> ExperienceLevel {
+        goal.flatMap { profile.experienceByGoal?[$0.rawValue] } ?? profile.experience
+    }
+
+    /// Every goal's answer. A profile saved before the question was asked per goal
+    /// holds one answer. It belongs to the goals being trained for (`goals`: the main
+    /// program's and that of one beside it), and to General Fitness, whose question
+    /// is still worded the way that one was.
+    public static func experienceAnswers(_ profile: TrainingProfile?, _ goals: [Goal]) -> [String: ExperienceLevel] {
+        guard let profile else { return [:] }
+        return profile.experienceByGoal
+            ?? Dictionary(([.general] + goals).map { ($0.rawValue, profile.experience) }, uniquingKeysWith: { a, _ in a })
+    }
+
+    /// Their best answer among the goals that are about lifting itself; nil when none was asked.
+    public static func liftingExperience(_ answers: [String: ExperienceLevel]) -> ExperienceLevel? {
+        answers.filter { $0.key != Goal.sportSupport.rawValue && $0.key != Goal.athletic.rawValue }.values.max { Experience.rank[$0]! < Experience.rank[$1]! }
     }
 
     public static func defaultTrainingProfile() -> TrainingProfile {

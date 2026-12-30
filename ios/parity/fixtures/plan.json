@@ -41,20 +41,73 @@
     "EXPERIENCE_LEVELS": [
      {
       "id": "beginner",
-      "label": "Beginner",
-      "blurb": "New to lifting, or back after a long time off — learning the movements"
+      "label": "Beginner"
      },
      {
       "id": "intermediate",
-      "label": "Intermediate",
-      "blurb": "A year or two of consistent training — the big lifts feel familiar"
+      "label": "Intermediate"
      },
      {
       "id": "advanced",
-      "label": "Advanced",
-      "blurb": "Years under the bar — you know your body and progress is hard-won"
+      "label": "Advanced"
      }
     ],
+    "EXPERIENCE_QUESTIONS": {
+     "strength": {
+      "title": "How long have you trained for strength?",
+      "subtitle": "Heavy sets of 1 to 6 reps on lifts like the squat, bench press and deadlift. Powerlifting counts. Bodybuilding and general gym work don’t.",
+      "blurbs": {
+       "beginner": "Less than 6 months of regular heavy lifting, or back after a long break",
+       "intermediate": "About 6 months to 2 years of regular heavy lifting",
+       "advanced": "More than 2 years of regular heavy lifting, and new weight comes slowly"
+      }
+     },
+     "hypertrophy": {
+      "title": "How long have you trained to build muscle?",
+      "subtitle": "Sets of about 6 to 15 reps taken close to failure, for every muscle. Bodybuilding counts.",
+      "blurbs": {
+       "beginner": "Less than 6 months of regular training, or back after a long break",
+       "intermediate": "About 6 months to 2 years of regular training",
+       "advanced": "More than 2 years of regular training, and new muscle comes slowly"
+      }
+     },
+     "sport-support": {
+      "title": "How long have you done strength work for your sport?",
+      "subtitle": "Functional strength: single-leg lifts, jumps, carries and core work. Time in the sport itself doesn’t count, and neither does powerlifting or bodybuilding.",
+      "blurbs": {
+       "beginner": "Less than 6 months of regular functional work, or back after a long break",
+       "intermediate": "About 6 months to 2 years of regular functional work",
+       "advanced": "More than 2 years of regular functional work"
+      }
+     },
+     "athletic": {
+      "title": "How long have you done functional training?",
+      "subtitle": "Single-leg lifts, kettlebells, carries, and sideways or turning work. Powerlifting and bodybuilding don’t count.",
+      "blurbs": {
+       "beginner": "Less than 6 months of regular functional work, or back after a long break",
+       "intermediate": "About 6 months to 2 years of regular functional work",
+       "advanced": "More than 2 years of regular functional work"
+      }
+     },
+     "fat-loss": {
+      "title": "How long have you been lifting weights?",
+      "subtitle": "Any style counts, as long as it was regular.",
+      "blurbs": {
+       "beginner": "Less than 6 months of regular lifting, or back after a long break",
+       "intermediate": "About 6 months to 2 years of regular lifting",
+       "advanced": "More than 2 years of regular lifting"
+      }
+     },
+     "general": {
+      "title": "How long have you been lifting weights?",
+      "subtitle": "Any style counts, as long as it was regular.",
+      "blurbs": {
+       "beginner": "Less than 6 months of regular lifting, or back after a long break",
+       "intermediate": "About 6 months to 2 years of regular lifting",
+       "advanced": "More than 2 years of regular lifting"
+      }
+     }
+    },
     "EQUIPMENT_ACCESS": [
      {
       "id": "full-gym",
@@ -295,6 +348,806 @@
     "advanced"
    ],
    "output": "Advanced",
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 0 strength",
+   "fn": "experience",
+   "args": [
+    null,
+    [
+     "strength"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {},
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 0 hypertrophy,athletic",
+   "fn": "experience",
+   "args": [
+    null,
+    [
+     "hypertrophy",
+     "athletic"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {},
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 0 sport-support",
+   "fn": "experience",
+   "args": [
+    null,
+    [
+     "sport-support"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {},
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 0 athletic,general",
+   "fn": "experience",
+   "args": [
+    null,
+    [
+     "athletic",
+     "general"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {},
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 0 ",
+   "fn": "experience",
+   "args": [
+    null,
+    []
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {},
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 1 strength",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "advanced",
+     "priorityMuscles": [],
+     "updatedAt": 0
+    },
+    [
+     "strength"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "general": "advanced",
+     "strength": "advanced"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 1 hypertrophy,athletic",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "advanced",
+     "priorityMuscles": [],
+     "updatedAt": 0
+    },
+    [
+     "hypertrophy",
+     "athletic"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "general": "advanced",
+     "hypertrophy": "advanced",
+     "athletic": "advanced"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 1 sport-support",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "advanced",
+     "priorityMuscles": [],
+     "updatedAt": 0
+    },
+    [
+     "sport-support"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "general": "advanced",
+     "sport-support": "advanced"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 1 athletic,general",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "advanced",
+     "priorityMuscles": [],
+     "updatedAt": 0
+    },
+    [
+     "athletic",
+     "general"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "general": "advanced",
+     "athletic": "advanced"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 1 ",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "advanced",
+     "priorityMuscles": [],
+     "updatedAt": 0
+    },
+    []
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "general": "advanced"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 2 strength",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "strength": "advanced",
+      "sport-support": "beginner"
+     }
+    },
+    [
+     "strength"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "strength": "advanced",
+     "sport-support": "beginner"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 2 hypertrophy,athletic",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "strength": "advanced",
+      "sport-support": "beginner"
+     }
+    },
+    [
+     "hypertrophy",
+     "athletic"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "strength": "advanced",
+     "sport-support": "beginner"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 2 sport-support",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "strength": "advanced",
+      "sport-support": "beginner"
+     }
+    },
+    [
+     "sport-support"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "strength": "advanced",
+     "sport-support": "beginner"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 2 athletic,general",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "strength": "advanced",
+      "sport-support": "beginner"
+     }
+    },
+    [
+     "athletic",
+     "general"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "strength": "advanced",
+     "sport-support": "beginner"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 2 ",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "strength": "advanced",
+      "sport-support": "beginner"
+     }
+    },
+    []
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "strength": "advanced",
+     "sport-support": "beginner"
+    },
+    "lifting": "advanced"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 3 strength",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "intermediate",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "sport-support": "advanced"
+     }
+    },
+    [
+     "strength"
+    ]
+   ],
+   "output": {
+    "level": "intermediate",
+    "answers": {
+     "sport-support": "advanced"
+    },
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 3 hypertrophy,athletic",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "intermediate",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "sport-support": "advanced"
+     }
+    },
+    [
+     "hypertrophy",
+     "athletic"
+    ]
+   ],
+   "output": {
+    "level": "intermediate",
+    "answers": {
+     "sport-support": "advanced"
+    },
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 3 sport-support",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "intermediate",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "sport-support": "advanced"
+     }
+    },
+    [
+     "sport-support"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "sport-support": "advanced"
+    },
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 3 athletic,general",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "intermediate",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "sport-support": "advanced"
+     }
+    },
+    [
+     "athletic",
+     "general"
+    ]
+   ],
+   "output": {
+    "level": "intermediate",
+    "answers": {
+     "sport-support": "advanced"
+    },
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 3 ",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "intermediate",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "sport-support": "advanced"
+     }
+    },
+    []
+   ],
+   "output": {
+    "level": "intermediate",
+    "answers": {
+     "sport-support": "advanced"
+    },
+    "lifting": null
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 4 strength",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "athletic": "advanced",
+      "general": "intermediate"
+     }
+    },
+    [
+     "strength"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "athletic": "advanced",
+     "general": "intermediate"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 4 hypertrophy,athletic",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "athletic": "advanced",
+      "general": "intermediate"
+     }
+    },
+    [
+     "hypertrophy",
+     "athletic"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "athletic": "advanced",
+     "general": "intermediate"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 4 sport-support",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "athletic": "advanced",
+      "general": "intermediate"
+     }
+    },
+    [
+     "sport-support"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "athletic": "advanced",
+     "general": "intermediate"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 4 athletic,general",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "athletic": "advanced",
+      "general": "intermediate"
+     }
+    },
+    [
+     "athletic",
+     "general"
+    ]
+   ],
+   "output": {
+    "level": "advanced",
+    "answers": {
+     "athletic": "advanced",
+     "general": "intermediate"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 4 ",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "athletic": "advanced",
+      "general": "intermediate"
+     }
+    },
+    []
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "athletic": "advanced",
+     "general": "intermediate"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 5 strength",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "hypertrophy": "intermediate",
+      "fat-loss": "beginner"
+     }
+    },
+    [
+     "strength"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "hypertrophy": "intermediate",
+     "fat-loss": "beginner"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 5 hypertrophy,athletic",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "hypertrophy": "intermediate",
+      "fat-loss": "beginner"
+     }
+    },
+    [
+     "hypertrophy",
+     "athletic"
+    ]
+   ],
+   "output": {
+    "level": "intermediate",
+    "answers": {
+     "hypertrophy": "intermediate",
+     "fat-loss": "beginner"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 5 sport-support",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "hypertrophy": "intermediate",
+      "fat-loss": "beginner"
+     }
+    },
+    [
+     "sport-support"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "hypertrophy": "intermediate",
+     "fat-loss": "beginner"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 5 athletic,general",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "hypertrophy": "intermediate",
+      "fat-loss": "beginner"
+     }
+    },
+    [
+     "athletic",
+     "general"
+    ]
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "hypertrophy": "intermediate",
+     "fat-loss": "beginner"
+    },
+    "lifting": "intermediate"
+   },
+   "now": 1773846000000
+  },
+  {
+   "name": "experience 5 ",
+   "fn": "experience",
+   "args": [
+    {
+     "injuries": "",
+     "equipment": "full-gym",
+     "daysPerWeek": 3,
+     "experience": "beginner",
+     "priorityMuscles": [],
+     "updatedAt": 0,
+     "experienceByGoal": {
+      "hypertrophy": "intermediate",
+      "fat-loss": "beginner"
+     }
+    },
+    []
+   ],
+   "output": {
+    "level": "beginner",
+    "answers": {
+     "hypertrophy": "intermediate",
+     "fat-loss": "beginner"
+    },
+    "lifting": "intermediate"
+   },
    "now": 1773846000000
   },
   {

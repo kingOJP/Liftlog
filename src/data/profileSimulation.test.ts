@@ -43,11 +43,11 @@ import { EXERCISE_MAP, getExerciseMeta, unitFor } from './exercises';
 import { computeBlockRetrospective } from './retrospective';
 import type { BlockRetrospective } from './plan';
 import {
-  activateProposal, getActiveBlockInfo, getActivePhase, getProfileOrDefault,
+  activateProposal, getActiveBlockInfo, getActivePhase, getExperience,
   getTrainingGoal, saveTrainingProfile, getPhaseResolver, getCoachDecisions, recordCoachDecision,
 } from './planStore';
 import { applyPhaseRanges, topSetScheme } from './dosage';
-import { effectiveExperience, inferExperience } from './experience';
+import { inferExperience } from './experience';
 import { getStoredProgram } from './programStore';
 import { snapshotPositions, assessSnapshot, progressDirections } from './progress';
 import { slotFor } from './prescribe';
@@ -278,7 +278,7 @@ function trainWeek(week: number, athlete: Athlete, log: Log, program: WorkoutDay
   const monday = START + week * WEEK;
   const phase = getActivePhase(monday);
   const goal = getTrainingGoal();
-  const experience = effectiveExperience(getProfileOrDefault(), log.snapshot);
+  const experience = getExperience();
   const coaching = log.snapshot.sessions.length > 0
     ? computeCoaching(program, log.snapshot, monday, phase, goal, getPhaseResolver())
     : null;
@@ -339,7 +339,7 @@ function planBlock(spec: BlockSpec, p: PlannedProfile, week: number, log: Log, i
   const snapshot = log.snapshot.sessions.length > 0 ? log.snapshot : null;
   const active = getActiveBlockInfo();
   const previousReview = active && snapshot ? computeBlockRetrospective(active.block, snapshot, monday) : null;
-  const experience = effectiveExperience(getProfileOrDefault(), snapshot);
+  const experience = getExperience();
   const input: PlannerInput = {
     goal: p.goal,
     daysPerWeek: p.profile.daysPerWeek,
@@ -491,7 +491,7 @@ function simulateSelfDirected(): SelfDirectedJourney {
     // The relaunch after the first week of logging runs the startup migration.
     if (week === 1) migrateLikeStartup(monday);
     const goal = getTrainingGoal();
-    const experience = effectiveExperience(getProfileOrDefault(), log.snapshot);
+    const experience = getExperience();
     const coaching = log.snapshot.sessions.length > 0 ? computeCoaching([], log.snapshot, monday, null, goal) : null;
     const chips: ChipRecord[] = [];
     const loads = new Map<string, number>();

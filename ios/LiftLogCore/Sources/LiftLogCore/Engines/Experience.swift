@@ -1,6 +1,6 @@
 import Foundation
 
-// Port of src/data/experience.ts — training-age inference (nudge only).
+// Port of src/data/experience.ts: what the log says about an athlete's level (nudge only).
 
 public struct ExperienceInference: Codable, Hashable, Sendable {
     public var level: ExperienceLevel
@@ -11,6 +11,7 @@ public struct ExperienceInference: Codable, Hashable, Sendable {
 }
 
 public struct ExperienceSuggestion: Codable, Hashable, Sendable {
+    public var goal: Goal
     public var from: ExperienceLevel
     public var to: ExperienceLevel
     public var rationale: String
@@ -52,16 +53,37 @@ public enum Experience {
         return ExperienceInference(level: level, sessions: sessions, weeks: weeks, masteredAdvanced: mastered, rationale: rationale)
     }
 
-    public static func effectiveExperience(_ profile: TrainingProfile, _ snap: TrainingSnapshot?) -> ExperienceLevel { profile.experience }
+    /// The part of the log that speaks to a goal: the sessions done in that goal's own programs.
+    /// A workout from a program beside the main one counts for that program's goal and never
+    /// for the block it was logged during.
+    public static func trainedFor(_ snap: TrainingSnapshot, _ goal: Goal, _ programs: PlanState) -> TrainingSnapshot {
+        if goal == .fatLoss || goal == .general { return snap }
+        let blockOf = PlanMath.blockResolverFor(programs.plans)
+        let sideDays = Set((programs.sidePrograms ?? []).filter { $0.goal == goal }.flatMap(SidePrograms.dayIds))
+        var out = snap
+        out.sessions = snap.sessions.filter { s in
+            if SidePrograms.isSideDay(s.dayId) { return sideDays.contains(s.dayId) }
+            guard let block = blockOf(Analytics.sessionTimestamp(s)) else { return false }
+            return block.openEnded != true && block.focus == goal
+        }
+        return out
+    }
 
-    public static func experienceSuggestion(_ profile: TrainingProfile, _ snap: TrainingSnapshot?, _ now: Double = LiftLogEnv.now()) -> ExperienceSuggestion? {
+    /// The first of `goals` whose training has outgrown its answer (PlanStore.getTrainedGoals: main program first).
+    public static func experienceSuggestion(_ profile: TrainingProfile, _ snap: TrainingSnapshot?, _ goals: [Goal], _ programs: PlanState,
+                                            _ now: Double = LiftLogEnv.now()) -> ExperienceSuggestion? {
         guard let snap else { return nil }
-        let inf = inferExperience(snap, now)
-        if rank[inf.level]! <= rank[profile.experience]! { return nil }
-        return ExperienceSuggestion(from: profile.experience, to: inf.level, rationale: inf.rationale)
+        for goal in goals {
+            let from = PlanMath.experienceFor(profile, goal)
+            let inf = inferExperience(trainedFor(snap, goal, programs), now)
+            if rank[inf.level]! > rank[from]! {
+                return ExperienceSuggestion(goal: goal, from: from, to: inf.level, rationale: inf.rationale)
+            }
+        }
+        return nil
     }
 
     public static func experienceSuggestionText(_ s: ExperienceSuggestion) -> String {
-        "\(s.rationale) Update your profile from \(PlanMath.experienceLabel(s.from)) to \(PlanMath.experienceLabel(s.to))?"
+        "\(s.rationale) Update your level for \(PlanMath.goalLabel(s.goal)) from \(PlanMath.experienceLabel(s.from)) to \(PlanMath.experienceLabel(s.to))?"
     }
 }

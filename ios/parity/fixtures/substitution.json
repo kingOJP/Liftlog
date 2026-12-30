@@ -314171,6 +314171,1896 @@
    "now": 1773846000000
   },
   {
+   "name": "strong beginner flat-barbell-bench-press",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "flat-barbell-bench-press",
+     "name": "Flat Barbell Bench Press",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "cable-fly",
+      "name": "Cable Fly",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts"
+      ],
+      "workoutType": "Fly",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts"
+      ],
+      "workoutType": "Fly",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "weighted-dips",
+      "name": "Weighted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Dip Station",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a dip station — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "decline-barbell-bench-press",
+      "name": "Decline Barbell Bench Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 53,
+     "reasons": [
+      "Trains Chest directly, like Flat Barbell Bench Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Duplicates the Horizontal Press pattern already in this workout"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner incline-dumbbell-press",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "incline-dumbbell-press",
+     "name": "Incline Dumbbell Press",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "dumbbell-fly",
+      "name": "Dumbbell Fly",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts"
+      ],
+      "workoutType": "Fly",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "cable-fly",
+      "name": "Cable Fly",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts"
+      ],
+      "workoutType": "Fly",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "assisted-dips",
+      "name": "Assisted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "weighted-dips",
+      "name": "Weighted Dips",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Dip",
+      "equipment": "Dip Station",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a dip station — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "decline-dumbbell-press",
+      "name": "Decline Dumbbell Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 53,
+     "reasons": [
+      "Trains Chest directly, like Incline Dumbbell Press",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Duplicates the Horizontal Press pattern already in this workout"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner cable-lateral-raises",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "cable-lateral-raises",
+     "name": "Cable Lateral Raises",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [],
+      "workoutType": "Lateral Raise",
+      "equipment": "Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 65,
+     "reasons": [
+      "Trains Delts directly, like Cable Lateral Raises",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Lateral Raise)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-lateral-raises",
+      "name": "Dumbbell Lateral Raises",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [],
+      "workoutType": "Lateral Raise",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Delts directly, like Cable Lateral Raises",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Lateral Raise)"
+     ],
+     "cautions": [
+      "Needs a none — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "cable-rear-delt-fly",
+      "name": "Cable Rear Delt Fly",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Traps"
+      ],
+      "workoutType": "Reverse Fly",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 59,
+     "reasons": [
+      "Trains Delts directly, like Cable Lateral Raises",
+      "Isolation movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "face-pulls",
+      "name": "Face Pulls",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Traps"
+      ],
+      "workoutType": "Face Pull",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 59,
+     "reasons": [
+      "Trains Delts directly, like Cable Lateral Raises",
+      "Isolation movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-rear-delt-fly",
+      "name": "Dumbbell Rear Delt Fly",
+      "primaryMuscle": "Delts",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Traps"
+      ],
+      "workoutType": "Reverse Fly",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 56,
+     "reasons": [
+      "Trains Delts directly, like Cable Lateral Raises",
+      "Isolation movement, matching the slot it replaces",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner tricep-pushdowns",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "tricep-pushdowns",
+     "name": "tricep-pushdowns",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 1,
+     "label": "Push",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "flat-barbell-bench-press",
+       "name": "Flat Barbell Bench Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "incline-dumbbell-press",
+       "name": "Incline Dumbbell Press",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "cable-lateral-raises",
+       "name": "Cable Lateral Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "tricep-pushdowns",
+       "name": "tricep-pushdowns",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner barbell-rows",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "barbell-rows",
+     "name": "Barbell Rows",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 2,
+     "label": "Pull",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-rows",
+       "name": "Barbell Rows",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "lat-pull-down",
+       "name": "Lat Pull Down",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "dumbbell-curls",
+       "name": "dumbbell-curls",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "single-arm-landmine-row",
+      "name": "Single Arm Landmine Row",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+       "Lats",
+       "Biceps"
+      ],
+      "workoutType": "Row",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 79,
+     "reasons": [
+      "Trains Upper Back directly, like Barbell Rows",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Row)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "kettlebell-single-arm-row",
+      "name": "Kettlebell Row",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+       "Lats",
+       "Biceps"
+      ],
+      "workoutType": "Row",
+      "equipment": "None",
+      "weightType": "Kettlebell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Upper Back directly, like Barbell Rows",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Row)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+       "Lats",
+       "Biceps"
+      ],
+      "workoutType": "Row",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Upper Back directly, like Barbell Rows",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Row)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "split-stance-cable-row",
+      "name": "Split Stance Single Arm Cable Row",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+       "Lats",
+       "Biceps"
+      ],
+      "workoutType": "Row",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Upper Back directly, like Barbell Rows",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Row)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "pendlay-row",
+      "name": "Pendlay Row",
+      "primaryMuscle": "Upper Back",
+      "secondaryMuscles": [
+       "Lats",
+       "Biceps",
+       "Lower Back"
+      ],
+      "workoutType": "Row",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "barbell-rows",
+       "chest-supported-row"
+      ],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Upper Back directly, like Barbell Rows",
+      "Same movement pattern (Row)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner lat-pull-down",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "lat-pull-down",
+     "name": "Lat Pull Down",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 2,
+     "label": "Pull",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-rows",
+       "name": "Barbell Rows",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "lat-pull-down",
+       "name": "Lat Pull Down",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "dumbbell-curls",
+       "name": "dumbbell-curls",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "straight-arm-pulldowns",
+      "name": "Straight Arm Pull Downs",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back"
+      ],
+      "workoutType": "Pull Over",
+      "equipment": "Cable Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 61,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "assisted-pull-ups",
+      "name": "Assisted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Machine",
+      "weightType": "Assisted Machine",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "chin-ups",
+      "name": "Chin Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Biceps",
+       "Upper Back"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [
+       "assisted-pull-ups",
+       "negative-pull-ups",
+       "lat-pull-down",
+       "straight-arm-pulldowns"
+      ],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "negative-pull-ups",
+      "name": "Negative Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "weighted-pull-ups",
+      "name": "Weighted Pull Ups",
+      "primaryMuscle": "Lats",
+      "secondaryMuscles": [
+       "Upper Back",
+       "Biceps"
+      ],
+      "workoutType": "Pull Up",
+      "equipment": "Pull Up Bar",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "chin-ups",
+       "lat-pull-down"
+      ],
+      "unit": "reps"
+     },
+     "score": 54,
+     "reasons": [
+      "Trains Lats directly, like Lat Pull Down",
+      "Covers nearly the same muscles",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": [
+      "Needs a pull up bar — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner dumbbell-curls",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "dumbbell-curls",
+     "name": "dumbbell-curls",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 2,
+     "label": "Pull",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-rows",
+       "name": "Barbell Rows",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "lat-pull-down",
+       "name": "Lat Pull Down",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "dumbbell-curls",
+       "name": "dumbbell-curls",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner barbell-back-squat",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "barbell-back-squat",
+     "name": "Barbell Back Squat",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 3,
+     "label": "Legs",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-back-squat",
+       "name": "Barbell Back Squat",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "romanian-deadlifts",
+       "name": "Romanian Deadlifts",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "leg-extensions",
+       "name": "leg-extensions",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "standing-calf-raises",
+       "name": "Standing Calf Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "safety-bar-squat",
+      "name": "Safety Bar Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Hamstrings",
+       "Lower Back"
+      ],
+      "workoutType": "Squat",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 79,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Squat)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "zercher-squat",
+      "name": "Zercher Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Upper Back",
+       "Lower Back"
+      ],
+      "workoutType": "Squat",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "goblet-squat",
+       "safety-bar-squat"
+      ],
+      "unit": "reps"
+     },
+     "score": 74,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "front-squat",
+      "name": "Front Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Upper Back"
+      ],
+      "workoutType": "Squat",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "goblet-squat",
+       "kettlebell-goblet-squat"
+      ],
+      "unit": "reps"
+     },
+     "score": 72,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "landmine-squat",
+      "name": "Landmine Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes",
+       "Upper Back"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 72,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Compound movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "primaryMuscle": "Quads",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Squat",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 70,
+     "reasons": [
+      "Trains Quads directly, like Barbell Back Squat",
+      "Same movement pattern (Squat)",
+      "Covers nearly the same muscles"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner romanian-deadlifts",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "romanian-deadlifts",
+     "name": "Romanian Deadlifts",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 3,
+     "label": "Legs",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-back-squat",
+       "name": "Barbell Back Squat",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "romanian-deadlifts",
+       "name": "Romanian Deadlifts",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "leg-extensions",
+       "name": "leg-extensions",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "standing-calf-raises",
+       "name": "Standing Calf Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "good-mornings",
+      "name": "Good Mornings",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+       "Glutes",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "Squat Rack",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "dumbbell-rdl"
+      ],
+      "unit": "reps"
+     },
+     "score": 79,
+     "reasons": [
+      "Trains Hamstrings directly, like Romanian Deadlifts",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Hip Hinge)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "stiff-leg-deadlift",
+      "name": "Stiff-Leg Deadlift",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+       "Glutes",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "None",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "romanian-deadlifts",
+       "dumbbell-rdl"
+      ],
+      "unit": "reps"
+     },
+     "score": 79,
+     "reasons": [
+      "Trains Hamstrings directly, like Romanian Deadlifts",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Hip Hinge)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-rdl",
+      "name": "Dumbbell Romanian Deadlift",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+       "Glutes",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Hamstrings directly, like Romanian Deadlifts",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Hip Hinge)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "split-stance-rdl",
+      "name": "Split Stance Romanian Deadlift",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+       "Glutes",
+       "Lower Back"
+      ],
+      "workoutType": "Hip Hinge",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Hamstrings directly, like Romanian Deadlifts",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Hip Hinge)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "sliding-leg-curl",
+      "name": "Sliding Leg Curl",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+       "Glutes"
+      ],
+      "workoutType": "Leg Curl",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "isolation",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 58,
+     "reasons": [
+      "Trains Hamstrings directly, like Romanian Deadlifts",
+      "Covers nearly the same muscles",
+      "Brings a movement pattern the day doesn't have yet"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner leg-extensions",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "leg-extensions",
+     "name": "leg-extensions",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 3,
+     "label": "Legs",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-back-squat",
+       "name": "Barbell Back Squat",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "romanian-deadlifts",
+       "name": "Romanian Deadlifts",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "leg-extensions",
+       "name": "leg-extensions",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "standing-calf-raises",
+       "name": "Standing Calf Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner standing-calf-raises",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "standing-calf-raises",
+     "name": "Standing Calf Raises",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 3,
+     "label": "Legs",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "barbell-back-squat",
+       "name": "Barbell Back Squat",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "romanian-deadlifts",
+       "name": "Romanian Deadlifts",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "leg-extensions",
+       "name": "leg-extensions",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "standing-calf-raises",
+       "name": "Standing Calf Raises",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise",
+      "primaryMuscle": "Calves",
+      "secondaryMuscles": [],
+      "workoutType": "Calf Raise",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Calves directly, like Standing Calf Raises",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Calf Raise)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "donkey-calf-raise",
+      "name": "Donkey Calf Raise",
+      "primaryMuscle": "Calves",
+      "secondaryMuscles": [],
+      "workoutType": "Calf Raise",
+      "equipment": "Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Calves directly, like Standing Calf Raises",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Calf Raise)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "leg-press-calf-raise",
+      "name": "Leg Press Calf Raise",
+      "primaryMuscle": "Calves",
+      "secondaryMuscles": [],
+      "workoutType": "Calf Raise",
+      "equipment": "Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Calves directly, like Standing Calf Raises",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Calf Raise)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "seated-calf-raises",
+      "name": "Seated Calf Raises",
+      "primaryMuscle": "Calves",
+      "secondaryMuscles": [],
+      "workoutType": "Calf Raise",
+      "equipment": "Machine",
+      "weightType": "Machine",
+      "mechanics": "isolation",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Calves directly, like Standing Calf Raises",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Calf Raise)"
+     ],
+     "cautions": [
+      "Needs a machine — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "nordic-hamstring-curl",
+      "name": "Nordic Hamstring Curl",
+      "primaryMuscle": "Hamstrings",
+      "secondaryMuscles": [
+       "Calves"
+      ],
+      "workoutType": "Leg Curl",
+      "equipment": "None",
+      "weightType": "Bodyweight",
+      "mechanics": "isolation",
+      "difficulty": "advanced",
+      "prerequisites": [
+       "lying-leg-curl",
+       "seated-leg-curl",
+       "sliding-leg-curl"
+      ],
+      "unit": "reps"
+     },
+     "score": 32,
+     "reasons": [
+      "Works Calves as a secondary mover — a lighter stimulus than Standing Calf Raises",
+      "Covers nearly the same muscles",
+      "Isolation movement, matching the slot it replaces"
+     ],
+     "cautions": []
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner pull-ups",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "pull-ups",
+     "name": "pull-ups",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 99,
+     "label": "BW",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "pull-ups",
+       "name": "pull-ups",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "dips",
+       "name": "dips",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "push-ups",
+       "name": "Push Ups",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner dips",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "dips",
+     "name": "dips",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 99,
+     "label": "BW",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "pull-ups",
+       "name": "pull-ups",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "dips",
+       "name": "dips",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "push-ups",
+       "name": "Push Ups",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [],
+   "now": 1773846000000
+  },
+  {
+   "name": "strong beginner push-ups",
+   "fn": "suggestForLevel",
+   "args": [
+    {
+     "id": "push-ups",
+     "name": "Push Ups",
+     "sets": 3,
+     "repLow": 8,
+     "repHigh": 12
+    },
+    {
+     "id": 99,
+     "label": "BW",
+     "muscleGroups": "",
+     "exercises": [
+      {
+       "id": "pull-ups",
+       "name": "pull-ups",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "dips",
+       "name": "dips",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      },
+      {
+       "id": "push-ups",
+       "name": "Push Ups",
+       "sets": 3,
+       "repLow": 8,
+       "repHigh": 12
+      }
+     ]
+    },
+    null,
+    null,
+    "beginner",
+    "advanced"
+   ],
+   "output": [
+    {
+     "exercise": {
+      "id": "dumbbell-floor-press",
+      "name": "Dumbbell Floor Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "None",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 76,
+     "reasons": [
+      "Trains Chest directly, like Push Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Horizontal Press)"
+     ],
+     "cautions": []
+    },
+    {
+     "exercise": {
+      "id": "decline-barbell-bench-press",
+      "name": "Decline Barbell Bench Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Chest directly, like Push Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Horizontal Press)"
+     ],
+     "cautions": [
+      "Needs a bench — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "decline-dumbbell-press",
+      "name": "Decline Dumbbell Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Triceps",
+       "Delts"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Chest directly, like Push Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Horizontal Press)"
+     ],
+     "cautions": [
+      "Needs a bench — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts",
+       "Triceps"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Dumbbell",
+      "mechanics": "compound",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Chest directly, like Push Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Horizontal Press)"
+     ],
+     "cautions": [
+      "Needs a bench — not seen in your training yet"
+     ]
+    },
+    {
+     "exercise": {
+      "id": "flat-barbell-bench-press",
+      "name": "Flat Barbell Bench Press",
+      "primaryMuscle": "Chest",
+      "secondaryMuscles": [
+       "Delts",
+       "Triceps"
+      ],
+      "workoutType": "Horizontal Press",
+      "equipment": "Bench",
+      "weightType": "Barbell",
+      "mechanics": "compound",
+      "difficulty": "intermediate",
+      "prerequisites": [],
+      "unit": "reps"
+     },
+     "score": 62,
+     "reasons": [
+      "Trains Chest directly, like Push Ups",
+      "Covers nearly the same muscles",
+      "Same movement pattern (Horizontal Press)"
+     ],
+     "cautions": [
+      "Needs a bench — not seen in your training yet"
+     ]
+    }
+   ],
+   "now": 1773846000000
+  },
+  {
    "name": "gear home-rack undefined flat-barbell-bench-press",
    "fn": "suggestWithGear",
    "args": [

@@ -666,6 +666,36 @@ export function levelLabelFor(id: string): string | null {
   return catalogDefFor(id) ? LEVEL_LABEL[difficultyFor(id)] : null;
 }
 
+// Movements that train balance, power and trunk control more than load: the
+// work the functional and sport plans are built on. Being a strong lifter doesn't
+// teach them.
+const FUNCTIONAL_PATTERNS = new Set<MovementPattern>(['Anti-Rotation', 'Carry', 'Jump', 'Olympic Lift', 'Plank', 'Rotation']);
+const FUNCTIONAL_IDS = new Set([
+  'dumbbell-step-up', 'kettlebell-swing', 'lateral-lunges', 'pistol-squat', 'single-leg-calf-raise', 'single-leg-rdl',
+]);
+// Added with the functional strength plans, but a loaded squat and row like any other
+const FUNCTIONAL_PLAN_GYM_LIFTS = new Set(['landmine-squat', 'single-arm-landmine-row']);
+
+export function isFunctional(id: string): boolean {
+  const def = catalogDefFor(id);
+  if (!def || FUNCTIONAL_PLAN_GYM_LIFTS.has(def.id)) return false;
+  return selectionTier(def.id) === 2 || FUNCTIONAL_IDS.has(def.id) || (def.workoutType != null && FUNCTIONAL_PATTERNS.has(def.workoutType));
+}
+
+type Level = 'beginner' | 'intermediate' | 'advanced';
+
+/**
+ * The level one exercise is judged at. `experience` is the athlete's level for the
+ * goal being trained; `lifting` is their best at any lifting goal. A gym lift
+ * goes by whichever is higher, a functional movement by the goal alone: an
+ * advanced powerlifter new to functional work keeps the squat and starts easy on
+ * the jumps.
+ */
+export function levelForExercise(id: string, experience: Level, lifting?: Level): Level {
+  if (!lifting || isFunctional(id) || DIFFICULTY_RANK[lifting] <= DIFFICULTY_RANK[experience]) return experience;
+  return lifting;
+}
+
 /**
  * Is this exercise at or below the athlete's level? THE level gate, shared by
  * the planner, the coach's gap suggestions and the substitution engine.
@@ -680,11 +710,12 @@ export function levelLabelFor(id: string): string | null {
  * manual pickers never apply this: it limits what the app suggests, not what
  * somebody may choose.
  */
-export function withinLevel(id: string, experience: 'beginner' | 'intermediate' | 'advanced'): boolean {
+export function withinLevel(id: string, experience: Level, lifting?: Level): boolean {
   const def = catalogDefFor(id);
   if (!def) return true;
-  if (experience === 'beginner' && def.weightType === 'Barbell') return false;
-  return DIFFICULTY_RANK[difficultyFor(id)] <= DIFFICULTY_RANK[experience];
+  const level = levelForExercise(id, experience, lifting);
+  if (level === 'beginner' && def.weightType === 'Barbell') return false;
+  return DIFFICULTY_RANK[difficultyFor(id)] <= DIFFICULTY_RANK[level];
 }
 
 export function prerequisitesFor(id: string): string[] {

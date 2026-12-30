@@ -33,7 +33,7 @@ public enum Prescribe {
         let goal: Goal? = switch opts.goal { case .none: PlanStore.getPlannedGoal(); case .some(let g): g }
         return Dosage.resolvePrescription(
             profile: Substitution.profileFor(exerciseId, opts.name), slot: opts.slot, goal: goal,
-            experience: opts.experience ?? Experience.effectiveExperience(PlanStore.getProfileOrDefault(), opts.snapshot),
+            experience: opts.experience ?? PlanMath.experienceFor(PlanStore.getProfileOrDefault(), goal),
             history: exerciseHistory(exerciseId, opts.snapshot))
     }
 
