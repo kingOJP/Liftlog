@@ -320,10 +320,11 @@ export function getWeekDateRange(): string {
   const sunday = new Date(monday);
   sunday.setDate(monday.getDate() + 6);
 
-  const monthName = (d: Date) => d.toLocaleString('en-US', { month: 'long' });
+  // Short months keep it on one line on a phone: "Feb 2–8", "Dec 28 – Jan 3".
+  const monthName = (d: Date) => d.toLocaleString('en-US', { month: 'short' });
 
   if (monday.getMonth() === sunday.getMonth()) {
     return `${monthName(monday)} ${monday.getDate()}–${sunday.getDate()}`;
   }
-  return `${monthName(monday)} ${monday.getDate()}–${monthName(sunday)} ${sunday.getDate()}`;
+  return `${monthName(monday)} ${monday.getDate()} – ${monthName(sunday)} ${sunday.getDate()}`;
 }

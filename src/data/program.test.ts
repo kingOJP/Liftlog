@@ -7,7 +7,7 @@
 // unprescribed slot rendering as "3 × undefined–undefined", which is the exact
 // failure the optional rep range introduced.
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   prescriptionLabel, prescriptionDetail,
   startOfWeek, addWeeks, weeksBetween, weekStartLabel, getWeekDateRange,
@@ -91,7 +91,19 @@ describe('Monday-anchored week math', () => {
 
   it('formats the current week as a date range', () => {
     // Same month and spanning two months both have to read sensibly.
-    expect(getWeekDateRange()).toMatch(/^[A-Z][a-z]+ \d+–([A-Z][a-z]+ )?\d+$/);
+    expect(getWeekDateRange()).toMatch(/^[A-Z][a-z]{2} \d+(–\d+| – [A-Z][a-z]{2} \d+)$/);
+  });
+
+  it('stays short enough for one line on a phone, across a month boundary too', () => {
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(2026, 1, 4, 12)); // Wed Feb 4 2026
+      expect(getWeekDateRange()).toBe('Feb 2–8');
+      vi.setSystemTime(new Date(2026, 11, 30, 12)); // Wed Dec 30 2026
+      expect(getWeekDateRange()).toBe('Dec 28 – Jan 3');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

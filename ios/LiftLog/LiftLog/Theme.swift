@@ -18,7 +18,6 @@ enum Theme {
     static let red = Color(hex: 0xE85555)
     static let amber = Color(hex: 0xE8A855)
     static let radius: CGFloat = 16
-    static let radiusLg: CGFloat = 20
 }
 
 extension Color {

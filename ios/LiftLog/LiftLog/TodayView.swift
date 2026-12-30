@@ -22,6 +22,7 @@ struct TodayView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 14) {
+                    header
                     syncBanner
                     weekAndNextUp
                     if let draft = DraftStore.unfinished() { resumeCard(draft) }
@@ -40,14 +41,11 @@ struct TodayView: View {
                 .padding(.bottom, 32)
             }
             .screenBackground()
+            // The title lives in the content (see `header`): a large navigation
+            // title always sits under a toolbar row, which left a band of empty
+            // space at the top of the screen. The title still names the back button.
             .navigationTitle("Today")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { quickSheet = true } label: { Image(systemName: "plus.circle") }
-                        .accessibilityLabel("Quick workout")
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: WorkoutRoute.self) { route in
                 WorkoutView(route: route) { path.removeAll() }
             }
@@ -95,6 +93,21 @@ struct TodayView: View {
         model.program.first { $0.id == id } ?? SidePrograms.namedDays().first { $0.id == id && !$0.exercises.isEmpty }
     }
 
+    /// "Today" and the quick-workout button on one row, right under the status bar.
+    private var header: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text("Today").font(.largeTitle.weight(.bold)).foregroundStyle(Theme.text)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            Button { quickSheet = true } label: {
+                Image(systemName: "plus.circle").font(.title2).foregroundStyle(Theme.accentBright)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Quick workout")
+        }
+    }
+
     @ViewBuilder private var syncBanner: some View {
         let s = model.syncStatus
         if model.user == nil {
@@ -127,7 +140,7 @@ struct TodayView: View {
             Image(systemName: "calendar").font(.title3).foregroundStyle(Theme.accentBright)
                 .frame(width: 40, height: 40).background(RoundedRectangle(cornerRadius: 12).fill(Theme.accent.opacity(0.14)))
             VStack(alignment: .leading, spacing: 2) {
-                Text(ProgramMath.getWeekDateRange()).font(.headline).foregroundStyle(Theme.text)
+                Text(ProgramMath.getWeekDateRange()).font(.headline).foregroundStyle(Theme.text).lineLimit(1)
                 Text("This week").font(.caption).foregroundStyle(Theme.muted)
             }
             Spacer()
@@ -147,7 +160,6 @@ struct TodayView: View {
     @ViewBuilder private var weekAndNextUp: some View {
         if let next = coaching?.nextDay, let day = findDay(next.dayId) {
             let adjustments = coaching?.plan.days[next.dayId]?.changes.count ?? 0
-            let insight = coaching?.opportunities.first ?? coaching?.highlights.first
             VStack(alignment: .leading, spacing: 14) {
                 weekSummary
                 Button { path.append(WorkoutRoute(day: day, origin: .program)) } label: {
@@ -165,13 +177,6 @@ struct TodayView: View {
                         if adjustments > 0 {
                             Text("✦ Coach adjusted this workout — open it to see what changed and why")
                                 .font(.footnote).foregroundStyle(Theme.accentBright)
-                        }
-                        if let insight {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(insight.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.text)
-                                Text(insight.detail).font(.footnote).foregroundStyle(Theme.muted)
-                            }
-                            .padding(.top, 4)
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

@@ -86,7 +86,4 @@ public enum JSDate {
     static let monthNames = ["January", "February", "March", "April", "May", "June", "July",
                              "August", "September", "October", "November", "December"]
     static let shortMonthNames = monthNames.map { String($0.prefix(3)) }
-
-    public static func monthName(_ ts: Double) -> String { monthNames[parts(ts).month] }
-    public static func shortMonthName(_ ts: Double) -> String { shortMonthNames[parts(ts).month] }
 }

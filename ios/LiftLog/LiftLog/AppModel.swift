@@ -229,12 +229,4 @@ final class AppModel {
         backgroundTask?.cancel()
         backgroundTask = nil
     }
-
-    // MARK: Program edits
-
-    func saveProgram(_ next: [WorkoutDay]) {
-        ProgramStore.saveStoredProgram(next)
-        ProgramStore.ensureProgramExercisesInLibrary(next)
-        localChanged()
-    }
 }

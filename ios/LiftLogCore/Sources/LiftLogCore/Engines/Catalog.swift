@@ -172,7 +172,7 @@ public enum Catalog {
     // MARK: metadata layers (user override → admin global → catalog)
 
     static let metaKey = StorageKey.exerciseMeta
-    static let globalMetaKey = "liftlog_global_meta"
+    static let globalMetaKey = StorageKey.globalMeta
 
     private static let legacyMuscles = ["Front Delts": "Delts", "Side Delts": "Delts", "Rear Delts": "Delts"]
     private static let legacyWorkoutTypes = ["Chest Press": "Horizontal Press", "Push Up": "Horizontal Press",

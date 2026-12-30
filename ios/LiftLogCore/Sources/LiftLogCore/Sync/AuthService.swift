@@ -65,8 +65,6 @@ public final class AuthService: @unchecked Sendable {
         self.baseURL = baseURL; self.tokens = tokens; self.transport = transport
     }
 
-    public var isSignedIn: Bool { tokens.token() != nil }
-
     #if canImport(CryptoKit)
     /// A fresh nonce: send `sha256` to Apple, `raw` to the worker.
     public static func makeNonce() -> (raw: String, sha256: String) {

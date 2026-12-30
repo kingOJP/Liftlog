@@ -90,11 +90,6 @@ public enum ProgramStore {
         store.removeItem(StorageKey.program); store.removeItem(StorageKey.programUpdated)
     }
 
-    public static func clearExerciseLibraryData() {
-        store.removeItem(StorageKey.exercises); store.removeItem(StorageKey.deletedExercises)
-        store.removeItem(StorageKey.restoredExercises)
-    }
-
     // MARK: tombstones (ordered like a JS Set)
 
     static func readIdList(_ key: String) -> [String] {

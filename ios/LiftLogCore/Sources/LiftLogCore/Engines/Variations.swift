@@ -14,7 +14,6 @@ public typealias LimbInfo = GripInfo
 public enum Variations {
     public static let repStyles: [SetTechnique] = [.paused, .tempo, .deficit]
     public static let setExtensions: [SetTechnique] = [.drop, .restPause, .partials]
-    public static let setTechniques: [SetTechnique] = repStyles + setExtensions
     public static let grips: [Grip] = [.close, .wide, .neutral, .underhand, .overhand, .mixed]
     public static let limbs: [Limb] = [.singleArm, .singleLeg, .twoArm]
     public static let extensionSetCredit = 0.5

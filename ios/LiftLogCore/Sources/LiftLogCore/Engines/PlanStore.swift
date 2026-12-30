@@ -32,7 +32,6 @@ public enum PlanStore {
     }
     /// Their best level at any lifting goal, for judging which gym lifts suit them (Catalog.withinLevel).
     public static func getLiftingExperience() -> ExperienceLevel? { PlanMath.liftingExperience(getExperienceAnswers()) }
-    public static func hasOnboarded() -> Bool { getPlanState().profile != nil }
 
     public static func getStrengthState() -> StrengthState { getPlanState().strength ?? StrengthState(maxes: [], goals: []) }
     public static func getOneRepMax(_ id: String) -> OneRepMax? { getStrengthState().maxes.first { $0.exerciseId == id } }

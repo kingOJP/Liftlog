@@ -131,9 +131,6 @@ public enum Heatmap {
     }
 
     static let heatNone = "#2E3754", heatTarget = "#3897F0", heatElevated = "#5D5DFA", heatHigh = "#835EFB"
-    public static let heatLegendGradient =
-        "linear-gradient(90deg, \(heatNone) 0%, \(heatTarget) 50%, \(heatTarget) 72%, \(heatElevated) 88%, \(heatHigh) 100%)"
-
     static func overshoot(_ band: VolumeTarget) -> Double { Swift.max(3, JS.round((band.high - band.low) * 0.6)) }
 
     static func stopsFor(_ band: VolumeTarget) -> [(Double, String)] {
